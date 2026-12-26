@@ -1147,7 +1147,7 @@ const nyala=()=>st==='nyala';
 async function gabung(k){k=teks(k,12).toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==5){galat='Kodenya 5 huruf atau angka.';return segar()}
   if(kamar)await keluar(1);if(navigator.onLine===false){galat='Lagi nggak ada internet.';return segar()}
   st='nyambung';kode=k;galat='';segar();lencana();const ini=kamar={};
-  try{const{joinRoom}=await import('./bareng/kamar.js?v=d2b09306');if(kamar!==ini)return;
+  try{const{joinRoom}=await import('./bareng/kamar.js?v=ddb6b567');if(kamar!==ini)return;
     const r=joinRoom({password:'buntel-'+k,maxUsers:MAKS,...(window.BARENG_UJI||{})},'kamar-'+k);kamar=r;
     r.onError(e=>{if(kamar!==r)return;if(e.code==='room-full'&&!T_.size){keluar(1);galat='Kamarnya sudah penuh, maksimal 4 orang.';segar()}else if(e.code==='relay-failed'&&!T_.size){galat='Belum bisa menyambung ke server. Aku terus mencoba. Kalau lama, coba ganti jaringan.';segar()}});
     r.onStatus(n=>{if(kamar===r&&n&&galat){galat='';segar()}});

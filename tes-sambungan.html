@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cek sambungan Kampung Buntel</title><meta name="robots" content="noindex">
+<style>body{margin:0;padding:24px 16px;background:#fff8ee;color:#4b2136;font:500 17px/1.5 system-ui,sans-serif;max-width:640px;margin:auto}h1{font-size:26px;margin:0 0 8px}li{padding:10px 14px;margin:8px 0;border-radius:14px;background:#ffe9ec;list-style:none;overflow-wrap:anywhere}ul{padding:0}b{float:right}.ok{background:#cdeec4}.no{background:#ffc7c7}</style></head>
+<body><h1>Cek sambungan main bareng</h1><p id="r">Mengecek dari jaringan kamu…</p><ul id="d"></ul>
+<script type="module">
+import{Jalur}from'./bareng/kamar.js?tes=2';
+const D=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://test.mosquitto.org:8081/mqtt'],['wss://test.mosquitto.org/mqtt'],['wss://public.cloud.shiftr.io',['public','public']],['wss://broker-cn.emqx.io:8084/mqtt'],['wss://mqtt-dashboard.com:8884/mqtt'],['wss://relay.damus.io','nostr'],['wss://nos.lol','nostr'],['wss://relay.nostr.net','nostr'],['wss://relay.primal.net','nostr']];
+let ok=0,sel=0;const beres=()=>{if(++sel===D.length)document.querySelector('#r').textContent=`Selesai. ${ok} dari ${D.length} jalur bisa.`};
+for(const[u,a]of D){const li=document.createElement('li'),b=document.createElement('b');li.append(b,u);document.querySelector('#d').append(li);b.textContent='…';const t0=performance.now();let kelar=0;const hasil=(o,t)=>{if(kelar)return;kelar=1;b.textContent=t;li.className=o?'ok':'no';ok+=o;beres()};
+if(a==='nostr'){const w=new WebSocket(u);w.onopen=()=>hasil(1,'buka '+Math.round(performance.now()-t0)+' ms');w.onclose=e=>hasil(0,'gagal '+e.code);setTimeout(()=>{hasil(0,'gagal (lama)');w.close()},9000);continue}
+let kirim=0,j;j=new Jalur(u,'kampungbuntel/tes/'+Math.random().toString(36).slice(2),()=>{hasil(1,'bolak-balik '+Math.round(performance.now()-kirim)+' ms');j.tutup()},()=>{if(j&&j.siap){kirim=performance.now();j.kirim(new Uint8Array([1,2,3]))}},a);setTimeout(()=>{hasil(0,'gagal '+(j.galat||'(lama)'));j.tutup()},9000)}
+</script></body></html>

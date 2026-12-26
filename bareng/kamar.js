@@ -23,16 +23,16 @@ function paket(jenis, ...bagian) {
   for (const b of bagian) { o.set(b, p); p += b.length; }
   return o;
 }
-class Jalur {
-  constructor(url, topik, saatPesan, saatStatus) { Object.assign(this, { url, topik, saatPesan, saatStatus, siap: false, mati: false, jeda: 1000 }); this.buka(); }
+export class Jalur {
+  constructor(url, topik, saatPesan, saatStatus, akun) { Object.assign(this, { akun, url, topik, saatPesan, saatStatus, siap: false, mati: false, jeda: 1000 }); this.buka(); }
   buka() {
     if (this.mati) return;
-    let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch (e) { return this.ulang(); }
+    let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch (e) { this.galat = 'ditolak browser'; return this.ulang(); }
     this.ws = ws; ws.binaryType = 'arraybuffer'; this.sisa = new Uint8Array(0);
     const batas = setTimeout(() => { if (!this.siap) ws.close(); }, 9000);
-    ws.onopen = () => ws.send(paket(0x10, teksMq('MQTT'), [4, 2, 0, 40], teksMq('kb' + acak(9))));
+    ws.onopen = () => ws.send(paket(0x10, teksMq('MQTT'), [4, this.akun ? 0xc2 : 2, 0, 40], teksMq('kb' + acak(9)), ...(this.akun ? this.akun.map(teksMq) : [])));
     ws.onmessage = e => { if (e.data instanceof ArrayBuffer) this.terima(new Uint8Array(e.data)); };
-    ws.onclose = () => { clearTimeout(batas); clearInterval(this.ping); if (this.ws !== ws) return; this.ubah(false); this.ulang(); };
+    ws.onclose = e => { this.galat = 'tertutup ' + e.code; clearTimeout(batas); clearInterval(this.ping); if (this.ws !== ws) return; this.ubah(false); this.ulang(); };
   }
   ulang() { if (this.mati) return; setTimeout(() => this.buka(), this.jeda + Math.random() * 500); this.jeda = Math.min(15000, this.jeda * 1.8); }
   ubah(v) { if (this.siap !== v) { this.siap = v; this.saatStatus(); } }
