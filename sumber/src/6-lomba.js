@@ -4,8 +4,8 @@
 let g=null; // keadaan mini game yang sedang jalan
 const besar=(t,k='#ffd23f')=>par({x:cam.x+VW/2,y:H-VH+VH*.36,vy:-26,l:.95,k:'teks',x_:t,c:k,vr:0,rot:0});
 async function hitung(){const my=tok;for(const a of['3','2','1']){besar(a,'#fff8ee');nada(440,.14,'square',.12);await jeda(.75);if(tok!==my)return}besar('Mulai!');nada(880,.35,'square',.14);if(g)g.on=1}
-function hadiah(k,juara,dasar){const m=riang()?1.5:1,n=Math.round(dasar*m);naik('perut',-7);naik('bersih',-9);naik('senang',12);emit('lomba');if(juara===1){S_.best[k]=(S_.best[k]||0)+1;emit('juara');emit('juara_'+k);X.menang()}else X.kalah();S_.koin+=n;xp(juara===1?22:10);simpan();
-  tutup.f=()=>pergi('desa','lapangan');lembar(['','Juara 1!','Juara 2','Juara 3','Juara harapan'][juara],null,()=>`<div class="hasil">${ic(k==='krupuk'?'ui:krupuk':'ui:balap')}<strong>+${n} koin</strong><p>${juara===1?'Satu kampung tepuk tangan. Lawan berikutnya lebih jago.':juara===2?'Dikit lagi! Kalah tipis.':'Yang penting kenyang ketawa.'}${m>1?' Termasuk bonus Buntel bahagia.':''}</p><div class="aksi"><button class="kue" data-a="tutup">Kampung</button><button class="kue utama" data-a="lomba|${k}">Main lagi</button></div></div>`)}
+function hadiah(k,juara,dasar){const m=(riang()?1.5:1)*(soreH()?1.5:1),n=Math.round(dasar*m);naik('perut',-7);naik('bersih',-9);naik('senang',12);emit('lomba');if(juara===1){S_.best[k]=(S_.best[k]||0)+1;emit('juara');emit('juara_'+k);X.menang()}else X.kalah();S_.koin+=n;xp(juara===1?22:10);simpan();
+  tutup.f=()=>pergi('desa','lapangan');lembar(['','Juara 1!','Juara 2','Juara 3','Juara harapan'][juara],null,()=>`<div class="hasil">${ic(k==='krupuk'?'ui:krupuk':'ui:balap')}<strong>+${n} koin</strong><p>${juara===1?'Satu kampung tepuk tangan. Lawan berikutnya lebih jago.':juara===2?'Dikit lagi! Kalah tipis.':'Yang penting kenyang ketawa.'}${riang()?' Termasuk bonus Buntel bahagia.':''}${soreH()?' Ada bonus lomba sore juga.':''}</p><div class="aksi"><button class="kue" data-a="tutup">Kampung</button><button class="kue utama" data-a="lomba|${k}">Main lagi</button></div></div>`)}
 $('#back').onclick=()=>{audio();X.klik();if(!tirai)pergi('desa',sceneName==='pancing'?'empang':'lapangan')};
 const siapkan=o=>{mode='lomba';me.stop();Object.assign(me,{z:0,bz:0,vz:0,dir:1,hold:null,foam:[],rot:0,karung:0,eye:'open',et:0,say:null,makan:null,land:null},o);tampil(0,0,1)};
 function lapanganBg(c,W,y=600){gambarJauh(c,W);const v=lapis_('rumput'+y,1000,900-y+40,c=>{c.translate(0,-(y-40));S(c,rr(-20,y-26,1040,60,0),'#5aa857',6);rumputBatu(c,1000,y-10,900,'#8fd06f')});for(let x=Math.floor(cam.x/1000)*1000;x<cam.x+VW;x+=1000)c.drawImage(v,x,y-40,1001,900-y+40)}
@@ -69,7 +69,7 @@ ADEGAN.balap={w:5400,fokus:()=>me.x+VW*.1,
 
 // ---------- MANCING ----------
 const JENIS=[['nila',.36,1],['lele',.24,1.35],['gurame',.13,1.9],['koki',.07,1.1],['ban',.09,.9],['sandal',.06,.7],['panci',.05,.8]];
-const ikanBaru=()=>{let r=R(),j=JENIS[0];for(const k of JENIS){if((r-=k[1])<0){j=k;break}}const d=R()<.5?1:-1;return{k:j[0],s:j[2],x:rnd(330,980),y:rnd(520,720),dir:d,v:rnd(28,60),t:R()*9,tx:rnd(330,980),ty:rnd(510,730)}};
+const ikanBaru=()=>{let r=ikanDeras()?.22+R()*.78:R(),j=JENIS[0];for(const k of JENIS){if((r-=k[1])<0){j=k;break}}const d=R()<.5?1:-1;return{k:j[0],s:j[2],x:rnd(330,980),y:rnd(520,720),dir:d,v:rnd(28,60),t:R()*9,tx:rnd(330,980),ty:rnd(510,730)}};
 ADEGAN.pancing={w:1000,fokus:()=>500,
  masuk(){siapkan({x:345,y:806,dir:1,bz:0});g={st:'siap',um:5,dapat:[],I:Array.from({length:8},ikanBaru),px:0,py:0,te:0,pr:0,tahan:0,on:1};me.talk('Lempar ke dekat bayangan ikan!',3)},
  keluar(){g=null;mode=null},

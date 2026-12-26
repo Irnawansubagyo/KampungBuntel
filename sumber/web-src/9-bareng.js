@@ -59,7 +59,7 @@ const TERIMA={
   else if(b.j==='finis'&&!l.fin){l.fin=1;l.waktu=angka(b.t,5,600,600);l.p.muka('happy',9,{arm:1});tulis(l.p.x,l.p.y-200,'Finis!')}
   else if(b.j==='sandal'){const k=g.L.find(q=>q.id===b.ke);if(k&&T>(l.sdT||0)){l.sdT=T+1;Q.terbang(l,k)}}
   else if(b.j==='nyerah')l.pergi=1}};
-function bonus(id,t){if(sapaan.has(id))return;sapaan.add(id);koin(10,me.x,me.y-150);xp(6);emit('salam')}
+function bonus(id,t){if(sapaan.has(id))return;sapaan.add(id);emit('mabar');koin(10,me.x,me.y-150);xp(6);emit('salam')}
 const salaman=(a,b)=>{a.muka('happy',1.7,{arm:.7});b.muka('happy',1.7,{arm:.7});a.dir=b.x>a.x?1:-1;b.dir=-a.dir;hati((a.x+b.x)/2,a.y-130,7);X.menang()};
 // kejadian si pemain sendiri ikut disiarkan
 {const pt=Pet.prototype,k=pt.talk,j=pt.jump,m=pt.muka;let mt=0;
@@ -76,7 +76,7 @@ function emot(p,k){if(!EMOT[k])return;const tk=Pet.prototype,jp=(v)=>{if(p.z<=p.
 document.head.insertAdjacentHTML('beforeend',`<style>
 #brg{grid-column:3;grid-row:2;justify-self:end;display:flex;gap:8px}#hud #quest{grid-column:1/3}
 #brg button{height:44px;padding:0 12px 0 6px;display:flex;align-items:center;gap:5px;font-size:15px}#brg canvas{width:32px;height:32px}
-@media(max-width:620px){#brg{grid-column:2;grid-row:auto;order:5}#hud #quest{grid-column:1}#brg #tbareng span{display:none}#brg button{padding:0 7px}}
+@media(max-width:620px){#hud #stats{grid-row:2}#brg{grid-column:1/-1;grid-row:3}#hud #quest{grid-column:1/-1;grid-row:3;max-width:calc(100% - 64px)}#hud.tm #quest{max-width:calc(100% - 116px)}#brg #tbareng span{display:none}#brg button{padding:0 7px}}
 @media(max-height:480px) and (orientation:landscape){#hud #quest{grid-column:2}#brg{grid-column:3/5;grid-row:2}}
 #ajakan{position:fixed;left:50%;top:calc(84px + var(--sat));transform:translateX(-50%);width:min(92%,400px);padding:14px 16px 18px;background:var(--kunyit);text-align:center;z-index:5}
 #ajakan b{display:block;font-size:18px;margin-bottom:12px}#ajakan button{min-height:46px;padding:4px 24px;margin:0 5px;background:var(--santan)}
@@ -91,7 +91,7 @@ $('#hud').insertAdjacentHTML('beforeend',`<div id="brg"><button id="tobrol" clas
 document.body.insertAdjacentHTML('beforeend',`<div id="ajakan" class="kue" role="alertdialog" hidden><b></b><button class="kue" data-j="1">Ikut!</button><button class="kue" data-j="0">Nanti</button></div><button id="sandal" class="kue" hidden disabled>${ic('tm:sandal')}<span>Lempar</span></button>`);
 $('#tbareng').onclick=()=>{audio();X.klik();if(mode!=='rt')buka()};$('#tobrol').onclick=()=>{audio();X.klik();if(!mode)trayObrol()};
 $('#ajakan').onclick=e=>{const b=e.target.closest('button');if(!b||!ajakan)return;audio();X.klik();const{rid,ket}=ajakan,ya=b.dataset.j==='1';siar('balap',{j:'jawab',rid,ya},ket);if(ya){siapRid=rid;antre=[ajakan];toast('Siap-siap! Nunggu yang lain.');setTimeout(()=>{if(siapRid===rid)siapRid=''},30000)}tutupAjakan()};
-function lencana(){const n=T_.size;$('#jml').textContent=nyala()?n+1:st==='nyambung'?'…':'';$('#tobrol').hidden=!(nyala()&&n);lukis($('#brg'))}
+function lencana(){const n=T_.size;$('#jml').textContent=nyala()?n+1:st==='nyambung'?'…':'';$('#tobrol').hidden=!(nyala()&&n);$('#hud').classList.toggle('tm',!!(nyala()&&n));lukis($('#brg'))}
 let shBuka='';const segar=()=>{if(!$('#lapis').hidden&&shBuka==='bareng')lembar.segar()};
 const lembarLama=lembar;lembar=function(...a){shBuka='';return lembarLama(...a)};
 const diMana=t=>T-(t.dengar||0)>6?'Lagi bengong, layarnya mati':t.tempat==='desa'?'Lagi di kampung':t.tempat==='r:'+t.id?'Lagi di rumahnya':t.tempat==='r:'+aku?'Lagi di rumah kamu':t.tempat.startsWith('r:')?'Lagi main ke rumah teman':t.tempat==='yard'?'Lagi di halaman':t.tempat==='pancing'?'Lagi mancing':t.tempat==='lari'?'Lagi balap bareng':/krupuk|balap/.test(t.tempat)?'Lagi lomba':'Lagi jalan-jalan';
@@ -155,8 +155,8 @@ ADEGAN.lari={...BL,
   for(const l of g.L){if(!l.aku){l.p.step(dt);const t=T_.get(l.id);if(!l.fin&&g.on&&T-(t&&t.dengar||0)>8)l.pergi=1}this.gerakan(l,dt);if(l.aku&&!l.fin&&l.p.x>=AKHIR){l.fin=1;l.waktu=g.t;siar('balap',{j:'finis',rid:g.rid,t:+g.t.toFixed(2)});l.p.muka('happy',9,{arm:1});bintang(l.p.x,l.p.y-130,30);X.naik()}}
   g.sn=g.sn.filter(s=>{s.t+=dt/.6;if(s.t<1)return 1;const b=s.b;X.tepuk();debu(b.p.x,b.p.y-90,6,'#fff');if(b.aku&&b.st!==2&&!b.fin&&T>(b.kebal||0)){b.kebal=T+3.2;g.k=0;b.cpt=b.pas=0;this.jatuh(b,.95);tulis(b.p.x,b.p.y-250,'Kena sandal '+s.a.nama+'!','#ff8fa8')}return 0});
   const L_=g.L.filter(l=>!l.pergi||l.fin);if(!g.batas&&g.L.some(l=>l.fin))g.batas=g.t+16;if(!g.beres&&g.on&&(L_.every(l=>l.fin)||g.batas&&g.t>g.batas)){g.beres=1;tbl.hidden=true;jeda(1.7).then(()=>this.hasil())}},
- hasil(){const L_=[...g.L].sort((a,b)=>(a.fin?0:a.pergi?2:1)-(b.fin?0:b.pergi?2:1)||(a.fin&&b.fin?a.waktu-b.waktu:b.p.x-a.p.x)),j=L_.findIndex(l=>l.aku)+1,n=Math.round((L_.length>1?[0,60,36,22,12][j]:15)*(riang()?1.5:1)),win=j===1&&L_.length>1;
-  naik('perut',-7);naik('bersih',-9);naik('senang',14);emit('lomba');if(win){emit('juara');emit('juara_balap');X.menang()}else X.kalah();S_.koin+=n;xp(win?24:12);simpan();const baris=L_.map((l,i)=>`<div class="tmn" ${l.aku?'style="background:var(--kunyit)"':''}><b style="font-size:24px;width:26px">${i+1}</b>${ic('pt:'+l.id)}<span><b>${esc(l.nama)}</b>${l.fin?l.waktu.toFixed(1).replace('.',',')+' detik':l.pergi?'Keluar':'Belum finis'}</span></div>`).join('');
+ hasil(){const L_=[...g.L].sort((a,b)=>(a.fin?0:a.pergi?2:1)-(b.fin?0:b.pergi?2:1)||(a.fin&&b.fin?a.waktu-b.waktu:b.p.x-a.p.x)),j=L_.findIndex(l=>l.aku)+1,n=Math.round((L_.length>1?[0,60,36,22,12][j]:15)*(riang()?1.5:1)*(soreH()?1.5:1)),win=j===1&&L_.length>1;
+  naik('perut',-7);naik('bersih',-9);naik('senang',14);emit('lomba');if(L_.length>1)emit('mabar');if(win){emit('juara');emit('juara_balap');X.menang()}else X.kalah();S_.koin+=n;xp(win?24:12);simpan();const baris=L_.map((l,i)=>`<div class="tmn" ${l.aku?'style="background:var(--kunyit)"':''}><b style="font-size:24px;width:26px">${i+1}</b>${ic('pt:'+l.id)}<span><b>${esc(l.nama)}</b>${l.fin?l.waktu.toFixed(1).replace('.',',')+' detik':l.pergi?'Keluar':'Belum finis'}</span></div>`).join('');
   tutup.f=()=>pergi('desa','lapangan');lembar(win?'Juara 1!':'Juara '+j,null,()=>`${baris}<p style="text-align:center;font-weight:800">+${n} koin buat kamu</p><div class="aksi"><button class="kue" data-a="tutup">Kampung</button><button class="kue utama" data-a="br|lagi">Balap lagi</button></div>`)},
  draw(c,dt){if(!g)return;BL.draw.call(this,c,dt);for(const l of g.L)label(c,{nama:l.nama,x:l.p.x,y:l.p.y-4});for(const s of g.sn){const u=s.t,x=lerp(s.a.p.x,s.b.p.x,u),y=lerp(s.a.p.y-110,s.b.p.y-100,u)-sin(u*PI)*130;c.save();c.translate(x,y);c.rotate(u*14);ikon(c,'tm:sandal',66);c.restore()}}
 };
