@@ -1,0 +1,29 @@
+"""Rakit ulang index.html dan sw.js dari potongan di folder sumber.
+Jalankan dari folder mana saja:  python sumber/rakit.py
+Ikon, font, dan pustaka main bareng dipakai apa adanya dari folder utama."""
+import re, json, hashlib
+from pathlib import Path
+
+SUMBER = Path(__file__).resolve().parent
+UTAMA = SUMBER.parent
+URUTAN = ['2-gambar.js', '3-mesin.js', '4-rumah.js', '5-kampung.js', '5b-petunjuk.js', '6-lomba.js', '7-mulai.js']
+
+lama = (UTAMA / 'index.html').read_text(encoding='utf-8')
+hal = (SUMBER / 'src/1-page.html').read_text(encoding='utf-8')
+# bagian <head> khusus versi web (judul, ikon, font lokal) diambil dari index.html yang sudah ada
+kepala = lama[:lama.index('</style>') + len('</style>\n')]
+hal = hal[hal.index('<style>', hal.index('<meta name="viewport"')):]
+for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'right')):
+    hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
+skrip = ['window.WEB_BARENG=1'] + [(SUMBER / 'src' / f).read_text(encoding='utf-8') for f in URUTAN]
+skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js')]
+html = kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in skrip) + '</body></html>\n'
+(UTAMA / 'index.html').write_text(html, encoding='utf-8', newline='\n')
+
+isi = ['./', 'index.html', 'manifest.webmanifest'] + sorted(
+    f'{d}/{f.name}' for d in ('bareng', 'font', 'ikon') for f in (UTAMA / d).iterdir()
+    if f.name not in ('LISENSI.txt', 'sampul.png'))
+sw = (SUMBER / 'web-src/sw.js').read_text(encoding='utf-8')
+versi = hashlib.sha1((html + sw + ''.join(isi)).encode()).hexdigest()[:8]
+(UTAMA / 'sw.js').write_text(sw.replace('__VERSI__', versi).replace('__ISI__', json.dumps(isi)), encoding='utf-8', newline='\n')
+print('Selesai, versi', versi)

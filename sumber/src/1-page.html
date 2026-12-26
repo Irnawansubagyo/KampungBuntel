@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Kampung Buntel</title>
+<meta name="claude:search" content="Game piara hewan berbahasa Indonesia yang dimainkan di browser. Pemain bikin Buntel sendiri, memberi makan, memandikan, menghias rumah, berkebun, main ke tetangga, dan ikut lomba makan kerupuk, balap karung, dan mancing. Tampilannya ilustrasi kampung warna kue lapis. Sebutan lain: virtual pet, pet simulator, game hias rumah, mirip genre game sosial Facebook lama.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* Rasa: jajanan pasar. Pink kue lapis memimpin, santan sebagai alas, kunyit untuk aksi utama.
+   Ciri khas: semua tombol berupa potongan kue lapis yang tertekan saat dipencet. */
+:root{--sat:0px;--sab:0px;--sal:0px;--sar:0px;color-scheme:light;--santan:#fff8ee;--ink:#4b2136;--soft:#8a5f70;--lapis:#ff8fa8;--muda:#ffc7d2;--kunyit:#ffbf2e;--pandan:#4c9a5b;--talas:#7f61c4;
+--lp:0 4px 0 var(--muda),0 8px 0 var(--lapis),0 13px 16px rgba(75,33,54,.26);--lp0:0 1px 0 var(--muda),0 3px 0 var(--lapis),0 5px 8px rgba(75,33,54,.26)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#ff9fb4;color:var(--ink);font:500 16px/1.45 "M PLUS Rounded 1c",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;margin:0;line-height:1.1}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--talas);outline-offset:2px}
+[hidden]{display:none!important}
+.kue{background:var(--santan);border-radius:18px;box-shadow:var(--lp);font-weight:800;transition:transform .08s,box-shadow .08s}
+.kue:active,.kue.on{transform:translateY(5px);box-shadow:var(--lp0)}
+.utama{background:var(--kunyit);min-height:48px;padding:8px 24px}
+.kue:disabled{filter:grayscale(.7);opacity:.65;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+</style>
+<canvas id="stage" role="img" aria-label="Dunia Kampung Buntel"></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(28px,8vh,84px) 16px clamp(30px,7vh,64px);pointer-events:none;text-align:center}
+#title h1{font-size:clamp(46px,12vw,92px);line-height:.98;color:var(--santan);text-shadow:0 4px 0 #ffc7d2,0 8px 0 #ff8fa8,0 12px 0 #ffc7d2,0 16px 0 #e8607f,0 24px 26px rgba(75,33,54,.35)}
+#title button{pointer-events:auto}#mulai{font-size:22px;padding:14px 44px;min-height:60px;font-family:"Mochiy Pop One",sans-serif;font-weight:400}
+#punya{margin-top:20px;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800}
+@media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#title h1{font-size:46px}#title br{display:none}#title>div{display:flex;gap:16px;align-items:center}#mulai{min-height:50px;padding:8px 38px}#punya{margin:0;min-height:48px}}
+</style>
+<div id="title"><h1>Kampung <br>Buntel</h1><div><button id="mulai" class="kue utama" disabled>Menyiapkan…</button><br><button id="punya" hidden>Punya kode simpanan?</button></div></div>
+
+<style>
+#hud{position:fixed;left:0;right:0;top:0;padding:calc(12px + var(--sat)) calc(12px + var(--sar)) 0 calc(12px + var(--sal));display:grid;grid-template-columns:auto 1fr auto;gap:10px;pointer-events:none;align-items:start}
+#hud>*{pointer-events:auto}
+#badge{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;text-align:left}
+#badge canvas{width:50px;height:50px;border-radius:14px;background:var(--muda)}
+#badge b{display:block;line-height:1.15;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#badge i{display:block;height:7px;width:76px;border-radius:9px;background:var(--muda);margin-top:4px;overflow:hidden}
+#badge i u{display:block;height:100%;background:var(--talas);border-radius:9px}
+#badge small{font-size:13px;color:var(--soft);font-weight:800}
+#stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:460px;justify-self:center;width:100%}
+.st{flex:1 1 74px;max-width:140px;display:flex;align-items:center;gap:0;height:34px}
+.st canvas{width:36px;height:36px;flex:none;z-index:1;margin-right:-12px}
+.st i{flex:1;height:18px;border-radius:0 10px 10px 0;background:rgba(75,33,54,.62);padding:3px 3px 3px 12px}
+.st u{display:block;height:100%;border-radius:0 7px 7px 0;transition:width .4s}
+.st.low{animation:goyang .5s infinite alternate}
+@keyframes goyang{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+#kanan{display:flex;gap:8px;align-items:center}
+#koin{display:flex;align-items:center;gap:6px;padding:0 14px 0 6px;height:44px;font-variant-numeric:tabular-nums;font-size:18px}
+#koin canvas{width:32px;height:32px}
+#set{width:44px;height:44px;display:grid;place-items:center}#set canvas{width:30px;height:30px}
+#quest{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;max-width:min(100%,430px);text-align:left;font-size:15px;line-height:1.25;border-radius:15px}
+#quest canvas{width:28px;height:28px;flex:none}
+#quest small{display:block;font-size:13px;color:var(--soft);font-weight:800}
+#panah{position:fixed;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:7;filter:drop-shadow(0 4px 3px rgba(75,33,54,.35))}#panah canvas{width:64px;height:64px}
+#quest b{color:var(--talas);white-space:nowrap;margin-left:auto;padding-left:6px}
+#back{position:fixed;left:calc(12px + var(--sal));top:calc(12px + var(--sat));height:46px;padding:0 18px 0 12px;display:flex;align-items:center;gap:6px}
+#back canvas{width:26px;height:26px}
+@media(max-width:620px){#hud{grid-template-columns:1fr auto}#badge{justify-self:start}#stats{grid-column:1/-1;order:3;max-width:none}#quest{order:4}}
+@media(max-height:480px) and (orientation:landscape){#hud{grid-template-columns:auto auto minmax(0,1fr) auto}#badge,#quest,#stats,#kanan{order:0;grid-column:auto}#quest{grid-column:2;grid-row:1;max-width:210px}#stats{grid-column:3;grid-row:1;flex-wrap:nowrap}#kanan{grid-column:4;grid-row:1}}
+</style>
+<div id="hud" hidden>
+  <button id="badge" class="kue" aria-label="Profil, baju, dan album"><canvas id="muka" width="100" height="100"></canvas><span><b id="nm"></b><small id="lv"></small><i><u id="xp"></u></i></span></button>
+  <div id="stats"></div>
+  <div id="kanan"><span id="koin" class="kue"><canvas class="ic" data-ic="ui:koin"></canvas><b id="kn">0</b></span><button id="set" class="kue" aria-label="Setelan"><canvas class="ic" data-ic="ui:setel"></canvas></button></div>
+  <button id="quest" class="kue"></button>
+</div>
+<button id="back" class="kue" hidden><canvas class="ic" data-ic="ui:balik"></canvas><span>Kampung</span></button>
+
+<style>
+#bawah{position:fixed;left:0;right:0;bottom:0;padding:0 10px calc(20px + var(--sab));display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+#bawah>*{pointer-events:auto}
+#dock{display:flex;gap:8px;justify-content:center;width:100%;max-width:560px}
+#dock button{flex:1 1 0;max-width:86px;padding:5px 2px 7px;font-size:14px;line-height:1.1;display:grid;justify-items:center;gap:1px}
+#dock canvas{width:44px;height:44px}
+#tray{width:100%;max-width:680px;padding:10px;display:flex;gap:10px;align-items:center}
+#tray .jdl{flex:none;max-width:30%;font-size:14px;line-height:1.2;padding-left:4px}
+#tray .jdl b{display:block;font-size:16px}
+.baris{flex:1;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;touch-action:pan-x}
+.ub{flex:none;width:72px;padding:4px 2px;border-radius:14px;background:#ffe6ea;display:grid;justify-items:center;font-weight:800;font-size:13px;line-height:1.15;position:relative;touch-action:pan-x;text-align:center}
+.ub canvas{width:46px;height:46px;pointer-events:none}
+.ub.on{background:var(--kunyit)}.ub:disabled{opacity:.5}
+.ub em{position:absolute;right:3px;top:3px;background:var(--talas);color:#fff;font-style:normal;border-radius:9px;padding:0 6px;font-size:13px}
+.tutup{flex:none;width:44px;height:44px;border-radius:14px;background:var(--lapis);display:grid;place-items:center}
+.tutup canvas{width:24px;height:24px}
+@media(max-height:480px) and (orientation:landscape){#dock canvas{width:32px;height:32px}#dock button{padding:3px 2px 5px}#tray{padding:5px 10px}#bawah{padding-bottom:calc(14px + var(--sab));gap:8px}.ub canvas{width:36px;height:36px}}
+@media(max-width:560px){#tray{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px;padding:8px 8px 8px 10px}#tray .jdl{max-width:none;font-size:13px}#tray .baris{grid-column:1/-1;grid-row:2}}
+</style>
+<div id="bawah"><div id="tray" class="kue" style="transform:none" hidden></div><nav id="dock" hidden></nav></div>
+
+<style>
+#maker{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 calc(10px + var(--sar)) calc(22px + var(--sab)) 10px;pointer-events:none}
+#maker form{pointer-events:auto;width:100%;max-width:620px;padding:14px;transform:none;display:grid;gap:12px}
+#maker .tab,#sheet .tab{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tab button{flex:1 0 auto;min-height:44px;padding:4px 12px;border-radius:13px;background:#ffe6ea;font-weight:800;font-size:15px}
+.tab button.on{background:var(--talas);color:#fff}
+#opsi{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+#opsi button{border-radius:15px;background:#ffe6ea;display:grid;justify-items:center;padding:5px 2px 6px;font-weight:800;font-size:13px}
+#opsi button.on{background:var(--kunyit)}
+#opsi canvas{width:66px;height:66px}
+.nama{display:flex;gap:10px;align-items:center}
+.nama input{flex:1;height:48px;border-radius:14px;border:3px solid var(--muda);background:#fff;padding:0 14px;font-weight:800;font-size:17px;user-select:text;-webkit-user-select:text}
+.nama button{height:48px;padding:0 16px;flex:none}
+@media(max-height:480px) and (orientation:landscape){#maker{justify-content:flex-end}#maker form{max-width:56%}#opsi canvas{width:52px;height:52px}}
+</style>
+<div id="maker" hidden><form class="kue"><div class="tab" id="mtab"></div><div id="opsi"></div>
+<div class="nama"><input id="nama" maxlength="12" autocomplete="off" aria-label="Nama Buntel kamu" placeholder="Namanya siapa?"><button type="button" id="acak" class="kue">Acak</button><button class="kue utama" id="jadi">Jadi!</button></div></form></div>
+
+<style>
+#lapis{position:fixed;inset:0;background:rgba(75,33,54,.42);display:grid;place-items:center;padding:14px}
+#sheet{width:100%;max-width:700px;max-height:min(86%,720px);display:flex;flex-direction:column;background:var(--santan);border-radius:26px;box-shadow:0 6px 0 var(--muda),0 12px 0 var(--lapis),0 18px 0 var(--muda),0 30px 40px rgba(75,33,54,.4);overflow:hidden;animation:naik .22s cubic-bezier(.2,1.5,.5,1)}
+@keyframes naik{from{transform:translateY(40px) scale(.96)}}
+#sheet header{display:flex;align-items:center;gap:12px;padding:16px 16px 10px 20px}
+#sheet header h2{flex:1;font-size:26px}
+#sheet header,#sheet .tab{flex:none}#sheet .tab{padding:0 16px 12px}
+#isi{overflow-y:auto;padding:4px 16px 20px;overscroll-behavior:contain;touch-action:pan-y}
+#isi p{margin:0 0 12px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.kart{background:#ffe9ec;border-radius:18px;padding:10px;display:grid;justify-items:center;text-align:center;gap:2px;align-content:start;font-size:14px;line-height:1.25}
+.kart canvas{width:92px;height:92px}
+.kart b{font-size:15px}.kart small{font-size:13px;color:var(--soft);min-height:18px}
+.kart button{margin-top:6px;width:100%;min-height:44px;border-radius:13px;background:var(--kunyit);font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px}
+.kart button canvas{width:22px;height:22px}
+.kart button:disabled{background:#ecd6da;color:var(--soft);cursor:default}
+.kart button.pk{background:var(--talas);color:#fff}
+.tg{display:flex;align-items:center;gap:12px;background:#ffe9ec;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.tg{align-items:flex-start}.tg>canvas{margin-top:2px}.tg p{margin:8px 0 0!important;font-size:15px;line-height:1.4}.tg .tj{margin-top:10px;min-height:44px;padding:4px 18px;border-radius:13px;background:var(--talas);color:#fff;font-weight:800}
+.tg>span{flex:1}.tg b{display:block}.tg i{display:block;height:9px;border-radius:9px;background:#fff;margin-top:6px;overflow:hidden}.tg u{display:block;height:100%;background:var(--talas);border-radius:9px}
+.tg em{font-style:normal;font-weight:800;display:flex;gap:4px;align-items:center}.tg canvas{width:26px;height:26px;flex:none}
+.rt{background:var(--kunyit);border-radius:20px;padding:16px;margin-bottom:16px;display:grid;gap:8px}
+.rt h3{font-size:21px}.rt li{list-style:none;display:flex;gap:8px;align-items:center;font-weight:800}.rt ul{margin:0;padding:0;display:grid;gap:4px}.rt li canvas{width:24px;height:24px}
+.rt button{justify-self:start;margin-bottom:8px}
+.hasil{display:grid;justify-items:center;text-align:center;gap:6px;padding:6px 0 4px}
+.hasil canvas{width:120px;height:120px}.hasil strong{font:400 34px/1.1 "Mochiy Pop One",sans-serif}
+.aksi{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:12px 0 10px}
+.aksi button{min-height:48px;padding:6px 22px}
+.kode{width:100%;height:92px;resize:none;border-radius:14px;border:3px solid var(--muda);background:#fff;padding:10px 12px;font:500 16px/1.35 ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.set{display:grid;gap:12px}.set button{min-height:48px;text-align:left;padding:8px 18px;border-radius:14px;background:#ffe6ea;font-weight:800;display:flex;justify-content:space-between}
+#toast{position:fixed;left:50%;top:150px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(92%,420px)}
+#lapis:not([hidden])~#toast{top:auto;bottom:16px}
+#toast div{background:var(--ink);color:var(--santan);font-weight:800;padding:9px 18px;border-radius:14px;text-align:center;animation:toas 2.8s both;line-height:1.3}
+#toast div.bsr{background:var(--kunyit);color:var(--ink);font-size:18px}
+@keyframes toas{0%{opacity:0;transform:translateY(-14px) scale(.9)}8%,86%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<div id="lapis" hidden><section id="sheet" role="dialog" aria-modal="true"><header><h2></h2><button class="tutup" aria-label="Tutup"><canvas class="ic" data-ic="ui:x"></canvas></button></header><div class="tab"></div><div id="isi"></div></section></div>
+<div id="toast" aria-live="polite"></div>
