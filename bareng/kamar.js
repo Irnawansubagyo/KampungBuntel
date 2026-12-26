@@ -2,11 +2,12 @@
 // Semua pemain tersambung ke server MQTT umum memakai WebSocket aman (wss), seperti situs web biasa,
 // jadi tidak bergantung pada apakah jaringan pemain mengizinkan sambungan langsung.
 // Isi pesan dienkripsi memakai kunci dari kode kamar; server hanya melihat data acak.
-const SERVER = [
+// Urutan ini hasil pengecekan dari jaringan di Indonesia (Desember 2026); yang paling atas dipakai lebih dulu.
+export const SERVER = [
   'wss://broker.emqx.io:8084/mqtt',
+  'wss://mqtt-dashboard.com:8884/mqtt',
+  'wss://broker-cn.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
-  'wss://mqtt.eclipseprojects.io:443/mqtt',
-  'wss://test.mosquitto.org:8081/mqtt',
 ];
 const te = new TextEncoder(), td = new TextDecoder();
 const heks = b => [...b].map(x => x.toString(16).padStart(2, '0')).join('');
