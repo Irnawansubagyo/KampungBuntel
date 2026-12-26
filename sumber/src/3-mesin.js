@@ -3,7 +3,7 @@
 // ===================================================================
 const $=s=>document.querySelector(s),cv=$('#stage'),C=cv.getContext('2d');
 // main bareng: diisi oleh 9-bareng.js di versi web, kosong di versi lain
-let BR=null;const SEKITAR=w=>BR?BR.sekitar(w):[];const label=(c,p)=>{c.font='800 19px "M PLUS Rounded 1c",sans-serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';c.strokeText(p.nama,p.x,p.y+30);c.fillText(p.nama,p.x,p.y+30)};
+let BR=null,CR=null,SR=null;const SEKITAR=w=>BR?BR.sekitar(w):[];const label=(c,p)=>{c.font='800 19px "M PLUS Rounded 1c",sans-serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=6;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';c.strokeText(p.nama,p.x,p.y+30);c.fillText(p.nama,p.x,p.y+30);SR&&SR.tanda(c,p)};
 let MUTU=2,SAT=0;let DPR=1,SC=1,VW=900,VH=900,RS=1,T=0,scene=null,sceneName='',S_=null,me=null,tok=0;
 const cam={x:0,tx:0,manual:0};
 const H=900;
@@ -29,7 +29,7 @@ function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;while(A.next<A.
 
 // ---------------- SIMPANAN ----------------
 const KUNCI='buntel-v1';let db=null,kotor=false,simpanDi='browser ini',lokal=true;
-const baru=()=>({v:1,id:Math.random().toString(36).slice(2),t:0,nama:'Buntel',d:{w:'lapis',t:'kucing',e:'kucing',c:'polos',m:'bulat'},st:{perut:46,bersih:38,senang:60},koin:90,xp:0,lv:1,inv:{},items:[{k:'tikar',x:800,y:745},{k:'kursi',x:610,y:665},{k:'meja',x:965,y:668},{k:'lidah',x:1190,y:650},{k:'jam',x:800,y:210},{k:'kalender',x:1010,y:300}],dn:['anyam'],lt:['tegel'],dinding:'anyam',lantai:'tegel',baju:[],wear:{},food:{klepon:2,pisang:2,nasi:1},plot:[0,0,0,0,0,0],gali:8,bab:1,tugas:null,hr:null,mg:null,ms:null,bahan:{kayu:0,bata:0},h0:0,cepat:0,album:{},rt:1,fr:{kumis:0,sri:0,ucup:0},salam:{},best:{},tod:8,hari:1,lumpur:[]});
+const baru=()=>({v:1,id:Math.random().toString(36).slice(2),t:0,nama:'Buntel',d:{w:'lapis',t:'kucing',e:'kucing',c:'polos',m:'bulat'},st:{perut:46,bersih:38,senang:60},koin:90,xp:0,lv:1,inv:{},items:[{k:'tikar',x:800,y:745},{k:'kursi',x:610,y:665},{k:'meja',x:965,y:668},{k:'lidah',x:1190,y:650},{k:'jam',x:800,y:210},{k:'kalender',x:1010,y:300}],dn:['anyam'],lt:['tegel'],dinding:'anyam',lantai:'tegel',baju:[],wear:{},food:{klepon:2,pisang:2,nasi:1},plot:[0,0,0,0,0,0],gali:8,bab:1,tugas:null,hr:null,mg:null,ms:null,circle:null,bahan:{kayu:0,bata:0},h0:0,cepat:0,lihat:0,album:{},rt:1,fr:{kumis:0,sri:0,ucup:0},salam:{},best:{},tod:8,hari:1,lumpur:[]});
 function simpan(){if(!S_||!S_.jadi)return;S_.t=Date.now();kotor=true;try{localStorage.setItem(KUNCI,JSON.stringify(S_))}catch(e){lokal=false}}
 let nulis=false;async function kirim(){if(!db||!kotor||nulis||!S_?.jadi)return;nulis=true;kotor=false;try{await db.set(JSON.parse(JSON.stringify(S_)))}catch(e){kotor=true}nulis=false}
 async function awan(){try{if(!window.claude?.use)return null;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return null;const id=await u.id();if(!id)return null;const ref=d.doc('data/users/'+id+'/save');const s=await ref.get();if(s.metadata?.fromCache&&!s.exists)return null;return{ref,s:s.exists?JSON.parse(JSON.stringify(s.data())):null}}catch(e){return null}}
@@ -45,7 +45,8 @@ function bersihkan(s){const b=baru(),n=(v,d,a=0,z=1e9)=>{v=+v;return Number.isFi
   o.plot=[0,1,2,3,4,5].map(i=>{const p=daftar(s.plot)[i];return p&&ada(BIBIT,p.k)?{k:p.k,t:n(p.t,Date.now()),d:n(p.d,60,1,1e4),w:p.w?1:0}:0});o.lumpur=daftar(s.lumpur).slice(0,9).map(m=>({x:n(m&&m.x,800,0,1600),y:n(m&&m.y,700,0,900),r:n(m&&m.r,0,-9,9)}));
   // misi: simpanan dari versi lama tidak punya kolom ini, jadi mulai dari bab 1 dengan level dan rumah yang sama
   const ms=v=>daftar(v).filter(q=>q&&ada(EV,q.e)).slice(0,6).map(q=>{const k=bl(q.n,1,1,999);return{e:q.e,n:k,c:bl(q.c,0,0,k)}}),per=(v,k)=>{v=satu(v);const q=ms(v.q);return q.length===k&&v.k!==undefined?{...v,q}:null};
-  o.bab=bl(s.bab,1,1,9999);const t=ms(s.tugas);o.tugas=t.length===3?t:null;o.cepat=s.cepat?1:0;o.h0=bl(s.h0,0,0,1e6);o.bahan={kayu:bl(satu(s.bahan).kayu,0,0,9999),bata:bl(satu(s.bahan).bata,0,0,9999)};
+  o.bab=bl(s.bab,1,1,9999);const t=ms(s.tugas);o.tugas=t.length===3?t:null;o.cepat=s.cepat?1:0;o.lihat=bl(s.lihat,0,0,99);o.h0=bl(s.h0,0,0,1e6);o.bahan={kayu:bl(satu(s.bahan).kayu,0,0,9999),bata:bl(satu(s.bahan).bata,0,0,9999)};
+  o.circle=typeof bersihCircle==='function'&&s.circle?bersihCircle(s.circle):null;
   const a=per(s.hr,3),w=per(s.mg,3),z=per(s.ms,5);o.hr=a&&{k:bl(a.k,0),q:a.q,ok:a.ok?1:0,br:bl(a.br,0,0,9999)};o.mg=w&&{k:bl(w.k,0),q:w.q,ok:w.ok?1:0,b:ms([w.b])[0]||null};o.ms=z&&/^\d{4}-(durian|kembang|layangan|mangga)$/.test(z.k)?{k:z.k,q:z.q,p:bl(z.p,0,0,1e6),a:bl(z.a,0,0,4095),x:bl(z.x,0,0,9999)}:null;
   for(const k of['kulkas','bks'])if(Number.isFinite(+s[k]))o[k]=+s[k];return o}
 const keKode=()=>'BUNTEL1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(S_))));

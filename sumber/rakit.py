@@ -7,7 +7,7 @@ from pathlib import Path
 SUMBER = Path(__file__).resolve().parent
 UTAMA = SUMBER.parent
 URUTAN = ['2-gambar.js', '2b-musim.js', '3-mesin.js', '3b-waktu.js', '4-rumah.js', '5-kampung.js',
-          '5b-petunjuk.js', '5c-misi.js', '6-lomba.js', '7-mulai.js']
+          '5b-petunjuk.js', '5c-misi.js', '6-lomba.js']
 
 lama = (UTAMA / 'index.html').read_text(encoding='utf-8')
 hal = (SUMBER / 'src/1-page.html').read_text(encoding='utf-8')
@@ -17,7 +17,8 @@ hal = hal[hal.index('<style>', hal.index('<meta name="viewport"')):]
 for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'right')):
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
 skrip = ['window.WEB_BARENG=1'] + [(SUMBER / 'src' / f).read_text(encoding='utf-8') for f in URUTAN]
-skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js')]
+skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js')]
+skrip += [(SUMBER / 'src/7-mulai.js').read_text(encoding='utf-8')]  # terakhir, karena langsung membaca simpanan
 kamar = (SUMBER / 'web-src/sambung.js').read_bytes()
 (UTAMA / 'bareng').mkdir(exist_ok=True)
 (UTAMA / 'bareng/kamar.js').write_bytes(kamar)

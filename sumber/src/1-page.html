@@ -97,6 +97,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tutup{flex:none;width:44px;height:44px;border-radius:14px;background:var(--lapis);display:grid;place-items:center}
 .tutup canvas{width:24px;height:24px}
 @media(max-height:480px) and (orientation:landscape){#dock canvas{width:32px;height:32px}#dock button{padding:3px 2px 5px}#tray{padding:5px 10px}#bawah{padding-bottom:calc(14px + var(--sab));gap:8px}.ub canvas{width:36px;height:36px}}
+@media(max-width:420px){#dock button{font-size:13px}}
 @media(max-width:560px){#tray{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px;padding:8px 8px 8px 10px}#tray .jdl{max-width:none;font-size:13px}#tray .baris{grid-column:1/-1;grid-row:2}}
 </style>
 <div id="bawah"><div id="tray" class="kue" style="transform:none" hidden></div><nav id="dock" hidden></nav></div>

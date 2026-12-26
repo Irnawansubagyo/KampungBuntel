@@ -59,7 +59,12 @@ const kotakMg=()=>{const L_=Object.keys(ITEM).filter(k=>!ITEM[k].ms&&ITEM[k].p<=
 const utamaSkrg=()=>S_.tugas.find(q=>q.c<q.n);
 const tampilMisi=()=>LACAK||utamaSkrg()||S_.hr&&S_.hr.q.find(q=>q.c<q.n)||S_.tugas[0];
 // ---------- ganti bab ----------
-function ceritaStep(){if(CERITA===null||T<CERITA||tirai||!$('#lapis').hidden||(mode&&mode!=='makan'))return;CERITA=null;if(!S_.tugas.every(q=>q.c>=q.n))return;if(mode)scene.batal&&scene.batal();
+// kabar pembaruan, sekali saja untuk pemain lama
+const BARU_V=2;let baruT=0;
+function kabarBaru(){if(!S_.jadi||S_.lihat>=BARU_V||sceneName!=='home'||mode||tirai||!$('#lapis').hidden)return void(baruT=T);if(T-baruT<1.6)return;S_.lihat=BARU_V;simpan();
+  lembar('Kampungnya nambah rame!',null,()=>`<ul class="rzk">${[['ui:tugas','<b>Misi baru.</b> Ada cerita per bab, misi harian, mingguan, dan musiman.'],['ui:cerah','<b>Jamnya ikut jam asli.</b> Ada hujan, pelangi, dan empat musim setahun.'],...(WEBB()?[['ui:circle','<b>Circle.</b> Bangun rumah bareng teman. Hasilnya tetap ada walau kalian nggak main barengan.'],['ui:mik','<b>Voice chat.</b> Nyalakan mik waktu lagi main bareng.']]:[])].map(([i,t])=>`<li style="font-weight:500">${ic(i)}<span>${t}</span></li>`).join('')}</ul><p>${esc(S_.nama)}, rumah, dan koinmu tetap sama.</p><div class="aksi"><button class="kue" data-a="tutup">Nanti</button><button class="kue utama" data-a="lihatMisi">Lihat misi</button></div>`)}
+AKSI.lihatMisi=()=>bukaMisi('ut');
+function ceritaStep(){kabarBaru();if(CERITA===null||T<CERITA||tirai||!$('#lapis').hidden||(mode&&mode!=='makan'))return;CERITA=null;if(!S_.tugas.every(q=>q.c>=q.n))return;if(mode)scene.batal&&scene.batal();
   const a=babKe(S_.bab),k=S_.bab;beri(a.h);S_.bab++;mulaiBab();LACAK=null;xp(30);simpan();const b=babKe(S_.bab);X.menang();me&&bintang(me.x,me.y-120,30);pandu();
   tutup.f=()=>{hud();const q=utamaSkrg();q&&jeda(.5).then(()=>pandu(q))};
   lembar(k===BAB.length?'Tamat! Eh, belum.':`Bab ${k} selesai`,null,()=>`<div class="crt">${ic('np:'+a.o)}<p><b>${NPCD[a.o].n}</b>${esc(a.z)}</p></div><ul class="hdh">${teksHadiah(a.h)}</ul><h3 class="bbj">Bab ${S_.bab}: ${esc(b.n)}</h3><div class="crt bl">${ic('np:'+b.o)}<p><b>${NPCD[b.o].n}</b>${esc(b.t)}</p></div><div class="aksi"><button class="kue utama" data-a="tutup">Lanjut</button></div>`)}
@@ -100,4 +105,4 @@ Object.assign(HINT,{
  kado:{s:'Masuk rumahnya, tekan Kasih',t:()=>'Pergi ke Kampung, masuk ke rumah tetangga, tekan Kasih, lalu pilih makanannya. Pertemanan ikut naik.',arah(){if(sceneName==='tamu'){const f=diTray('[data-f]');return f?{el:f}:{el:tDock('Kasih')}}if(ke('desa','kumis')||mode)return;return pt(TEMPAT.find(t=>t.n==='kumis').x,548)}},
  hariLengkap:{s:'Beresin 3 misi harian',t:()=>'Dihitung satu tiap kali ketiga misi harian beres dalam sehari.',arah:()=>null},
  mabar:{s:'Tekan Bareng di kanan atas',t:()=>'Tekan Bareng, bikin kamar, lalu ajak teman. Yang dihitung: salaman pertama kali, balap karung bareng, main ke rumahnya, dan ngasih kado.',arah(){return $('#tbareng')?{el:$('#tbareng')}:null}},
- urunan:{s:'Bikin circle, lalu urunan',t:()=>'Pergi ke Kampung, ketuk tanah Rumah Bareng di sebelah kanan toko. Bikin circle, lalu taruh kayu, bata, atau koin.',arah:()=>null}});
+ urunan:{s:'Tekan Circle di kampung',t:()=>'Di Kampung, tekan Circle. Bikin circle dulu, lalu taruh kayu, bata, atau koin buat bangun rumahnya. Bahan didapat dari gali tanah dan misi harian, atau beli langsung di situ.',arah(){const b=diLembar('[data-a^="cr|taruh"]:not(:disabled)')||diLembar('[data-a^="cr|beli"]')||diLembar('[data-a="cr|baru"]');if(b)return{el:b};if(!$('#lapis').hidden||sceneName!=='circle'&&ke('desa','circle')||me.path)return;return{el:tDock(sceneName==='circle'?'Bangun':'Circle')}}}});

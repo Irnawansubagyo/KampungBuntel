@@ -20,7 +20,7 @@ $('#mtab').onclick=e=>{const b=e.target.closest('button');if(b){audio();X.klik()
 $('#opsi').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();X.pop();S_.d[mt]=b.dataset.o;me.d=S_.d;me.sv+=2.6;me.muka('happy',.7);const x=$('#opsi').scrollLeft;gTab(mt);$('#opsi').scrollLeft=x};
 const NAMA=['Klepon','Cimol','Onde','Buntel','Moci','Getuk','Combro','Lemper','Cireng','Serabi','Risol','Bakwan'];
 $('#acak').onclick=()=>{audio();X.pop();for(const k in TABS)S_.d[k]=pick(Object.keys(TABS[k][1]));me.d=S_.d;me.jump();$('#nama').value=pick(NAMA);gTab(mt)};
-$('#maker form').onsubmit=e=>{e.preventDefault();audio();S_.nama=$('#nama').value.trim()||pick(NAMA);S_.jadi=1;S_.bab=1;mulaiBab();S_.h0=lokalHari();S_.hari=1;gantiMisi();X.menang();$('#nama').blur();masukRumah();const my=S_;setTimeout(()=>{if(S_===my&&sceneName==='home'){me.talk(`Halo! Aku ${S_.nama}. Laper nih…`,4);pandu(S_.tugas[0])}},1700)};
+$('#maker form').onsubmit=e=>{e.preventDefault();audio();S_.nama=$('#nama').value.trim()||pick(NAMA);S_.jadi=1;S_.bab=1;S_.lihat=BARU_V;mulaiBab();S_.h0=lokalHari();S_.hari=1;gantiMisi();X.menang();$('#nama').blur();masukRumah();const my=S_;setTimeout(()=>{if(S_===my&&sceneName==='home'){me.talk(`Halo! Aku ${S_.nama}. Laper nih…`,4);pandu(S_.tugas[0])}},1700)};
 function bukaMaker(){$('#title').hidden=true;pergi('maker')}
 function masukRumah(){me.d=S_.d;me.wear=S_.wear;potret();pergi('home');simpan()}
 

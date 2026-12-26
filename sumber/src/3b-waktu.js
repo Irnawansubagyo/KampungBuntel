@@ -71,7 +71,7 @@ const kenaKunang=(x,y)=>KNG.find(k=>k.t>.5&&Math.hypot(k.x-x,k.y-y)<54);
 function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);bintang(k.x,k.y,8);koin(3,k.x,k.y);naik('senang',2);emit('kunang')}
 
 // ---------- chip waktu di layar ----------
-document.head.insertAdjacentHTML('beforeend',`<style>#jamku{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 5px;font-size:15px;font-variant-numeric:tabular-nums}#jamku canvas{width:32px;height:32px}@media(max-width:470px){#jamku span{display:none}#jamku{padding:0;width:44px;justify-content:center}}
+document.head.insertAdjacentHTML('beforeend',`<style>#jamku{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 5px;font-size:15px;font-variant-numeric:tabular-nums}#jamku canvas{width:32px;height:32px}@media(max-width:470px),(max-height:480px) and (orientation:landscape){#jamku span{display:none}#jamku{padding:0;width:44px;justify-content:center}}
 .kbr{display:flex;align-items:center;gap:14px;background:#ffe9ec;border-radius:18px;padding:12px 16px;margin-bottom:12px}.kbr canvas{width:56px;height:56px;flex:none}.kbr strong{font:400 24px/1.15 "Mochiy Pop One",sans-serif;display:block}.kbr span{flex:1}
 .rzk{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.rzk li{display:flex;align-items:center;gap:10px;font-weight:800}.rzk canvas{width:34px;height:34px;flex:none}</style>`);
 $('#kanan').insertAdjacentHTML('afterbegin',`<button id="jamku" class="kue" aria-label="Kabar kampung"><canvas class="ic" data-ic="ui:cerah"></canvas><span></span></button>`);

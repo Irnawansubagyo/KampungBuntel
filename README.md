@@ -1,17 +1,25 @@
 # Kampung Buntel
 
-Game piara hewan di browser. Bikin Buntel sendiri, rawat, hias rumahnya, berkebun, mancing, lalu ikut lomba makan kerupuk dan balap karung.
+Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
+**https://irnawansubagyo.github.io/KampungBuntel/**
 
-**Main di sini:** https://irnawansubagyo.github.io/KampungBuntel/
-
-Main bareng sampai 4 orang: tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
+- **Misi:** cerita per bab yang tidak pernah habis, misi harian (ganti tengah malam), mingguan (ganti Senin), dan musiman (4 musim setahun, masing-masing punya hadiah sendiri).
+- **Waktu:** jam game ikut jam asli. Cuaca dan musim dihitung dari tanggal, jadi sama untuk semua pemain.
+- **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
+- **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
+- **Voice chat:** nyalakan mik waktu lagi main bareng.
 
 ## Isi folder
 
-| Folder | Isinya |
+| Folder / berkas | Isinya |
 |---|---|
-| `index.html`, `sw.js` | Game yang sudah dirakit. Jangan diedit langsung. |
-| `sumber/` | Potongan kode aslinya. Setelah mengedit, jalankan `python sumber/rakit.py`. |
-| `bareng/` | Penghubung pemain. Sekarang memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar. |
-| `font/` | Mochiy Pop One dan M PLUS Rounded 1c (SIL Open Font License) |
-| `ikon/` | Ikon aplikasi dan gambar sampul |
+| `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
+| `sumber/src/` | Isi game: gambar, waktu, rumah, kampung, misi, lomba. |
+| `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
+| `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
+| `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |
+| `tes-sambungan.html` | Halaman cek apakah jaringan pemain bisa menjangkau servernya. |
+
+## Di mana datanya disimpan
+
+Buntel, rumah, dan koin tersimpan di browser tiap pemain. Data circle disalin ke semua anggotanya dan dititipkan (terenkripsi) di server umum, supaya anggota yang sedang tidak main tetap kebagian perubahan. Server umum tidak menjamin titipan itu tersimpan selamanya; yang jadi pegangan adalah salinan di tiap anggota.
