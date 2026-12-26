@@ -4,7 +4,8 @@
 // ===================================================================
 const tDock=n=>[...$('#dock').children].find(b=>b.textContent.trim()===n&&!$('#dock').hidden);
 const diTray=q=>$('#tray').hidden?null:$('#tray '+q),diLembar=q=>$('#lapis').hidden?null:$('#isi '+q);
-const ke=(n,a)=>{if(sceneName!==n){if(!tirai)pergi(n,a);return true}};
+// antar cuma sekali, dan hanya kalau pemain menekan Tunjukkan. Sesudah itu pemain bebas ke mana saja.
+const ke=(n,a)=>{if(sceneName===n)return false;if(PD&&PD.antar&&!tirai){PD.antar=0;pergi(n,a)}return true};
 const pt=(x,y,o={})=>({x,y,...o});
 const kurangRT=()=>syarat().find(a=>!a.ok);
 const lombaArah=k=>()=>{const b=diLembar(`[data-a="lomba|${k}"]`);if(b)return{el:b};if(/krupuk|balap|lari/.test(sceneName)||ke('desa','lapangan'))return;return{el:tDock('Lomba')}};
@@ -32,9 +33,9 @@ const hintOf=q=>HINT[isiT(q)[1]]||null;
 document.body.insertAdjacentHTML('beforeend','<div id="panah" hidden aria-hidden="true"><canvas width="128" height="128"></canvas></div>');
 {const c=$('#panah canvas').getContext('2d');c.translate(64,60);c.scale(1.25,1.25);const q=P('M-13,-40H13V-2H32L0,40L-32,-2H-13Z');L(c,q,'#4b2136',13);L(c,q,'#fff8ee',5);S(c,q,'#ffbf2e',6)}
 let PD=null;
-function pandu(q){PD=q?{ev:isiT(q)[1],t:0,q}:null;if(!q)$('#panah').hidden=true}
+function pandu(q,antar){PD=q?{ev:isiT(q)[1],t:0,q,antar}:null;if(!q)$('#panah').hidden=true}
 function panduStep(dt){if(!PD)return;PD.t+=dt;if(!S_.tugas.includes(PD.q)||PD.t>45||mode==='rt'){pandu();return}
   const e=$('#panah');if(tirai||pegang){e.hidden=true;return}let a=null;try{a=HINT[PD.ev].arah()}catch(_){}if(!a||a.el===undefined&&a.x===undefined||a.el===null){e.hidden=true;return}
   let x,y,bawah=0;if(a.el){if(!$('#lapis').hidden&&!a.el.closest('#sheet')){e.hidden=true;return}const r=a.el.getBoundingClientRect();if(!r.width){e.hidden=true;return}x=r.left+r.width/2;y=r.top;if(y<74){y=r.bottom;bawah=1}x=clamp(x,30,innerWidth-30)}else{if(!$('#lapis').hidden){e.hidden=true;return}x=(a.x-cam.x)*SC;y=(a.y-H+VH)*SC;const m=34;if(x<m||x>innerWidth-m){const kiri=x<m;e.hidden=false;e.style.transform=`translate(${kiri?6:innerWidth-70}px,${innerHeight*.5}px) rotate(${kiri?90:-90}deg)`;return}}
   e.hidden=false;const o=abs(sin(T*5))*14;e.style.transform=`translate(${x-32}px,${bawah?y+6+o:y-66-o}px)${bawah?' rotate(180deg)':''}`}
-AKSI.tunjuk=i=>{const q=S_.tugas[+i];if(!q)return;tutup.f=null;tutup();if(mode&&!['rt','lomba'].includes(mode)&&scene.batal)scene.batal();pandu(q);const e=isiT(q)[1];if(e==='ikan'&&S_.lv<2||e==='juara_balap'&&S_.lv<3||e==='ayam'&&!ayam)toast(hintOf(q).t())};
+AKSI.tunjuk=i=>{const q=S_.tugas[+i];if(!q)return;tutup.f=null;tutup();if(mode&&!['rt','lomba'].includes(mode)&&scene.batal)scene.batal();pandu(q,1);const e=isiT(q)[1];if(e==='ikan'&&S_.lv<2||e==='juara_balap'&&S_.lv<3||e==='ayam'&&!ayam)toast(hintOf(q).t())};
