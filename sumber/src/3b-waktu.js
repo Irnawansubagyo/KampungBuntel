@@ -33,7 +33,7 @@ let waktuT=0,hujanS=null;
 function waktuStep(dt){const c=cuaca();MD=lerp(MD,c==='cerah'?0:c==='mendung'?.6:1,1-Math.pow(.55,dt));HJ=lerp(HJ,c==='hujan'?1:0,1-Math.pow(.5,dt));if(HJ<.004)HJ=0;
   if(S_.jadi&&mode!=='judul'){if(S_.cepat){S_.tod+=dt*(gelap(S_.tod)>.8?.11:.05);if(S_.tod>=24)S_.tod-=24}else S_.tod=jamAsli()}else S_.tod=8;
   suaraHujan();waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;
-  const h=lokalHari()-S_.h0+1;if(h!==S_.hari){const naik_=h>S_.hari;S_.hari=Math.max(1,h);if(naik_&&mode!=='judul')toast('Hari ke-'+S_.hari+'. Misi harian ganti baru!')}
+  const h=lokalHari()-S_.h0+1;if(h!==S_.hari){const naik_=h>S_.hari;S_.hari=Math.max(1,h);if(naik_&&S_.rl<2)for(let i=0;i<2&&S_.smp.length<8;i++)S_.smp.push({k:pick(SMPK),x:rnd(130,LBR[S_.rl]-130)|0,y:rnd(670,790)|0});if(naik_&&mode!=='judul')toast('Hari ke-'+S_.hari+'. Misi harian ganti baru!')}
   gantiMisi();hudWaktu();
   if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1)siramP(p)})}
 const siramP=p=>{p.w=1;const s=p.d*(1-umur(p))/2;p.t=Date.now()-(p.d-s)*1000};
@@ -60,15 +60,15 @@ function jatuhStep(dt){const n=sceneName;if(!TJTH[n])return;jthT-=dt;if(jthT<0){
   for(const j of JTH){j.t+=dt;if(j.z>0){if(j.m==='kembang'||j.m==='layangan')j.z=Math.max(0,j.z-dt*(j.m==='layangan'?130:90));else{j.vz-=1500*dt;j.z=Math.max(0,j.z+j.vz*dt)}if(!j.z){j.vz=0;j.sq=.3;if(j.m==='durian'){X.jatuh();debu(j.x,j.y,7,'#c9b48a')}else X.tepuk()}}j.sq=lerp(j.sq||0,0,1-Math.pow(.002,dt))}JTH=JTH.filter(j=>j.t<75)}
 function gambarJatuh(c,j){const m=MUSIM[j.m],g=j.z>0,u=j.t>70?(75-j.t)/5:1;c.save();c.globalAlpha=.2*u;F(c,el(j.x,j.y+2,30*(1-Math.min(.5,j.z/900)),8),INK);c.globalAlpha=u;c.translate(j.x,j.y-j.z-24+(g?0:sin(T*3+j.x)*3));if(j.m==='kembang'||j.m==='layangan')c.rotate(g?sin(j.t*3)*.5:j.rot);else c.rotate(j.rot);const s=(1+(j.sq||0));c.scale(s,2-s);if(j.m==='layangan')layang(c,.8);else if(j.m==='kembang'){L(c,P('M0,8V26'),'#4c9a5b',5);kembang(c,0,-6,25)}else{c.scale(.62,.62);FOOD[m.fd].g(c)}c.restore();
   if(!g){c.globalAlpha=u*(.6+.4*sin(T*5+j.x));F(c,bintang5(8,j.x+24,j.y-56),'#fff6b0');c.globalAlpha=1}}
-const kenaJatuh=(x,y)=>JTH.find(j=>j.z<=0&&abs(j.x-x)<48&&y>j.y-74&&y<j.y+22);
-function pungut(j){me.walk(j.x+(me.x<j.x?-42:42),j.y+2,360).then(ok=>{if(!ok||!JTH.includes(j))return;JTH=JTH.filter(k=>k!==j);const m=MUSIM[j.m];me.muka('happy',1.4,{arm:1});X.pop();bintang(j.x,j.y-40,8);me.hold=m.ic;const my=tok;jeda(1.3).then(()=>{if(tok===my&&me.hold===m.ic)me.hold=null});if(m.fd)S_.food[m.fd]=(S_.food[m.fd]||0)+1;koin(m.fd?3:9,j.x,j.y-60);tulis(j.x,j.y-110,'+1 '+m.brg);poinMusim(1);xp(2);emit('musim')})}
+const kenaJatuh=(x,y)=>JTH.find(j=>j.z<=0&&abs(j.x-x)<48+JARI*.7&&y>j.y-74-JARI&&y<j.y+22+JARI);
+function pungut(j){me.walk(j.x+(me.x<j.x?-42:42),j.y+2,360).then(ok=>{if(!ok||!JTH.includes(j))return;JTH=JTH.filter(k=>k!==j);const m=MUSIM[j.m];me.muka('happy',1.4,{arm:1});X.pop();bintang(j.x,j.y-40,8);me.hold=m.ic;const my=tok;jeda(1.3).then(()=>{if(tok===my&&me.hold===m.ic)me.hold=null});if(m.fd)S_.food[m.fd]=(S_.food[m.fd]||0)+1;koin(m.fd?2:4,j.x,j.y-60);tulis(j.x,j.y-110,'+1 '+m.brg);poinMusim(1);xp(2);emit('musim')})}
 
 // ---------- kunang-kunang malam ----------
 let KNG=[];
 function kunangStep(dt){if(sceneName!=='yard'||!malamH()||HJ>.4){KNG=[];return}while(KNG.length<5)KNG.push({x:rnd(300,1500),y:rnd(420,640),a:R()*6,t:0});for(const k of KNG){k.t+=dt;k.a+=rnd(-3,3)*dt;k.x=clamp(k.x+cos(k.a)*46*dt,280,1540);k.y=clamp(k.y+sin(k.a)*30*dt,400,650)}}
 function gambarKunang(c){for(const k of KNG){const n=Math.min(1,k.t)*(.5+.5*sin(T*3+k.x*.1));c.save();c.globalCompositeOperation='screen';const G_=c.createRadialGradient(k.x,k.y,0,k.x,k.y,44);G_.addColorStop(0,'#e8ff8a');G_.addColorStop(1,'#000000');c.globalAlpha=n*.8;c.fillStyle=G_;c.fillRect(k.x-44,k.y-44,88,88);c.restore();c.globalAlpha=.5+n*.5;F(c,el(k.x,k.y,5.5),'#fbffc9');c.globalAlpha=1}}
-const kenaKunang=(x,y)=>KNG.find(k=>k.t>.5&&Math.hypot(k.x-x,k.y-y)<54);
-function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);bintang(k.x,k.y,8);koin(3,k.x,k.y);naik('senang',2);emit('kunang')}
+const kenaKunang=(x,y)=>KNG.find(k=>k.t>.5&&Math.hypot(k.x-x,k.y-y)<54+JARI);
+function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);bintang(k.x,k.y,8);koin(1,k.x,k.y);naik('senang',2);emit('kunang');emit('serangga');const b=!S_.srg.kunang;S_.srg.kunang=(S_.srg.kunang||0)+1;if(b)koleksiBaru('srg','Kunang-kunang')}
 
 // ---------- chip waktu di layar ----------
 document.head.insertAdjacentHTML('beforeend',`<style>#jamku{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 5px;font-size:15px;font-variant-numeric:tabular-nums}#jamku canvas{width:32px;height:32px}@media(max-width:470px),(max-height:480px) and (orientation:landscape){#jamku span{display:none}#jamku{padding:0;width:44px;justify-content:center}}

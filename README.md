@@ -7,6 +7,9 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Waktu:** jam game ikut jam asli. Cuaca dan musim dihitung dari tanggal, jadi sama untuk semua pemain.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
+- **Rumah:** mulai dari gubuk kosong yang bocor, lalu direnovasi bertahap.
+- **Koleksi:** 49 ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
+- **Petunjuk misi:** kebuka sesudah iklan 5 detik. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
 
 ## Isi folder
@@ -14,7 +17,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu, rumah, kampung, misi, lomba. |
+| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |

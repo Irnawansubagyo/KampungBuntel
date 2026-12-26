@@ -10,7 +10,7 @@
 <style>
 /* Rasa: jajanan pasar. Pink kue lapis memimpin, santan sebagai alas, kunyit untuk aksi utama.
    Ciri khas: semua tombol berupa potongan kue lapis yang tertekan saat dipencet. */
-:root{--sat:0px;--sab:0px;--sal:0px;--sar:0px;color-scheme:light;--santan:#fff8ee;--ink:#4b2136;--soft:#8a5f70;--lapis:#ff8fa8;--muda:#ffc7d2;--kunyit:#ffbf2e;--pandan:#4c9a5b;--talas:#7f61c4;
+:root{--sat:0px;--sab:0px;--sal:0px;--sar:0px;color-scheme:only light;--santan:#fff8ee;--ink:#4b2136;--soft:#8a5f70;--lapis:#ff8fa8;--muda:#ffc7d2;--kunyit:#ffbf2e;--pandan:#4c9a5b;--talas:#7f61c4;
 --lp:0 4px 0 var(--muda),0 8px 0 var(--lapis),0 13px 16px rgba(75,33,54,.26);--lp0:0 1px 0 var(--muda),0 3px 0 var(--lapis),0 5px 8px rgba(75,33,54,.26)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -37,10 +37,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(28px,8vh,84px) 16px clamp(30px,7vh,64px);pointer-events:none;text-align:center}
 #title h1{font-size:clamp(46px,12vw,92px);line-height:.98;color:var(--santan);text-shadow:0 4px 0 #ffc7d2,0 8px 0 #ff8fa8,0 12px 0 #ffc7d2,0 16px 0 #e8607f,0 24px 26px rgba(75,33,54,.35)}
 #title button{pointer-events:auto}#mulai{font-size:22px;padding:14px 44px;min-height:60px;font-family:"Mochiy Pop One",sans-serif;font-weight:400}
-#punya{margin-top:20px;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800}
+#punya,#penuhb{margin:20px 5px 0;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800}
 @media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#title h1{font-size:46px}#title br{display:none}#title>div{display:flex;gap:16px;align-items:center}#mulai{min-height:50px;padding:8px 38px}#punya{margin:0;min-height:48px}}
 </style>
-<div id="title"><h1>Kampung <br>Buntel</h1><div><button id="mulai" class="kue utama" disabled>Menyiapkan…</button><br><button id="punya" hidden>Punya kode simpanan?</button></div></div>
+<div id="title"><h1>Kampung <br>Buntel</h1><div><button id="mulai" class="kue utama" disabled>Menyiapkan…</button><br><button id="punya" hidden>Punya kode simpanan?</button><button id="penuhb" hidden>Layar penuh</button></div></div>
 
 <style>
 #hud{position:fixed;left:0;right:0;top:0;padding:calc(12px + var(--sat)) calc(12px + var(--sar)) 0 calc(12px + var(--sal));display:grid;grid-template-columns:auto 1fr auto;gap:10px;pointer-events:none;align-items:start}
@@ -153,6 +153,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #toast{position:fixed;left:50%;top:150px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(92%,420px)}
 #lapis:not([hidden])~#toast{top:auto;bottom:16px}
 #toast div{background:var(--ink);color:var(--santan);font-weight:800;padding:9px 18px;border-radius:14px;text-align:center;animation:toas 2.8s both;line-height:1.3}
+body.main #toast{top:auto;bottom:calc(10px + var(--sab))}body.main #toast div{padding:5px 14px;font-size:14px}
 #toast div.bsr{background:var(--kunyit);color:var(--ink);font-size:18px}
 @keyframes toas{0%{opacity:0;transform:translateY(-14px) scale(.9)}8%,86%{opacity:1;transform:none}100%{opacity:0}}
 </style>
