@@ -12,6 +12,6 @@ Main bareng sampai 4 orang: tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 |---|---|
 | `index.html`, `sw.js` | Game yang sudah dirakit. Jangan diedit langsung. |
 | `sumber/` | Potongan kode aslinya. Setelah mengedit, jalankan `python sumber/rakit.py`. |
-| `bareng/` | [Trystero](https://github.com/dmotz/trystero) (MIT), untuk menyambungkan pemain |
+| `bareng/` | Penghubung pemain. Sekarang memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar. |
 | `font/` | Mochiy Pop One dan M PLUS Rounded 1c (SIL Open Font License) |
 | `ikon/` | Ikon aplikasi dan gambar sampul |

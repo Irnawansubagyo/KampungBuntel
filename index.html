@@ -1133,13 +1133,12 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 </script>
 <script>
 // ===================================================================
-// MAIN BARENG: kamar pakai kode, sambungan langsung antar browser
+// MAIN BARENG: kamar pakai kode, lewat server perantara (lihat sambung.js)
 // Semua yang datang dari teman dianggap belum tentu benar, jadi dicek dulu.
 // ===================================================================
 {
 const VER=1,MAKS=4,HURUF='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MATAI=['open','happy','closed','dizzy','wow'];
-const APP='kampung-buntel-main-bareng-v1';
-let kamar=null,kode='',aku='',T_=new Map(),st='mati',galat='',mulaiT=0,A_={},lomba=null,ajakan=null,nanti=null,kirimT=0,terakhir='',cekT=0,haloLama='',sapaan=new Set(),KENAL=new Map();
+let kamar=null,kode='',aku='',T_=new Map(),st='mati',galat='',mulaiT=0,A_={},lomba=null,ajakan=null,nanti=null,kirimT=0,terakhir='',cekT=0,haloLama='',sapaan=new Set(),minta=new Map(),KENAL=new Map();
 const angka=(v,a,z,d=0)=>{v=+v;return Number.isFinite(v)?clamp(v,a,z):d};
 const teks=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g,'').trim().slice(0,n);
 const nyala=()=>st==='nyala';
@@ -1148,10 +1147,11 @@ const nyala=()=>st==='nyala';
 async function gabung(k){k=teks(k,12).toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==5){galat='Kodenya 5 huruf atau angka.';return segar()}
   if(kamar)await keluar(1);if(navigator.onLine===false){galat='Lagi nggak ada internet.';return segar()}
   st='nyambung';kode=k;galat='';segar();lencana();const ini=kamar={};
-  try{const{joinRoom}=await import('./bareng/sambung.js');if(kamar!==ini)return;
-    const r=joinRoom({appId:APP,password:'buntel-'+k,maxUsers:MAKS,identity:'none',relayConfig:{redundancy:6,...(window.BARENG_UJI||{})}},'kamar-'+k);kamar=r;
-    r.onError(e=>{if(kamar!==r)return;if(e.code==='room-full'&&!T_.size){keluar(1);galat='Kamarnya sudah penuh, maksimal 4 orang.';segar()}else if(e.code==='peer-connect-failed'){galat='Ada teman yang ketemu, tapi jaringannya memblokir sambungan langsung. Coba salah satu pindah ke Wi-Fi.';toast('Sambungan ke teman gagal. Coba pindah ke Wi-Fi.');segar()}else if(e.code==='relay-failed'&&!T_.size){galat='Jaringan ini susah menyambung. Coba jaringan lain.';segar()}});
-    A_={};for(const n of['halo','gerak','acara','balap']){const a=r.makeAction(n);A_[n]=a;a.onReceive(c=>c.byteLength<40000);a.onMessage((d,{peerId})=>{if(kamar===r&&(n==='halo'||T_.has(peerId)))try{TERIMA[n](d,peerId);const t=T_.get(peerId);if(t)t.dengar=T}catch(e){}})}
+  try{const{joinRoom}=await import('./bareng/kamar.js?v=d2b09306');if(kamar!==ini)return;
+    const r=joinRoom({password:'buntel-'+k,maxUsers:MAKS,...(window.BARENG_UJI||{})},'kamar-'+k);kamar=r;
+    r.onError(e=>{if(kamar!==r)return;if(e.code==='room-full'&&!T_.size){keluar(1);galat='Kamarnya sudah penuh, maksimal 4 orang.';segar()}else if(e.code==='relay-failed'&&!T_.size){galat='Belum bisa menyambung ke server. Aku terus mencoba. Kalau lama, coba ganti jaringan.';segar()}});
+    r.onStatus(n=>{if(kamar===r&&n&&galat){galat='';segar()}});
+    A_={};for(const n of['halo','gerak','acara','balap']){const a=r.makeAction(n);A_[n]=a;a.onMessage((d,{peerId})=>{if(kamar!==r)return;if(n!=='halo'&&!T_.has(peerId)){if(T-(minta.get(peerId)||-9)>2){minta.set(peerId,T);A_.halo.send({minta:1},{target:peerId})}return}try{TERIMA[n](d,peerId);const t=T_.get(peerId);if(t)t.dengar=T}catch(e){}})}
     r.onPeerJoin(({peerId})=>{if(kamar!==r)return;A_.halo.send(halo(),{target:peerId}).catch(()=>{});A_.gerak.send(posisi(),{target:peerId}).catch(()=>{});galat=''});
     r.onPeerLeave(({peerId})=>{if(kamar===r)pergiDia(peerId)});
     aku=(await r.getSelf()).peerId;if(kamar!==r)return;st='nyala';mulaiT=T;haloLama=JSON.stringify(halo());X.menang();segar();lencana()}
@@ -1169,13 +1169,13 @@ const siar=(n,d,ke)=>{if(nyala()&&T_.size)A_[n].send(d,ke?{target:ke}:undefined)
 const acara=(...a)=>siar('acara',a);
 const dekat=t=>t&&t.tempat===tempatku()&&/^(desa$|r:)/.test(t.tempat);
 const TERIMA={
- halo(h,id){if(!h||typeof h!=='object')return;const b=bersihkan({...h,jadi:1});let t=T_.get(id);const baru_=!t;if(baru_){if(T_.size>=MAKS-1)return;let s=0;while([...T_.values()].some(q=>q.slot===s))s++;t={id,slot:s,tempat:'',p:new Pet(b.d,{x:-900,id,spd:300,pitch:.8+(id.charCodeAt(0)%7)*.12})};T_.set(id,t)}
+ halo(h,id){if(!h||typeof h!=='object')return;if(h.minta){A_.halo.send(halo(),{target:id});return}const b=bersihkan({...h,jadi:1});let t=T_.get(id);const baru_=!t;if(baru_){if(T_.size>=MAKS-1)return;let s=0;while([...T_.values()].some(q=>q.slot===s))s++;t={id,slot:s,tempat:'',p:new Pet(b.d,{x:-900,id,spd:300,pitch:.8+(id.charCodeAt(0)%7)*.12})};T_.set(id,t)}
   Object.assign(t,{nama:b.nama,lv:b.lv,d:b.d,wear:b.wear,rumah:{items:b.items,dinding:b.dinding,lantai:b.lantai,lumpur:b.lumpur}});Object.assign(t.p,{d:b.d,wear:b.wear,nama:b.nama});if(KENAL.size>40)KENAL.clear();KENAL.set(id,{d:b.d,wear:b.wear});if(sceneName==='rumahteman'&&ADEGAN.rumahteman.id===id&&me.bz){me.bz=0;me.eye='open'}
   if(baru_){X.naik();toast(b.nama+' masuk kamar!',1);if(h.v!==VER)toast('Versi game '+b.nama+' beda. Kalian berdua muat ulang dulu, ya.');galat=''}segar();lencana()},
  gerak(m,id){if(!Array.isArray(m))return;const t=T_.get(id),p=t.p,w=teks(m[0],60),x=angka(m[1],0,6000),y=angka(m[2],560,900,740),lama=t.tempat;p.bz=angka(m[4],0,90);p.arah=m[3]<0?-1:1;const h=teks(m[6],24);p.hold=/^(fd|tm):/.test(h)&&(FOOD[h.slice(3)]||TEMUAN[h.slice(3)])?h:null;
   const e=MATAI[angka(m[5],0,4)|0];if(e!=='open'&&p.et<.4){p.eye=e;p.et=1.7}
   if(w!==lama||Math.hypot(x-p.x,y-p.y)>520){t.tempat=w;p.path=null;p.x=x;p.y=y;p.z=p.bz;if(w!==lama&&w==='r:'+aku&&sceneName==='home'){X.tepuk();toast(t.nama+' main ke rumah kamu!');!mode&&me.talk('Eh, ada '+t.nama+'!')}if(w!==lama)segar()}
-  else{const q=Math.hypot(x-p.x,y-p.y);if(p.bz){p.x=x;p.y=y;p.path=null}else if(q>3)p.path={x,y,spd:clamp(q/.15,60,760),r(){}};else{p.dir=p.arah}}},
+  else{const q=Math.hypot(x-p.x,y-p.y);if(p.bz){p.x=x;p.y=y;p.path=null}else if(q>3)p.path={x,y,spd:clamp(q/.2,60,760),r(){}};else{p.dir=p.arah}}},
  acara(a,id){if(!Array.isArray(a))return;const t=T_.get(id),p=t.p,n=a[0];t.jatah=Math.min(14,(t.jatah??14)+(T-(t.akhir||0))*9);t.akhir=T;if(t.jatah<1)return;t.jatah--;const ada=dekat(t);
   if(n==='kata'&&ada){const s=teks(a[1],80);if(s)Pet.prototype.talk.call(p,s);return}if(n==='lompat'&&ada){p.jump(angka(a[1],100,700,430));return}
   if(n==='muka'&&ada){p.muka(MATAI[angka(a[1],0,4)|0],angka(a[2],.1,6,1),{mo:angka(a[3],0,1),arm:angka(a[4],0,1),m:['smile','sad','flat'].includes(a[5])?a[5]:'smile'});return}
@@ -1231,8 +1231,8 @@ const lembarLama=lembar;lembar=function(...a){shBuka='';return lembarLama(...a)}
 const diMana=t=>T-(t.dengar||0)>6?'Lagi bengong, layarnya mati':t.tempat==='desa'?'Lagi di kampung':t.tempat==='r:'+t.id?'Lagi di rumahnya':t.tempat==='r:'+aku?'Lagi di rumah kamu':t.tempat.startsWith('r:')?'Lagi main ke rumah teman':t.tempat==='yard'?'Lagi di halaman':t.tempat==='pancing'?'Lagi mancing':t.tempat==='lari'?'Lagi balap bareng':/krupuk|balap/.test(t.tempat)?'Lagi lomba':'Lagi jalan-jalan';
 const tautan=()=>self===top&&/^https?:$/.test(location.protocol)?location.origin+location.pathname+'#kamar-'+kode:'';
 function buka(){lembar('Main bareng',null,()=>{const gl=galat?`<p class="glt">${esc(galat)}</p>`:'';
-  if(st==='mati')return`<p>Bikin kamar, lalu kasih kodenya ke teman. Satu kamar muat 4 orang.</p>${gl}<div class="aksi" style="padding-top:0"><button class="kue utama" data-a="br|bikin">Bikin kamar</button></div><p style="margin-top:14px">Sudah dikasih kode?</p><form class="masuk" id="fm"><input id="kd" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode kamar" placeholder="Kode kamar"><button class="kue">Masuk</button></form><p style="font-size:15px">Browser kalian saling terhubung langsung, jadi bagikan kode cuma ke orang yang kamu kenal.</p>`;
-  const L_=[...T_.values()];return`<div class="kdk">${kode}</div><div class="aksi"><button class="kue" data-a="br|bagi">${navigator.share?'Bagikan':'Salin ajakan'}</button><button class="kue utama" data-a="br|ajak" ${L_.length?'':'disabled'}>Ajak balap karung</button></div>${gl}${st==='nyambung'?'<p>Lagi menyambung…</p>':''}${L_.map(t=>`<div class="tmn">${ic('pt:'+t.id)}<span><b>${esc(t.nama)}</b>Level ${t.lv}. ${diMana(t)}</span><button data-a="br|rumah|${t.id}">Ke rumahnya</button></div>`).join('')||(st==='nyala'&&!galat?`<p>${T-mulaiT>25?'Belum ketemu siapa-siapa. Pastikan kodenya sama dan game teman kamu lagi terbuka. Kalau tetap kosong, coba pindah ke Wi-Fi.':'Nunggu teman masuk. Biasanya butuh beberapa detik.'}</p>`:'')}<div class="aksi"><button class="kue" data-a="br|keluar">Keluar kamar</button></div>`});shBuka='bareng'}
+  if(st==='mati')return`<p>Bikin kamar, lalu kasih kodenya ke teman. Satu kamar muat 4 orang.</p>${gl}<div class="aksi" style="padding-top:0"><button class="kue utama" data-a="br|bikin">Bikin kamar</button></div><p style="margin-top:14px">Sudah dikasih kode?</p><form class="masuk" id="fm"><input id="kd" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode kamar" placeholder="Kode kamar"><button class="kue">Masuk</button></form><p style="font-size:15px">Bagikan kode cuma ke orang yang kamu kenal, karena siapa pun yang punya kodenya bisa masuk.</p>`;
+  const L_=[...T_.values()];return`<div class="kdk">${kode}</div><div class="aksi"><button class="kue" data-a="br|bagi">${navigator.share?'Bagikan':'Salin ajakan'}</button><button class="kue utama" data-a="br|ajak" ${L_.length?'':'disabled'}>Ajak balap karung</button></div>${gl}${st==='nyambung'?'<p>Lagi menyambung…</p>':''}${L_.map(t=>`<div class="tmn">${ic('pt:'+t.id)}<span><b>${esc(t.nama)}</b>Level ${t.lv}. ${diMana(t)}</span><button data-a="br|rumah|${t.id}">Ke rumahnya</button></div>`).join('')||(st==='nyala'&&!galat?`<p>${T-mulaiT>25?'Belum ketemu siapa-siapa. Pastikan kodenya sama dan game teman kamu lagi terbuka.':'Nunggu teman masuk. Biasanya butuh beberapa detik.'}</p>`:'')}<div class="aksi"><button class="kue" data-a="br|keluar">Keluar kamar</button></div>`});shBuka='bareng'}
 $('#isi').addEventListener('submit',e=>{if(e.target.id!=='fm')return;e.preventDefault();audio();X.klik();const v=$('#kd').value;$('#kd').blur();gabung(v)});
 const salin=t=>{const ok=()=>toast('Ajakan tersalin. Tempel ke chat teman kamu.'),gagal=()=>toast('Kodenya: '+kode);navigator.clipboard?navigator.clipboard.writeText(t).then(ok,gagal):gagal()};
 const BF={bikin(){let k='';const r=crypto.getRandomValues(new Uint8Array(5));for(const v of r)k+=HURUF[v%HURUF.length];gabung(k)},
@@ -1307,7 +1307,7 @@ BR={get self(){return aku},get teman(){return T_},get status(){return st},get ko
  ketuk(p){const t=[...T_.values()].find(t=>t.p===p);if(!t)return;pilihT=t.id;X.klik();tray(`<div class="jdl"><b>${esc(t.nama)}</b>Level ${t.lv}</div><div class="baris" style="justify-content:safe center"><button class="ub" data-br="salam">${ic('ui:salam')}Salaman</button><button class="ub" data-br="kado">${ic('ui:kado')}Kasih</button><button class="ub" data-br="balap">${ic('ui:balap')}Balap</button>${tempatku()==='r:'+t.id?'':`<button class="ub" data-br="rumah">${ic('ui:rumah')}Rumahnya</button>`}</div>`)},
  step(dt){for(const t of T_.values()){t.p.step(dt);if(T-(t.dengar||0)>6){t.p.eye='closed';t.p.et=.4;if(!t.p.say&&R()<dt*.25)t.p.say={x:'Zzz…',t:0,d:2}}}if(nanti&&S_.jadi&&sceneName==='home'&&!tirai&&st==='mati'){const k=nanti;nanti=null;gabung(k).then(()=>toast('Masuk kamar '+k+'.'))}
   if(!nyala()||!S_.jadi)return;if(lomba&&T-lomba.t>22){lomba.tunggu.clear();cekMulai()}
-  kirimT+=dt;cekT+=dt;if(kirimT>.1){const p=posisi(),j=JSON.stringify(p);if(j!==terakhir||kirimT>1.2){terakhir=j;kirimT=0;siar('gerak',p)}}
+  kirimT+=dt;cekT+=dt;if(kirimT>.14){const p=posisi(),j=JSON.stringify(p);if(j!==terakhir||kirimT>1.2){terakhir=j;kirimT=0;siar('gerak',p)}}
   if(cekT>.7){cekT=0;const h=halo(),j=JSON.stringify(h);if(j!==haloLama){haloLama=j;siar('halo',h)}}}};
 {const m=/^#kamar-([A-Z0-9]{5})$/i.exec(location.hash);if(m){nanti=m[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 addEventListener('pagehide',()=>{if(kamar&&kamar.leave)kamar.leave().catch(()=>{})});

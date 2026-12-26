@@ -17,11 +17,15 @@ for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'r
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
 skrip = ['window.WEB_BARENG=1'] + [(SUMBER / 'src' / f).read_text(encoding='utf-8') for f in URUTAN]
 skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js')]
-html = kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in skrip) + '</body></html>\n'
+kamar = (SUMBER / 'web-src/sambung.js').read_bytes()
+(UTAMA / 'bareng').mkdir(exist_ok=True)
+(UTAMA / 'bareng/kamar.js').write_bytes(kamar)
+alamat = './bareng/kamar.js?v=' + hashlib.sha1(kamar).hexdigest()[:8]
+html = kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in skrip).replace('__KAMAR__', alamat) + '</body></html>\n'
 (UTAMA / 'index.html').write_text(html, encoding='utf-8', newline='\n')
 
-isi = ['./', 'index.html', 'manifest.webmanifest'] + sorted(
-    f'{d}/{f.name}' for d in ('bareng', 'font', 'ikon') for f in (UTAMA / d).iterdir()
+isi = ['./', 'index.html', 'manifest.webmanifest', alamat[2:]] + sorted(
+    f'{d}/{f.name}' for d in ('font', 'ikon') for f in (UTAMA / d).iterdir()
     if f.name not in ('LISENSI.txt', 'sampul.png'))
 sw = (SUMBER / 'web-src/sw.js').read_text(encoding='utf-8')
 versi = hashlib.sha1((html + sw + ''.join(isi)).encode()).hexdigest()[:8]
