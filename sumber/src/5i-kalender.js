@@ -54,7 +54,7 @@ const adaAcara=id=>acaraKini().some(b=>b.a.id===id);
 function gantiKal(){const b=blnKunci(),K=S_.kal;if(!K||K.b!==b){if(K){const hs=HADIR.filter(([x],i)=>hariHadir()>=x&&!(K.am>>i&1)).map(a=>a[1]);titip('Sisa stempel hadir',{hs});titipMisi('Sisa misi bulanan','bl',K.q,K.ok&&!K.a?{p:0,h:petiBl()}:null)}S_.kal={b,hd:0,am:0,q:undi('bl',b),ok:0,ac:(K&&K.ac)||{}}}const k=S_.kal,h=1<<(tglKini().getDate()-1);if(!(k.hd&h)){k.hd|=h}
  const L_=acaraKini();for(const a of L_)if(!k.ac[a.k])k.ac[a.k]={q:a.a.q.map(([e,n])=>({e,n,c:0})),ok:0};const ada=Object.keys(k.ac);if(ada.length>24)for(const x of ada.slice(0,ada.length-24))if(!L_.some(a=>a.k===x))delete k.ac[x]}
 const hariHadir=()=>{let n=0,v=S_.kal.hd;while(v){n+=v&1;v>>>=1}return n};
-const misiAc=()=>acaraKini().flatMap(a=>S_.kal.ac[a.k]?S_.kal.ac[a.k].q:[]);
+const misiAc=()=>acaraKini().flatMap(a=>S_.kal&&S_.kal.ac[a.k]?S_.kal.ac[a.k].q:[]);
 function kalEmit(cek){gantiKal();const K=S_.kal;cek(K.q,q=>{X.menang();toast(`Misi bulanan beres: ${isiT(q)[0]}. Ambil hadiahnya!`,1);if(!K.ok&&K.q.every(q=>q.c>=q.n)){K.ok=1;jeda(1).then(()=>{toast('Semua misi bulanan beres! Petinya nunggu dibuka.',1);X.naik()})}});
  for(const a of acaraKini()){const s=K.ac[a.k];if(!s||s.ok)continue;cek(s.q,q=>{X.menang();toast(`${a.a.n}: ${isiT(q)[0].toLowerCase()} beres!`,1);if(s.q.every(q=>q.c>=q.n)){s.ok=1;jeda(1.1).then(()=>{X.naik();me&&bintang(me.x,me.y-140,26);toast(`${a.a.n} tuntas! Hadiahnya nunggu di kalender.`,1)})}})}}
 const petiBl=()=>{const L_=Object.keys(ITEM).filter(k=>!ITEM[k].ms&&ITEM[k].p>=300&&ITEM[k].lv<=S_.lv+3&&!S_.inv[k]&&!S_.items.some(i=>i.k===k));return{koin:L_.length?120:320,it:L_.length?L_[acakTetap('bl'+S_.kal.b)*L_.length|0]:undefined,bahan:14}};

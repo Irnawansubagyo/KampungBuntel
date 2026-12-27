@@ -35,7 +35,7 @@ function gabungCircle(a,b){const u={n:0,pap:[],brg:0,smb:0},baruan=(x,y)=>!x||y[
 
 // ---------- gambar rumahnya, tumbuh per tahap ----------
 function rumahC(c,x,y,st){const W=380,dinding=(w,y0,h,k)=>S(c,rr(x-w/2,y0-h,w,h,4),k,9);
-  c.globalAlpha=.18;F(c,P(`M${x-W/2},${y}L${x+W/2+60},${y+24}H${x-W/2+20}Z`),INK);c.globalAlpha=1;
+  jatuhB(c,x,y,W,250);tapak(c,x,y,W+8,.22);
   if(st===0){S(c,P(`M${x-200},${y+8}Q${x},${y-26} ${x+200},${y+8}Q${x},${y+34} ${x-200},${y+8}Z`),'#c99563',6);for(const s of[-1,1])for(const k of[.45,1])S(c,rr(x+s*190*k-4,y-62,8,66,2),'#b8803f',2);L(c,P(`M${x-190},${y-50}Q${x-138},${y-38} ${x-86},${y-50}Q${x},${y-32} ${x+86},${y-50}Q${x+138},${y-38} ${x+190},${y-50}`),'#fff3ea',4);c.save();c.translate(x-110,y);c.scale(.6,.6);UI.bata(c);c.restore();c.save();c.translate(x+112,y+2);c.scale(.62,.62);UI.kayu(c);c.restore();return}
   S(c,rr(x-W/2-10,y-24,W+20,28,4),'#b9b3c4',5,c=>{for(let i=0;i<12;i++)L(c,rr(x-W/2-10+i*36,y-24,34,13,2),'rgba(80,50,90,.22)',2)});
   if(st===1){for(let i=0;i<6;i++){const u=x-165+i*66;S(c,rr(u-5,y-84,10,64,2),'#a8683a',3);L(c,P(`M${u-3},${y-84}v-14M${u+3},${y-84}v-10`),'#8a7a92',2.5)}S(c,rr(x-150,y-46,120,24,2),'#d9694a',4,c=>{for(let i=0;i<5;i++)L(c,rr(x-150+i*26,y-46,24,11,1),'rgba(90,30,30,.3)',1.6)});return}

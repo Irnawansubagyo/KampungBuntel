@@ -22,7 +22,7 @@ LBR[3]=2000;MUATR[3]=90;
 // ---------- bantuan gambar ----------
 const sirap=(c,x0,x1,y0,y1,k,w=26,h=17)=>{for(let j=0,r=y0;r<y1;r+=h,j++)for(let i=x0+(j%2)*w/2;i<x1;i+=w)L(c,P(`M${i|0},${r|0}q${w/2|0},${h|0} ${w},0`),k,3)};
 const ijuk=(c,x0,x1,y0,y1,k,n=9,m=16)=>{for(let y=y0;y<y1;y+=m)for(let x=x0;x<x1;x+=n)L(c,P(`M${x|0},${y+((x*7)%11)|0}l${((x*3+y)%7)-3|0},${m+3}`),k,2)};
-const bayang=(c,w)=>{c.globalAlpha=.18;F(c,P(`M${-w/2|0},0L${w/2+70|0},26H${-w/2+20|0}Z`),INK);c.globalAlpha=1};
+const bayang=(c,w)=>{jatuhB(c,0,0,w,290);tapak(c,0,1,w+8,.24)};
 const wajik=(c,x,y,a,b,k)=>F(c,pg(x,y-b,x+a,y,x,y+b,x-a,y),k);
 const tangga=(c,x,y,w,h,n,k='#8a5430')=>{for(const s of[-1,1])S(c,rr(x+s*w/2-4,y-h,8,h,2),k,3);for(let i=0;i<n;i++)S(c,rr(x-w/2,y-h+8+i*(h-6)/n,w,7,2),lt(k,.2),2)};
 const keris=(c,x,y,s,k,w=5)=>L(c,P(`M${x|0},${y|0}q${14*s|0},-22 ${30*s|0},-6q${8*s|0},16 ${-8*s|0},18q${-12*s|0},-2 ${-8*s|0},-12`),k,w); // sulur melingkar

@@ -26,10 +26,10 @@ const SMP={
  genteng:{n:'pecahan genteng',g:c=>{S(c,P('M-34,0Q-26,-24 -4,-20L-8,0Z'),'#c65a3c',4);S(c,P('M6,0L12,-18Q32,-20 36,-2Z'),'#b04a32',4)}}};
 const SMPK=Object.keys(SMP);
 const sampahAwal=()=>[['kardus',250,770],['daun',620,705],['debu',455,796],['koran',600,792],['kaleng',735,760],['genteng',205,690],['debu',165,748]].map(([k,x,y])=>({k,x,y}));
-const gambarSampah=(c,s)=>{c.save();c.translate(s.x,s.y);c.globalAlpha=.18;F(c,el(4,0,40,9),INK);c.globalAlpha=1;if(s.k==='debu')c.translate(0,-abs(sin(T*2+s.x))*3);SMP[s.k].g(c);c.restore()};
+const gambarSampah=(c,s)=>{c.save();c.translate(s.x,s.y);bayangG(c,0,0,66);if(s.k==='debu')c.translate(0,-abs(sin(T*2+s.x))*3);SMP[s.k].g(c);c.restore()};
 // ---------- tampak luar ----------
 function gubukLuar(c,x,y){
-  c.globalAlpha=.18;F(c,P(`M${x-120},${y}L${x+190},${y+24}H${x-100}Z`),INK);c.globalAlpha=1;S(c,rr(x-118,y-140,236,140,3),'#b39a74',8,c=>{for(let j=0;j<7;j++)for(let i=0;i<8;i++)F(c,rr(x-118+i*34-(j%2)*17,y-138+j*21,24,15,2),j%2?'#a58b66':'#c0a77f')});
+  jatuhB(c,x,y,244,250);tapak(c,x,y,250,.24);S(c,rr(x-118,y-140,236,140,3),'#b39a74',8,c=>{for(let j=0;j<7;j++)for(let i=0;i<8;i++)F(c,rr(x-118+i*34-(j%2)*17,y-138+j*21,24,15,2),j%2?'#a58b66':'#c0a77f')});
   pintu(c,x,y,64,112,'#7d6248');jendela(c,x-76,y-78,46,50,'#8f6f4c');papanTambal(c,x-76,y-78,74,.35);papanTambal(c,x+76,y-84,72,-.2,'#a3845c');papanTambal(c,x+80,y-58,60,.08);
   S(c,P(`M${x-156},${y-126}Q${x-116},${y-160} ${x-84},${y-214}L${x+70},${y-222}Q${x+110},${y-160} ${x+154},${y-120}Q${x},${y-146} ${x-156},${y-126}Z`),'#a8875a',8,c=>{for(let i=0;i<26;i++)L(c,P(`M${x-150+i*12},${y-122}l${(13-i)*2.6|0},-94`),'rgba(80,50,25,.35)',3)});
   S(c,P(`M${x+14},${y-216}L${x+66},${y-220}L${x+92},${y-160}L${x+24},${y-154}Z`),'#4f8fc4',5);for(const[a,b]of[[24,-206],[62,-210],[82,-168],[34,-162]])F(c,el(x+a,y+b,4),'#8a8f99');

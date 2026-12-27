@@ -35,9 +35,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
 <style>
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(clamp(28px,8vh,84px) + var(--sat)) 16px calc(clamp(24px,6vh,60px) + var(--sab));pointer-events:none;text-align:center}
-#title h1{font-size:clamp(56px,15.5vw,116px);line-height:.98;color:var(--santan);text-shadow:0 4px 0 #ffc7d2,0 8px 0 #ff8fa8,0 12px 0 #ffc7d2,0 16px 0 #e8607f,0 24px 26px rgba(75,33,54,.35)}
+#title h1{line-height:0}#logo{display:block;margin:auto}
 #title button{pointer-events:auto}
-#mulai{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(13vh + var(--sab))}
+#mulai{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(clamp(14px,min(13vh,26vw - 60px),13vh) + var(--sab))}
 #mulai span{font:400 clamp(20px,5.6vw,28px)/1.2 "Cherry Bomb One",sans-serif;color:var(--santan);background:rgba(75,33,54,.82);border-radius:18px;padding:13px 26px 15px;animation:denyut 1.1s infinite alternate ease-in-out}
 #mulai:disabled span{animation:none;opacity:.7}@keyframes denyut{to{transform:scale(1.06)}}
 #menu{width:min(100%,340px);display:grid;gap:15px;animation:naik .3s cubic-bezier(.2,1.5,.5,1)}
@@ -45,9 +45,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #lanjut{display:flex;align-items:center;gap:12px;text-align:left;background:var(--kunyit)}#lanjut canvas{width:58px;height:58px;border-radius:16px;background:var(--muda);flex:none}#lanjut small{display:block;font:800 14px/1.3 Fredoka,sans-serif}
 #penuhb{min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800;justify-self:center}
 #dadah{position:fixed;inset:0;z-index:12;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:#33244f;color:var(--santan)}#dadah canvas{width:220px;height:220px}#dadah h2{font-size:32px}#dadah p{margin:0 0 8px;max-width:34ch}#dadah button{color:var(--ink);min-height:52px;padding:8px 30px}
-@media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#title h1{font-size:52px}#title br{display:none}#mulai{padding-bottom:24px}#menu{width:min(100%,640px);grid-template-columns:1.3fr 1fr;gap:12px}#menu .kue{min-height:50px;font-size:18px}#lanjut canvas{width:44px;height:44px}#dadah canvas{width:120px;height:120px}}
+@media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#mulai{padding-bottom:24px}#menu .kue{font-size:18px}#lanjut canvas{width:40px;height:40px}#dadah canvas{width:120px;height:120px}}
+/* layar lebar: menu berdiri di kanan, judul di kiri, piaraannya tetap kelihatan */
+@media(orientation:landscape){#title #menu:not([hidden]){position:absolute;right:max(20px,4vw);top:50%;transform:translateY(-50%);animation:none;width:min(40vw,330px);gap:clamp(8px,2vh,15px)}#menu .kue{min-height:clamp(42px,12vh,56px)}#title.mn #logo{margin:0 auto 0 0}#title.mn h1{align-self:flex-start;padding-left:max(6px,2vw)}}
 </style>
-<div id="title"><h1>Kampung <br>Buntel</h1><button id="mulai" disabled><span>Menyiapkan…</span></button><nav id="menu" aria-label="Menu utama" hidden><button id="lanjut" class="kue"><canvas width="116" height="116"></canvas><span>Lanjutkan<small></small></span></button><button id="baru_" class="kue">Game baru</button><div class="dua"><button id="pilihan" class="kue">Pilihan</button><button id="keluarg" class="kue">Keluar</button></div><button id="penuhb" hidden>Layar penuh</button></nav></div>
+<div id="title"><h1 aria-label="Kampung Buntel"><canvas id="logo" aria-hidden="true"></canvas></h1><button id="mulai" disabled><span>Menyiapkan…</span></button><nav id="menu" aria-label="Menu utama" hidden><button id="lanjut" class="kue"><canvas width="116" height="116"></canvas><span>Lanjutkan<small></small></span></button><button id="baru_" class="kue">Game baru</button><div class="dua"><button id="pilihan" class="kue">Pilihan</button><button id="keluarg" class="kue">Keluar</button></div><button id="penuhb" hidden>Layar penuh</button></nav></div>
 <div id="dadah" hidden><canvas width="440" height="440"></canvas><h2>Dadah!</h2><p></p><button class="kue utama">Main lagi</button></div>
 
 <style>

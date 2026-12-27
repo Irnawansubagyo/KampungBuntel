@@ -4,17 +4,17 @@
 let g=null; // keadaan mini game yang sedang jalan
 // makin sering menang makin susah, kalah berturut-turut bikin lawannya sedikit melunak
 const sulit=(k,mx)=>clamp((S_.best[k]||0)-(S_.kl[k]||0)*.7,-2,mx);
-const besar=(t,k='#ffd23f')=>par({x:cam.x+VW/2,y:H-VH+VH*.36,vy:-26,l:.95,k:'teks',x_:t,c:k,vr:0,rot:0});
+const besar=(t,k='#ffd23f')=>par({x:cam.x+VW/2,y:H-VH+VH*(scene&&scene.hty?scene.hty():.36),vy:-26,l:.95,k:'teks',x_:t,c:k,vr:0,rot:0});
 async function hitung(){const my=tok;for(const a of['3','2','1']){besar(a,'#fff8ee');nada(440,.14,'square',.12);await jeda(.75);if(tok!==my)return}besar('Mulai!');nada(880,.35,'square',.14);if(g)g.on=1}
 // menang lebih bikin senang daripada kalah
 const SENANGJ=[0,18,12,9,6];
 function hadiah(k,juara,dasar){const f=upahHari(),m=(riang()?1.5:1)*(soreH()?1.5:1)*f,n=Math.max(1,Math.round(dasar*m));naik('perut',-7);naik('bersih',-9);const sr=seru(SENANGJ[juara]||6);emit('lomba');S_.kl[k]=juara===1?0:Math.min(5,(S_.kl[k]||0)+1);if(juara===1){S_.best[k]=(S_.best[k]||0)+1;emit('juara');emit('juara_'+k);X.menang()}else X.kalah();S_.koin+=n;xp(juara===1?22:10);simpan();
   tutup.f=()=>pergi('desa','lapangan');lembar(['','Juara 1!','Juara 2','Juara 3','Juara harapan'][juara],null,()=>`<div class="hasil">${ic(k==='krupuk'?'ui:krupuk':'ui:balap')}<strong>+${n} koin</strong><p>${juara===1?'Satu kampung tepuk tangan. Lawan berikutnya lebih jago.':juara===2?'Dikit lagi! Kalah tipis.':'Yang penting kenyang ketawa.'}${riang()?' Termasuk bonus Buntel bahagia.':''}${soreH()?' Ada bonus lomba sore juga.':''}${f<1?' Sudah lebih dari 5 lomba hari ini, jadi koinnya berkurang.':''}</p>${barSeru(sr)}<div class="aksi"><button class="kue" data-a="tutup">Kampung</button><button class="kue utama" data-a="lomba|${k}">Main lagi</button></div></div>`)}
-$('#back').onclick=()=>{audio();X.klik();if(!tirai)sceneName==='maker'?batalMaker():sceneName==='bola'?pergi('home'):pergi('desa',sceneName==='pancing'?'empang':'lapangan')};
+$('#back').onclick=()=>{audio();X.klik();if(!tirai)sceneName==='maker'?batalMaker():sceneName==='bola'?pergi('home'):scene.balik?scene.balik():pergi('desa',sceneName==='pancing'?'empang':'lapangan')};
 const siapkan=o=>{tenaga(TNG[sceneName]||0);mode='lomba';me.stop();Object.assign(me,{z:0,bz:0,vz:0,dir:1,hold:null,foam:[],rot:0,karung:0,eye:'open',et:0,say:null,makan:null,land:null},o);tampil(0,0,1);$('#back span').textContent=sceneName==='bola'?'Rumah':'Kampung'};
 function lapanganBg(c,W,y=600){gambarJauh(c,W);const v=lapis_('rumput'+y,1000,900-y+40,c=>{c.translate(0,-(y-40));S(c,rr(-20,y-26,1040,60,0),'#5aa857',6);rumputBatu(c,1000,y-10,900,'#8fd06f')});for(let x=Math.floor(cam.x/1000)*1000;x<cam.x+VW;x+=1000)c.drawImage(v,x,y-40,1001,900-y+40)}
 const NONTON=Object.keys(WARNA);
-function penonton(c,x0,n,y,j=112){for(let i=0;i<n;i++){const s=x0+i;const x=s*j;if(x<cam.x-90||x>cam.x+VW+90)continue;const q=((s%40)+40)%40,sn=(s+(T*.7|0))%3===0,v=wajahP(q,sn),hp=abs(sin(T*(4+q%3)+s))*16;c.globalAlpha=.2;F(c,el(x,y,36,7),INK);c.globalAlpha=1;c.drawImage(v,x-75,y-hp-168,150,180)}}
+function penonton(c,x0,n,y,j=112){for(let i=0;i<n;i++){const s=x0+i;const x=s*j;if(x<cam.x-90||x>cam.x+VW+90)continue;const q=((s%40)+40)%40,sn=(s+(T*.7|0))%3===0,v=wajahP(q,sn),hp=abs(sin(T*(4+q%3)+s))*16;bayangG(c,x,y,60);c.drawImage(v,x-75,y-hp-168,150,180)}}
 function wajahP(q,sn){const id='pn'+q+(sn?'h':'');let v=spr.get(id);if(!v){v=document.createElement('canvas');v.width=150*RS;v.height=180*RS;const c=v.getContext('2d');c.scale(RS,RS);drawPet(c,mini({d:{w:NONTON[(q*3)%8],t:Object.keys(EAR)[(q*2)%5],e:'pompom',c:Object.keys(CORAK)[(q*7)%5],m:'bulat'}},{x:75,y:168,s:.56,noSh:1,tw:q,eye:sn?'happy':'open',arm:q%2?1:0,mo:(q%2)*.6,fx:sin(q)*.5,dir:q%2?1:-1}));spr.set(id,v)}return v}
 
 // ---------- MAKAN KERUPUK ----------
@@ -96,7 +96,7 @@ ADEGAN.balap={w:5400,bawah:100,fokus:()=>me.x+VW*.25,
  halang(c,l,dasar){g.R.forEach((r,i)=>{if(r.x<cam.x-70||r.x>cam.x+VW+70||(r.k==='lumpur')!==!!dasar)return;const y=l.p.y,q=l.pt&&l.pt.has(i),x=r.x;
    if(r.k==='lumpur'){S(c,P(`M${x-46},${y+2}C${x-50},${y-16} ${x-18},${y-20} ${x-4},${y-17}C${x+18},${y-22} ${x+50},${y-14} ${x+47},${y+3}C${x+50},${y+18} ${x+20},${y+20} ${x+2},${y+18}C${x-22},${y+22} ${x-46},${y+16} ${x-46},${y+2}Z`),'#7a4d2b',4);F(c,el(x-8,y-2,24,7),'#94643a');F(c,el(x+24,y+7,8,3.5),'#94643a')}
    else if(r.k==='bambu'){if(q){c.save();c.translate(x+16,y);c.rotate(.12);S(c,rr(-34,-8,68,11,5),'#b9c25a',4);c.restore();return}for(const s of[-1,1])S(c,rr(x+s*9-5,y+s*15-52,10,54,4),'#8fa03c',4);S(c,P(`M${x-13},${y-60}L${x-1},${y-64}L${x+16},${y-30}L${x+4},${y-24}Z`),'#d3dc72',4)}
-   else if(!q){c.save();c.translate(x,y-4);c.globalAlpha=.2;F(c,el(2,8,32,6),INK);c.globalAlpha=1;S(c,P('M-5,-27L5,-29C7,-18 12,-9 24,-3C34,2 36,9 28,11C17,9 9,3 4,-4C5,3 7,10 2,14C-5,14 -9,5 -6,-4C-12,3 -22,9 -32,7C-34,0 -25,-4 -17,-9C-9,-13 -6,-19 -5,-27Z'),'#ffd84d',5);F(c,rr(-5,-31,10,7,2),'#7a5a2a');c.restore()}})},
+   else if(!q){c.save();c.translate(x,y-4);bayangG(c,0,7,54);S(c,P('M-5,-27L5,-29C7,-18 12,-9 24,-3C34,2 36,9 28,11C17,9 9,3 4,-4C5,3 7,10 2,14C-5,14 -9,5 -6,-4C-12,3 -22,9 -32,7C-34,0 -25,-4 -17,-9C-9,-13 -6,-19 -5,-27Z'),'#ffd84d',5);F(c,rr(-5,-31,10,7,2),'#7a5a2a');c.restore()}})},
  draw(c,dt){lapanganBg(c,5400,600);const a0=Math.floor(cam.x/112)-1;penonton(c,a0,Math.ceil(VW/112)+3,634);
   for(let x=Math.floor(cam.x/560)*560;x<cam.x+VW+560;x+=560){S(c,rr(x-6,330,12,300,3),'#d8b27a',3);bendera(c,x,338,x+560,338)}
   F(c,rr(cam.x-20,648,VW+40,240),'#c99563');F(c,rr(cam.x-20,648,VW+40,8),'#a87348');for(const y of[717,772,829]){c.setLineDash([46,30]);L(c,P(`M${Math.floor(cam.x/76)*76},${y}H${cam.x+VW+80}`),'rgba(255,248,238,.75)',5);c.setLineDash([])}
