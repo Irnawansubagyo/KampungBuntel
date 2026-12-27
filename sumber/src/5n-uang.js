@@ -126,6 +126,5 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .pdh{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 8px}.pdh canvas{width:138px;height:138px}.pdh i{width:0;height:0;border:13px solid transparent;border-left:19px solid var(--talas);border-right:0}
 .kcl_{margin:0 0 6px!important;font-weight:800}
 @media(max-width:430px){.dmt{gap:9px}.dmt>div{padding:10px;gap:8px}.dmt canvas{width:34px;height:34px}.dmt b{font-size:23px}}
-@media(max-width:379px){#kanan{gap:5px}#koin{padding:0 9px 0 4px;gap:4px}#koin canvas{width:25px;height:25px}#hud #badge{width:124px;min-width:0;padding-right:8px;gap:6px}#badge #muka{width:42px;height:42px;flex:none}#badge span{min-width:0;flex:1}#badge i{width:100%}#dock{gap:5px}#dock button{font-size:13px;padding-inline:0}#dock canvas{width:40px;height:40px}#badge b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-size:14px}}
-@media(max-width:350px){#hud #jamku{display:none}.utg canvas{width:58px;height:58px}}
+@media(max-width:350px){.utg canvas{width:58px;height:58px}}
 </style>`);

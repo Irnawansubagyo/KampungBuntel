@@ -53,7 +53,7 @@ function isiKeadaan(){const k=sifat(),a=SIFAT[k],b=SIFAT[k+1],r=rasa(),rd=NB_.fi
  <div class="sft"><b>Sifat: ${a.n}</b><div>${SIFAT.map((q,i)=>`<span class="${i<k?'dah':i===k?'kini':''}">${i<=k?q.n:'???'}</span>`).join('')}</div>${b?`<i><u style="width:${(S_.bt-a.b)/(b.b-a.b)*100}%"></u></i><small>Makin dirawat, sifatnya makin berubah. Ke arah mana, lihat sendiri.</small>`:'<small>Sudah mentok. Nggak ada yang bisa lebih bos dari ini.</small>'}</div><p class="wkt" style="margin-top:14px!important">Hari ke-${S_.hg} serumah.${sakit()?' Lagi sakit.':''}</p>`}
 document.head.insertAdjacentHTML('beforeend',`<style>.nbb{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-bottom:8px;font-weight:800}.nbb span{display:flex;align-items:center;gap:6px}.nbb canvas{width:30px;height:30px}.nbb i,.sft i{display:block;height:16px;border-radius:9px;background:#f3dbe0;overflow:hidden}.nbb u,.sft u{display:block;height:100%;border-radius:9px}
 .sft{background:var(--kunyit);border-radius:18px;padding:14px;margin-top:14px;display:grid;gap:8px}.sft>b{font:400 23px/1.1 "Cherry Bomb One",sans-serif}.sft>div{display:flex;gap:6px;flex-wrap:wrap}.sft span{padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.45);font-weight:800;font-size:14px}.sft .dah{opacity:.6}.sft .kini{background:var(--talas);color:#fff}.sft i{background:rgba(75,33,54,.22);height:12px}.sft u{background:var(--talas)}.sft small{font-size:14px}
-@media(max-width:620px){#hud #stats .st{flex:1 1 50px;height:30px}#hud #stats .st canvas{width:31px;height:31px;margin-right:-11px}#hud #stats .st i{height:15px}#hud #stats{gap:5px;flex-wrap:nowrap}}</style>`);
+</style>`);
 
 // ---------- tidur ----------
 let TDR=null;

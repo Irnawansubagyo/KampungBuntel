@@ -6,7 +6,7 @@ from pathlib import Path
 
 SUMBER = Path(__file__).resolve().parent
 UTAMA = SUMBER.parent
-URUTAN = ['2-gambar.js', '2a-rupa.js', '2e-plang.js', '2b-musim.js', '2c-gubuk.js', '2d-rumah.js', '3-mesin.js', '3a-suara.js', '3b-waktu.js', '3d-hari.js', '4-rumah.js',
+URUTAN = ['2-gambar.js', '2a-rupa.js', '2e-plang.js', '2b-musim.js', '2c-gubuk.js', '2d-rumah.js', '2f-perabot.js', '2g-perabot2.js', '2h-dinding.js', '3-mesin.js', '3a-suara.js', '3b-waktu.js', '3d-hari.js', '4-rumah.js',
           '4b-emot.js', '4d-kebun.js', '5-kampung.js', '5d-koleksi.js', '5e-iklan.js',
           '5b-petunjuk.js', '5c-misi.js', '5g-cerita.js', '5f-dialog.js',
           '3c-sifat.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '5n-uang.js', '5o-properti.js',
@@ -20,7 +20,7 @@ hal = hal[hal.index('<style>', hal.index('<meta name="viewport"')):]
 for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'right')):
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
 skrip = ['window.WEB_BARENG=1'] + [(SUMBER / 'src' / f).read_text(encoding='utf-8') for f in URUTAN]
-skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js')]
+skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js', '12-ringkas.js')]
 skrip += [(SUMBER / 'src/7a-coba.js').read_text(encoding='utf-8')]
 skrip += [(SUMBER / 'src/7-mulai.js').read_text(encoding='utf-8')]  # terakhir, karena langsung membaca simpanan
 kamar = (SUMBER / 'web-src/sambung.js').read_bytes()

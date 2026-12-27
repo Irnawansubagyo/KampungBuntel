@@ -2,7 +2,10 @@
 // PETUNJUK TUGAS: teks bantuan + panah yang mengantar pemain
 // s = petunjuk pendek di bawah nama tugas, t = lengkap, arah = yang ditunjuk sekarang
 // ===================================================================
-const tDock=n=>[...$('#dock').children].find(b=>b.textContent.trim()===n&&!$('#dock').hidden);
+// di HP beberapa tombol ngumpet di menu, jadi panahnya nunjuk ke menu dulu
+const tunjukHp=e=>{if(e.offsetParent||!layarHp()||!['tobrol','tbareng','set','bantu'].includes(e.id))return e;return $('#menuhp').hidden?$('#lain'):$(`#menuhp [data-k="${e.id}"]`)};
+const layarHp=()=>matchMedia(HPQ).matches;
+const tDock=n=>{const b=[...$('#dock').children].find(b=>b.textContent.trim()===n&&!$('#dock').hidden);return b&&n==='Toko'&&!b.offsetParent?tDock('Hias'):b};
 const diTray=q=>$('#tray').hidden?null:$('#tray '+q),diLembar=q=>$('#lapis').hidden?null:$('#isi '+q);
 // antar cuma sekali, dan hanya kalau pemain menekan Tunjukkan. Sesudah itu pemain bebas ke mana saja.
 const ke=(n,a)=>{if(sceneName===n)return false;if(PD&&PD.antar&&!tirai){PD.antar=0;pergi(n,a)}return true};
@@ -14,7 +17,7 @@ const HINT={
  mandi:{s:'Tekan Mandi di bawah',t:()=>`Di rumah, tekan Mandi. Gosok ${S_.nama} pakai sabun sampai penuh busa, lalu bilas pakai gayung sampai busanya habis.`,arah(){if(ke('home'))return;return mode==='mandi'?me.bz?pt(me.x+sin(T*5)*46,me.y-150):null:{el:tDock('Mandi')}}},
  elus:{s:'Usap badannya bolak-balik',t:()=>`Tahan jari atau mouse di badan ${S_.nama}, lalu usap bolak-balik sampai keluar hati beberapa kali.`,arah(){if(!me.kena||tirai)return;return mode?null:pt(me.x+sin(T*6)*50,me.y-me.z-150*me.s)}},
  gali:{s:'Ketuk rumput di halaman',t:()=>'Pergi ke Halaman, lalu ketuk rumput di antara rumah dan kebun. Sehari bisa gali 8 kali.',arah(){if(ke('yard'))return;return gali||me.path?null:pt(640,750)}},
- beli:{s:'Tekan Toko di bawah',t:()=>'Tekan Toko, buka tab Perabot, lalu beli yang harganya cukup. Barangnya masuk gudang. Pajang lewat Hias.',arah(){const b=[...document.querySelectorAll('#isi [data-a^="beli|"]')].find(b=>!b.disabled&&!b.style.opacity);if(!$('#lapis').hidden)return b?{el:b}:null;if(!['home','desa'].includes(sceneName)&&ke('home'))return;return{el:tDock('Toko')}}},
+ beli:{s:'Tekan Hias, lalu Beli',t:()=>'Di rumah, tekan Hias lalu Beli, dan pilih yang harganya cukup. Barangnya masuk gudang, tinggal dipajang.',arah(){const b=[...document.querySelectorAll('#isi [data-a^="beli|"]')].find(b=>!b.disabled&&!b.style.opacity);if(!$('#lapis').hidden)return b?{el:b}:null;if(!['home','desa'].includes(sceneName)&&ke('home'))return;return{el:diTray('[data-toko]')||tDock('Toko')}}},
  salam:{s:'Masuk rumahnya, tekan Salam',t:()=>'Pergi ke Kampung dan ketuk rumah Pak Kumis, Mbak Sri, atau Dek Ucup. Di dalam, tekan Salam. Tiap tetangga bisa disalami sekali sehari.',arah(){if(sceneName==='tamu')return{el:tDock('Salam')};if(ke('desa','kumis')||mode)return;const k=['kumis','sri','ucup'].find(k=>S_.salam[k]!==S_.hari)||'kumis';return pt(TEMPAT.find(t=>t.n===k).x,548)}},
  ngobrol:{s:'Ketuk tetangga di kampung',t:()=>'Pergi ke Kampung, lalu ketuk tetangga yang lagi jalan. Bisa juga ngobrol di dalam rumah mereka.',arah(){if(sceneName==='tamu')return{el:tDock('Ngobrol')};if(ke('desa','kumis')||me.path)return;const n=[...ADEGAN.desa.o].sort((a,b)=>abs(a.x-me.x)-abs(b.x-me.x))[0];return pt(n.x,n.y-230*n.s)}},
  lomba:{s:'Tekan Lomba di kampung',t:()=>'Di Kampung, tekan Lomba lalu pilih Makan kerupuk. Geser jarimu, mulutnya ikut. Selama nempel di kerupuk, dia makan sendiri. Kalah pun tetap dihitung ikut.',arah:lombaArah('krupuk')},
@@ -36,5 +39,5 @@ let PD=null;
 function pandu(q,antar){PD=q?{ev:q.e,t:0,q,antar}:null;if(!q)$('#panah').hidden=true}
 function panduStep(dt){if(!PD)return;PD.t+=dt;if(PD.q&&(PD.t>45||mode==='rt'||(PD.q.w?!crtSama(PD.q):PD.q.c>=PD.q.n))){pandu();return}
   const e=$('#panah');if(tirai||pegang||DLG){e.hidden=true;return}let a=null;try{a=PD.f?PD.f():HINT[PD.ev].arah()}catch(_){}if(!a||a.el===undefined&&a.x===undefined||a.el===null){e.hidden=true;return}
-  let x,y,bawah=0;if(a.el){if(!$('#lapis').hidden&&!a.el.closest('#sheet')){e.hidden=true;return}const r=a.el.getBoundingClientRect();if(!r.width){e.hidden=true;return}x=r.left+r.width/2;y=r.top;if(y<74){y=r.bottom;bawah=1}x=clamp(x,30,innerWidth-30)}else{if(!$('#lapis').hidden){e.hidden=true;return}x=(a.x-cam.x)*SC;y=(a.y-H+VH)*SC;const m=34;if(x<m||x>innerWidth-m){const kiri=x<m;e.hidden=false;e.style.transform=`translate(${kiri?6:innerWidth-70}px,${innerHeight*.5}px) rotate(${kiri?90:-90}deg)`;return}}
+  if(a.el)a={...a,el:tunjukHp(a.el)};let x,y,bawah=0;if(a.el){if(!$('#lapis').hidden&&!a.el.closest('#sheet')){e.hidden=true;return}const r=a.el.getBoundingClientRect();if(!r.width){e.hidden=true;return}x=r.left+r.width/2;y=r.top;if(y<74){y=r.bottom;bawah=1}x=clamp(x,30,innerWidth-30)}else{if(!$('#lapis').hidden){e.hidden=true;return}x=(a.x-cam.x)*SC;y=(a.y-H+VH)*SC;const m=34;if(x<m||x>innerWidth-m){const kiri=x<m;e.hidden=false;e.style.transform=`translate(${kiri?6:innerWidth-70}px,${innerHeight*.5}px) rotate(${kiri?90:-90}deg)`;return}}
   e.hidden=false;const o=abs(sin(T*5))*14;e.style.transform=`translate(${x-32}px,${bawah?y+6+o:y-66-o}px)${bawah?' rotate(180deg)':''}`}

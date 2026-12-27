@@ -55,7 +55,7 @@ const tutEmit=ev=>{if(TUT&&LANGKAHT[TUT.i].ev===ev&&!TUT.tg){const u=TUT;u.tg=1;
 async function tutUsai(lewat){TUT=null;tutTampil();PD=null;$('#panah').hidden=true;const baru_=!S_.tut;S_.tut=1;simpan();const my=tok;if(sceneName!=='home'||!baru_)return;
  await jeda(lewat?1.2:.8);if(tok!==my||mode||DLG)return;
  // tetangga pertama yang nongol: Bu RT, yang ternyata sudah kenal
- const p=tamu=npc('rt',{x:Hm.W-150,y:660,spd:250});tamu.tl=1;X.tepuk();p.talk('Permisi! Rame amat di sini.',2);p.walk(Hm.W/2+105,752).then(()=>{p.dir=-1});me.walk(Hm.W/2-95,762).then(()=>{me.dir=1});await jeda(2.2);if(tok!==my||tamu!==p)return;
+ const p=tamu=npc('rt',{x:Hm.W-150,y:660,spd:250});tamu.tl=1;X.tepuk();p.talk('Permisi! Rame amat di sini.',2);p.walk(Hm.tgh+105,752).then(()=>{p.dir=-1});me.walk(Hm.tgh-95,762).then(()=>{me.dir=1});await jeda(2.2);if(tok!==my||tamu!==p)return;
  if(S_.crt.rt.s===0&&S_.crt.rt.i===0)await tawarCerita('rt',p,crtDef('rt'),1);if(tok!==my||tamu!==p)return;
  p.talk('Warga lain juga banyak yang kenal dia. Siap-siap, ya.',3.2);await jeda(2.6);if(tok!==my||tamu!==p)return;await p.walk(Hm.W-130,645);if(tamu===p)tamu=null}
 const mauSambut=ms=>S_.tut||setTimeout(()=>{if(sceneName==='home'&&!tamu&&!mode&&!DLG&&!S_.tut)sambutan()},ms);

@@ -17,7 +17,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Rapor tahunan:** Bu RT menilai delapan hal tiap akhir tahun, sampai 40 bintang.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
-- **Rumah:** mulai dari gubuk kosong yang bocor, lalu pilih sendiri: rumah petak, rumah keluarga, tujuh rumah adat (Honai, Kebaya, Betang, Joglo, Bali, Tongkonan, Gadang), atau rumah sultan. Tiap rumah punya dinding, lantai, dan perabot khasnya.
+- **Rumah:** mulai dari gubuk kosong yang bocor, lalu pilih sendiri: rumah petak, rumah keluarga, tujuh rumah adat (Honai, Kebaya, Betang, Joglo, Bali, Tongkonan, Gadang), atau rumah sultan. Tiap rumah punya dinding, lantai, dan perabot khasnya. Ada lebih dari 130 perabot buat ruang tamu, kamar, dapur, kamar mandi, tempat main, taman, dan lampu. Banyak yang bisa ganti warna, dan barang kecil bisa ditaruh di atas meja. Tiap ruangan bisa punya dinding dan lantai sendiri, dan rumahnya bisa ditambah ruangan.
 - **Uang:** tunai di kantong, saldo di Koperasi Kampung. Bisa nabung, gadai barang, pinjam uang dengan jaminan rumah, dan jual rumah. Kalau rumah satu-satunya dijual, pindahnya ke kolong jembatan.
 - **Sekolah:** SD, SMP, SMA, lalu kuliah, harus urut. Masuk SD cuma bisa pakai beasiswa: menang lomba 3 kali. Jenjang berikutnya pakai beasiswa lagi (lebih banyak menang) atau bayar. Ada lima pelajaran yang dimainkan: berhitung, bahasa Inggris, angklung, Nusantara, dan sambung pipa. Soalnya tidak diulang sampai sebagian besar banknya habis dipakai, dan soal ujian dua kali lebih susah dari pelajarannya. Kumpulkan bintang, ikut ujian, dapat ijazah.
 - **Kerja jalanan:** ngamen, jual tisu, dan sol sepatu, tanpa ijazah. Izin dulu ke Babeh Jali yang punya lapak; hasilnya dibagi dua. Mangkal diam-diam boleh dicoba, tapi Babeh suka patroli.
@@ -83,6 +83,9 @@ Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
 | Bibit, lama tumbuh, harga hasil kebun dan makanan | `BIBIT` dan daftar harga di `4d-kebun.js` |
 | Resep | `RESEP` di `5t-masak.js` |
 | Upah dan jam kerja | `KRJ`, `JKR` di `5q-kerja.js` |
+| Daftar perabot, warna, dan harganya | `2f-perabot.js`, `2g-perabot2.js` |
+| Dinding, lantai, dan ukuran ruangan | `2h-dinding.js` |
+| Susunan tombol di layar HP | `sumber/web-src/12-ringkas.js` |
 | Harga rumah dan proyek | `RMH` di `2d-rumah.js`, `GR` di `5u-gotong.js` |
 | Pengalaman untuk naik level | `butuh` di `3-mesin.js` |
 | Hadiah misi | `HADIAH`, `kotakHr`, `kotakMg` di `5c-misi.js` |

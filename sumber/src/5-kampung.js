@@ -172,7 +172,7 @@ const naikJ=k=>{const j=jnsJ(k);return j==='ikan'?(dobelIkan()?2:1)*(1+ahli('pan
 const hargaJ=(k,d=0)=>Math.max(1,Math.round(FOOD[k].jual*naikJ(k)*Math.max(.5,1-(kaliH('j_'+k)+d)*.05)));
 const hargaSemua=k=>{let t=0;for(let i=0;i<S_.food[k];i++)t+=hargaJ(k,i);return t};
 AKSI.jual=(k,ss)=>{if(!lagiBuka('toko')||!(S_.food[k]>0)||!FOOD[k].jual)return;const n=ss?S_.food[k]:1;let t=0;for(let i=0;i<n;i++){t+=hargaJ(k);tambahH('j_'+k)}S_.food[k]-=n;koin(t);emit('jual',n);lembar.segar()};
-AKSI.ruang=(g,k)=>{const D=g==='dn'?DINDING:LANTAI;if(!S_[g].includes(k)){if(!bayar(D[k].p))return;S_[g].push(k);X.koin();xp(5)}S_[g==='dn'?'dinding':'lantai']=k;simpan();lembar.segar()};
+AKSI.ruang=(g,k)=>{const D=g==='dn'?DINDING:LANTAI;if(!S_[g].includes(k)){if(!bayar(D[k].p))return;S_[g].push(k);X.koin();xp(5)}const j=g==='dn'?0:1;if(ZNP<0||zonaR(S_.rl,S_.ex).length<2){S_[j?'lantai':'dinding']=k;for(const i in S_.rz){S_.rz[i][j]='';if(!S_.rz[i][0]&&!S_.rz[i][1])delete S_.rz[i]}}else{const r=S_.rz[ZNP]||(S_.rz[ZNP]=['','']);r[j]=k}lap.clear();simpan();X.pop();lembar.segar()};
 AKSI.baju=k=>{const b=BAJU[k];if(!S_.baju.includes(k)){if(!bayar(b.p))return;S_.baju.push(k);X.koin();xp(5)}S_.wear[b.s]=S_.wear[b.s]===k?null:k;me.wear=S_.wear;potret();me.muka('happy',1.4);simpan();lembar.segar()};
 // profil jadi kepala bukunya: foto, nama, level, baru deretan tab
 const kepalaP=()=>`${ic('ui:aku')}<div><h2>${esc(S_.nama)}</h2><span class="lv">Level ${S_.lv}, ${esc(S_.gelar.length?S_.gelar[S_.gelar.length-1]:SIFAT[sifat()].n)}</span><span class="xpp"><u style="width:${S_.xp/butuh(S_.lv)*100}%"></u></span></div><button data-a="nama" aria-label="Ganti nama">${ic('ui:pensil')}<span>Ganti nama</span></button>`;

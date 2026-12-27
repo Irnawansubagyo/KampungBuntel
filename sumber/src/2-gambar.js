@@ -301,6 +301,7 @@ const UI={
  tugas:c=>{S(c,rr(-28,-34,56,70,8),'#c58a3f',5);S(c,rr(-21,-24,42,54,3),'#fffdf3',3);for(const y of[-10,4,18]){L(c,P(`M-13,${y}l4,4l6,-9`),'#4c9a5b',4);L(c,P(`M4,${y}h11`),'#b7a4ae',4)}S(c,rr(-12,-42,24,14,5),'#d6dde8',3)},
  cek:c=>L(c,P('M-28,2L-8,24L30,-22'),'#3f8f4c',15),belum:c=>L(c,el(0,0,26),'#b86a08',9),
  x:c=>L(c,P('M-24,-24L24,24M24,-24L-24,24'),'#fff8ee',15),balik:c=>L(c,P('M12,-28L-18,0L12,28'),'#4b2136',14),
+ menu:c=>{for(const y of[-20,0,20])L(c,P(`M-26,${y}H26`),'#4b2136',11)},
  setel:c=>{for(const[y,x]of[[-24,14],[0,-14],[24,8]]){L(c,P(`M-34,${y}H34`),'#e9b9c4',9);S(c,el(x,y,12),'#7f61c4',4)}},
  kunci:c=>{L(c,P('M-15,-6V-18A15,15 0 0 1 15,-18V-6'),'#a08a96',9);S(c,rr(-26,-8,52,40,9),'#c7b2bd',5)},
  bareng:c=>{for(const[x,k,s]of[[-19,'#74c9e8',.36],[19,'#ff9cb2',.36]]){c.save();c.translate(x,32);c.scale(s,s);for(const e of[-1,1])S(c,el(e*34,-160,22),k,6);S(c,BODY,k,12);F(c,el(-22,-112,12,15),INK);F(c,el(26,-112,12,15),INK);L(c,P('M-8,-86Q2,-76 12,-86'),INK,6);c.restore()}},

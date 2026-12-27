@@ -51,7 +51,7 @@ function putarRelay(id,d){if(!A.c||!window.AudioDecoder||!Array.isArray(d.c))ret
   for(const s of d.c.slice(0,12)){if(typeof s!=='string'||s.length>2400)return;try{m.dek.decode(new EncodedAudioChunk({type:'key',timestamp:m.ts+=6e4,data:un64(s)}))}catch(e){return}}}
 
 // ---------- tampilan ----------
-document.head.insertAdjacentHTML('beforeend',`<style>#tmik.on{transform:none;box-shadow:var(--lp);background:#d8f2d0}@media(max-width:620px){#hud.gtg #brg{flex-direction:column;align-items:flex-end}#hud.gtg #misi{max-width:calc(100% - 60px)}}@media(max-height:480px) and (orientation:landscape){#brg{flex-direction:row}}
+document.head.insertAdjacentHTML('beforeend',`<style>#tmik.on{transform:none;box-shadow:var(--lp);background:#d8f2d0}
 .tmn .bs{background:#fff;padding:2px 8px;min-width:48px;display:grid;place-items:center}.tmn .bs canvas{width:32px;height:32px}</style>`);
 $('#brg').insertAdjacentHTML('afterbegin',`<button id="tmik" class="kue" hidden aria-label="Mikrofon">${ic('ui:mikmati')}</button>`);
 $('#tmik').onclick=()=>{audio();geserMik()};

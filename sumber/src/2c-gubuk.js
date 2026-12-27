@@ -2,9 +2,10 @@
 // GUBUK: rumah awal yang kecil, kosong, dan kumuh, plus sampah yang bisa dibersihkan
 // rl = tingkat rumah: 0 gubuk, 1 rumah petak, 2 rumah layak
 // ===================================================================
-const LBR=[900,1240,1600],MUATR=[8,20,60],JD3=[470,1130];
+const LBR=[900,1240,1600],MUATR=[12,40,70],JD3=[470,1130];
 // rm = jenis rumahnya; honai dan kolong jembatan memang tidak punya jendela
-const ruangRL=(rl,rm)=>{const W=LBR[rl],M=typeof RMH!=='undefined'&&RMH[rm];return{W,jd:M&&M.jd===0?[]:[[450],[420,820],JD3,[486,1000,1514]][rl],pt:[[rl?130:112,'Halaman'],[W-(rl?130:112),'Kampung']]}};
+// ex = jumlah ruangan tambahan, tiap ruangan dapat satu jendela sendiri
+const ruangRL=(rl,rm,ex=0)=>{const W=lebarR(rl,ex),M=typeof RMH!=='undefined'&&RMH[rm];return{W,jd:M&&M.jd===0?[]:[...[[450],[420,820],JD3,[486,1000,1514]][rl],...Array.from({length:ex},(_,i)=>LBR[rl]+i*RUA+206)],pt:[[rl?130:112,'Halaman'],[W-(rl?130:112),'Kampung']]}};
 DINDING.lapuk={n:'Gedek lapuk',p:0,g:(c,W)=>{F(c,rr(0,0,W,600),'#a98f6b');for(let y=0,j=0;y<600;y+=26,j++)for(let x=-52+(j%4)*26;x<W;x+=104){const n=(j*7+(x/26|0)*5)%9;if(n===4&&j%3===1)continue;F(c,rr(x+(n%3)-1,y+2,76-(n%4)*5,21,3),['#b89c74','#9c8260','#c0a57d'][n%3]);F(c,rr(x+4,y+4,60,3,1),'rgba(255,245,215,.16)')}
   for(const[x,y,a,b]of[[W*.2,170,34,22],[W*.73,330,26,30],[W*.3,470,38,20]]){F(c,P(`M${x-a|0},${y|0}l${a*.5|0},${-b|0}l${a|0},${b*.3|0}l${a*.4|0},${b|0}l${-a|0},${b*.6|0}Z`),'#4a3a33');L(c,P(`M${x-a|0},${y|0}l-12,6M${x+a|0},${y+4|0}l14,-4`),'#7d6448',4)}
   for(let i=0;i<14;i++)F(c,el((i*157)%W,592-(i*13)%26,30+i%4*9,12),'rgba(92,120,62,.4)');F(c,rr(0,0,W,600),G(c,0,0,0,600,'rgba(40,25,30,.3)','rgba(40,25,30,.02)','rgba(40,25,30,.24)'))}};

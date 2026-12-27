@@ -21,7 +21,7 @@ const RMLAMA=['gubuk','petak','keluarga','sultan'];
 // harga sebelum ekonomi disetel ulang: rumah yang dibeli waktu itu dijual dan dijaminkan pakai harga belinya
 const HRLAMA={gubuk:150,petak:450,keluarga:1600,honai:1900,kebaya:2200,betang:2500,joglo:2700,bali:2900,tongkonan:3100,gadang:3300,sultan:9000};
 const nilaiRm=k=>S_&&S_.hb&&S_.hb[k]||RMH[k].p;
-LBR[3]=2000;MUATR[3]=90;
+LBR[3]=2000;MUATR[3]=100;
 // ---------- bantuan gambar ----------
 const sirap=(c,x0,x1,y0,y1,k,w=26,h=17)=>{for(let j=0,r=y0;r<y1;r+=h,j++)for(let i=x0+(j%2)*w/2;i<x1;i+=w)L(c,P(`M${i|0},${r|0}q${w/2|0},${h|0} ${w},0`),k,3)};
 const ijuk=(c,x0,x1,y0,y1,k,n=9,m=16)=>{for(let y=y0;y<y1;y+=m)for(let x=x0;x<x1;x+=n)L(c,P(`M${x|0},${y+((x*7)%11)|0}l${((x*3+y)%7)-3|0},${m+3}`),k,2)};
