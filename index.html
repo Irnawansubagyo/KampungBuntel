@@ -2442,7 +2442,9 @@ function pakaiSimpanan(s){S_=rapikan(s);if(!S_.h0)S_.h0=lokalHari()-S_.hari+1;ga
 async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.getItem('buntel-suara'));if(q)[A.sfx,A.musik]=q}catch(e){}
   let s=d;if(!s)try{s=JSON.parse(localStorage.getItem(KUNCI))}catch(e){lokal=false}
   S_=baru();me=new Pet(S_.d,{});if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);
-  try{await Promise.race([document.fonts.load('400 30px "Mochiy Pop One",sans-serif'),new Promise(r=>setTimeout(r,2500))]);lap.clear();spr.clear()}catch(e){}
+  try{await Promise.race([document.fonts.load('400 30px "Mochiy Pop One",sans-serif'),new Promise(r=>setTimeout(r,2500))]);lap.clear();spr.clear();UBN.clear()}catch(e){}
+  // huruf papan nama yang telat datang di jaringan pelan: gambar ulang sekali lagi begitu siap
+  document.fonts.ready.then(()=>{lap.clear();spr.clear();UBN.clear()}).catch(()=>{});
   if(S_.jadi)siapJudul();else setTimeout(siapJudul,4500);
   const t0=S_.t,r=await awan();const di=()=>sceneName==='judul';
   if(!r){if(!S_.jadi)siapJudul();return}
