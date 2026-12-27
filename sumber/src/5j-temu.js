@@ -1,0 +1,46 @@
+// ===================================================================
+// MALAM ITU: menemukan makhluk dekil di kardus, ngasih makan, bawa pulang, mandiin
+// ===================================================================
+Object.defineProperty(WARNA,'lumpur',{value:['#8f7a68','#a8937f','Lumpur'],enumerable:false});
+// tangan pemain, digambar dari sudut kanan bawah
+function tangan(c,x,y,isi){c.save();c.translate(x,y);c.save();c.rotate(.62);S(c,rr(-34,34,74,190,22),'#3f7d5a',7);S(c,rr(-38,26,82,26,10),'#4f9870',5);S(c,P('M-28,34C-40,8 -38,-26 -22,-38C-4,-50 24,-46 32,-26C40,-4 36,20 32,34Z'),'#c98d62',7);S(c,rr(-46,-22,24,46,12),'#c98d62',5);for(let i=0;i<3;i++)L(c,P(`M${-8+i*14},-42q3,14 0,24`),'rgba(90,45,25,.35)',3);c.restore();if(isi){c.save();c.translate(-24,-34);c.rotate(-.3);ikon(c,isi,74);c.restore()}c.restore()}
+// rupa aslinya sudah ditentukan dari awal, jadi yang di kardus sama dengan yang nanti dimandiin
+let RUPA=null;const rupaAcak=()=>{const d={};for(const k in TABS)d[k]=pick(Object.keys(TABS[k][1]));return d};
+const KRD=1010; // letak kardusnya di kampung, di depan warung yang sudah tutup
+ADEGAN.temu={w:WD,zum:1.38,fokus:()=>KRD+(ADEGAN.temu.gs||0),
+ masuk(){mode='temu';tampil(0,0,0);$('#title').hidden=true;$('#maker').hidden=true;RUPA=rupaAcak();Object.assign(me,{d:{w:'lumpur',t:RUPA.t,e:RUPA.e,c:'polos',m:'ngantuk'},wear:{},x:KRD,y:742,z:0,bz:0,dir:-1,s:.74,gd:.84,rot:0,hold:null,foam:[],dirt:.85,eye:'closed',et:0,say:null,path:null,karung:0,noSh:1});this.gs=0;this.f=0;this.ty=330;this.px=0;this.py=0;this.mk=0;this.el=0;this.o=[];
+  const b=tombolLewati(()=>this.selesai());b.hidden=false;const my=tok;jeda(.9).then(()=>tok===my&&this.cerita(my))},
+ keluar(){tombolLewati().hidden=true;$('#tip').hidden=true;DLG&&DLG.tutup('');me.s=1;me.noSh=0;me.hold=null;mode=null},
+ selesai(){if(tirai)return;DLG&&DLG.tutup('');pergi('maker','baru')},
+ petunjuk(t){const w=$('#tip');w.innerHTML=`${ic(this.f===1?'fd:pisang':'ui:elus')}<span>${t}</span>`;w.style.top='calc(76px + var(--sat))';w.hidden=!t;t&&lukis(w)},
+ async cerita(my){const N_=(t,b)=>dialog({ic:'ui:hujan',nm:'Malam itu',t,b,jln:1}),sah=()=>tok===my;
+  await N_(['Hujan deras. Kamu baru pulang kerja, uang di dompet tinggal lima belas ribu.','Di depan warung Mang Udin yang sudah tutup, ada kardus bekas mi. Kardusnya gerak.']);if(!sah())return;this.gy=1;X.gosok();await jeda(1);if(!sah())return;
+  let j=await N_(['Isinya makhluk kecil. Dekil, kurus, badannya dingin. Napasnya tinggal satu-satu.','Di tanganmu ada satu pisang goreng. Rencananya buat makan malam.'],[['a','Kasih pisangnya'],['b','Pura-pura nggak lihat']]);if(!sah())return;
+  if(j==='b'){for(let i=0;i<10;i++){this.gt=-(i+1)*46;desis(.05,.16,700);await jeda(.2);if(!sah())return}await N_(['Sepuluh langkah. Dia nggak manggil. Cuma ngeliatin.','…']);if(!sah())return;this.gt=0;for(let i=0;i<5;i++){desis(.05,.2,900);await jeda(.12)}if(!sah())return;await N_(['Ah, sudahlah.']);if(!sah())return}
+  // 1: seret pisangnya ke mulut
+  me.eye='open';this.f=1;this.px=cam.x+VW*.8;this.py=H-VH*.12;this.petunjuk('Seret pisangnya ke dia.');await this.tunggu();if(!sah())return;this.petunjuk('');await jeda(.6);if(!sah())return;
+  await N_(['Habis dalam tiga gigitan. Yang punya makan malam jadi kamu yang puasa.']);if(!sah())return;
+  // 2: usap kepalanya
+  this.f=2;this.petunjuk('Usap kepalanya pelan-pelan.');await this.tunggu();if(!sah())return;this.petunjuk('');me.muka('closed',3);await jeda(.7);if(!sah())return;
+  j=await N_(['Dia nggak kabur. Malah nempel.','Rumahmu gubuk, atapnya bocor. Tapi masih mending daripada kardus.'],[['a','Yuk, pulang'],['b','Semalam aja, ya']]);if(!sah())return;try{sessionStorage.setItem('buntel-semalam',j==='b'?1:0)}catch(e){}
+  me.muka('wow',2);me.talk(j==='b'?'…':'?',1.4);await jeda(1.1);if(sah())this.selesai()},
+ tunggu(){return new Promise(r=>{this.rs=r})},
+ step(dt){S_.tod=21.5;MD=lerp(MD,1,.1);HJ=lerp(HJ,.95,.1);S_.tod=21.5;me.lx=0;this.gs=lerp(this.gs,this.gt||0,1-Math.pow(.01,dt));this.gy=Math.max(0,(this.gy||0)-dt);const l=this.f===3?0:1;me.ex=sin(T*44)*(me.makan?0:1.5*l);me.eb=.42;me.dirt=.85;if(me.et<=0&&!me.makan&&this.f<1)me.eye='closed';
+  if(this.f===1&&!this.tr){this.px=lerp(this.px,cam.x+VW*.74,1-Math.pow(.02,dt));this.py=lerp(this.py,H-VH*.17+sin(T*3)*8,1-Math.pow(.02,dt))}
+  if(this.f===1){const d=Math.hypot(this.px-me.x,this.py-(me.y-90*me.s));me.lx=clamp((this.px-me.x)/90,-1,1);me.ly=clamp((this.py-me.y+80)/90,-1,1);if(!me.makan)me.mo=clamp(1.5-d/130,0,1);if(d<72){this.f=1.5;this.tr=0;me.lx=me.ly=0;me.eye='wow';me.et=1;me.makan={id:'pisang',b:0,t:.2,f:()=>{me.muka('cinta',1.6);hati(me.x,me.y-170,2);const r=this.rs;this.rs=null;r&&r()}}}}},
+ draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);const x=KRD,y=748,k=this.gy?sin(T*40)*3:0;malam(c,WD,1,[...(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,w<40?230:140,'#ffb84a']),[x-10,600,330,'#ffcf86']]);
+  c.globalAlpha=.25;F(c,el(x,y+4,120,18),INK);c.globalAlpha=1;S(c,P(`M${x-88+k},${y-74}L${x-116+k},${y-98}L${x-106+k},${y-106}L${x-76+k},${y-84}Z`),'#b98a55',4);S(c,P(`M${x+88+k},${y-74}L${x+118+k},${y-94}L${x+110+k},${y-103}L${x+76+k},${y-84}Z`),'#b98a55',4);F(c,P(`M${x-88+k},${y-78}H${x+88+k}V${y-30}H${x-88+k}Z`),'#6e4b2c');
+  c.save();c.beginPath();c.rect(x-200,y-400,400,400-34);c.clip();drawPet(c,me);c.restore();
+  c.save();c.translate(x+k,y);S(c,P('M-90,-66H90L82,2H-82Z'),'#c99a62',7);F(c,P('M-90,-66H90L89,-54H-89Z'),'#a87b48');c.save();c.translate(-42,-22);c.rotate(-.06);c.fillStyle='#8a3b32';c.font='400 27px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText('MI',0,-6);c.font='400 16px "Cherry Bomb One",sans-serif';c.fillText('AYAM',0,13);c.restore();c.restore();
+  partikel(c,dt);if(this.f===1)tangan(c,this.px+22,this.py+30,'fd:pisang');if(this.f===2)tangan(c,this.ux||me.x+90,(this.uy||me.y-120)+46,null);gambarCuaca(c);balon(c,me)},
+ down(x,y){if(this.f===1){this.tr=1;this.px=x;this.py=y-30}if(this.f===2){this.us={x,y};this.ux=x;this.uy=y}return 1},
+ move(x,y){if(this.f===1&&this.tr){this.px=x;this.py=y-30}else if(this.f===2&&this.us){const d=Math.hypot(x-this.us.x,y-this.us.y);this.us={x,y};this.ux=x;this.uy=y;if(abs(x-me.x)<130&&y<me.y+20&&y>me.y-230){this.el+=d;me.eye='happy';me.et=.5;me.rot=clamp((x-me.x)/900,-.1,.1);if(this.el>150*(this.mk+1)){this.mk++;hati(me.x,me.y-160,2);nada(rnd(420,560),.12,'sine',.14,120)}if(this.el>760){this.f=3;me.rot=0;const r=this.rs;this.rs=null;r&&r()}}}},
+ up(){this.tr=0;this.us=null}};
+UI.elus=c=>{c.save();c.scale(.72,.72);c.translate(6,14);S(c,P('M-28,34C-40,8 -38,-26 -22,-38C-4,-50 24,-46 32,-26C40,-4 36,20 32,34Z'),'#c98d62',7);S(c,rr(-46,-22,24,46,12),'#c98d62',5);c.restore();hatiK(c,26,-26,.34)};
+function tombolLewati(f){let b=$('#lewati');if(!b){document.body.insertAdjacentHTML('beforeend','<button id="lewati">Lewati</button>');b=$('#lewati')}if(f)b.onclick=()=>{audio();X.klik();f()};return b}
+// ---------- mandi pertama, di layar pembuatan ----------
+// Baru sesudah lumpurnya luntur ketahuan warna aslinya
+let MDP=null;
+function mandiPertama(){MDP={n:0};$('#maker').hidden=true;Object.assign(S_.d,RUPA||rupaAcak());RUPA=null;Object.assign(me,{d:{...S_.d,w:'lumpur',m:'bulat',c:'polos'},dirt:1,foam:[]});const w=$('#tip');w.innerHTML=`${ic('ui:sabun')}<span>Mandiin dulu. Gosok badannya sampai lumpurnya luntur.</span>`;w.style.top='calc(76px + var(--sat))';w.hidden=false;lukis(w);tombolLewati(()=>mandiBeres()).hidden=false;jeda(.6).then(()=>MDP&&me.talk('…dingin.',2))}
+function gosokP(x,y){if(!MDP||!me.kena(x,y))return;const lx=(x-me.x)/me.s,ly=(y-me.y)/me.s;if(T<(MDP.t||0))return;MDP.t=T+.04;MDP.n++;me.eye=MDP.n>26?'happy':'closed';me.et=.5;me.sv+=rnd(-.4,.4);if(me.foam.length<34)me.foam.push({x:clamp(lx+rnd(-20,20),-72,72),y:clamp(ly+rnd(-20,20),-178,-34),r:rnd(9,19)});if(R()<.4)X.gosok();par({x,y,vx:rnd(-60,60),vy:rnd(20,160),g:700,l:.6,k:'tetes',c:pick(['#7a5a3c','#9a7a58','#8fdcf5']),r:rnd(5,9)});me.dirt=Math.max(0,1-MDP.n/40);if(MDP.n>=52)mandiBeres()}
+function mandiBeres(){if(!MDP)return;MDP=null;$('#tip').hidden=true;tombolLewati().hidden=true;X.basah();for(let i=0;i<26;i++)par({x:me.x+rnd(-90,90),y:me.y-rnd(20,230)*me.s,vx:rnd(-160,160),vy:rnd(-260,60),g:760,l:.9,k:i%2?'tetes':'busa',r:rnd(6,14)});me.foam=[];me.dirt=0;me.d=S_.d;me.jump(420);X.menang();bintang(me.x,me.y-150,24);me.muka('wow',1.6);jeda(.7).then(()=>{if(sceneName!=='maker')return;$('#maker').hidden=false;$('#rupa h2').textContent='Ternyata aslinya begini';gTab('w');me.talk('Itu… aku?',2.4)})}

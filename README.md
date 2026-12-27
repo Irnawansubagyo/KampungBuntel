@@ -3,9 +3,13 @@
 Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 **https://irnawansubagyo.github.io/KampungBuntel/**
 
-- **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Masing-masing memegang satu potongan kunci peti kakek. Sesudah tamat, tiap warga punya titipan baru setiap hari.
-- **Misi lain:** harian (ganti tengah malam), mingguan (ganti Senin), dan musiman (4 musim setahun, masing-masing punya hadiah sendiri). Semua misi tersimpan di buku misi dan tidak tampil di layar, kecuali digantung.
-- **Waktu:** jam game ikut jam asli. Cuaca dan musim dihitung dari tanggal, jadi sama untuk semua pemain.
+- **Ceritanya:** malam hujan, kamu nemu makhluk dekil dan kelaparan di kardus bekas mi. Kamu bawa pulang ke gubukmu. Makin dirawat, sifatnya berubah: Lemes, Numpang, Betah, Ngelunjak, sampai Bos rumah.
+- **Kebutuhan:** perut, energi, bersih, senang, dan sosial. Dia bisa tidur, minta ini itu (titah), dan bergerak iseng sendiri kalau didiamkan.
+- **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri soal ulahnya dulu. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Kalau keempatnya sudah maafin, kardusnya boleh dibuka. Sesudah tamat, tiap warga punya titipan baru setiap hari.
+- **Teman:** sembilan cara bergaul, dan tiap warga beda selera. Ketuk kartu teman di buku untuk lihat sifat, kesukaan, hadiah pertemanan, dan ulang tahunnya.
+- **Misi lain:** harian (ganti tengah malam), mingguan (ganti Senin), bulanan, dan musiman (4 musim setahun). Semua misi tersimpan di buku misi dan tidak tampil di layar, kecuali digantung. Hadiahnya nunggu di sana sampai ditekan **Ambil** atau **Ambil semua**; yang lupa diambil tidak hangus.
+- **Kalender:** tekan jam di atas. Isinya hari besar, acara kampung tiap bulan, ulang tahun warga, dan stempel hadir.
+- **Waktu:** siang dan malam berjalan di dunia game, sehari kira-kira 12 menit. Di Pilihan bisa diganti jadi ikut jam asli. Tanggal, musim, dan pergantian misi tetap ikut kalender asli, jadi sama untuk semua pemain.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
 - **Rumah:** mulai dari gubuk kosong yang bocor, lalu direnovasi bertahap.
@@ -13,12 +17,18 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
 
+## Rencana berikutnya
+
+- Sekolah SD sampai kuliah, beasiswa dari lomba, dan kerja di jalanan dengan izin pemilik lapak.
+- Uang tunai dan non-tunai, pinjaman dengan jaminan.
+- Papan juara bola antar pemain online. Sekarang baru papan juara kampung; versi online dikerjakan di tahap polish.
+
 ## Isi folder
 
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), lomba, bola. |
+| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |

@@ -1,0 +1,56 @@
+// ===================================================================
+// KARTU BARANG & TOKO: satu bentuk kartu untuk semua jendela.
+// Tiap kartu punya empat baris (gambar, nama, label, tombol) yang tingginya disamakan sebaris,
+// jadi tombolnya selalu sejajar walau namanya dua baris.
+// ===================================================================
+// g gambar, n nama, l label (html), b tombol (html), s stiker kanan atas, r stiker kiri atas, c kelas tambahan
+const kartu=o=>`<div class="kart ${o.c||''}"><div class="gbr">${ic(o.g)}${o.r||''}${o.s?`<em>${o.s}</em>`:''}</div><b>${o.n}</b><div class="lbl">${o.l||''}</div>${o.b||'<i></i>'}</div>`;
+const lbl=(t,k='')=>`<span class="${k}">${t}</span>`;
+// tombol harga: cukup, belum cukup, atau masih terkunci
+const harga=(n,l,a)=>S_.lv<l?`<button disabled>${ic('ui:kunci')}Level ${l}</button>`:`<button data-a="${a}" class="hrg${S_.koin<n?' krg':''}">${ic('ui:koin')}${n}</button>`;
+const kotakK=L_=>`<div class="grid">${L_.join('')}</div>`;
+const judulK=(t,n)=>`<h3 class="bbj">${t}${n?` <small>${n}</small>`:''}</h3>`;
+const pita=(i,t)=>`<div class="pita">${ic(i)}<span>${t}</span></div>`;
+// ---------- toko ----------
+let TKF='semua';
+AKSI.tkf=k=>{TKF=k;lembar.segar();$('#isi').scrollTop=0};
+const dompetP=()=>`${ic('ui:toko')}<div><h2>Mang Udin</h2><span class="lv">Toko serba ada, asal ada uang</span></div><span class="uang">${ic('ui:koin')}${S_.koin}</span>`;
+const punyaI=k=>(S_.inv[k]||0)+S_.items.filter(a=>a.k===k).length;
+function cariRT(){const[nm,m]=tema(S_.rt),n=t=>S_.items.filter(i=>ITEM[i.k].t.includes(t)).length;return{nm,L_:Object.entries(m).map(([t,k])=>({t,k,n:n(t),ok:n(t)>=k}))}}
+function tokoPerabot(){const R_=cariRT(),mau=new Set(R_.L_.filter(a=>!a.ok).map(a=>a.t)),L_=Object.entries(ITEM).filter(([,i])=>!i.ms).sort((a,b)=>a[1].lv-b[1].lv||a[1].p-b[1].p).filter(([,i])=>TKF==='semua'||(TKF==='rt'?i.t.some(t=>mau.has(t)):TKF==='dinding'?i.z==='w':i.z!=='w')),
+  k_=([k,i])=>{const n=punyaI(k);return kartu({g:'it:'+k,n:i.n,s:n?'Punya '+n:'',l:i.t.map(t=>lbl(t,mau.has(t)?'cr':'')).join(''),b:harga(hargaP(i.p),i.lv,'beli|'+k),c:S_.lv<i.lv?'kci':''})},A_=L_.filter(([,i])=>i.lv<=S_.lv),B_=L_.filter(([,i])=>i.lv>S_.lv);
+  return`<div class="sub">${[['semua','Semua'],['rt','Tema Bu RT'],['lantai','Lantai'],['dinding','Dinding']].map(([k,n])=>`<button data-a="tkf|${k}" class="${k===TKF?'on':''}">${n}</button>`).join('')}</div>${diskon()<1?pita('ui:toko','<b>Pasar malam!</b> Semua perabot diskon 20%.'):''}
+  <div class="tmb">${ic('ui:rt')}<span><b>Tema Bu RT: ${R_.nm}</b><span class="lbl">${R_.L_.map(a=>lbl(`${a.t} ${Math.min(a.n,a.k)}/${a.k}`,a.ok?'ok':'cr')).join('')}</span></span></div>
+  ${A_.length?kotakK(A_.map(k_)):`<p>${TKF==='rt'?'Barang untuk tema ini sudah cukup. Panggil Bu RT dari buku misi.':'Belum ada yang bisa dibeli di sini.'}</p>`}${B_.length?judulK('Kebuka nanti',B_.length+' barang')+kotakK(B_.map(k_)):''}`}
+function bukaToko(tab){TKF='semua';lembar('Toko Mang Udin',[['perabot','Perabot'],['ruang','Ruangan'],['makan','Makanan'],['baju','Baju'],['jual','Jual']],t=>{
+  if(t==='perabot')return tokoPerabot();
+  if(t==='ruang')return[['dn',DINDING,'dinding','Dinding'],['lt',LANTAI,'lantai','Lantai']].map(([g,D,s,j])=>judulK(j)+kotakK(Object.entries(D).map(([k,d])=>kartu({g:g+':'+k,n:d.n,s:S_[s]===k?'Dipakai':S_[g].includes(k)?'Punya':'',b:S_[s]===k?'<button disabled>Lagi dipakai</button>':S_[g].includes(k)?`<button class="pk" data-a="ruang|${g}|${k}">Pasang</button>`:harga(d.p,1,`ruang|${g}|${k}`)})))).join('');
+  if(t==='makan')return(siang()?pita('fd:nasi','<b>Jam makan siang.</b> Semua makanan setengah harga.'):'')+kotakK(Object.entries(FOOD).filter(([,f])=>f.p).map(([k,f])=>kartu({g:'fd:'+k,n:f.n,s:S_.food[k]?'Punya '+S_.food[k]:'',l:lbl(ic('ui:perut')+f.ny,'ik')+(f.sen?lbl(ic('ui:senang')+f.sen,'ik'):''),b:harga(hargaMkn(f.p),1,'mkn|'+k)})));
+  if(t==='baju')return kartuBaju();
+  const L_=Object.keys(FOOD).filter(k=>FOOD[k].jual&&S_.food[k]>0);return(dobelIkan()?pita('ui:pancing','<b>Lomba mancing.</b> Harga ikan dobel hari ini.'):'')+(L_.length?kotakK(L_.map(k=>kartu({g:'fd:'+k,n:FOOD[k].n,s:'Punya '+S_.food[k],l:S_.food[k]>1?lbl(`semua jadi ${hargaJ(k)*S_.food[k]} koin`):'',b:`<button data-a="jual|${k}" class="hrg">Jual ${ic('ui:koin')}${hargaJ(k)}</button>`}))):`<div class="hasil">${ic('fd:tomat')}<p>Belum ada yang bisa dijual.<br>Mang Udin nerima hasil kebun, ikan, dan telur.</p></div>`)},tab,dompetP)}
+const SLOTB={head:'Kepala',face:'Muka',body:'Badan'};
+const kartuBaju=()=>{const L_=Object.entries(BAJU).filter(([k,b])=>b.p||S_.baju.includes(k)).sort((a,b)=>a[1].lv-b[1].lv),k_=([k,b])=>{const pk=S_.wear[b.s]===k,ad=S_.baju.includes(k);return kartu({g:'wr:'+k,n:b.n,s:pk?'Dipakai':'',b:pk?`<button class="lps" data-a="baju|${k}">Lepas</button>`:ad?`<button class="pk" data-a="baju|${k}">Pakai</button>`:harga(b.p,b.lv,'baju|'+k),c:!ad&&S_.lv<b.lv?'kci':''})};
+  return Object.keys(SLOTB).map(s=>{const Q=L_.filter(([,b])=>b.s===s);return Q.length?judulK(SLOTB[s],Q.filter(([k])=>S_.baju.includes(k)).length+' dari '+Q.length+' punya')+kotakK(Q.map(k_)):''}).join('')};
+document.head.insertAdjacentHTML('beforeend',`<style>
+#lapis .grid{grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:0 12px}
+#lapis .kart{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;margin-bottom:12px;padding:8px;border-radius:20px;justify-items:stretch;align-content:stretch;font-size:14px}
+@supports not (grid-template-rows:subgrid){#lapis .kart{grid-row:auto;grid-template-rows:auto 1fr auto auto}}
+#lapis .kart>i{display:none}
+#lapis .kart .gbr{position:relative;background:#fff8f0;border-radius:14px;display:grid;place-items:center;height:104px}#lapis .kart .gbr canvas{width:86px;height:86px}
+#lapis .kart .gbr em{position:absolute;right:5px;top:5px;background:var(--talas);color:#fff;font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:4px 8px;border-radius:9px}
+#lapis .kart>b{font-size:16px;line-height:1.15;padding:8px 2px 2px;align-self:start}
+.lbl{display:flex;flex-wrap:wrap;gap:4px 5px;justify-content:center;align-content:flex-start;padding:2px 0}.lbl span{font-size:13px;line-height:1;font-weight:700;color:var(--soft);background:#fbdce1;border-radius:8px;padding:4px 7px}.lbl .cr{background:#ffe08a;color:var(--ink)}.lbl .ok{background:#cfe8cd;color:#2c6b3c}.lbl .ik{display:inline-flex;align-items:center;gap:4px;background:transparent;padding:0 3px;font-weight:800;font-size:14px}.lbl .ik canvas{width:21px!important;height:21px!important}.lbl:empty{padding:0}
+#lapis .kart>button{margin-top:7px;min-height:44px;border-radius:13px;font-size:16px;align-self:end}
+#lapis .kart .hrg canvas{width:25px;height:25px;background:#fff8ee;border-radius:50%;padding:1px;box-sizing:border-box}
+#lapis .kart .krg{background:#f6d3d9;color:#96586a}#lapis .kart .lps{background:#fff8f0;color:var(--talas);box-shadow:inset 0 0 0 2.5px var(--talas)}
+#lapis .kart.kci .gbr canvas{opacity:.42;filter:grayscale(.7)}#lapis .kart.kci>b,#lapis .kart.kci .lbl{opacity:.6}#lapis .kart button:disabled{background:#f1dfe2;color:#8a6673}
+.uang{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:4px 14px 4px 8px;border-radius:15px;background:var(--kunyit);font:400 23px/1 "Cherry Bomb One",sans-serif}.uang canvas{width:32px;height:32px;background:#fff8ee;border-radius:50%;padding:1px;box-sizing:border-box}
+.tmb,.pita{display:flex;gap:10px;align-items:center;border-radius:18px;padding:9px 14px 9px 10px;margin-bottom:12px;background:#f0e8fd}.tmb>canvas,.pita>canvas{width:46px;height:46px;flex:none}.tmb>span>b{display:block;font-size:16px;margin-bottom:4px}.tmb .lbl{justify-content:flex-start;padding:0}.pita{background:#fff0c2;line-height:1.3}
+#lapis .sub{overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#lapis .sub button{flex:1 0 auto;padding:4px 14px;white-space:nowrap}
+#isi .bbj{font-size:23px;line-height:1.1;margin:14px 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#isi>.bbj:first-child{margin-top:2px}#isi .bbj small{font-size:14px;margin:0}
+#lapis .kl{grid-row:span 3}@supports not (grid-template-rows:subgrid){#lapis .kl{grid-row:auto}}#lapis .kl .gbr>i{position:absolute;left:5px;top:5px;font-style:normal;font-weight:800;font-size:13px;line-height:1;color:#fff;border-radius:9px;padding:4px 8px}#lapis .kl .gbr em{background:#2f7d43}#lapis .kl .lbl{display:block;text-align:center;font-size:13px;line-height:1.3;color:var(--soft);font-weight:600}#lapis .kl .lbl strong{display:block;color:var(--ink);font-size:14px}#lapis .kl.blm b{letter-spacing:2px;color:var(--soft)}
+#lapis .lpg{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#lapis .lpg .lbl{display:block;text-align:center;font-size:14px;line-height:1.35;color:var(--soft);font-weight:600}
+#sheet header{padding-left:16px}#isi .set button{align-items:center;gap:14px;line-height:1.25;font-weight:600}#isi .set button b{flex:none;color:var(--talas);text-align:right}#isi .tg.siap{align-items:center}
+.rt canvas[data-ic="ui:koin"],.hdh canvas[data-ic="ui:koin"],.kotak canvas[data-ic="ui:koin"]{background:#fff8ee;border-radius:50%}
+@media(max-width:420px){#lapis .sub{gap:6px}#lapis .sub button{padding:4px 9px}#kep .lv{font-size:13px}#kep:has(.uang)>canvas{display:none}#lapis .grid{gap:0 10px;grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}#lapis .kart .gbr{height:92px}#lapis .kart .gbr canvas{width:78px;height:78px}.uang{font-size:20px;padding-right:11px}.uang canvas{width:28px;height:28px}#kep h2{font-size:24px}}
+</style>`);

@@ -1,0 +1,61 @@
+// ===================================================================
+// TEMAN: kepribadian tiap warga, kesukaan, dan ulang tahunnya
+// u = [bulan, tanggal], mk = makanan yang disuka / nggak disuka (cuma untuk yang rumahnya bisa didatangi)
+// ===================================================================
+const PRB={
+ kumis:{u:[2,22],w:'#cfe3d2',q:'“Yang galak itu cuma kumisnya.”',um:'52, ngakunya 40',kj:'Ngurus ayam dan jaga empang',hb:'Main orgen, nyisir kumis',sf:['Gengsian','Gampang terharu','Nggak tegaan'],
+  mk:{nila:2,lele:2,gurame:2,bakso:1,klepon:-1,doger:-1},km:{y:'Wah, ini baru rezeki kumis!',t:'Hmm. Nempel di kumis.'},
+  ul:'Hari ini saya ulang tahun. Nggak usah repot-repot. …Kadonya mana?',rh:'Dulu kumisnya pernah palsu sebulan penuh. Nggak ada yang sadar.'},
+ sri:{u:[7,14],w:'#ffd7e2',q:'“Kalau sedih, makan dulu. Sedihnya nanti.”',um:'Rahasia dapur',kj:'Jualan klepon',hb:'Ngobrol sama tanaman, nyimpen gosip',sf:['Perhatian','Cerewet','Nggak bisa simpan rahasia'],
+  mk:{tomat:2,jagung:2,semangka:2,doger:1,lele:-1,cilok:-1},km:{y:'Segar banget! Langsung saya masak, ya.',t:'Aduh. Saya simpan dulu, ya. Jauh-jauh.'},
+  ul:'Saya ulang tahun hari ini! Kuenya klepon ditumpuk.',rh:'Resep klepon rahasianya ada di belakang bungkus tepung.'},
+ ucup:{u:[1,3],w:'#d5e6ff',q:'“Kalau kalah, berarti tadi latihan.”',um:'9 tahun kurang dikit',kj:'Murid SD, atlet balap karung',hb:'Makan kerupuk tanpa tangan',sf:['Nggak mau kalah','Heboh','Setia kawan'],
+  mk:{doger:2,cilok:2,semangka:1,pisang:1,tomat:-1,jagung:-1},km:{y:'YES! Ini kesukaanku!',t:'Ini… sayur, ya?'},
+  ul:'AKU ULANG TAHUN! Umurku nambah satu, larinya juga!',rh:'Sebenarnya takut ayam. Makanya larinya kencang.'},
+ rt:{u:[5,19],w:'#e2d6f7',q:'“Semua ada aturannya. Aturannya di map saya.”',um:'Cukup buat jadi ketua',kj:'Ketua RT, juri rumah rapi',hb:'Nyatat, keliling, nyatat lagi',sf:['Tertib','Kepo berkedok tugas','Hatinya lembek'],mk:{},km:{y:'',t:''},
+  ul:'Hari ini saya ulang tahun. Sudah saya catat sendiri.',rh:()=>`Malam hujan itu, dia yang geser kardusnya ${S_.nama} ke tempat teduh. Nggak pernah cerita ke siapa-siapa.`}};
+const lagiUltah=k=>{const u=PRB[k]&&PRB[k].u;if(!u)return false;const d=tglKini();return d.getMonth()+1===u[0]&&d.getDate()===u[1]};
+function sisaUltah(k){const u=PRB[k].u,h=lokalHari(),y=tglKini().getFullYear();let x=hrKe(y,u[0]-1,u[1]);if(x<h)x=hrKe(y+1,u[0]-1,u[1]);return x-h}
+// ulang tahun warga masuk kalender, boleh telat sehari
+for(const k of WARGA)THN.push({id:'ultah'+k,n:'Ulang tahun '+nW(k),ic:'np:'+k,t:()=>PRB[k].u,a:0,b:1,k:k==='rt'?'Bu RT pura-pura lupa. Padahal di mapnya dilingkari merah.':`Datangi ${nW(k)}, bawain makanan kesukaannya.`,q:k==='rt'?[['ngobrol_rt',1],['puji',1]]:[['kado_'+k,1],['salam_'+k,1]],h:{koin:50,fd:k==='sri'?'klepon':k==='ucup'?'doger':'bakso',fn:4}});
+// hari jadi piaraan: tanggal kamu menemukannya
+const tglKetemu=()=>new Date((S_.h0||lokalHari())*864e5);
+THN.push({id:'jadi',get n(){return'Ulang tahun '+S_.nama},ic:'ui:aku',t:y=>{if(!S_||!S_.h0)return null;const d=tglKetemu();return y>d.getUTCFullYear()?[d.getUTCMonth()+1,d.getUTCDate()]:null},a:0,b:2,k:'Hari kamu nemuin dia di kardus. Dia pura-pura nggak ingat.',q:[['makan',3],['elus',3]],h:{koin:120,wr:'ultah'}});
+// ---------- kesukaan makanan ----------
+const suka=(k,f)=>(PRB[k]&&PRB[k].mk[f])||0;
+const sudahTau=(k,a)=>(','+(S_.tau[k]||'')).includes(','+a+',');
+function tauSelera(k,a){if(!sudahTau(k,a))S_.tau[k]=(S_.tau[k]||'')+a+','}
+// dipanggil waktu warga selesai makan pemberianmu: mengembalikan kalimatnya, kedekatannya ikut berubah
+function terimaKado(k,f,n){const s=suka(k,f),ul=lagiUltah(k),baru_=!sudahTau(k,f);tauSelera(k,f);const d=(s>0?6+s*3:s<0?1:6)*(ul?2:1);dekat(k,d);
+ if(s>0)emot(n,s>1?'hati':'ketawa');else if(s<0)n.muka('open',1.8,{m:'flat'});tulis(n.x,n.y-250*n.s,'+'+d,s<0?'#cfd6ea':'#ff8fa8');
+ if(baru_&&s)jeda(1).then(()=>toast(`${nW(k)} ${s>0?'suka':'nggak suka'} ${FOOD[f].n.toLowerCase()}. Dicatat di buku teman.`,1));
+ return ul?'Kado ulang tahun?! '+(s>0?PRB[k].km.y:'Makasih, ya!'):s>0?PRB[k].km.y:s<0?PRB[k].km.t:pick(['Enak! Makasih, ya.','Tahu aja saya lapar.','Wah, repot-repot.'])}
+// ---------- halaman ----------
+let TMK=null;
+UI.kue=c=>{S(c,rr(-32,-2,64,34,8),'#fff3ea',6);F(c,P('M-32,4Q-24,18 -16,6Q-8,20 0,6Q8,20 16,6Q24,18 32,4V0Q32,-2 24,-2H-24Q-32,-2 -32,0Z'),'#ff8fa8');for(const x of[-14,0,14]){S(c,rr(x-3,-20,6,18,2),'#6fb7e8',3);F(c,el(x,-27,4.5,7),'#ffb52e')}};
+UI.pensil=c=>{c.rotate(.75);S(c,rr(-9,-36,18,50,3),'#ffbf30',5);S(c,rr(-9,-42,18,12,5),'#ff8fa8',5);S(c,P('M-9,14H9L0,34Z'),'#ffe3c0',5);F(c,P('M-3.4,27H3.4L0,34Z'),INK)};
+UI.rahasia=c=>{S(c,rr(-26,-6,52,40,10),'#7f61c4',6);L(c,P('M-15,-6V-18A15,15 0 0 1 15,-18V-6'),INK,8);F(c,el(0,10,6),'#fff8ee');L(c,P('M0,12V22'),'#fff8ee',6)};
+const hatiT=v=>`<span class="htt" role="img" aria-label="Kedekatan ${Math.round(v)} dari 100">${Array.from({length:10},(_,i)=>`<i style="--p:${clamp(v/10-i,0,1)*100}%"></i>`).join('')}</span>`;
+const teksUl=k=>{const n=sisaUltah(k);return n===0?'Hari ini!':n===1?'Besok!':n+' hari lagi'};
+const isiTeman=()=>TMK?isiWarga(TMK):`<div class="kwn">${WARGA.map(k=>{const v=S_.dk[k]||0,h=(RT_[k]||HRT).h,b=Object.keys(h).find(x=>(S_.fr[k]||0)<x),u=sisaUltah(k);return`<button data-a="teman|${k}"><span class="ft" style="background:${PRB[k].w}">${ic('np:'+k)}</span><span class="is"><b>${nW(k)}</b>${tingkatDk(v)}${hatiT(v)}<small>${u<=14?`${ic('ui:kue')}Ulang tahun ${teksUl(k).toLowerCase()}`:b?`Ada hadiah di kedekatan ${b*10}`:'Semua hadiahnya sudah dikasih'}</small></span><span class="pn">›</span></button>`}).join('')}</div>`;
+function isiWarga(k){const P_=PRB[k],v=S_.dk[k]||0,h=(RT_[k]||HRT).h,[bl_,tg]=P_.u,A_=[...Object.entries(SOS).map(([a,q])=>[a,q.ic,q.n,q.s[k]]),...Object.entries(P_.mk).map(([f,s])=>[f,'fd:'+f,FOOD[f].n,s])].filter(a=>a[3]),
+ kp=(s,t)=>{const L_=A_.filter(a=>s*a[3]>0).sort((a,b)=>sudahTau(k,b[0])-sudahTau(k,a[0])||Math.abs(b[3])-Math.abs(a[3])),n=L_.filter(a=>sudahTau(k,a[0])).length;return`<h3 class="bbj">${t} <small>${n} dari ${L_.length}</small></h3><div class="slr ${s>0?'sk':'tk'}">${L_.map(a=>sudahTau(k,a[0])?`<span>${ic(a[1])}${a[2]}${Math.abs(a[3])>1?'<em>banget</em>':''}</span>`:'<span class="bl">???</span>').join('')}</div>`};
+ return`<button class="blk" data-a="teman">‹ Semua teman</button><div class="wrg" style="background:${P_.w}">${ic('np:'+k)}<div><b>${nW(k)}</b><p>${P_.q}</p>${hatiT(v)}<small>${tingkatDk(v)}, kedekatan ${Math.round(v)} dari 100</small></div></div>
+ <div class="fkt"><div class="${lagiUltah(k)?'ul':''}">${ic('ui:kue')}<span><small>Ulang tahun</small><b>${tg} ${BLN[bl_-1]}</b>${teksUl(k)}</span></div><div>${ic('ui:kalender')}<span><small>Umur</small><b>${P_.um}</b></span></div><div>${ic('ui:tukang')}<span><small>Kerjaan</small><b>${P_.kj}</b></span></div><div>${ic('ui:senang')}<span><small>Hobi</small><b>${P_.hb}</b></span></div></div>
+ <h3 class="bbj">Sifat</h3><div class="slr sf">${P_.sf.map(s=>`<span>${s}</span>`).join('')}</div>${kp(1,'Yang disuka')}${kp(-1,'Yang nggak disuka')}<p class="wkt">${k==='rt'?'Coba macam-macam obrolan biar ketahuan seleranya.':'Coba macam-macam obrolan, dan bawain makanan ke rumahnya, biar ketahuan seleranya.'}</p>
+ <h3 class="bbj">Hadiah pertemanan</h3><div class="hdt">${Object.entries(h).map(([t,x])=>{const[g,i]=x.split(':'),d=(S_.fr[k]||0)>=t;return`<div class="${d?'dah':''}">${ic(g+':'+i)}<span><b>${(g==='wr'?BAJU:ITEM)[i].n}</b>${d?'Sudah dikasih':'Di kedekatan '+t*10}</span></div>`}).join('')}<div class="${v>=60?'dah':''}">${ic('ui:rahasia')}<span><b>Rahasia ${nW(k)}</b>${v>=60?val(P_.rh):'Dia baru mau cerita di kedekatan 60'}</span></div></div>
+ <div class="aksi"><button class="kue utama" data-a="samperin|${k}">Samperin ${nW(k)}</button></div>`}
+AKSI.teman=k=>{TMK=PRB[k]?k:null;if($('#lapis').hidden||!$('#sheet .tab [data-t="teman"]'))return bukaProfil('teman',TMK);lembar.segar();$('#isi').scrollTop=0};
+document.head.insertAdjacentHTML('beforeend',`<style>
+#kep{flex:1;display:flex;align-items:center;gap:14px;min-width:0}#kep[hidden]{display:none}#kep>canvas{width:78px;height:78px;flex:none;border-radius:20px;background:var(--muda)}#kep>div{flex:1;min-width:0}#kep h2{font-size:29px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kep .lv{font-weight:800;font-size:15px;color:var(--soft);display:block;margin:2px 0 5px}#kep .xpp{display:block;height:11px;border-radius:9px;background:#f3dbe0;overflow:hidden;max-width:260px}#kep .xpp u{display:block;height:100%;background:var(--talas);border-radius:9px}
+#kep button{flex:none;min-height:44px;min-width:44px;padding:4px 12px;border-radius:14px;background:#ffe6ea;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}#kep button canvas{width:24px;height:24px}@media(max-width:560px){#kep button{padding:0}#kep button span{display:none}#kep>canvas{width:66px;height:66px}#kep{gap:11px}#kep h2{font-size:26px}}@media(max-height:480px){#kep>canvas{width:52px;height:52px}#kep h2{font-size:23px}}
+.sub{display:flex;gap:8px;margin:0 0 12px}.sub button{flex:1;min-height:44px;padding:4px 8px;border-radius:22px;border:2.5px solid #f0ccd4;font-weight:800;font-size:14px;color:var(--soft)}.sub button.on{border-color:var(--talas);color:var(--talas);background:#f3edff}
+.kwn{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}.kwn button{display:flex;align-items:center;gap:12px;text-align:left;background:#ffe9ec;border-radius:20px;padding:10px 12px 10px 10px;min-height:104px}.kwn button:active{translate:0 2px}.kwn .ft{width:88px;height:88px;border-radius:18px;flex:none;display:grid;place-items:center;overflow:hidden}.kwn .ft canvas{width:84px;height:84px}.kwn .is{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--soft);line-height:1.3}.kwn .is>b{display:block;font:400 23px/1.1 "Cherry Bomb One",sans-serif;color:var(--ink)}.kwn small{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700}.kwn small canvas{width:22px;height:22px}.kwn .pn{font:400 32px/1 "Cherry Bomb One",sans-serif;color:var(--talas)}
+.htt{display:flex;gap:2px;margin:4px 0}.htt i{width:15px;height:14px;background:linear-gradient(90deg,#f2486b var(--p),rgba(75,33,54,.16) var(--p));clip-path:path('M7.5 13.6C1 9.4 0 6.2 0 4 0 1.6 1.8 0 3.9 0 5.6 0 6.9 1 7.5 2.3 8.1 1 9.4 0 11.1 0 13.2 0 15 1.6 15 4c0 2.2-1 5.4-7.5 9.6Z')}
+.blk{min-height:44px;padding:4px 14px 4px 10px;border-radius:14px;background:#ffe6ea;font-weight:800;margin-bottom:10px}
+.wrg{display:flex;gap:14px;align-items:center;border-radius:24px;padding:12px 16px 12px 8px;margin-bottom:12px}.wrg>canvas{width:128px;height:128px;flex:none}.wrg b{display:block;font:400 30px/1.1 "Cherry Bomb One",sans-serif}.wrg p{margin:4px 0 6px!important;font-size:15px;line-height:1.35}.wrg small{font-weight:800;font-size:13px}.wrg .htt i{width:15px}
+.fkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.fkt div{display:flex;gap:8px;align-items:center;background:#ffe9ec;border-radius:16px;padding:8px 10px;font-size:14px;line-height:1.25}.fkt canvas{width:36px;height:36px;flex:none}.fkt small{display:block;font-weight:800;color:var(--soft);font-size:13px}.fkt b{display:block}.fkt .ul{background:var(--kunyit)}
+.slr{display:flex;flex-wrap:wrap;gap:8px}.slr span{display:flex;align-items:center;gap:6px;min-height:40px;padding:3px 13px 3px 8px;border-radius:20px;font-weight:800;font-size:15px;background:#dff0d8}.slr.tk span{background:#ffd9dd}.slr.sf span{background:#eae1fb;padding:3px 14px}.slr canvas{width:32px;height:32px}.slr em{font-style:normal;font-size:13px;color:#2f7d43}.slr.tk em{color:#b3243b}.slr .bl,.slr.tk .bl{background:transparent;border:2.5px dashed #e3bcc6;color:#a9808d;padding:3px 16px;letter-spacing:2px}.bbj small{font:800 14px/1 Fredoka,sans-serif;color:var(--soft);margin-left:4px}.slr+.wkt{margin-top:12px!important}
+.hdt{display:grid;gap:8px}.hdt div{display:flex;gap:10px;align-items:center;background:#ffe9ec;border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.35}.hdt canvas{width:52px;height:52px;flex:none}.hdt b{display:block;font-size:16px}.hdt .dah{background:#dff0d8}
+@media(max-width:420px){.wrg>canvas{width:104px;height:104px}.wrg b{font-size:26px}.wrg{padding-right:10px;gap:10px}}
+</style>`);

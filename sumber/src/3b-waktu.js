@@ -1,5 +1,5 @@
 // ===================================================================
-// WAKTU DINAMIS: jam asli, cuaca, musim, dan rezeki yang ikut jamnya
+// WAKTU DINAMIS: jam dunia game (atau jam asli kalau dipilih), cuaca, musim, dan rezeki yang ikut jamnya
 // Cuaca dan musim dihitung dari tanggal, jadi sama untuk semua pemain.
 // ===================================================================
 const kini=()=>Date.now()+(window.GESER||0);
@@ -18,10 +18,11 @@ const mingguKunci=(t=kini())=>{const h=lokalHari(t);return h-(h+3)%7}; // hari S
 const mingguSisa=()=>7-(lokalHari()+3)%7;
 const keTengahMalam=()=>{const d=new Date(kini());return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d};
 const lama=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+' menit':Math.floor(m/60)+' jam'+(m<600&&m%60?' '+m%60+' menit':'')};
-// cuaca berganti tiap 2 jam
-const cuacaDi=(t=kini())=>{const h=lokalHari(t),b=new Date(t).getHours()>>1,p=MUSIM[musimK(t)].hj*(b>5&&b<11?1.35:.8),r=acakTetap('cuaca'+(h*12+b));return r<p?'hujan':r<p+.18?'mendung':'cerah'};
+// cuaca berganti tiap 10 menit, atau tiap 2 jam kalau ikut jam asli
+const CUL=()=>S_&&S_.cepat?6e5:72e5;
+const cuacaDi=(t=kini())=>{const h=lokalHari(t),j=new Date(t),cp=S_&&S_.cepat,b=j.getHours()>>1,sl=cp?'m'+((j.getHours()*6+j.getMinutes()/10)|0):b,p=MUSIM[musimK(t)].hj*(b>5&&b<11?1.35:.8),r=acakTetap('cuaca'+(cp?h+sl:h*12+b));return r<p?'hujan':r<p+.18?'mendung':'cerah'};
 const cuaca=()=>window.PAKSA_CUACA||cuacaDi();
-const pelangi=()=>{const t=kini(),d=new Date(t);return cuaca()==='cerah'&&d.getHours()%2===0&&S_.tod>6&&S_.tod<17.5&&cuacaDi(t-72e5)==='hujan'};
+const pelangi=()=>{const t=kini(),d=new Date(t);return cuaca()==='cerah'&&(S_.cepat?d.getMinutes()%10<4:d.getHours()%2===0)&&S_.tod>6&&S_.tod<17.5&&cuacaDi(t-CUL())==='hujan'};
 let MD=0,HJ=0; // seberapa mendung & seberapa deras, pelan-pelan berubah
 const siang=()=>S_.tod>=10&&S_.tod<15,pagi=()=>S_.tod>=5&&S_.tod<10,soreH=()=>S_.tod>=15&&S_.tod<18.5,malamH=()=>S_.tod>=18.5||S_.tod<5;
 const waktuN=()=>pagi()?'Pagi':siang()?'Siang':soreH()?'Sore':'Malam';
@@ -31,7 +32,7 @@ const ikanDeras=()=>S_&&(cuaca()==='hujan'||malamH());
 
 let waktuT=0,hujanS=null;
 function waktuStep(dt){const c=cuaca();MD=lerp(MD,c==='cerah'?0:c==='mendung'?.6:1,1-Math.pow(.55,dt));HJ=lerp(HJ,c==='hujan'?1:0,1-Math.pow(.5,dt));if(HJ<.004)HJ=0;
-  if(S_.jadi&&mode!=='judul'){if(S_.cepat){S_.tod+=dt*(gelap(S_.tod)>.8?.11:.05);if(S_.tod>=24)S_.tod-=24}else S_.tod=jamAsli()}else S_.tod=8;
+  if(S_.jadi&&mode!=='judul'){if(S_.cepat){/* sehari kira-kira 12 menit, waktu tidur lewat lebih cepat */const t0=S_.tod;S_.tod+=dt*(mode==='tidur'?.34:gelap(S_.tod)>.8?.055:.03);if(t0<5&&S_.tod>=5){S_.hg++;if(mode!=='lomba'&&mode!=='tidur')toast('Pagi lagi di kampung.')}if(S_.tod>=24)S_.tod-=24}else S_.tod=jamAsli()}else S_.tod=8;
   suaraHujan();waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;
   const h=lokalHari()-S_.h0+1;if(h!==S_.hari){const naik_=h>S_.hari;S_.hari=Math.max(1,h);if(naik_&&S_.rl<2)for(let i=0;i<2&&S_.smp.length<8;i++)S_.smp.push({k:pick(SMPK),x:rnd(130,LBR[S_.rl]-130)|0,y:rnd(670,790)|0});if(naik_&&mode!=='judul')toast('Hari ke-'+S_.hari+'. Misi harian ganti baru!')}
   gantiMisi();hudWaktu();
@@ -42,7 +43,7 @@ function suaraHujan(){if(!A.c||A.c.state!=='running')return;const v=A.sfx&&mode!
   if(!hujanS){if(v<.002)return;const n=A.c.sampleRate*2,b=A.c.createBuffer(1,n,A.c.sampleRate),q=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.6+(R()*2-1)*.4;q[i]=l}const s=A.c.createBufferSource(),f=A.c.createBiquadFilter(),G_=A.c.createGain();s.buffer=b;s.loop=true;f.type='highpass';f.frequency.value=900;G_.gain.value=0;s.connect(f);f.connect(G_);G_.connect(A.c.destination);s.start();hujanS=G_}
   hujanS.gain.value=v}
 // ---------- gambar cuaca (dipanggil di akhir tiap tempat terbuka) ----------
-function gambarCuaca(c){const x0=cam.x,y0=H-VH,m=musimK();
+function gambarCuaca(c){gambarKA(c);const x0=cam.x,y0=H-VH,m=musimK();
   if(m==='kembang'||m==='mangga'){const k=m==='kembang'?['#ff8fa8','#ffd3dc','#fff3ea']:['#6dbb5c','#c9b24a','#4c9a5b'];for(let i=0;i<16;i++){const s=.6+(i%4)*.2,u=(T*(38+i%5*9)+i*211)%(VH+80),x=x0+((i*173+u*.5+sin(T*1.3+i)*34)%(VW+80)+VW+80)%(VW+80)-40;c.save();c.translate(x,y0+u-40);c.rotate(T*(1+i%3*.4)+i);F(c,el(0,0,9*s,4.6*s),k[i%3]);c.restore()}}
   if(MD>.02){c.save();c.globalAlpha=MD*.2*(1-gelap(S_.tod)*.6);c.fillStyle='#46577a';c.fillRect(x0-10,y0-10,VW+20,VH+20);c.restore()}
   if(HJ>.02){const q=new Path2D(),z=new Path2D(),n=Math.round(clamp(VW/9,60,170));for(let i=0;i<n;i++){const v=1150+i%5*130,y=(i*97.3+T*v)%(VH+60)-30,x=((i*61.7-T*170+cam.x*-.2)%(VW+60)+VW+60)%(VW+60)-30;q.moveTo(x0+x,y0+y);q.lineTo(x0+x-6,y0+y+30)}
@@ -72,16 +73,20 @@ function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);
 
 // ---------- chip waktu di layar ----------
 document.head.insertAdjacentHTML('beforeend',`<style>#jamku{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 5px;font-size:15px;font-variant-numeric:tabular-nums}#jamku canvas{width:32px;height:32px}@media(max-width:470px),(max-height:480px) and (orientation:landscape){#jamku span{display:none}#jamku{padding:0;width:44px;justify-content:center}}
-.kbr{display:flex;align-items:center;gap:14px;background:#ffe9ec;border-radius:18px;padding:12px 16px;margin-bottom:12px}.kbr canvas{width:56px;height:56px;flex:none}.kbr strong{font:400 24px/1.15 "Mochiy Pop One",sans-serif;display:block}.kbr span{flex:1}
+.kbr{display:flex;align-items:center;gap:14px;background:#ffe9ec;border-radius:18px;padding:12px 16px;margin-bottom:12px}.kbr canvas{width:56px;height:56px;flex:none}.kbr strong{font:400 27px/1.15 "Cherry Bomb One",sans-serif;display:block}.kbr span{flex:1}
 .rzk{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.rzk li{display:flex;align-items:center;gap:10px;font-weight:800}.rzk canvas{width:34px;height:34px;flex:none}</style>`);
 $('#kanan').insertAdjacentHTML('afterbegin',`<button id="jamku" class="kue" aria-label="Kabar kampung"><canvas class="ic" data-ic="ui:cerah"></canvas><span></span></button>`);
 const jamT=()=>String(S_.tod|0).padStart(2,'0')+'.'+String((S_.tod%1*60)|0).padStart(2,'0');
 const cuacaIc=()=>pelangi()?'ui:pelangi':cuaca()==='hujan'?'ui:hujan':cuaca()==='mendung'?'ui:mendung':gelap(S_.tod)>.6?'ui:malam':'ui:cerah';
 function hudWaktu(){const b=$('#jamku'),k=cuacaIc(),v=b.querySelector('canvas');b.querySelector('span').textContent=jamT();if(v.dataset.ic!==k){v.dataset.ic=k;if(!$('#hud').hidden)lukis(b)}}
-function bukaKabar(){lembar('Kabar kampung',null,()=>{const m=MUSIM[musimK()],c=cuaca(),n=cuacaDi(kini()+72e5),nm={hujan:'hujan',mendung:'mendung',cerah:'cerah'};
-  return`<div class="kbr">${ic(cuacaIc())}<span><strong>${waktuN()}, ${jamT()}</strong>${pelangi()?'Habis hujan, ada pelangi.':c==='hujan'?'Lagi hujan.':c==='mendung'?'Lagi mendung.':'Lagi cerah.'} ${n===c?'Kayaknya bakal gini terus.':'Sebentar lagi '+nm[n]+'.'}</span></div>
+function bukaKabar(tab){KLY=null;KLP=0;gantiKal();lembar('Kabar kampung',[['ini','Hari ini'],['kal','Kalender'],['bln','Bulan ini']],t=>{if(t==='kal')return isiKal();if(t==='bln')return isiBln();const m=MUSIM[musimK()],c=cuaca(),n=cuacaDi(kini()+CUL()),kl_=barKlaim(1),nm={hujan:'hujan',mendung:'mendung',cerah:'cerah'};
+  return`${kl_}<div class="kbr">${ic(cuacaIc())}<span><strong>${waktuN()}, ${jamT()}</strong>${pelangi()?'Habis hujan, ada pelangi.':c==='hujan'?'Lagi hujan.':c==='mendung'?'Lagi mendung.':'Lagi cerah.'} ${n===c?'Kayaknya bakal gini terus.':'Sebentar lagi '+nm[n]+'.'}</span></div>
   <div class="kbr">${ic(m.ic)}<span><strong>${m.n}</strong>${m.t} Sisa ${musimSisa()} hari.</span></div>
+  ${acaraKini().map(a=>kartuAc(a,1)).join('')}
   <p style="margin-bottom:8px"><b>Yang lagi untung sekarang</b></p><ul class="rzk">${REZEKI().map(([i,t])=>`<li>${ic(i)}${t}</li>`).join('')}</ul>
-  <div class="set"><button data-a="jamcepat">Jam di game <b>${S_.cepat?'Cepat, sehari 8 menit':'Ikut jam asli'}</b></button></div>`})}
+  <div class="set">${tbJam()}</div>`},tab||(klaimKal().length?klaimKal()[0].tab==='ac'?'kal':'bln':acaraKini().some(a=>S_.kal.ac[a.k]&&!S_.kal.ac[a.k].ok)?'kal':'ini'))}
+const tbJam=()=>`<button data-a="jamcepat">Jam di game <b>${S_.cepat?'Dunia game, sehari 12 menit':'Ikut jam asli'}</b></button>`;
+// hari di dunia game, dipakai untuk hal yang boleh diulang tiap pagi (salaman, sapaan)
+const hariG=()=>S_.cepat?1e5+S_.hg:S_.hari;
 AKSI.jamcepat=()=>{S_.cepat=S_.cepat?0:1;if(!S_.cepat)S_.tod=jamAsli();simpan();lembar.segar()};
 $('#jamku').onclick=()=>{audio();X.klik();if(mode!=='rt')bukaKabar()};

@@ -7,12 +7,12 @@ ADEGAN.judul={w:3400,fokus:()=>330,get bawah(){const m=$('#menu');return m.hidde
  step(dt){for(const p of[me,...this.o])p.x=cam.x+VW/2+p.ox;this.ay.x=cam.x+VW/2+232;for(const o of this.o)o.step(dt);this.jt-=dt;if(this.jt<0){this.jt=rnd(.6,1.4);const p=pick([me,me,...this.o]);p.muka('happy',1.3,{arm:1});p.jump(rnd(260,430))}},
  draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);[me,...this.o].sort((a,b)=>a.y-b.y).forEach(p=>drawPet(c,p));drawAyam(c,this.ay);partikel(c,dt);malam(c,3400,.8,(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,140,'#ffb84a']))}};
 ADEGAN.maker={w:1000,fokus:()=>500,
- masuk(){mode='maker';tampil(0,0,1);$('#back span').textContent='Menu';$('#title').hidden=true;$('#maker').hidden=false;tahapM(0);Object.assign(me,{d:S_.d,wear:{},x:500,z:0,bz:0,s:1.5,dir:1,eye:'open',et:0,dirt:0});gTab('w')},
- keluar(){$('#maker').hidden=true;me.s=1;mode=null},
- step(){const f=$('#maker form'),p=innerHeight<480&&innerWidth>innerHeight;me.x=p?cam.x+VW*.215:500;me.y=p?H-VH*.13:H-VH+(innerHeight-f.offsetHeight-22)/SC-54;me.s=p?VH/390:clamp((me.y-(H-VH))/330,.8,1.7)},
+ masuk(o){mode='maker';this.br=o;tampil(0,0,1);$('#back span').textContent='Menu';$('#title').hidden=true;$('#maker').hidden=false;tahapM(0);Object.assign(me,{d:S_.d,wear:{},x:500,z:0,bz:0,s:1.5,dir:1,eye:'open',et:0,dirt:0,gd:.84,ex:0,eb:0,rot:0,hold:null,makan:null,noSh:0});gTab('w');if(o==='baru')mandiPertama()},
+ keluar(){$('#maker').hidden=true;$('#tip').hidden=true;MDP=null;tombolLewati().hidden=true;me.s=1;me.foam=[];mode=null},
+ step(){if(MDP){me.x=500;me.y=H-VH*.24;me.s=clamp(VH/560,1,1.7);return}const f=$('#maker form'),p=innerHeight<480&&innerWidth>innerHeight;me.x=p?cam.x+VW*.215:500;me.y=p?H-VH*.13:H-VH+(innerHeight-f.offsetHeight-22)/SC-54;me.s=p?VH/390:clamp((me.y-(H-VH))/330,.8,1.7)},
  draw(c,dt){const y0=H-VH;['#ffd3db','#fff0ee','#ff9fb4','#fff0ee','#a9d99c','#fff0ee','#ffb9c6','#ff8fa8'].forEach((k,i)=>{const y=y0+(i-.4)*VH*.13+sin(T*.6+i)*6;F(c,P(`M-900,${y}Q-400,${y-34} 100,${y}T1100,${y}T2100,${y}V1200H-900Z`),k)});
   c.globalAlpha=.2;F(c,el(me.x+10,me.y+16,190*me.s/1.5,40),INK);c.globalAlpha=1;S(c,el(me.x,me.y+4,184*me.s/1.5,38),'#e4c07a',6);F(c,el(me.x,me.y-2,160*me.s/1.5,30),'#f3d79c');for(let i=-6;i<7;i++)L(c,P(`M${me.x+i*22*me.s/1.5},${me.y-26+abs(i)*2.4}l14,${48-abs(i)*5}`),'rgba(150,95,35,.25)',4);drawPet(c,me);partikel(c,dt);balon(c,me)},
- down(x,y){if(me.kena(x,y)){me.jump();X.lompat();me.muka('happy',1)}return 1}};
+ down(x,y){if(MDP){gosokP(x,y);return 1}if(me.kena(x,y)){me.jump();X.lompat();me.muka('happy',1)}return 1},move(x,y){gosokP(x,y)}};
 const TABS={w:['Warna',WARNA,2],t:['Telinga',EAR,0],e:['Ekor',TAIL,0],c:['Corak',CORAK,0],m:['Mata',MATA,-1]};let mt='w';
 function gTab(k){mt=k;$('#mtab').innerHTML=Object.entries(TABS).map(([a,v])=>`<button type="button" data-t="${a}" class="${a===k?'on':''}">${v[0]}</button>`).join('');const[,D,n]=TABS[k];$('#opsi').innerHTML=Object.entries(D).map(([o,v])=>`<button type="button" data-o="${o}" class="${S_.d[k]===o?'on':''}"><canvas width="132" height="132"></canvas>${n<0?v:v[n]}</button>`).join('');
   document.querySelectorAll('#opsi button').forEach(b=>{const c=b.querySelector('canvas').getContext('2d'),d={...S_.d,[k]:b.dataset.o};c.translate(66,k==='m'||k==='w'?148:k==='t'?146:124);const s=k==='m'?.94:k==='w'?.74:k==='t'?.56:.62;c.scale(s,s);if(k==='m')c.translate(0,20);if(k==='e')c.translate(18,0);drawPet(c,mini({d},{noSh:1,fx:k==='e'?.9:.2}))})}
@@ -32,21 +32,21 @@ $('#nama').addEventListener('input',()=>{tombolNama();me.sv+=1.2});
 // papan ketik HP: naikkan kotaknya supaya tidak ketutup
 if(window.visualViewport){const f=()=>{const v=visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
 $('#maker form').onsubmit=e=>{e.preventDefault();if(sceneName!=='maker'||tirai)return;if($('#namai').hidden)return $('#lnama').onclick();audio();const n=namaJadi();if(!n){X.kalah();me.talk('Kasih nama dulu, dong.');me.muka('open',1.4,{m:'sad'});return}
-  cadangkan();S_.nama=n;S_.jadi=1;S_.lihat=BARU_V;S_.smp=sampahAwal();petiAda(S_);S_.bantu=Date.now()+36e5;S_.h0=lokalHari();S_.hari=1;gantiMisi();X.menang();$('#nama').blur();me.d=S_.d;me.wear=S_.wear;potret();simpan();siapJudul();pergi('awal')};
+  cadangkan();S_.nama=n;S_.jadi=1;S_.lihat=BARU_V;S_.smp=sampahAwal();petiAda(S_);S_.h0=lokalHari();S_.hari=1;S_.tod=6.5;gantiMisi();X.menang();$('#nama').blur();me.d=S_.d;me.wear=S_.wear;potret();simpan();siapJudul();pergi('home');mauSambut(1500)};
 // Buntel yang diganti tidak langsung hilang: disimpan satu, bisa dikembalikan dari Pilihan
 const KLAMA=KUNCI+'-lama';
 const bacaLokal=k=>{try{const s=JSON.parse(localStorage.getItem(k));return s&&s.jadi?s:null}catch(e){return null}};
 function cadangkan(){const s=bacaLokal(KUNCI);if(s&&s.id!==S_.id)try{localStorage.setItem(KLAMA,JSON.stringify(s))}catch(e){}}
 function batalMaker(){const s=bacaLokal(KUNCI);S_=baru();if(s)pakaiSimpanan(s);me.d=S_.d;me.wear=S_.wear;siapJudul();pergi('judul','menu')}
-function bukaMaker(){$('#title').hidden=true;pergi('maker')}
+function bukaMaker(){$('#title').hidden=true;pergi('temu')}
 function masukRumah(){me.d=S_.d;me.wear=S_.wear;potret();pergi('home');simpan();mauSambut(1500)}
 
 // ---------- INPUT ----------
 let ptr=null;
 new ResizeObserver(ukurBawah).observe($('#bawah'));
-cv.addEventListener('pointerdown',e=>{audio();JARI=e.pointerType==='mouse'?0:20;if(tirai||!scene)return;cv.setPointerCapture?.(e.pointerId);const[x,y]=keDunia(e.clientX,e.clientY);ptr={x:e.clientX,y:e.clientY,m:0,h:scene.down&&scene.down(x,y)}});
+cv.addEventListener('pointerdown',e=>{audio();JARI=e.pointerType==='mouse'?0:20;if(tirai||!scene)return;cv.setPointerCapture?.(e.pointerId);const[x,y]=keDunia(e.clientX,e.clientY);if(kenaTitah(x,y)&&!DLG){X.pop();toast(`${TH.c} Sisa ${Math.ceil(TH.sisa)} detik.`);ptr=null;return}ptr={x:e.clientX,y:e.clientY,m:0,h:scene.down&&scene.down(x,y)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=keDunia(e.clientX,e.clientY);if(!ptr){if(e.pointerType==='mouse'&&me&&!me.path&&(mode===null||mode==='maker')){me.lx=clamp((x-me.x)/200,-1,1);me.ly=clamp((y-me.y+110)/200,-1,1)}return}
-  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='awal'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
+  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='temu'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
 const angkat=e=>{if(!ptr)return;const p=ptr;ptr=null;if(!scene)return;const[x,y]=keDunia(e.clientX,e.clientY);scene.up&&scene.up(x,y,!p.m);if(!p.h&&!p.m&&scene.tap){cam.manual=0;scene.tap(x,y);if(me.path&&!mode)tutEmit('jalan')}};
 cv.addEventListener('pointerup',angkat);cv.addEventListener('pointercancel',()=>{if(ptr&&scene.up)scene.up(-1,-1,0);ptr=null});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -74,9 +74,9 @@ let akhir=0,sv=0,kr=0,rata=.016,tq=0;
 function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;
   if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt)}
 function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T);for(const a of L_)a[1]();musik();
-  waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){if(mode!=='lomba'&&$('#lapis').hidden&&!DLG){const s=S_.st;s.perut=Math.max(0,s.perut-dt*.075);s.bersih=Math.max(0,s.bersih-dt*.05);s.senang=Math.max(0,s.senang-dt*.06)}S_.gali=Math.min(8,S_.gali+dt/22);sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
+  waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){if(mode!=='lomba'&&mode!=='maker'&&mode!=='temu'&&$('#lapis').hidden&&!DLG)kebutuhanStep(dt);S_.gali=Math.min(8,S_.gali+dt/22);sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
   if(cam.manual>0)cam.manual=Math.max(0,cam.manual-dt);
-  me.step(dt);BR&&BR.step(dt);scene.step&&scene.step(dt);panduStep(dt);kamera(0,dt);
+  me.step(dt);sifatStep(dt);isengStep(dt);kapStep(dt);BR&&BR.step(dt);scene.step&&scene.step(dt);panduStep(dt);kamera(0,dt);
   if(tirai){tirai.t+=dt*2.6;if(tirai.t>=1&&!tirai.d){tirai.d=1;tirai.ganti()}if(tirai.t>=2)tirai=null}}
 function lukisan(dt){layarnya();C.fillStyle='#ff9fb4';C.fillRect(0,0,innerWidth,innerHeight);dunia();scene.draw(C,dt);
   if(pegang&&pegang.x){C.save();C.translate(pegang.x,pegang.y);C.rotate(sin(T*8)*.06);if(pegang.k.startsWith('it:')){const I=ITEM[pegang.k.slice(3)];if(!I.z)C.translate(0,I.h/2);I.g(C);I.live&&I.live(C,T,{})}else ikon(C,pegang.k,92);C.restore()}
@@ -93,7 +93,7 @@ function pakaiSimpanan(s){S_=rapikan(s);if(!S_.h0)S_.h0=lokalHari()-S_.hari+1;ga
 async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.getItem('buntel-suara'));if(q)[A.sfx,A.musik]=q}catch(e){}
   let s=d;if(!s)try{s=JSON.parse(localStorage.getItem(KUNCI))}catch(e){lokal=false}
   S_=baru();me=new Pet(S_.d,{});if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);
-  try{await Promise.race([document.fonts.load('400 30px "Mochiy Pop One",sans-serif'),new Promise(r=>setTimeout(r,2500))]);lap.clear();spr.clear();UBN.clear()}catch(e){}
+  try{await Promise.race([Promise.all(['400 30px "Cherry Bomb One"','500 20px Fredoka','800 20px Fredoka'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]);lap.clear();spr.clear();UBN.clear()}catch(e){}
   // huruf papan nama yang telat datang di jaringan pelan: gambar ulang sekali lagi begitu siap
   document.fonts.ready.then(()=>{lap.clear();spr.clear();UBN.clear()}).catch(()=>{});
   if(S_.jadi)siapJudul();else setTimeout(siapJudul,4500);
