@@ -23,7 +23,7 @@ function betah(n,mlm){const a=sifat();if(!mlm){n=Math.min(n,Math.max(0,BTMAKS-S_
 const gemuk=()=>{const k=sifat(),a=SIFAT[k],b=SIFAT[k+1];return b?lerp(a.gd,b.gd,(S_.bt-a.b)/(b.b-a.b)):a.gd};
 const PK=(a,o)=>pick(a[Math.min(o,a.length-1)]);
 const KS={
- biasa:[['…','(gemeteran)','Di sini anget.','Maaf, aku berat, ya?'],['Aku di pojok aja, nggak apa-apa.','Rumahnya bagus. Bocornya juga bagus.','Aku boleh lihat-lihat?','Yang tadi… makasih.'],['Tadi aku mimpi jadi kerupuk.','Rumah kita wangi klepon.','Kaki kiri aku kesemutan.','Pak Kumis itu kumisnya asli nggak sih?','Ssst… itu suara tukang bakso?','Geser dikit dong.'],['Aku nggak gendut, aku buntel.','Kursi ini bagus. Punyaku.','Tadi aku mimpi kamu jadi pembantuku. Enak.','Bangun. Aku gabut.','Kamu berdirinya ngalangin.','Itu bantalku. Yang ini juga.'],['Laporan hari ini mana?','Rumah ini berdiri karena aku.','Kamu hari ini lumayan.','Jangan pulang malem-malem. Bukan kangen, ya.','Potong gaji, nih.','Kalau gede aku mau jadi gerobak.','Aku lagi mikirin nasibmu.']],
+ biasa:[['…','(ngintip dikit)','Di sini anget.','Maaf, aku berat, ya?'],['Aku di pojok aja, nggak apa-apa.','Rumahnya bagus. Bocornya juga bagus.','Aku boleh lihat-lihat?','Yang tadi… makasih.'],['Tadi aku mimpi jadi kerupuk.','Rumah kita wangi klepon.','Kaki kiri aku kesemutan.','Pak Kumis itu kumisnya asli nggak sih?','Ssst… itu suara tukang bakso?','Geser dikit dong.'],['Aku nggak gendut, aku buntel.','Kursi ini bagus. Punyaku.','Tadi aku mimpi kamu jadi pembantuku. Enak.','Bangun. Aku gabut.','Kamu berdirinya ngalangin.','Itu bantalku. Yang ini juga.'],['Laporan hari ini mana?','Rumah ini berdiri karena aku.','Kamu hari ini lumayan.','Jangan pulang malem-malem. Bukan kangen, ya.','Potong gaji, nih.','Kalau gede aku mau jadi gerobak.','Aku lagi mikirin nasibmu.']],
  perut:[['…ada makanan?','(perutnya bunyi pelan)'],['Anu… kalau ada sisa, aku mau.','Perutku bunyi. Maaf.'],['Laper… perutku bunyi.','Ada klepon nggak?','Aku bisa makan sandal, nih.'],['Jam segini belum ada makanan?','Laper. Ini darurat.','Menunya itu lagi?'],['Dapur kita ini masih jalan, kan?','Aku kurus. Lihat. Kurus.']],
  bersih:[['Maaf, aku bau.'],['Aku boleh mandi?'],['Aku kok bau, ya?','Lalatnya nambah satu lagi.'],['Aku nggak bau. Kamu yang bau.','Airnya angetin dulu.'],['Siapin air. Jangan kepanasan.','Bau ini mahal, tau.']],
  senang:[['(nunduk)','…'],['Sepi, ya.','Main bola boleh nggak?'],['Bosen…','Main bola, yuk?','Elus dikit, dong.'],['Hibur aku.','Bosen. Kamu joget dong.'],['Hiburannya cuma segini?','Aku mau pesta.']],
@@ -111,7 +111,7 @@ const santai_=()=>!mode&&!DLG&&!tirai&&!TUT&&!tamu&&$('#lapis').hidden&&['home',
 function sifatStep(dt){if(!S_.jadi)return;me.gd=lerp(me.gd||1,gemuk(),1-Math.pow(.3,dt));me.mt=(S_.st.energi<12||sakit()||S_.tod>=jamNgt()||sifat()===0)&&S_.d.m!=='lentik'?'ngantuk':null;
  tidurStep(dt);if(!santai_())return;
  if(naikSf&&sceneName==='home'&&!me.makan&&!me.em&&!me.path&&!me.say){const k=naikSf;naikSf=0;adeganSifat(k);return}
- if(sifat()===0&&!me.path&&!me.em)me.ex=sin(T*46)*(S_.st.perut<40?1.6:.7);else if(me.ex&&!me.em&&sifat()<2)me.ex=0;
+ if(me.ex&&!me.em&&sifat()<2)me.ex=0;
  if(S_.st.energi<=0&&!S_.hri.nap&&S_.tod<18&&sceneName==='home'&&!me.path&&!me.makan)return void tidur(1);
  if(TH){TH.sisa-=dt;if(TH.sisa<=0)titahGagal();return}
  if(me.path||me.makan||me.say||me.em)return;thT-=dt;if(thT<0&&(sifat()>0)){thT=rnd(120,220);titahBaru();return}

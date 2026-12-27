@@ -81,7 +81,7 @@ function rapikan(s){s=bersihkan(s);const b=baru();for(const k in b)if(s[k]===und
 
 // ---------------- AKTOR ----------------
 class Pet{
- constructor(d,o){Object.assign(this,{d,wear:{},x:0,y:740,z:0,bz:0,vz:0,s:1,sq:0,sv:0,rot:0,vr:0,dir:1,fx:.6,t:R()*9,ea:0,ev:0,eb:0,tw:0,wl:0,wk:0,eye:'open',mouth:'smile',mo:0,arm:0,bl:2,kd:0,foam:[],dirt:0,spd:215,say:null,path:null,et:0,pitch:1,lx:0,ly:0,hop:0,br:0},o)}
+ constructor(d,o){Object.assign(this,{d,wear:{},x:0,y:740,z:0,bz:0,vz:0,s:1,sq:0,sv:0,rot:0,vr:0,dir:1,fx:.6,t:R()*9,ea:0,ev:0,eb:0,tw:0,wl:0,wk:0,eye:'open',mouth:'smile',mo:0,arm:0,bl:2,kd:0,foam:[],dirt:0,spd:215,say:null,path:null,et:0,pitch:1,lx:0,ly:0,hop:0,br:0,nf:0,np:R(),ng:0},o)}
  walk(x,y=this.y,spd){if(this.em)akhirEmot(this);if(this.bz){this.bz=0;this.z=Math.max(this.z,20)}this.eye==='closed'&&(this.eye='open');this.path&&this.path.r(false);return new Promise(r=>{this.path={x,y,r,spd:(spd||this.spd)*(this===me&&mode!=='lomba'?laju():1)}})}
  stop(){if(this.path){const p=this.path;this.path=null;p.r(false)}}
  jump(v=430){if(this.z<=this.bz+1){this.vz=v;this.sv=-3;return true}}
@@ -91,10 +91,11 @@ class Pet{
   if(p){const dx=p.x-this.x,dy=p.y-this.y,q=Math.hypot(dx,dy),s=p.spd*dt;if(q<=s){this.x=p.x;this.y=p.y;this.path=null;p.r(true)}else{this.x+=dx/q*s;this.y+=dy/q*s;if(abs(dx)>6)this.dir=dx>0?1:-1;this.wl+=dt*p.spd*.052;v=dx/q*p.spd}}
   this.wk=lerp(this.wk,this.path?1:0,1-Math.pow(.0001,dt));this.hop=abs(sin(this.wl))*11*this.wk;
   if(this.vz||this.z>this.bz){this.vz-=1700*dt;this.z+=this.vz*dt;if(this.z<=this.bz){this.z=this.bz;if(this.vz<-150){this.sv+=clamp(-this.vz*.007,1.5,5);this.land&&this.land()}this.vz=0}}else this.z=this.bz;
-  this.sv+=(-240*this.sq-13*this.sv)*dt;this.sq=clamp(this.sq+this.sv*dt,-.35,.35);this.br=sin(this.t*2.3)*.013+this.wk*sin(this.wl*2+1)*.025;
+  this.sv+=(-240*this.sq-13*this.sv)*dt;this.sq=clamp(this.sq+this.sv*dt,-.35,.35);this.br=this.wk*sin(this.wl*2+1)*.025;
+  this.ng=clamp(this.ng+(this.path?dt*.5:-dt*.22),0,1);this.np=(this.np+dt/(this.eye==='closed'?5:lerp(3.9,2,this.ng)))%1;{const u=this.np,h=x=>x*x*(3-2*x);this.nf=(u<.4?h(u/.4):u<.48?1:u<.9?1-h((u-.48)/.42):0)*(1+this.ng*.5)}
   this.fx=lerp(this.fx,this.dir*(this.path?.95:.45),1-Math.pow(.001,dt));
   const te=clamp(-v*.0011-this.vz*.0004*this.dir,-.3,.3);this.ev+=((te-this.ea)*130-9*this.ev)*dt;this.ea+=this.ev*dt;this.eb=clamp(-this.vz*.0008,-.4,.5)+this.sq*.8;
-  this.tw+=dt*(this.eye==='happy'?15:3.4);this.bl-=dt;this.kd=this.bl<.11;if(this.bl<0)this.bl=rnd(1.6,4.5);
+  this.tw+=dt*(this.eye==='happy'?15:2.3);this.bl-=dt;this.kd=this.bl<.11;if(this.bl<0)this.bl=rnd(1.6,4.5);
   if(this.vr){this.rot+=this.vr*dt}
   if(this.et>0){this.et-=dt;if(this.et<=0){this.eye='open';this.mouth='smile';this.mo=0;this.arm=0}}
   if(this.makan){this.makan.t-=dt;const k=this.makan;this.mo=abs(sin(this.t*11))*.8;this.arm=.45;if(k.t<=0){k.t=.42;k.b++;X.makan();this.sv+=1.6;for(let i=0;i<5;i++)par({x:this.x+this.fx*20,y:this.y-70,vx:rnd(-90,90),vy:rnd(-160,-40),g:700,l:.6,k:'remah',c:'#f3c98f',r:rnd(2,5)});if(k.b>3){const f=k.f;this.makan=null;this.mo=0;this.arm=0;f&&f()}}}
