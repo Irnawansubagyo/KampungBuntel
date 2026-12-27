@@ -32,15 +32,11 @@ const REZEKI=()=>[pagi()?['ui:halaman','Gali tanah lagi untung. Koinnya lebih ba
 const hargaMkn=p=>siang()?Math.ceil(p*.7):p;
 const ikanDeras=()=>S_&&(cuaca()==='hujan'||malamH());
 
-let waktuT=0,hujanS=null;
+let waktuT=0;
 function waktuStep(dt){const c=cuaca();MD=lerp(MD,c==='cerah'?0:c==='mendung'?.6:1,1-Math.pow(.55,dt));HJ=lerp(HJ,c==='hujan'?1:0,1-Math.pow(.5,dt));if(HJ<.004)HJ=0;
   if(S_.jadi&&mode!=='judul')hariStep(dt);else S_.tod=8;
-  suaraHujan();waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;gantiMisi();hudWaktu();
+  alam(dt);waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;gantiMisi();hudWaktu();
   if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1){p.w=1;emit('siram')}})}
-// bunyi hujan: desis panjang yang diputar berulang
-function suaraHujan(){if(!A.c||A.c.state!=='running')return;const v=A.sfx&&mode!=='judul'?HJ*(['home','tamu','rumahteman','circle'].includes(sceneName)?.018:.05):0;
-  if(!hujanS){if(v<.002)return;const n=A.c.sampleRate*2,b=A.c.createBuffer(1,n,A.c.sampleRate),q=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.6+(R()*2-1)*.4;q[i]=l}const s=A.c.createBufferSource(),f=A.c.createBiquadFilter(),G_=A.c.createGain();s.buffer=b;s.loop=true;f.type='highpass';f.frequency.value=900;G_.gain.value=0;s.connect(f);f.connect(G_);G_.connect(A.c.destination);s.start();hujanS=G_}
-  hujanS.gain.value=v}
 // ---------- gambar cuaca (dipanggil di akhir tiap tempat terbuka) ----------
 function gambarCuaca(c){gambarKA(c);const x0=cam.x,y0=H-VH,m=musimK();
   if(m==='kembang'||m==='mangga'){const k=m==='kembang'?['#ff8fa8','#ffd3dc','#fff3ea']:['#6dbb5c','#c9b24a','#4c9a5b'];for(let i=0;i<16;i++){const s=.6+(i%4)*.2,u=(T*(38+i%5*9)+i*211)%(VH+80),x=x0+((i*173+u*.5+sin(T*1.3+i)*34)%(VW+80)+VW+80)%(VW+80)-40;c.save();c.translate(x,y0+u-40);c.rotate(T*(1+i%3*.4)+i);F(c,el(0,0,9*s,4.6*s),k[i%3]);c.restore()}}

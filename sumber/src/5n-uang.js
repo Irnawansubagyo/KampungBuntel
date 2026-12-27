@@ -94,7 +94,7 @@ AKSI.kekop=()=>{tutup.f=null;tutup();if(mode&&scene.batal)scene.batal();if(scene
 // ---------- loketnya di kampung ----------
 function kopLuar(c,x,y){jatuhB(c,x,y,124,190);tapak(c,x,y,130);S(c,rr(x-60,y-148,120,148,4),'#4c9a6b',7);S(c,rr(x-49,y-120,98,66,5),'#33434a',4);JENDELA.push([x-49,y-120,98,66]);
   S(c,rr(x-54,y-46,108,40,4),'#3f855b',4);F(c,el(x,y-26,14),'#ffc84a');F(c,el(x,y-26,9),'#e8a81a');S(c,rr(x-68,y-60,136,14,4),'#d9a860',4);
-  for(let i=0;i<8;i++)S(c,P(`M${x-72+i*18},${y-152}h18v20q-9,12 -18,0Z`),i%2?'#fff8ee':'#e2577a',3);S(c,rr(x-74,y-160,148,12,4),'#d9a860',3);papan(c,x,y-182,'Koperasi','#fff3ea',21)}
+  for(let i=0;i<8;i++)S(c,P(`M${x-72+i*18},${y-152}h18v20q-9,12 -18,0Z`),i%2?'#fff8ee':'#e2577a',3);S(c,rr(x-74,y-160,148,12,4),'#d9a860',3);papan(c,x,y-182,'Koperasi','#f7eee0',21,{b:'seng',j:'enamel',h:'#a5303a'})}
 let JMN_=null;
 function kopNpc(c){const x=995,y=640;if(cam.x>x+120||cam.x+VW<x-120)return;const p=JMN_||(JMN_=mini({d:NPCD.jamin.d,wear:NPCD.jamin.wear},{noSh:1}));c.save();c.beginPath();c.rect(x-47,y-118,94,58);c.clip();p.t=T;p.br=sin(T*2.1)*.014;p.eye=sin(T*.9)>.97?'closed':abs(me.x-x)<190?'happy':'open';p.arm=abs(me.x-x)<190?.7+sin(T*7)*.25:0;c.translate(x,y-20);c.scale(.52,.52);drawPet(c,p);c.restore()}
 // ---------- tuyul ----------

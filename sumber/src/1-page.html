@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #dadah{position:fixed;inset:0;z-index:12;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:#33244f;color:var(--santan)}#dadah canvas{width:220px;height:220px}#dadah h2{font-size:32px}#dadah p{margin:0 0 8px;max-width:34ch}#dadah button{color:var(--ink);min-height:52px;padding:8px 30px}
 @media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#mulai{padding-bottom:24px}#menu .kue{font-size:18px}#lanjut canvas{width:40px;height:40px}#dadah canvas{width:120px;height:120px}}
 /* layar lebar: menu berdiri di kanan, judul di kiri, piaraannya tetap kelihatan */
-@media(orientation:landscape){#title #menu:not([hidden]){position:absolute;right:max(20px,4vw);top:50%;transform:translateY(-50%);animation:none;width:min(40vw,330px);gap:clamp(8px,2vh,15px)}#menu .kue{min-height:clamp(42px,12vh,56px)}#title #logo{margin:0 auto 0 0}#title h1{align-self:flex-start;padding-left:max(6px,3vw)}}
+@media(orientation:landscape){#title #menu:not([hidden]){position:absolute;right:max(20px,4vw);top:50%;transform:translateY(-50%);animation:none;width:min(40vw,330px);gap:clamp(8px,2vh,15px)}#menu .kue{min-height:clamp(42px,12vh,56px)}#mulai{padding-left:40vw}#title #logo{margin:0 auto 0 0}#title h1{align-self:flex-start;padding-left:max(6px,3vw)}}
 </style>
 <div id="title"><h1 aria-label="Kampung Buntel"><canvas id="logo" aria-hidden="true"></canvas></h1><button id="mulai" disabled><span>Menyiapkan…</span></button><nav id="menu" aria-label="Menu utama" hidden><button id="lanjut" class="kue"><canvas width="116" height="116"></canvas><span>Lanjutkan<small></small></span></button><button id="baru_" class="kue">Game baru</button><div class="dua"><button id="pilihan" class="kue">Pilihan</button><button id="keluarg" class="kue">Keluar</button></div><button id="penuhb" hidden>Layar penuh</button></nav></div>
 <div id="dadah" hidden><canvas width="440" height="440"></canvas><h2>Dadah!</h2><p></p><button class="kue utama">Main lagi</button></div>
@@ -122,13 +122,13 @@ body.nata #hud{display:none!important}
 #opsi{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 #opsi button{border-radius:15px;background:#ffe6ea;display:grid;justify-items:center;padding:5px 2px 6px;font-weight:800;font-size:13px}
 #opsi button.on{background:var(--kunyit)}
-#opsi canvas{width:66px;height:66px}
+#opsi canvas{width:66px;height:66px}#opsi button{white-space:nowrap}@media(max-width:560px){#mtab{flex-wrap:wrap;overflow:visible}#mtab button{flex:1 1 21%;min-height:42px;padding-inline:4px}}
 #maker{bottom:var(--kb,0px)}#maker h2{font-size:26px;text-align:center;padding-top:2px}#rupa,#namai{display:grid;gap:12px;min-width:0}
 .usul{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.usul button{min-height:44px;padding:4px 16px;border-radius:13px;background:#ffe6ea;font-weight:800}
 .nama{display:flex;gap:12px;align-items:center}
 .nama input,#nama,#ganti-nama{width:100%;height:58px;border-radius:14px;border:3px solid var(--muda);background:#fff;padding:0 14px;font-weight:800;font-size:24px;text-align:center;user-select:text;-webkit-user-select:text}
 .nama button{height:48px;padding:0 16px;flex:none}
-@media(max-height:480px) and (orientation:landscape){#maker{justify-content:flex-end}#maker form{max-width:56%}#opsi canvas{width:52px;height:52px}}
+@media(max-height:480px) and (orientation:landscape){#maker{justify-content:flex-end}#maker form{max-width:56%}#opsi canvas{width:52px;height:52px}#mtab{gap:4px;flex-wrap:nowrap}#mtab button{flex:1 1 auto;padding:4px 5px;font-size:12.5px;min-height:38px}}
 </style>
 <div id="maker" hidden><form class="kue"><div id="rupa"><h2>Bikin Buntelmu</h2><div class="tab" id="mtab"></div><div id="opsi"></div><div class="nama"><button type="button" id="acak" class="kue">Acak</button><button type="button" id="lnama" class="kue utama" style="flex:1">Lanjut, kasih nama</button></div></div>
 <div id="namai" hidden><h2>Siapa nama Buntelmu?</h2><input id="nama" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nama Buntel kamu" placeholder="Tulis namanya"><div class="usul" id="usul"></div><div class="nama"><button type="button" id="balikr" class="kue">Balik</button><button class="kue utama" id="jadi" style="flex:1">Pakai nama ini</button></div></div></form></div>

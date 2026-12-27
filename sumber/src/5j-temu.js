@@ -33,9 +33,9 @@ ADEGAN.temu={w:WD,zum:1.38,fokus:()=>KRD+(ADEGAN.temu.gs||0),
   if(this.f===1&&!this.tr){this.px=lerp(this.px,cam.x+VW*.74,1-Math.pow(.02,dt));this.py=lerp(this.py,H-VH*.17+sin(T*3)*8,1-Math.pow(.02,dt))}
   if(this.f===1){const d=Math.hypot(this.px-me.x,this.py-(me.y-90*me.s));me.lx=clamp((this.px-me.x)/90,-1,1);me.ly=clamp((this.py-me.y+80)/90,-1,1);if(!me.makan)me.mo=clamp(1.5-d/130,0,1);if(d<72){this.f=1.5;this.tr=0;me.lx=me.ly=0;me.eye='wow';me.et=1;me.makan={id:'pisang',b:0,t:.2,f:()=>{me.muka('cinta',1.6);hati(me.x,me.y-170,2);const r=this.rs;this.rs=null;r&&r()}}}}},
  draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);const x=KRD,y=748,k=this.gy?sin(T*40)*3:0;malam(c,WD,1,[...(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,w<40?230:140,'#ffb84a']),[x-10,600,330,'#ffcf86']]);
-  bayangG(c,x,y+3,210);S(c,P(`M${x-88+k},${y-74}L${x-116+k},${y-98}L${x-106+k},${y-106}L${x-76+k},${y-84}Z`),'#b98a55',4);S(c,P(`M${x+88+k},${y-74}L${x+118+k},${y-94}L${x+110+k},${y-103}L${x+76+k},${y-84}Z`),'#b98a55',4);F(c,P(`M${x-88+k},${y-78}H${x+88+k}V${y-30}H${x-88+k}Z`),'#6e4b2c');
+  bayangG(c,x,y+3,210);kardusB(c,x+k,y+4,.9);
   c.save();c.beginPath();c.rect(x-200,y-400,400,400-34);c.clip();drawPet(c,me);c.restore();
-  c.save();c.translate(x+k,y);S(c,P('M-90,-66H90L82,2H-82Z'),'#c99a62',7);F(c,P('M-90,-66H90L89,-54H-89Z'),'#a87b48');c.save();c.translate(-42,-22);c.rotate(-.06);c.fillStyle='#8a3b32';c.font='400 27px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText('MI',0,-6);c.font='400 16px "Cherry Bomb One",sans-serif';c.fillText('AYAM',0,13);c.restore();c.restore();
+  kardusD(c,x+k,y+4,.9);
   partikel(c,dt);if(this.f===1)pisangLayang(c,this.px,this.py,me.x,me.y-90*me.s,this.tr);if(this.f===2)cahayaUsap(c,this,me);gambarCuaca(c);balon(c,me)},
  down(x,y){if(this.f===1){this.tr=1;this.px=x;this.py=y-30}if(this.f===2){this.us={x,y};this.ux=x;this.uy=y}return 1},
  move(x,y){if(this.f===1&&this.tr){this.px=x;this.py=y-30}else if(this.f===2&&this.us){const d=Math.hypot(x-this.us.x,y-this.us.y);this.us={x,y};this.ux=x;this.uy=y;if(abs(x-me.x)<130&&y<me.y+20&&y>me.y-230){this.el+=d;me.eye='happy';me.et=.5;me.rot=clamp((x-me.x)/900,-.1,.1);if(this.el>150*(this.mk+1)){this.mk++;hati(me.x,me.y-160,2);nada(rnd(420,560),.12,'sine',.14,120)}if(this.el>760){this.f=3;me.rot=0;const r=this.rs;this.rs=null;r&&r()}}}},

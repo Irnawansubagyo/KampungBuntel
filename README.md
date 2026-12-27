@@ -57,6 +57,18 @@ Aturan lain:
 - Latar digambar dengan `RATA = 1`, jadi tidak ada tepi mengilap, lalu kejenuhannya dikurangi lewat `REDAM`.
 - Benda baru di kampung harus punya alasan ada di situ. Kalau cuma pengisi ruang, jangan ditambahkan.
 
+## Aturan plang dan tulisan
+
+Tulisan di dunia game tidak boleh ditempel di atas gambar. Semua lewat `2e-plang.js`:
+
+- `papan` / `plang`: papan nama jadi. Papan terang hurufnya dipahat (`ukir`), papan gelap hurufnya potongan kayu (`timbul`), papan seng hurufnya dipres (`enamel`).
+- `hurufB`: huruf di benda yang sudah ada, seperti gerobak (`cat`) dan kardus (`sablon`). Isi `al` dengan gambar bahannya supaya serat atau sambungan papannya menerus di dalam huruf.
+- Benda yang dicermin hurufnya tetap kebaca, tidak ikut kebalik.
+
+## Aturan suara
+
+Semua di `3a-suara.js`, tanpa berkas rekaman. Lagu ditulis per baris not di `LAGU` (satu titik = seperdelapan), ada pagi, siang, sore, malam, dan lomba. Habis satu lagu ada hening 10 sampai 22 detik supaya suara alamnya kedengaran. Volume tiap jalur: `VMUS` (musik), `VSFX` (efek), `VALM` (alam).
+
 ## Menyetel keseimbangan
 
 Angka yang paling berpengaruh dikumpulkan di beberapa tempat:

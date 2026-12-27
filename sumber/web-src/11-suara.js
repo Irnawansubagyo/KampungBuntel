@@ -72,7 +72,7 @@ SR={
   if(mik&&!nyalaM&&T-diamT>120)matikan();let ada=0;const mulut=(p,v)=>{if(v>.012&&!p.makan){p.mo=clamp(v*7,.12,1);p.bcr=T+.25;ada=1}else if(p.bcr&&T>p.bcr){p.bcr=0;if(!p.say&&p.et<=0)p.mo=0}};
   if(mik){aku_.v=nyalaM?keras(aku_.an):0;mulut(me,aku_.v)}
   for(const[id,m]of M){const t=BR.teman.get(id);if(!t)continue;const v=bisu.has(id)?0:m.an?keras(m.an):T-m.tv<.2?m.v:0;m.v_=v;mulut(t.p,v)}
-  if(A.m&&A.musik)A.m.gain.value=lerp(A.m.gain.value,ada?.1:.32,1-Math.pow(.2,dt))},
+  if(A.m&&A.musik)A.m.gain.value=lerp(A.m.gain.value,ada?.18:VMUS,1-Math.pow(.2,dt))},
  tanda(c,p){if(!p.bcr)return;const w=c.measureText(p.nama).width/2+16,y=p.y+24;for(let i=0;i<3;i++){const h=6+abs(sin(T*9+i*1.3))*14*p.mo;L(c,P(`M${p.x+w+i*8},${y-h/2}v${h}`),'#4b2136',8);L(c,P(`M${p.x+w+i*8},${y-h/2}v${h}`),'#8fe06a',4.5)}},
  info:()=>({mik:adaMik(),nyalaM,K:[...K].map(([id,k])=>k.st),M:[...M].map(([id,m])=>({p2p:m.pc?m.pc.connectionState:null,relay:m.dgr||0,v:m.v_||0}))})};
 }

@@ -9,7 +9,7 @@ const KCK=[[523,659,784],[440,523,659],[698,880,1047],[587,784,988]],WNOT=['#ffc
 function laguBaru(l){const bt=60/(100+l*5),N_=[];let t=2.4,b=0,la=1;while(t<34){const p=pick(l<2?[[1],[1],[.5,.5],[1.5,.5]]:[[1],[.5,.5],[.5,.5],[.5,.25,.25],[.75,.25],[1.5,.5]]);for(const d of p){let a=ac(0,2);if(a===la&&R()<.6)a=(a+ac(1,2))%3;la=a;N_.push({t,a,b:b/4|0});t+=d*bt;b+=d}if(R()<.12)t+=bt,b++}return{bt,N:N_}}
 ADEGAN.ngamen={w:1000,fokus:()=>500,balik:kelapak,
  masuk(o){siapKerja('ngamen',o,{x:500,y:360});Object.assign(g,laguBaru(g.lvl),{skor:0,kb:0,top:0,pk:[0,0,0],kt:0,nt:-1,sw:0});if(A.m)A.m.gain.value=0},
- keluar(){g=null;mode=null;me.s=1;if(A.m)A.m.gain.value=A.musik?.32:0},
+ keluar(){g=null;mode=null;me.s=1;if(A.m)A.m.gain.value=A.musik?VMUS:0},
  uk(){const L_=LYR(480),lw=L_.w/3,yh=L_.yb-104,ys=L_.y0+VH*(L_.lb?.5:.45);return{...L_,lw,yh,ys,v:(yh-ys)/Math.max(.85,1.35-g.lvl*.05)}},
  step(dt){if(!g)return;for(let i=0;i<3;i++)g.pk[i]=Math.max(0,g.pk[i]-dt);const u=Math.min(1,g.t/36),v=g.skor/(g.N.length*2)*100;if(razia(dt,u,v*u,`Sempat dapat ${g.sw} saweran.`))return;if(!g.on)return;g.t+=dt;
   const n=Math.floor(g.t/g.bt);if(n!==g.nt&&g.t>.4){g.nt=n;const K=KCK[(n>>2)%4];nada(K[n%2?2:0]/(n%2?2:4),.26,'triangle',.26);if(n%2)for(const f of K)nada(f/2,.06,'triangle',.07);me.sv+=1}
