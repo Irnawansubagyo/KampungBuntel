@@ -60,14 +60,14 @@ ADEGAN.yard={w:1600,
   if(y>640&&x>270&&x<930){galiDi(x,clamp(y,670,840));return}if(y>620)me.walk(clamp(x,90,1530),clamp(y,650,840),320)}};
 
 // ---------- KAMPUNG ----------
-const TEMPAT=[{x:300,n:'home'},{x:760,n:'toko'},{x:1210,n:'kumis'},{x:1730,n:'lapangan'},{x:2240,n:'sri'},{x:2700,n:'empang'},{x:3130,n:'ucup'},...(window.WEB_BARENG?[{x:3640,n:'t0'},{x:4040,n:'t1'},{x:4440,n:'t2'},{x:5060,n:'circle'}]:[]),{x:995,n:'koperasi',r:64}];
+const TEMPAT=[{x:300,n:'home'},{x:760,n:'toko'},{x:1210,n:'kumis'},{x:1730,n:'lapangan'},{x:2240,n:'sri'},{x:2700,n:'empang'},{x:3130,n:'ucup'},...(window.WEB_BARENG?[{x:3640,n:'t0'},{x:4040,n:'t1'},{x:4440,n:'t2'},{x:5060,n:'circle'}]:[]),{x:995,n:'koperasi',r:64,dx:112}];
 const WD=window.WEB_BARENG?5420:3400;
 function bgDesa(c,W){rumputBatu(c,W,560,680,'#8fd06f');rumputBatu(c,W,820,900,'#7cc45f');
   F(c,rr(0,664,W,170),'#d9c0ae');for(let j=0;j<7;j++)for(let i=0;i<W/50+1;i++){if(!lht(i*50,60))continue;const y=668+j*23;S(c,rr(i*50-(j%2)*25,y,47,20,4),['#e6d0be','#dcc2b0','#e2c8b4'][(i*3+j)%3],2)}
   S(c,rr(0,654,W,14,3),'#f3e6da',4);S(c,rr(0,828,W,13,3),'#f3e6da',4);
   pohon(c,60,640,1.1);kelapa(c,540,640,1);kelapa(c,1480,645,1.1);pohon(c,1990,640,1.2,'#4f9f6a');pisangP(c,2450,640,1.1);kelapa(c,2930,640,1.05);pohon(c,3330,640,1.15);
-  rumahKu(c,300,640,S_.rm);toko(c,760,640);kopLuar(c,995,640);
-  rumah(c,1210,640,{w:310,k:'#bfe3d6',a:'#b5533c',b:'#4c8a80',d:'#8a5430',t:'Pak Kumis'});gapura(c,1730,650);
+  rumahKu(c,300,640,S_.rm);toko(c,760,640);
+  rumah(c,1210,640,{w:310,k:'#bfe3d6',a:'#b5533c',b:'#4c8a80',d:'#8a5430',t:'Pak Kumis'});kopLuar(c,995,640);gapura(c,1730,650);
   rumah(c,2240,640,{w:310,k:'#ffc3cf',a:'#8a6fd6',b:'#e2738e',d:'#fff3ea',t:'Mbak Sri'});rumah(c,3130,640,{w:290,k:'#cfe0ff',a:'#3f8fd8',b:'#5a78c4',d:'#ffc84a',t:'Dek Ucup'});
   if(W>3400){rumah(c,3640,640,{w:290,k:'#fff0c9',a:'#4c9a5b',b:'#c9a05a',d:'#e2577a'});rumah(c,4040,640,{w:290,k:'#e8dcff',a:'#e2577a',b:'#8a6fd6',d:'#3f9c9a'});rumah(c,4440,640,{w:290,k:'#d3f0ea',a:'#f0a23a',b:'#4aa3a2',d:'#7a4a2c'});pohon(c,4700,640,1.1,'#4f9f6a');kelapa(c,5350,640,1.05);semak(c,4800,664,.9);kelapa(c,3850,640,1);pisangP(c,4240,640,1);S(c,rr(3424,470,12,186,3),'#8a5430',3);papan(c,3430,486,'Gang Teman','#7f61c4',24);for(const[x,s]of[[3480,.9],[3830,1],[4250,.9],[4610,1]])semak(c,x,664,s)}
   // empang
@@ -95,7 +95,7 @@ ADEGAN.desa={w:WD,
  tap(x,y){if(mode)return;aiT=6;const jt=kenaJatuh(x,y);if(jt)return pungut(jt);const tm=SEKITAR('desa').find(p=>p.kena(x,y));if(tm)return BR.ketuk(tm);const g=this.gb;if(abs(x-g.x)<120&&y<740&&y>470){if(S_.koin<12){if(S_.bank>=12)toast('Mang Bakso cuma nerima tunai. Saldomu bisa ditarik di koperasi.');return me.talk('Koinku kurang buat bakso.')}bayar(12,{tunai:1});X.ting();S_.food.bakso=(S_.food.bakso||0)+1;me.stop();kasih(me,'bakso',m=>{naik('perut',m.ny);naik('senang',m.sen);me.talk('Baksonya mantul!');emit('makan');xp(4)});simpan();return}
   const n=this.o.find(p=>p.kena(x,y));if(n){n.stop();n.w8=4;me.walk(n.x+(me.x<n.x?-130:130),n.y+2,340).then(ok=>{if(!ok)return;me.dir=n.x>me.x?1:-1;n.dir=-me.dir;ngobrol(n)});return}
   const t=y<668&&y>330&&TEMPAT.filter(t=>abs(t.x-x)<(t.r||(t.n==='circle'?215:175))).sort((a,b)=>abs(a.x-x)/(a.r||175)-abs(b.x-x)/(b.r||175))[0];if(t)return jalanKe(t.n);if(y>640)me.walk(clamp(x,60,WD-60),clamp(y,690,812),330)}};
-function jalanKe(n){if(mode)return;const t=TEMPAT.find(t=>t.n===n);me.walk(t.x,684,Math.max(430,abs(t.x-me.x)/2.6)).then(ok=>{if(!ok)return;if(/^t\d$/.test(n))BR&&BR.pintu(+n[1]);else if(n==='circle')CR&&CR.pintu();else if(n==='toko'){bukaToko('perabot')}else if(n==='koperasi')bukaKop();else if(n==='home')pergi('home','desa');else if(n==='lapangan')bukaLomba();else if(n==='empang'){S_.lv<2?(me.talk('Empangnya buka kalau kita level 2.'),X.kalah()):kuat(6)&&pergi('pancing')}else pergi('tamu',n)})}
+function jalanKe(n){if(mode)return;const t=TEMPAT.find(t=>t.n===n);me.walk(t.x+(t.dx||0),684,Math.max(430,abs(t.x-me.x)/2.6)).then(ok=>{if(!ok)return;if(t.dx)me.dir=-1;if(/^t\d$/.test(n))BR&&BR.pintu(+n[1]);else if(n==='circle')CR&&CR.pintu();else if(n==='toko'){bukaToko('perabot')}else if(n==='koperasi')bukaKop();else if(n==='home')pergi('home','desa');else if(n==='lapangan')bukaLomba();else if(n==='empang'){S_.lv<2?(me.talk('Empangnya buka kalau kita level 2.'),X.kalah()):kuat(6)&&pergi('pancing')}else pergi('tamu',n)})}
 function bukaLomba(){const k=[['krupuk','Makan kerupuk','Ketuk tempat kerupuknya bakal lewat. Jangan rakus, nanti seret.',1,'ui:krupuk'],['balap','Balap karung','Jaga irama, dan lompat tinggi kalau ada rintangan.',3,'ui:balap']];lembar('Lapangan',null,()=>`<p>Lomba 17-an, tapi tiap hari. ${riang()?'Buntel kamu lagi bahagia, jadi hadiahnya 1,5 kali.':'Kalau semua kebutuhannya kepenuhi, hadiahnya 1,5 kali.'}</p><div class="grid lpg">${k.map(([a,n,d,l,i])=>kartu({g:i,n,l:d,s:S_.best[a]?'Menang '+S_.best[a]:'',c:S_.lv<l?'kci':'',b:`<button data-a="lomba|${a}" ${S_.lv<l?'disabled':''}>${S_.lv<l?ic('ui:kunci')+'Level '+l:'Ikut'}</button>`})).join('')}</div>${isiPapan()}`)}
 const TNG={krupuk:7,balap:10,bola:8,pancing:6};
 AKSI.lomba=k=>{tutup.f=null;tutup();if(TNG[k]&&S_.st.energi<TNG[k]){kuat(TNG[k]);if(['krupuk','balap','pancing','bola'].includes(sceneName))pergi(k==='bola'?'home':'desa',k==='pancing'?'empang':'lapangan');return}pergi(k)};
