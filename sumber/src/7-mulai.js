@@ -67,7 +67,7 @@ $('#nama').addEventListener('input',()=>{tombolNama();me.sv+=1.2});
 // papan ketik HP: naikkan kotaknya supaya tidak ketutup
 if(window.visualViewport){const f=()=>{const v=visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
 $('#maker form').onsubmit=e=>{e.preventDefault();if(sceneName!=='maker'||tirai)return;if($('#namai').hidden)return $('#lnama').onclick();audio();const n=namaJadi();if(!n){X.kalah();me.talk('Kasih nama dulu, dong.');me.muka('open',1.4,{m:'sad'});return}
-  cadangkan();S_.nama=n;S_.jadi=1;S_.lihat=BARU_V;S_.smp=sampahAwal();petiAda(S_);S_.h0=lokalHari();S_.hari=1;S_.tod=6.5;gantiMisi();X.menang();$('#nama').blur();me.d=S_.d;me.wear=S_.wear;potret();simpan();siapJudul();pergi('home');mauSambut(1500)};
+  cadangkan();S_.nama=n;S_.jadi=1;S_.lihat=BARU_V;S_.smp=sampahAwal();petiAda(S_);S_.hg=1;S_.hari=1;S_.tod=ATH.bangun+1;S_.hri=hriBaru();gantiMisi();X.menang();$('#nama').blur();me.d=S_.d;me.wear=S_.wear;potret();simpan();siapJudul();pergi('home');mauSambut(1500)};
 // Buntel yang diganti tidak langsung hilang: disimpan satu, bisa dikembalikan dari Pilihan
 const KLAMA=KUNCI+'-lama';
 const bacaLokal=k=>{try{const s=JSON.parse(localStorage.getItem(k));return s&&s.jadi?s:null}catch(e){return null}};
@@ -109,7 +109,7 @@ let akhir=0,sv=0,kr=0,rata=.016,tq=0;
 function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;
   if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt)}
 function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T);for(const a of L_)a[1]();musik();
-  waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){if(mode!=='lomba'&&mode!=='maker'&&mode!=='temu'&&$('#lapis').hidden&&!DLG)kebutuhanStep(dt);S_.gali=Math.min(8,S_.gali+dt/22);sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
+  waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
   if(cam.manual>0)cam.manual=Math.max(0,cam.manual-dt);
   me.step(dt);sifatStep(dt);isengStep(dt);tuyulStep(dt);sitaCek();kapStep(dt);BR&&BR.step(dt);scene.step&&scene.step(dt);panduStep(dt);kamera(0,dt);
   if(tirai){tirai.t+=dt*2.6;if(tirai.t>=1&&!tirai.d){tirai.d=1;tirai.ganti()}if(tirai.t>=2)tirai=null}}
@@ -124,7 +124,7 @@ addEventListener('resize',ukur);addEventListener('visibilitychange',()=>{if(docu
 {const b=$('#penuhb'),u=()=>{b.hidden=!SENTUH||!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};document.addEventListener('fullscreenchange',u);u()}
 function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML='<span>Ketuk untuk mulai</span>';const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;
   if(S_.jadi){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,116,116);c.translate(58,146);c.scale(.76,.76);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))}}
-function pakaiSimpanan(s){S_=rapikan(s);if(!S_.h0)S_.h0=lokalHari()-S_.hari+1;gantiMisi();me.d=S_.d;me.wear=S_.wear}
+function pakaiSimpanan(s){S_=rapikan(s);S_.hari=S_.hg;gantiMisi();me.d=S_.d;me.wear=S_.wear}
 async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.getItem('buntel-suara'));if(q)[A.sfx,A.musik]=q}catch(e){}
   let s=d;if(!s)try{s=JSON.parse(localStorage.getItem(KUNCI))}catch(e){lokal=false}
   S_=baru();me=new Pet(S_.d,{});if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);

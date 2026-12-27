@@ -39,4 +39,4 @@ function gubukLuar(c,x,y){
 for(const k in ITEM){const I=ITEM[k];if(I.ms)continue;I.p=bl(I.p*KL[I.lv]);I.lv=LVB[I.lv]}
 for(const k in BAJU){const I=BAJU[k];if(!I.p)continue;I.p=bl(I.p*KB[I.lv]);I.lv=LVB[I.lv]}
 for(const D of[DINDING,LANTAI])for(const k in D)if(D[k].p)D[k].p=bl(D[k].p*5.4);DINDING.anyam.p=120;LANTAI.tegel.p=150;
-Object.assign(FOOD.tomat,{jual:3});Object.assign(FOOD.jagung,{jual:10});Object.assign(FOOD.semangka,{jual:20});FOOD.telur.jual=3;FOOD.durian.jual=5;FOOD.mangga.jual=4;FOOD.madu.jual=5}
+}

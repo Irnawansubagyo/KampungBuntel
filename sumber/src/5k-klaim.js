@@ -3,7 +3,7 @@
 // q.a = hadiahnya sudah diambil, S_.nunggu = hadiah sisa kemarin, minggu lalu, atau bonus level
 // ===================================================================
 const beresQ=q=>q&&q.c>=q.n&&!q.a;
-const XPJ={hr:10,mg:30,ms:30,mb:30,bl:40};
+const XPJ={hr:4,mg:14,ms:30,mb:14,bl:40};
 const dataAc=k=>{const id=(/^[a-z]+/.exec(k)||[])[0];return THN.find(a=>a.id===id)||BLNN.find(a=>a.id===id)};
 // semua yang bisa diambil sekarang: {id, tab, koin, p bintang, x pengalaman, hs isi hadiah, f tandai sudah}
 function klaimL(){if(!S_||!S_.hr)return[];const L_=[],K=S_.kal,tb=(id,tab,o,f)=>L_.push({id,tab,koin:0,p:0,x:0,hs:[],...o,f});
@@ -11,7 +11,7 @@ function klaimL(){if(!S_||!S_.hr)return[];const L_=[],K=S_.kal,tb=(id,tab,o,f)=>
   S_.nunggu.forEach(e=>tb('ng|'+S_.nunggu.indexOf(e),'hr',e,()=>{S_.nunggu=S_.nunggu.filter(z=>z!==e)}));
   S_.hr.q.forEach((q,i)=>misi(q,'hr',i));if(S_.hr.ok&&!S_.hr.a)tb('hr|k','hr',{p:15,hs:[kotakHr()]},()=>{S_.hr.a=1});
   S_.mg.q.forEach((q,i)=>misi(q,'mg',i));misi(S_.mg.b,'mb',0);if(S_.mg.ok&&!S_.mg.a)tb('mg|k','mg',{p:60,hs:[kotakMg()]},()=>{S_.mg.a=1});
-  S_.ms.q.forEach((q,i)=>misi(q,'ms',i));TANGGA.forEach((_,i)=>bisaAmbil(i)&&tb('ms|t'+i,'ms',{hs:[hadiahTangga(i)]},()=>{S_.ms.a|=1<<i}));{const n=lebih();if(n>0)tb('ms|x','ms',{koin:n*60},()=>{S_.ms.x+=n})}
+  S_.ms.q.forEach((q,i)=>misi(q,'ms',i));TANGGA.forEach((_,i)=>bisaAmbil(i)&&tb('ms|t'+i,'ms',{hs:[hadiahTangga(i)]},()=>{S_.ms.a|=1<<i}));{const n=lebih();if(n>0)tb('ms|x','ms',{koin:n*25},()=>{S_.ms.x+=n})}
   if(K){K.q.forEach((q,i)=>misi(q,'bl',i));if(K.ok&&!K.a)tb('bl|k','bl',{hs:[petiBl()]},()=>{K.a=1});HADIR.forEach(([x,h],i)=>hariHadir()>=x&&!(K.am>>i&1)&&tb('bl|h'+i,'bl',{hs:[h]},()=>{K.am|=1<<i}));
     for(const k in K.ac){const s=K.ac[k],a=dataAc(k);if(s.ok&&!s.a&&a)tb('ac|'+k,'ac',{p:10*s.q.length,x:30,hs:[a.h]},()=>{s.a=1})}}
   return L_}
@@ -22,7 +22,7 @@ function bersihNunggu(v,bl,ada){return(Array.isArray(v)?v:[]).filter(e=>e&&typeo
 // ---------- mengambil ----------
 const jmlK=k=>k.koin+k.hs.reduce((a,h)=>a+(h.koin||0),0);
 let KLB=0;
-function cairkan(L_){const k0=S_.koin,p0=S_.ms.p;for(const k of L_){k.f();S_.koin+=k.koin;k.hs.forEach(beri)}for(const k of L_)if(k.p)poinMusim(k.p);const x=L_.reduce((a,k)=>a+k.x,0);x&&xp(x);hud();simpan();return{k0,k1:S_.koin,p:S_.ms.p-p0}}
+function cairkan(L_){const k0=S_.koin,p0=S_.ms.p;for(const k of L_){k.f();S_.koin+=k.koin;k.hs.forEach(beri)}S_.hri.m+=Math.max(0,S_.koin-k0);for(const k of L_)if(k.p)poinMusim(k.p);const x=L_.reduce((a,k)=>a+k.x,0);x&&xp(x);hud();simpan();return{k0,k1:S_.koin,p:S_.ms.p-p0}}
 const barang=L_=>{const m=new Map(),t=(i,n,q)=>{const o=m.get(i)||{i,n,q:0};o.q+=q;m.set(i,o)};for(const k of L_)for(const h of k.hs){h.it&&t('it:'+h.it,ITEM[h.it].n,1);h.wr&&t('wr:'+h.wr,BAJU[h.wr].n,1);h.fd&&t('fd:'+h.fd,FOOD[h.fd].n,h.fn||2);h.bahan&&WEBB()&&t('ui:kayu','Bahan bangunan',h.bahan)}return[...m.values()]};
 const kotakDari=e=>{const r=e&&e.getBoundingClientRect();if(!r||!r.width)return null;const s=$('#isi').getBoundingClientRect(),d=e.closest('#isi');return{x:r.left+r.width/2,y:d?clamp(r.top+r.height/2,s.top+10,s.bottom-10):r.top+r.height/2}};
 AKSI.klaim=(...a)=>{if(KLB)return;const id=a.join('|'),k=klaimL().find(k=>k.id===id);if(!k)return lembar.segar();const e=document.querySelector(`#isi [data-a="klaim|${id}"]`),p=kotakDari(e);if(e)e.classList.add('kena');const r=cairkan([k]);hujanKoin([{...k,dr:p}],r);setTimeout(()=>!$('#lapis').hidden&&lembar.segar(),190)};

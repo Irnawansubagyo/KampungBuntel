@@ -6,18 +6,21 @@
 const RMH={
  kolong:{n:'Kolong jembatan',j:'',rl:0,dn:'kolong',lt:'kolong',jd:0,t:'Atapnya jembatan, tetangganya suara motor. Gratis, sih.'},
  gubuk:{n:'Gubuk bocor',j:'biasa',rl:0,p:150,kayu:0,bata:0,lv:1,dn:'lapuk',lt:'tanah',t:'Bocor di sana-sini, tapi punya sendiri.'},
- petak:{n:'Rumah petak',j:'biasa',rl:1,p:450,kayu:12,bata:10,lv:4,dn:'anyam',lt:'tanah',t:'Lebih lebar, dua jendela, dan atapnya nggak bocor lagi.'},
- keluarga:{n:'Rumah keluarga',j:'biasa',rl:2,p:1600,kayu:36,bata:40,lv:7,dn:'anyam',lt:'tegel',t:'Rumah kampung yang lega. Tembok dan lantainya rapi.'},
- honai:{n:'Honai',j:'adat',rl:2,p:1900,kayu:50,bata:6,lv:6,a:'Papua Pegunungan',dn:'honai',lt:'jerami',jd:0,t:'Rumah bundar suku Dani, atapnya kerucut dari jerami. Tanpa jendela, dan ada perapian di tengah, supaya tetap hangat di gunung.'},
- kebaya:{n:'Rumah Kebaya',j:'adat',rl:2,p:2200,kayu:34,bata:34,lv:7,a:'Betawi, Jakarta',dn:'betawi',lt:'tegel',t:'Atapnya kalau dilihat dari samping mirip lipatan kebaya. Terasnya luas buat menjamu tamu, tepi atapnya dihias gigi balang.'},
- betang:{n:'Rumah Betang',j:'adat',rl:2,p:2500,kayu:70,bata:4,lv:8,a:'Dayak, Kalimantan',dn:'ulin',lt:'ulin',t:'Rumah panggung yang panjang sekali, dari kayu ulin yang keras. Satu rumah bisa ditinggali banyak keluarga.'},
- joglo:{n:'Rumah Joglo',j:'adat',rl:2,p:2700,kayu:56,bata:20,lv:8,a:'Jawa Tengah dan Yogyakarta',dn:'gebyok',lt:'tegel',t:'Atapnya menjulang dan ditopang empat tiang utama, namanya soko guru. Di atasnya ada balok bertingkat, tumpang sari.'},
- bali:{n:'Rumah Bali',j:'adat',rl:2,p:2900,kayu:30,bata:60,lv:9,a:'Bali',dn:'paras',lt:'terakota',t:'Satu pekarangan isinya beberapa bangunan, masing-masing punya tugas sendiri. Pintu masuknya gerbang berukir, angkul-angkul.'},
- tongkonan:{n:'Tongkonan',j:'adat',rl:2,p:3100,kayu:66,bata:10,lv:9,a:'Toraja, Sulawesi Selatan',dn:'passura',lt:'ulin',t:'Atapnya melengkung seperti perahu, dan rumahnya selalu menghadap utara. Ukiran di dindingnya disebut passura.'},
- gadang:{n:'Rumah Gadang',j:'adat',rl:2,p:3300,kayu:64,bata:16,lv:10,a:'Minangkabau, Sumatra Barat',dn:'minang',lt:'kayu',t:'Ujung atapnya runcing seperti tanduk kerbau, namanya gonjong. Dindingnya penuh ukiran bunga dan daun.'},
- sultan:{n:'Rumah Sultan',j:'sultan',rl:3,p:9000,kayu:60,bata:120,lv:12,dn:'marmer',lt:'marmer',t:'Lantai marmer, tiang emas, dan gema waktu manggil dari dapur. Paling lega di seluruh kampung.'}};
+ petak:{n:'Rumah petak',j:'biasa',rl:1,p:1100,kayu:22,bata:16,lv:4,dn:'anyam',lt:'tanah',t:'Lebih lebar, dua jendela, dan atapnya nggak bocor lagi.'},
+ keluarga:{n:'Rumah keluarga',j:'biasa',rl:2,p:5000,kayu:56,bata:60,lv:8,dn:'anyam',lt:'tegel',t:'Rumah kampung yang lega. Tembok dan lantainya rapi.'},
+ honai:{n:'Honai',j:'adat',rl:2,p:6800,kayu:80,bata:10,lv:10,a:'Papua Pegunungan',dn:'honai',lt:'jerami',jd:0,t:'Rumah bundar suku Dani, atapnya kerucut dari jerami. Tanpa jendela, dan ada perapian di tengah, supaya tetap hangat di gunung.'},
+ kebaya:{n:'Rumah Kebaya',j:'adat',rl:2,p:7600,kayu:56,bata:56,lv:11,a:'Betawi, Jakarta',dn:'betawi',lt:'tegel',t:'Atapnya kalau dilihat dari samping mirip lipatan kebaya. Terasnya luas buat menjamu tamu, tepi atapnya dihias gigi balang.'},
+ betang:{n:'Rumah Betang',j:'adat',rl:2,p:8400,kayu:110,bata:8,lv:12,a:'Dayak, Kalimantan',dn:'ulin',lt:'ulin',t:'Rumah panggung yang panjang sekali, dari kayu ulin yang keras. Satu rumah bisa ditinggali banyak keluarga.'},
+ joglo:{n:'Rumah Joglo',j:'adat',rl:2,p:9200,kayu:90,bata:34,lv:13,a:'Jawa Tengah dan Yogyakarta',dn:'gebyok',lt:'tegel',t:'Atapnya menjulang dan ditopang empat tiang utama, namanya soko guru. Di atasnya ada balok bertingkat, tumpang sari.'},
+ bali:{n:'Rumah Bali',j:'adat',rl:2,p:10000,kayu:50,bata:96,lv:14,a:'Bali',dn:'paras',lt:'terakota',t:'Satu pekarangan isinya beberapa bangunan, masing-masing punya tugas sendiri. Pintu masuknya gerbang berukir, angkul-angkul.'},
+ tongkonan:{n:'Tongkonan',j:'adat',rl:2,p:10800,kayu:104,bata:18,lv:15,a:'Toraja, Sulawesi Selatan',dn:'passura',lt:'ulin',t:'Atapnya melengkung seperti perahu, dan rumahnya selalu menghadap utara. Ukiran di dindingnya disebut passura.'},
+ gadang:{n:'Rumah Gadang',j:'adat',rl:2,p:11600,kayu:100,bata:28,lv:16,a:'Minangkabau, Sumatra Barat',dn:'minang',lt:'kayu',t:'Ujung atapnya runcing seperti tanduk kerbau, namanya gonjong. Dindingnya penuh ukiran bunga dan daun.'},
+ sultan:{n:'Rumah Sultan',j:'sultan',rl:3,p:60000,kayu:200,bata:360,lv:24,dn:'marmer',lt:'marmer',t:'Lantai marmer, tiang emas, dan gema waktu manggil dari dapur. Paling lega di seluruh kampung.'}};
 const JNSR={adat:'Rumah adat',biasa:'Rumah biasa',sultan:'Rumah sultan'};
 const RMLAMA=['gubuk','petak','keluarga','sultan'];
+// harga sebelum ekonomi disetel ulang: rumah yang dibeli waktu itu dijual dan dijaminkan pakai harga belinya
+const HRLAMA={gubuk:150,petak:450,keluarga:1600,honai:1900,kebaya:2200,betang:2500,joglo:2700,bali:2900,tongkonan:3100,gadang:3300,sultan:9000};
+const nilaiRm=k=>S_&&S_.hb&&S_.hb[k]||RMH[k].p;
 LBR[3]=2000;MUATR[3]=90;
 // ---------- bantuan gambar ----------
 const sirap=(c,x0,x1,y0,y1,k,w=26,h=17)=>{for(let j=0,r=y0;r<y1;r+=h,j++)for(let i=x0+(j%2)*w/2;i<x1;i+=w)L(c,P(`M${i|0},${r|0}q${w/2|0},${h|0} ${w},0`),k,3)};

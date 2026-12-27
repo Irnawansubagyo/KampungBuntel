@@ -1,43 +1,42 @@
 // ===================================================================
-// WAKTU DINAMIS: jam dunia game (atau jam asli kalau dipilih), cuaca, musim, dan rezeki yang ikut jamnya
-// Cuaca dan musim dihitung dari tanggal, jadi sama untuk semua pemain.
+// WAKTU: satu kalender dunia game. Setahun = 4 musim, semusim = 28 hari, sehari mulai jam 6 pagi dan habis tengah malam (aturannya di 3d-hari.js).
+// Semua misi, cuaca, musim, dan acara mengikuti hari di game (S_.hg), bukan tanggal asli.
 // ===================================================================
-const kini=()=>Date.now()+(window.GESER||0);
-const lokalHari=(t=kini())=>{const d=new Date(t);return Math.floor((t-d.getTimezoneOffset()*6e4)/864e5)};
+const HMS=28,HTH=112,URM=['durian','kembang','layangan','mangga'],HRP=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],HRL=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const lokalHari=()=>S_?S_.hg:1; // nomor hari di game, mulai dari 1 (Senin)
+const tgl=(h=lokalHari())=>{const n=Math.max(0,h-1);return{h,th:Math.floor(n/HTH)+1,ms:Math.floor(n%HTH/HMS),d:n%HMS+1,hr:n%7}};
+const nomorH=(th,ms,d)=>(th-1)*HTH+ms*HMS+d;
+const tglT=h=>{const t=tgl(h);return`${t.d} ${MUSIM[URM[t.ms]].n.replace('Musim ','')}`};
 const acakTetap=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return(h>>>0)/4294967296};
-const jamAsli=()=>{const d=new Date(kini());return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
 const MUSIM={
  durian:{n:'Musim Durian',b:[11,0,1],brg:'durian',ic:'fd:durian',fd:'durian',hj:.46,t:'Hujan sering turun dan durian berjatuhan.',h:['lampudurian','jashujan','sofadurian','topidurian'],w:'#7fa03a'},
  kembang:{n:'Musim Kembang',b:[2,3,4],brg:'kembang',ic:'fd:madu',fd:'madu',hj:.26,t:'Kampung penuh kembang, isinya madu.',h:['rakkembang','mahkotakembang','ayunan','kalungkembang'],w:'#e2577a'},
  layangan:{n:'Musim Layangan',b:[5,6,7],brg:'layangan',ic:'it:layangan',fd:null,hj:.05,t:'Anginnya kencang, banyak layangan putus.',h:['lampion','ikatkepala','panggung','medali'],w:'#3f8fd8'},
  mangga:{n:'Musim Mangga',b:[8,9,10],brg:'mangga',ic:'fd:mangga',fd:'mangga',hj:.24,t:'Mangga matang di mana-mana.',h:['potmangga','topimangga','gerobakrujak','selempang'],w:'#f0a23a'}};
-const musimK=(t=kini())=>{const m=new Date(t).getMonth();return Object.keys(MUSIM).find(k=>MUSIM[k].b.includes(m))};
-const musimKunci=(t=kini())=>{const d=new Date(t),k=musimK(t);return(d.getFullYear()+(d.getMonth()===11?1:0))+'-'+k};
-const musimSisa=(t=kini())=>{const d=new Date(t),m=MUSIM[musimK(t)].b[2],y=d.getFullYear()+(d.getMonth()===11?1:0);return Math.max(1,Math.ceil((new Date(y,m+1,1)-t)/864e5))};
-const mingguKunci=(t=kini())=>{const h=lokalHari(t);return h-(h+3)%7}; // hari Senin
-const mingguSisa=()=>7-(lokalHari()+3)%7;
-const keTengahMalam=()=>{const d=new Date(kini());return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d};
+const musimK=(h=lokalHari())=>URM[tgl(h).ms];
+const musimKunci=(h=lokalHari())=>tgl(h).th+'-'+musimK(h);
+const musimSisa=(h=lokalHari())=>HMS-tgl(h).d+1;
+const mingguKunci=(h=lokalHari())=>h-tgl(h).hr; // hari Senin minggu ini
+const mingguSisa=()=>7-tgl().hr;
 const lama=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+' menit':Math.floor(m/60)+' jam'+(m<600&&m%60?' '+m%60+' menit':'')};
-// cuaca berganti tiap 10 menit, atau tiap 2 jam kalau ikut jam asli
-const CUL=()=>S_&&S_.cepat?6e5:72e5;
-const cuacaDi=(t=kini())=>{const h=lokalHari(t),j=new Date(t),cp=S_&&S_.cepat,b=j.getHours()>>1,sl=cp?'m'+((j.getHours()*6+j.getMinutes()/10)|0):b,p=MUSIM[musimK(t)].hj*(b>5&&b<11?1.35:.8),r=acakTetap('cuaca'+(cp?h+sl:h*12+b));return r<p?'hujan':r<p+.18?'mendung':'cerah'};
+// cuaca ditentukan per hari supaya bisa diramal. Hari hujan ada jedanya, di situ pelangi muncul
+const bijiC=()=>S_&&S_.id||'x';
+const cuacaHari=(h=lokalHari())=>{const p=MUSIM[musimK(h)].hj*1.05,r=acakTetap('cuaca'+bijiC()+h);return h<2?'cerah':r<p?'hujan':r<p+.18?'mendung':'cerah'};
+const cuacaDi=(h=lokalHari(),j=S_?S_.tod:8)=>{const c=cuacaHari(h);if(c!=='hujan')return c;const b=j/2.5|0;return b<2||acakTetap('blok'+bijiC()+h+'.'+b)<.7?'hujan':acakTetap('jeda'+bijiC()+h+'.'+b)<.6?'cerah':'mendung'};
 const cuaca=()=>window.PAKSA_CUACA||cuacaDi();
-const pelangi=()=>{const t=kini(),d=new Date(t);return cuaca()==='cerah'&&(S_.cepat?d.getMinutes()%10<4:d.getHours()%2===0)&&S_.tod>6&&S_.tod<17.5&&cuacaDi(t-CUL())==='hujan'};
+const pelangi=()=>{if(!S_||cuaca()!=='cerah'||S_.tod<6||S_.tod>17.5)return false;const b=S_.tod/2.5|0;return cuacaHari()==='hujan'&&S_.tod-b*2.5<1.7&&cuacaDi(lokalHari(),b*2.5-.1)==='hujan'};
 let MD=0,HJ=0; // seberapa mendung & seberapa deras, pelan-pelan berubah
 const siang=()=>S_.tod>=10&&S_.tod<15,pagi=()=>S_.tod>=5&&S_.tod<10,soreH=()=>S_.tod>=15&&S_.tod<18.5,malamH=()=>S_.tod>=18.5||S_.tod<5;
 const waktuN=()=>pagi()?'Pagi':siang()?'Siang':soreH()?'Sore':'Malam';
-const REZEKI=()=>[pagi()?['ui:halaman','Gali tanah lagi untung. Koinnya 1,5 kali.']:siang()?['fd:nasi','Makanan di toko setengah harga.']:soreH()?['ui:krupuk','Hadiah lomba 1,5 kali.']:['ui:malam','Ada kunang-kunang di halaman. Ketuk buat nangkap.'],...(cuaca()==='hujan'?[['ui:siram','Tanaman tersiram sendiri.'],['ui:pancing','Ikan besar lebih sering nongol.']]:malamH()?[['ui:pancing','Ikan besar lebih sering nongol.']]:[])];
-const hargaMkn=p=>siang()?Math.ceil(p/2):p;
+const REZEKI=()=>[pagi()?['ui:halaman','Gali tanah lagi untung. Koinnya lebih banyak.']:siang()?['fd:nasi','Makanan di toko lagi murah, potong 30%.']:soreH()?['ui:krupuk','Lapangan lagi rame. Lombanya buka.']:['ui:malam','Ada kunang-kunang di halaman. Ketuk buat nangkap.'],...(cuaca()==='hujan'?[['ui:siram','Tanaman tersiram sendiri.'],['ui:pancing','Ikan besar lebih sering nongol.']]:malamH()?[['ui:pancing','Ikan besar lebih sering nongol.']]:[])];
+const hargaMkn=p=>siang()?Math.ceil(p*.7):p;
 const ikanDeras=()=>S_&&(cuaca()==='hujan'||malamH());
 
 let waktuT=0,hujanS=null;
 function waktuStep(dt){const c=cuaca();MD=lerp(MD,c==='cerah'?0:c==='mendung'?.6:1,1-Math.pow(.55,dt));HJ=lerp(HJ,c==='hujan'?1:0,1-Math.pow(.5,dt));if(HJ<.004)HJ=0;
-  if(S_.jadi&&mode!=='judul'){if(S_.cepat){/* sehari kira-kira 12 menit, waktu tidur lewat lebih cepat */const t0=S_.tod;S_.tod+=dt*(mode==='tidur'?.34:gelap(S_.tod)>.8?.055:.03);if(t0<5&&S_.tod>=5){hariBaru();if(mode!=='lomba'&&mode!=='tidur')toast('Pagi lagi di kampung.')}if(S_.tod>=24)S_.tod-=24}else S_.tod=jamAsli()}else S_.tod=8;
-  suaraHujan();waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;
-  const h=lokalHari()-S_.h0+1;if(h!==S_.hari){const naik_=h>S_.hari;S_.hari=Math.max(1,h);if(naik_&&!S_.cepat)hariBaru();/* lama tidak main cuma dihitung sehari, biar tidak pulang-pulang rumahnya disita */if(naik_&&S_.rl<2)for(let i=0;i<2&&S_.smp.length<8;i++)S_.smp.push({k:pick(SMPK),x:rnd(130,LBR[S_.rl]-130)|0,y:rnd(670,790)|0});if(naik_&&mode!=='judul')toast('Hari ke-'+S_.hari+'. Misi harian ganti baru!')}
-  gantiMisi();hudWaktu();
-  if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1){siramP(p);emit('siram')}})}
-const siramP=p=>{p.w=1;const s=p.d*(1-umur(p))/2;p.t=Date.now()-(p.d-s)*1000};
+  if(S_.jadi&&mode!=='judul')hariStep(dt);else S_.tod=8;
+  suaraHujan();waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;gantiMisi();hudWaktu();
+  if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1){p.w=1;emit('siram')}})}
 // bunyi hujan: desis panjang yang diputar berulang
 function suaraHujan(){if(!A.c||A.c.state!=='running')return;const v=A.sfx&&mode!=='judul'?HJ*(['home','tamu','rumahteman','circle'].includes(sceneName)?.018:.05):0;
   if(!hujanS){if(v<.002)return;const n=A.c.sampleRate*2,b=A.c.createBuffer(1,n,A.c.sampleRate),q=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.6+(R()*2-1)*.4;q[i]=l}const s=A.c.createBufferSource(),f=A.c.createBiquadFilter(),G_=A.c.createGain();s.buffer=b;s.loop=true;f.type='highpass';f.frequency.value=900;G_.gain.value=0;s.connect(f);f.connect(G_);G_.connect(A.c.destination);s.start();hujanS=G_}
@@ -69,24 +68,29 @@ let KNG=[];
 function kunangStep(dt){if(sceneName!=='yard'||!malamH()||HJ>.4){KNG=[];return}while(KNG.length<5)KNG.push({x:rnd(300,1500),y:rnd(420,640),a:R()*6,t:0});for(const k of KNG){k.t+=dt;k.a+=rnd(-3,3)*dt;k.x=clamp(k.x+cos(k.a)*46*dt,280,1540);k.y=clamp(k.y+sin(k.a)*30*dt,400,650)}}
 function gambarKunang(c){for(const k of KNG){const n=Math.min(1,k.t)*(.5+.5*sin(T*3+k.x*.1));c.save();c.globalCompositeOperation='screen';const G_=c.createRadialGradient(k.x,k.y,0,k.x,k.y,44);G_.addColorStop(0,'#e8ff8a');G_.addColorStop(1,'#000000');c.globalAlpha=n*.8;c.fillStyle=G_;c.fillRect(k.x-44,k.y-44,88,88);c.restore();c.globalAlpha=.5+n*.5;F(c,el(k.x,k.y,5.5),'#fbffc9');c.globalAlpha=1}}
 const kenaKunang=(x,y)=>KNG.find(k=>k.t>.5&&Math.hypot(k.x-x,k.y-y)<54+JARI);
-function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);bintang(k.x,k.y,8);koin(1,k.x,k.y);naik('senang',2);emit('kunang');emit('serangga');const b=!S_.srg.kunang;S_.srg.kunang=(S_.srg.kunang||0)+1;if(b)koleksiBaru('srg','Kunang-kunang')}
+function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);bintang(k.x,k.y,8);koin(1,k.x,k.y);naik('senang',2);emit('kunang');emit('serangga');ahliX('jelajah',2);const b=!S_.srg.kunang;S_.srg.kunang=(S_.srg.kunang||0)+1;if(b)koleksiBaru('srg','Kunang-kunang')}
 
 // ---------- chip waktu di layar ----------
-document.head.insertAdjacentHTML('beforeend',`<style>#jamku{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 5px;font-size:15px;font-variant-numeric:tabular-nums}#jamku canvas{width:32px;height:32px}@media(max-width:470px),(max-height:480px) and (orientation:landscape){#jamku span{display:none}#jamku{padding:0;width:44px;justify-content:center}}
+document.head.insertAdjacentHTML('beforeend',`<style>#jamku{grid-column:1/-1;order:3;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;height:34px;padding:0 12px 0 4px;font-size:15px;line-height:1;font-variant-numeric:tabular-nums;border-radius:14px;width:100%;max-width:460px;justify-self:center;box-sizing:border-box;position:relative}
+#jamku canvas{width:28px;height:28px}#jamku b{font-weight:800;white-space:nowrap}#jamku i{position:relative;display:block;height:10px;border-radius:9px;background:linear-gradient(90deg,#ffd98a 0 22%,#9fdcf5 22% 50%,#ffb37a 50% 69%,#6a5fb0 69% 89%,#e5324b 89%);overflow:visible}#jamku u{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fffaf0;border:4px solid var(--talas);box-sizing:border-box}
+#jamku.mlm u{border-color:#e5324b}#jamku.mlm .j{color:#e5324b}#jamku.lnc{animation:lnc .5s}@keyframes lnc{40%{transform:scale(1.06)}}
+@media(min-width:621px){#hud #badge{grid-column:1;grid-row:1;justify-self:start}#hud #stats{grid-column:2;grid-row:1;flex-wrap:nowrap;gap:6px}#hud #stats .st{flex:1 1 40px}#hud #kanan{grid-column:3;grid-row:1;justify-self:end}#hud #misi{grid-column:1;grid-row:2}#hud #jamku{grid-column:2;grid-row:2;order:0}}
+/* di HP: kalau tidak ada misi yang dipin, garis harinya nyempil di antara tombol buku dan tombol bareng */
+@media(max-width:620px){#hud:not(.gtg):not(:has(#tmik:not([hidden]))) #jamku{grid-row:3;width:auto;margin:0 113px 0 108px;justify-self:stretch;max-width:none;height:46px;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto;gap:0 6px;padding:5px 10px 8px 4px}#hud:not(.gtg):not(:has(#tmik:not([hidden]))) #jamku canvas{grid-row:1/3}#hud:not(.gtg):not(:has(#tmik:not([hidden]))) #jamku b{font-size:14px;align-self:center}#hud:not(.gtg):not(:has(#tmik:not([hidden]))) #jamku .j{grid-column:3;grid-row:1;text-align:right}#hud:not(.gtg):not(:has(#tmik:not([hidden]))) #jamku i{grid-column:2/4;grid-row:2;height:8px}#jamku u{width:16px;height:16px}}@media(max-height:480px) and (orientation:landscape){#hud #misi{grid-column:2;grid-row:1}#hud #stats{grid-column:3;grid-row:1}#hud #kanan{grid-column:4;grid-row:1}#hud #jamku{grid-column:3;grid-row:2;order:0;width:auto;max-width:none;justify-self:stretch;margin:0 56px 0 0;height:32px}}
 .kbr{display:flex;align-items:center;gap:14px;background:#ffe9ec;border-radius:18px;padding:12px 16px;margin-bottom:12px}.kbr canvas{width:56px;height:56px;flex:none}.kbr strong{font:400 27px/1.15 "Cherry Bomb One",sans-serif;display:block}.kbr span{flex:1}
 .rzk{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.rzk li{display:flex;align-items:center;gap:10px;font-weight:800}.rzk canvas{width:34px;height:34px;flex:none}</style>`);
-$('#kanan').insertAdjacentHTML('afterbegin',`<button id="jamku" class="kue" aria-label="Kabar kampung"><canvas class="ic" data-ic="ui:cerah"></canvas><span></span></button>`);
+$('#stats').insertAdjacentHTML('afterend',`<button id="jamku" class="kue" aria-label="Kabar kampung"><canvas class="ic" data-ic="ui:cerah"></canvas><b class="t"></b><i><u></u></i><b class="j"></b></button>`);
 const jamT=()=>String(S_.tod|0).padStart(2,'0')+'.'+String((S_.tod%1*60)|0).padStart(2,'0');
 const cuacaIc=()=>pelangi()?'ui:pelangi':cuaca()==='hujan'?'ui:hujan':cuaca()==='mendung'?'ui:mendung':gelap(S_.tod)>.6?'ui:malam':'ui:cerah';
-function hudWaktu(){const b=$('#jamku'),k=cuacaIc(),v=b.querySelector('canvas');b.querySelector('span').textContent=jamT();if(v.dataset.ic!==k){v.dataset.ic=k;if(!$('#hud').hidden)lukis(b)}}
-function bukaKabar(tab){KLY=null;KLP=0;gantiKal();lembar('Kabar kampung',[['ini','Hari ini'],['kal','Kalender'],['bln','Bulan ini']],t=>{if(t==='kal')return isiKal();if(t==='bln')return isiBln();const m=MUSIM[musimK()],c=cuaca(),n=cuacaDi(kini()+CUL()),kl_=barKlaim(1),nm={hujan:'hujan',mendung:'mendung',cerah:'cerah'};
-  return`${kl_}<div class="kbr">${ic(cuacaIc())}<span><strong>${waktuN()}, ${jamT()}</strong>${pelangi()?'Habis hujan, ada pelangi.':c==='hujan'?'Lagi hujan.':c==='mendung'?'Lagi mendung.':'Lagi cerah.'} ${n===c?'Kayaknya bakal gini terus.':'Sebentar lagi '+nm[n]+'.'}</span></div>
-  <div class="kbr">${ic(m.ic)}<span><strong>${m.n}</strong>${m.t} Sisa ${musimSisa()} hari.</span></div>
+function hudWaktu(){const b=$('#jamku'),k=cuacaIc(),v=b.querySelector('canvas'),t=tgl();b.querySelector('.t').textContent=HRP[t.hr]+' '+t.d;b.querySelector('.j').textContent=jamT();b.querySelector('u').style.left=clamp((S_.tod-ATH.bangun)/(ATH.habis-ATH.bangun),0,1)*100+'%';b.classList.toggle('mlm',S_.tod>=jamNgt());if(v.dataset.ic!==k){v.dataset.ic=k;if(!$('#hud').hidden)lukis(b)}}
+function bukaKabar(tab){KLY=null;KLP=0;gantiKal();lembar('Kabar kampung',[['ini','Hari ini'],['kal','Kalender'],['bln','Musim ini']],t=>{if(t==='kal')return isiKal();if(t==='bln')return isiBln();const m=MUSIM[musimK()],c=cuaca(),bs=cuacaHari(lokalHari()+1),t_=tgl();
+  return`${barKlaim(1)}<div class="kbr">${ic(cuacaIc())}<span><strong>${HRL[t_.hr]}, ${tglT()}</strong>${waktuN()}, jam ${jamT()}. ${pelangi()?'Habis hujan, ada pelangi.':c==='hujan'?'Lagi hujan.':c==='mendung'?'Lagi mendung.':'Lagi cerah.'} Besok ${bs==='hujan'?'hujan':bs==='mendung'?'mendung':'cerah'}.</span></div>
+  <div class="kbr">${ic(m.ic)}<span><strong>${m.n}, tahun ${t_.th}</strong>${m.t} Sisa ${musimSisa()} hari.</span></div>
   ${acaraKini().map(a=>kartuAc(a,1)).join('')}
   <p style="margin-bottom:8px"><b>Yang lagi untung sekarang</b></p><ul class="rzk">${REZEKI().map(([i,t])=>`<li>${ic(i)}${t}</li>`).join('')}</ul>
-  <div class="set">${tbJam()}</div>`},tab||(klaimKal().length?klaimKal()[0].tab==='ac'?'kal':'bln':acaraKini().some(a=>S_.kal.ac[a.k]&&!S_.kal.ac[a.k].ok)?'kal':'ini'))}
-const tbJam=()=>`<button data-a="jamcepat">Jam di game <b>${S_.cepat?'Dunia game, sehari 12 menit':'Ikut jam asli'}</b></button>`;
+  ${jamBukaH()}<div class="set">${tbJam()}</div>`},tab||(klaimKal().length?klaimKal()[0].tab==='ac'?'kal':'bln':acaraKini().some(a=>S_.kal.ac[a.k]&&!S_.kal.ac[a.k].ok)?'kal':'ini'))}
+const tbJam=()=>`<button data-a="lajuhr">Panjang hari <b>${LAJUN[S_.pj]}</b></button>`;
 // hari di dunia game, dipakai untuk hal yang boleh diulang tiap pagi (salaman, sapaan)
-const hariG=()=>S_.cepat?1e5+S_.hg:S_.hari;
-AKSI.jamcepat=()=>{S_.cepat=S_.cepat?0:1;if(!S_.cepat)S_.tod=jamAsli();simpan();lembar.segar()};
+const hariG=()=>S_.hg;
+AKSI.lajuhr=()=>{S_.pj=(S_.pj+1)%3;simpan();lembar.segar()};
 $('#jamku').onclick=()=>{audio();X.klik();if(mode!=='rt')bukaKabar()};

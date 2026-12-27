@@ -5,18 +5,23 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 
 - **Ceritanya:** malam hujan, kamu nemu makhluk dekil dan kelaparan di kardus bekas mi. Kamu bawa pulang ke gubukmu. Makin dirawat, sifatnya berubah: Lemes, Numpang, Betah, Ngelunjak, sampai Bos rumah.
 - **Kebutuhan:** perut, energi, bersih, senang, dan sosial. Dia bisa tidur, minta ini itu (titah), dan bergerak iseng sendiri kalau didiamkan.
-- **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri soal ulahnya dulu. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Kalau keempatnya sudah maafin, kardusnya boleh dibuka. Sesudah tamat, tiap warga punya titipan baru setiap hari.
+- **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri soal ulahnya dulu. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Kalau keempatnya sudah maafin, kardusnya boleh dibuka. Babnya kebuka pelan-pelan menurut hari dan kedekatan; di sela-selanya ada titipan harian.
 - **Teman:** sembilan cara bergaul, dan tiap warga beda selera. Ketuk kartu teman di buku untuk lihat sifat, kesukaan, hadiah pertemanan, dan ulang tahunnya.
-- **Misi lain:** harian (ganti tengah malam), mingguan (ganti Senin), bulanan, dan musiman (4 musim setahun). Semua misi tersimpan di buku catatan dan tidak tampil di layar, kecuali dipin. Hadiahnya nunggu di sana sampai ditekan **Ambil** atau **Ambil semua**; yang lupa diambil tidak hangus.
-- **Kalender:** tekan jam di atas. Isinya hari besar, acara kampung tiap bulan, ulang tahun warga, dan stempel hadir.
-- **Waktu:** siang dan malam berjalan di dunia game, sehari kira-kira 12 menit. Di Pilihan bisa diganti jadi ikut jam asli. Tanggal, musim, dan pergantian misi tetap ikut kalender asli, jadi sama untuk semua pemain.
+- **Misi lain:** harian (ganti tiap pagi), mingguan (ganti Senin), dan musiman, semuanya ikut kalender di game. Misi tersimpan di buku catatan dan tidak tampil di layar, kecuali dipin. Hadiahnya nunggu di sana sampai ditekan **Ambil** atau **Ambil semua**; yang lupa diambil tidak hangus.
+- **Kalender:** setahun 4 musim (Durian, Kembang, Layangan, Mangga), semusim 28 hari. Tekan garis hari di atas untuk lihat hari besar, acara kampung, ulang tahun warga, jam buka, dan ramalan cuaca besok.
+- **Waktu itu terbatas:** sehari mulai jam 6 pagi dan habis tengah malam. Tiap kegiatan makan jam dan tenaga, tempat-tempat punya jam buka, warga punya jadwal, dan lewat tengah malam piaraannya ketiduran di mana saja. Tidur mengganti hari dan menampilkan rangkumannya. Jamnya berhenti waktu buka jendela, dan panjang harinya bisa dipilih di Pilihan.
+- **Kebun:** 12 bibit yang beda tiap musim, tumbuh per hari kalau disiram.
+- **Masak:** 15 resep dari hasil kebun dan pancingan. Paling banyak nambah tenaga.
+- **Keahlian:** berkebun, memancing, menjelajah, lomba, kerja, bergaul, memasak. Tingkat 1 sampai 10, manfaat besarnya di tingkat 3, 6, dan 9.
+- **Gotong royong:** 12 proyek kampung di Pos Ronda. Dicicil pakai koin, kayu, bata, dan kerja bakti. Hasilnya kelihatan di kampung dan ada manfaatnya.
+- **Rapor tahunan:** Bu RT menilai delapan hal tiap akhir tahun, sampai 40 bintang.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
 - **Rumah:** mulai dari gubuk kosong yang bocor, lalu pilih sendiri: rumah petak, rumah keluarga, tujuh rumah adat (Honai, Kebaya, Betang, Joglo, Bali, Tongkonan, Gadang), atau rumah sultan. Tiap rumah punya dinding, lantai, dan perabot khasnya.
 - **Uang:** tunai di kantong, saldo di Koperasi Kampung. Bisa nabung, gadai barang, pinjam uang dengan jaminan rumah, dan jual rumah. Kalau rumah satu-satunya dijual, pindahnya ke kolong jembatan.
 - **Sekolah:** SD, SMP, SMA, lalu kuliah, harus urut. Masuk SD cuma bisa pakai beasiswa: menang lomba 3 kali. Jenjang berikutnya pakai beasiswa lagi (lebih banyak menang) atau bayar. Ada lima pelajaran yang dimainkan: berhitung, mengeja, angklung, Nusantara, dan tebak bayangan. Kumpulkan bintang, ikut ujian, dapat ijazah.
 - **Kerja jalanan:** ngamen, jual tisu, dan sol sepatu, tanpa ijazah. Izin dulu ke Babeh Jali yang punya lapak; hasilnya dibagi dua. Mangkal diam-diam boleh dicoba, tapi Babeh suka patroli.
-- **Kerja pakai ijazah:** kasir (SD), tukang goreng (SMP), kurir (SMA), staf koperasi (kuliah). Upah penuh tiga kali sehari, sesudahnya 40%. Pangkat naik dari Magang sampai Andalan.
+- **Kerja pakai ijazah:** kasir (SD), tukang goreng (SMP), kurir (SMA), staf koperasi (kuliah). Tiap kerjaan satu giliran sehari. Pangkat naik dari Magang sampai Andalan.
 - **Peta:** semua tempat di kampung bisa dituju dari tombol Peta.
 - **Koleksi:** 49 ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
@@ -32,7 +37,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), sekolah (`5p`, `6c`), kerja (`5q`, `6d`, `6e`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
+| `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), sekolah (`5p`, `6c`), kerja (`5q`, `6d`, `6e`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |
@@ -51,6 +56,25 @@ Aturan lain:
 - Cahaya datang dari kiri atas. Tiap benda memakai dua bayangan: `tapak` (garis gelap tepat di bawahnya) dan `jatuhB` atau `jatuhT` (rebah ke kanan bawah). Benda yang bergerak memakai `bayangG`.
 - Latar digambar dengan `RATA = 1`, jadi tidak ada tepi mengilap, lalu kejenuhannya dikurangi lewat `REDAM`.
 - Benda baru di kampung harus punya alasan ada di situ. Kalau cuma pengisi ruang, jangan ditambahkan.
+
+## Menyetel keseimbangan
+
+Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
+
+| Yang disetel | Tempatnya |
+|---|---|
+| Jam dan tenaga tiap kegiatan, turunnya kebutuhan, jam buka | `TNG`, `JAM`, `TRN`, `TMP` di `3d-hari.js` |
+| Bibit, lama tumbuh, harga hasil kebun dan makanan | `BIBIT` dan daftar harga di `4d-kebun.js` |
+| Resep | `RESEP` di `5t-masak.js` |
+| Upah dan jam kerja | `KRJ`, `JKR` di `5q-kerja.js` |
+| Harga rumah dan proyek | `RMH` di `2d-rumah.js`, `GR` di `5u-gotong.js` |
+| Pengalaman untuk naik level | `butuh` di `3-mesin.js` |
+| Hadiah misi | `HADIAH`, `kotakHr`, `kotakMg` di `5c-misi.js` |
+| Jeda antarbab cerita | `JDB`, `DKB` di `5g-cerita.js` |
+
+Lomba menyesuaikan diri: menang menaikkan tingkat susahnya sedikit, kalah menurunkannya lebih banyak (`aturS` di `6-lomba.js`), jadi pemain rata-rata menang kira-kira dua dari tiga kali.
+
+Menurut simulasi, pemain santai menghabiskan kira-kira 10 menit untuk satu hari di game, 18 jam untuk satu tahun, dan 60 sampai 80 jam untuk menuntaskan sekolah, semua proyek, dan rumah sultan. Itu hitungan mesin, belum diukur dari pemain sungguhan.
 
 ## Di mana datanya disimpan
 

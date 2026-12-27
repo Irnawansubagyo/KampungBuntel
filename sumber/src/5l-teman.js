@@ -1,33 +1,32 @@
 // ===================================================================
 // TEMAN: kepribadian tiap warga, kesukaan, dan ulang tahunnya
-// u = [bulan, tanggal], mk = makanan yang disuka / nggak disuka (cuma untuk yang rumahnya bisa didatangi)
+// u = [musim, tanggal] di kalender game, mk = makanan yang disuka / nggak disuka (cuma untuk yang rumahnya bisa didatangi)
 // ===================================================================
 const PRB={
- kumis:{u:[2,22],w:'#cfe3d2',q:'“Yang galak itu cuma kumisnya.”',um:'52, ngakunya 40',kj:'Ngurus ayam dan jaga empang',hb:'Main orgen, nyisir kumis',sf:['Gengsian','Gampang terharu','Nggak tegaan'],
-  mk:{nila:2,lele:2,gurame:2,bakso:1,klepon:-1,doger:-1},km:{y:'Wah, ini baru rezeki kumis!',t:'Hmm. Nempel di kumis.'},
+ kumis:{u:[0,24],w:'#cfe3d2',q:'“Yang galak itu cuma kumisnya.”',um:'52, ngakunya 40',kj:'Ngurus ayam dan jaga empang',hb:'Main orgen, nyisir kumis',sf:['Gengsian','Gampang terharu','Nggak tegaan'],
+  mk:{nila:2,lele:2,gurame:2,pecellele:2,ikanbakar:2,bakso:1,singkonggoreng:1,klepon:-1,doger:-1,stroberi:-1},km:{y:'Wah, ini baru rezeki kumis!',t:'Hmm. Nempel di kumis.'},
   ul:'Hari ini saya ulang tahun. Nggak usah repot-repot. …Kadonya mana?',rh:'Dulu kumisnya pernah palsu sebulan penuh. Nggak ada yang sadar.'},
- sri:{u:[7,14],w:'#ffd7e2',q:'“Kalau sedih, makan dulu. Sedihnya nanti.”',um:'Rahasia dapur',kj:'Jualan klepon',hb:'Ngobrol sama tanaman, nyimpen gosip',sf:['Perhatian','Cerewet','Nggak bisa simpan rahasia'],
-  mk:{tomat:2,jagung:2,semangka:2,doger:1,lele:-1,cilok:-1},km:{y:'Segar banget! Langsung saya masak, ya.',t:'Aduh. Saya simpan dulu, ya. Jauh-jauh.'},
+ sri:{u:[2,3],w:'#ffd7e2',q:'“Kalau sedih, makan dulu. Sedihnya nanti.”',um:'Rahasia dapur',kj:'Jualan klepon',hb:'Ngobrol sama tanaman, nyimpen gosip',sf:['Perhatian','Cerewet','Nggak bisa simpan rahasia'],
+  mk:{tomat:2,jagung:2,semangka:2,pecel:2,labu:2,bening:1,doger:1,lele:-1,cilok:-1,ikanbakar:-1},km:{y:'Segar banget! Langsung saya masak, ya.',t:'Aduh. Saya simpan dulu, ya. Jauh-jauh.'},
   ul:'Saya ulang tahun hari ini! Kuenya klepon ditumpuk.',rh:'Resep klepon rahasianya ada di belakang bungkus tepung.'},
- ucup:{u:[1,3],w:'#d5e6ff',q:'“Kalau kalah, berarti tadi latihan.”',um:'9 tahun kurang dikit',kj:'Murid SD, atlet balap karung',hb:'Makan kerupuk tanpa tangan',sf:['Nggak mau kalah','Heboh','Setia kawan'],
-  mk:{doger:2,cilok:2,semangka:1,pisang:1,tomat:-1,jagung:-1},km:{y:'YES! Ini kesukaanku!',t:'Ini… sayur, ya?'},
+ ucup:{u:[3,18],w:'#d5e6ff',q:'“Kalau kalah, berarti tadi latihan.”',um:'9 tahun kurang dikit',kj:'Murid SD, atlet balap karung',hb:'Makan kerupuk tanpa tangan',sf:['Nggak mau kalah','Heboh','Setia kawan'],
+  mk:{doger:2,cilok:2,essemangka:2,jagungbakar:2,semangka:1,pisang:1,stroberi:1,tomat:-1,bayam:-2,terong:-1},km:{y:'YES! Ini kesukaanku!',t:'Ini… sayur, ya?'},
   ul:'AKU ULANG TAHUN! Umurku nambah satu, larinya juga!',rh:'Sebenarnya takut ayam. Makanya larinya kencang.'},
- rt:{u:[5,19],w:'#e2d6f7',q:'“Semua ada aturannya. Aturannya di map saya.”',um:'Cukup buat jadi ketua',kj:'Ketua RT, juri rumah rapi',hb:'Nyatat, keliling, nyatat lagi',sf:['Tertib','Kepo berkedok tugas','Hatinya lembek'],mk:{},km:{y:'',t:''},
+ rt:{u:[1,19],w:'#e2d6f7',q:'“Semua ada aturannya. Aturannya di map saya.”',um:'Cukup buat jadi ketua',kj:'Ketua RT, juri rumah rapi',hb:'Nyatat, keliling, nyatat lagi',sf:['Tertib','Kepo berkedok tugas','Hatinya lembek'],mk:{},km:{y:'',t:''},
   ul:'Hari ini saya ulang tahun. Sudah saya catat sendiri.',rh:()=>`Malam hujan itu, dia yang geser kardusnya ${S_.nama} ke tempat teduh. Nggak pernah cerita ke siapa-siapa.`}};
-const lagiUltah=k=>{const u=PRB[k]&&PRB[k].u;if(!u)return false;const d=tglKini();return d.getMonth()+1===u[0]&&d.getDate()===u[1]};
-function sisaUltah(k){const u=PRB[k].u,h=lokalHari(),y=tglKini().getFullYear();let x=hrKe(y,u[0]-1,u[1]);if(x<h)x=hrKe(y+1,u[0]-1,u[1]);return x-h}
+const lagiUltah=k=>{const u=PRB[k]&&PRB[k].u,t=tgl();return!!u&&t.ms===u[0]&&t.d===u[1]};
+function sisaUltah(k){const u=PRB[k].u,h=lokalHari(),y=tgl().th;let x=nomorH(y,u[0],u[1]);if(x<h)x=nomorH(y+1,u[0],u[1]);return x-h}
 // ulang tahun warga masuk kalender, boleh telat sehari
-for(const k of WARGA)THN.push({id:'ultah'+k,n:'Ulang tahun '+nW(k),ic:'np:'+k,t:()=>PRB[k].u,a:0,b:1,k:k==='rt'?'Bu RT pura-pura lupa. Padahal di mapnya dilingkari merah.':`Datangi ${nW(k)}, bawain makanan kesukaannya.`,q:k==='rt'?[['ngobrol_rt',1],['puji',1]]:[['kado_'+k,1],['salam_'+k,1]],h:{koin:50,fd:k==='sri'?'klepon':k==='ucup'?'doger':'bakso',fn:4}});
-// hari jadi piaraan: tanggal kamu menemukannya
-const tglKetemu=()=>new Date((S_.h0||lokalHari())*864e5);
-THN.push({id:'jadi',get n(){return'Ulang tahun '+S_.nama},ic:'ui:aku',t:y=>{if(!S_||!S_.h0)return null;const d=tglKetemu();return y>d.getUTCFullYear()?[d.getUTCMonth()+1,d.getUTCDate()]:null},a:0,b:2,k:'Hari kamu nemuin dia di kardus. Dia pura-pura nggak ingat.',q:[['makan',3],['elus',3]],h:{koin:120,wr:'ultah'}});
+for(const k of WARGA)THN.push({id:'ultah'+k,n:'Ulang tahun '+nW(k),ic:'np:'+k,t:PRB[k].u,a:0,b:1,k:k==='rt'?'Bu RT pura-pura lupa. Padahal di mapnya dilingkari merah.':`Datangi ${nW(k)}, bawain makanan kesukaannya.`,q:k==='rt'?[['ngobrol_rt',1],['puji',1]]:[['kado_'+k,1],['salam_'+k,1]],h:{koin:50,fd:k==='sri'?'klepon':k==='ucup'?'doger':'bakso',fn:4}});
+// hari jadi piaraan: hari ketiga, waktu dia pertama kali bilang makasih. Baru dirayakan mulai tahun kedua
+THN.push({id:'jadi',th0:2,get n(){return'Ulang tahun '+S_.nama},ic:'ui:kue',t:[0,3],a:0,b:2,k:'Hari dia pertama kali bilang makasih. Dia pura-pura nggak ingat.',q:[['makan',3],['elus',3]],h:{koin:120,wr:'ultah'}});
 // ---------- kesukaan makanan ----------
 const suka=(k,f)=>(PRB[k]&&PRB[k].mk[f])||0;
 const sudahTau=(k,a)=>(','+(S_.tau[k]||'')).includes(','+a+',');
 function tauSelera(k,a){if(!sudahTau(k,a))S_.tau[k]=(S_.tau[k]||'')+a+','}
 // dipanggil waktu warga selesai makan pemberianmu: mengembalikan kalimatnya, kedekatannya ikut berubah
-function terimaKado(k,f,n){const s=suka(k,f),ul=lagiUltah(k),baru_=!sudahTau(k,f);tauSelera(k,f);const d=(s>0?6+s*3:s<0?1:6)*(ul?2:1);dekat(k,d);
- if(s>0)emot(n,s>1?'hati':'ketawa');else if(s<0)n.muka('open',1.8,{m:'flat'});tulis(n.x,n.y-250*n.s,'+'+d,s<0?'#cfd6ea':'#ff8fa8');
+function terimaKado(k,f,n){const s=suka(k,f),ul=lagiUltah(k),baru_=!sudahTau(k,f);tauSelera(k,f);const d=dekat(k,(s>0?1.2+s*.8:s<0?.3:1)*(ul?4:1));
+ if(s>0)emot(n,s>1?'hati':'ketawa');else if(s<0)n.muka('open',1.8,{m:'flat'});tulis(n.x,n.y-250*n.s,'+'+d.toFixed(1).replace('.',','),s<0?'#cfd6ea':'#ff8fa8');
  if(baru_&&s)jeda(1).then(()=>toast(`${nW(k)} ${s>0?'suka':'nggak suka'} ${FOOD[f].n.toLowerCase()}. Dicatat di buku teman.`,1));
  return ul?'Kado ulang tahun?! '+(s>0?PRB[k].km.y:'Makasih, ya!'):s>0?PRB[k].km.y:s<0?PRB[k].km.t:pick(['Enak! Makasih, ya.','Tahu aja saya lapar.','Wah, repot-repot.'])}
 // ---------- halaman ----------
@@ -41,7 +40,7 @@ const isiTeman=()=>TMK?isiWarga(TMK):`<div class="kwn">${WARGA.map(k=>{const v=S
 function isiWarga(k){const P_=PRB[k],v=S_.dk[k]||0,h=(RT_[k]||HRT).h,[bl_,tg]=P_.u,A_=[...Object.entries(SOS).map(([a,q])=>[a,q.ic,q.n,q.s[k]]),...Object.entries(P_.mk).map(([f,s])=>[f,'fd:'+f,FOOD[f].n,s])].filter(a=>a[3]),
  kp=(s,t)=>{const L_=A_.filter(a=>s*a[3]>0).sort((a,b)=>sudahTau(k,b[0])-sudahTau(k,a[0])||Math.abs(b[3])-Math.abs(a[3])),n=L_.filter(a=>sudahTau(k,a[0])).length;return`<h3 class="bbj">${t} <small>${n} dari ${L_.length}</small></h3><div class="slr ${s>0?'sk':'tk'}">${L_.map(a=>sudahTau(k,a[0])?`<span>${ic(a[1])}${a[2]}${Math.abs(a[3])>1?'<em>banget</em>':''}</span>`:'<span class="bl">???</span>').join('')}</div>`};
  return`<button class="blk" data-a="teman">‹ Semua teman</button><div class="wrg" style="background:${P_.w}">${ic('np:'+k)}<div><b>${nW(k)}</b><p>${P_.q}</p>${hatiT(v)}<small>${tingkatDk(v)}, kedekatan ${Math.round(v)} dari 100</small></div></div>
- <div class="fkt"><div class="${lagiUltah(k)?'ul':''}">${ic('ui:kue')}<span><small>Ulang tahun</small><b>${tg} ${BLN[bl_-1]}</b>${teksUl(k)}</span></div><div>${ic('ui:kalender')}<span><small>Umur</small><b>${P_.um}</b></span></div><div>${ic('ui:tukang')}<span><small>Kerjaan</small><b>${P_.kj}</b></span></div><div>${ic('ui:senang')}<span><small>Hobi</small><b>${P_.hb}</b></span></div></div>
+ <div class="fkt"><div class="${lagiUltah(k)?'ul':''}">${ic('ui:kue')}<span><small>Ulang tahun</small><b>${tg} ${MUSIM[URM[bl_]].n.replace('Musim ','')}</b>${teksUl(k)}</span></div><div>${ic('ui:kalender')}<span><small>Umur</small><b>${P_.um}</b></span></div><div>${ic('ui:tukang')}<span><small>Kerjaan</small><b>${P_.kj}</b></span></div><div>${ic('ui:senang')}<span><small>Hobi</small><b>${P_.hb}</b></span></div></div>
  <h3 class="bbj">Sifat</h3><div class="slr sf">${P_.sf.map(s=>`<span>${s}</span>`).join('')}</div>${kp(1,'Yang disuka')}${kp(-1,'Yang nggak disuka')}<p class="wkt">${k==='rt'?'Coba macam-macam obrolan biar ketahuan seleranya.':'Coba macam-macam obrolan, dan bawain makanan ke rumahnya, biar ketahuan seleranya.'}</p>
  <h3 class="bbj">Hadiah pertemanan</h3><div class="hdt">${Object.entries(h).map(([t,x])=>{const[g,i]=x.split(':'),d=(S_.fr[k]||0)>=t;return`<div class="${d?'dah':''}">${ic(g+':'+i)}<span><b>${(g==='wr'?BAJU:ITEM)[i].n}</b>${d?'Sudah dikasih':'Di kedekatan '+t*10}</span></div>`}).join('')}<div class="${v>=60?'dah':''}">${ic('ui:rahasia')}<span><b>Rahasia ${nW(k)}</b>${v>=60?val(P_.rh):'Dia baru mau cerita di kedekatan 60'}</span></div></div>
  <div class="aksi"><button class="kue utama" data-a="samperin|${k}">Samperin ${nW(k)}</button></div>`}

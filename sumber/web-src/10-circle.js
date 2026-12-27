@@ -11,7 +11,7 @@ const TAHAP=[
  {n:'Teras',b:{kayu:24,bata:24,koin:500},t:'Muat lebih banyak perabot, celengan harian naik.'},
  {n:'Lantai dua',b:{kayu:45,bata:45,koin:1200},t:'Paling tinggi se-Gang Teman.'},
  {n:'Rumah gedong',b:{kayu:80,bata:80,koin:3000},t:'Pak Kumis bakal iri.'}];
-const MUAT=[0,0,0,20,35,55,80],CELENG=[0,0,0,15,25,40,60],SATUAN={kayu:10,bata:10};
+const MUAT=[0,0,0,20,35,55,80],CELENG=[0,0,0,4,6,9,14],SATUAN={kayu:8,bata:8};
 const tksC=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g,'').trim().slice(0,n);
 const objC=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},adaC=(D,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(D,k);
 const circleKosong=kode=>({kode,nama:['',0,''],dn:['anyam',0,''],lt:['tegel',0,''],agt:{},smb:{},brg:{},pap:{}});
@@ -62,7 +62,7 @@ const online=pid=>[...BR.teman.values()].find(t=>t.pid===pid);
 // ---------- ubah & kirim ----------
 function ubah(d){simpan();if(BR.cr)BR.siar('circle',{kode:D().kode,...d});kotorT=T+1.2;susun();segarC()}
 const segarC=()=>{if($('#lapis').hidden)return;if(BR.shBuka==='circle'){const e=document.activeElement;if(!(e&&e.closest&&e.closest('#fpap')&&e.value))lembar.segar()}else BR.bukaSegar()};
-function catatAku(){const d=D();if(!d)return;const j=JSON.stringify([S_.nama,S_.d,S_.wear,S_.lv,lokalHari(Date.now())]);if(j===agtLama&&d.agt[S_.id]&&!d.agt[S_.id].x)return;agtLama=j;d.agt[S_.id]={n:S_.nama,d:{...S_.d},w:{...S_.wear},lv:S_.lv,t:cap()};ubah({agt:{[S_.id]:d.agt[S_.id]}})}
+function catatAku(){const d=D();if(!d)return;const j=JSON.stringify([S_.nama,S_.d,S_.wear,S_.lv,Math.floor(Date.now()/864e5)]);if(j===agtLama&&d.agt[S_.id]&&!d.agt[S_.id].x)return;agtLama=j;d.agt[S_.id]={n:S_.nama,d:{...S_.d},w:{...S_.wear},lv:S_.lv,t:cap()};ubah({agt:{[S_.id]:d.agt[S_.id]}})}
 function terima(raw,titipan){const d=D();raw=objC(raw);if(!d||raw.kode!==d.kode)return;const b=bersihCircle({...raw});if(!b)return;const st0=keadaan().st,asing=!d.nama[1],u=gabungCircle(d,b);if(asing&&d.nama[1]&&BR.shBuka==='circle'&&!$('#lapis').hidden)setTimeout(()=>{bukaC();toast('Selamat datang di circle '+d.nama[0]+'!',1)},0);for(const x of Object.values(b.brg))jam=Math.max(jam,x[5]);if(!u.n)return;
   if(d.agt[S_.id]&&d.agt[S_.id].x){d.agt[S_.id].x=0;agtLama=''}
   simpan();susun();segarC();if(!titipan||u.smb||u.brg||u.pap.length)kotorT=Math.max(kotorT,T+(titipan?4:1.5)+R()*2);
