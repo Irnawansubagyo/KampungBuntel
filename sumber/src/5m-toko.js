@@ -50,7 +50,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #isi .bbj{font-size:23px;line-height:1.1;margin:14px 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#isi>.bbj:first-child{margin-top:2px}#isi .bbj small{font-size:14px;margin:0}
 #lapis .kl{grid-row:span 3}@supports not (grid-template-rows:subgrid){#lapis .kl{grid-row:auto}}#lapis .kl .gbr>i{position:absolute;left:5px;top:5px;font-style:normal;font-weight:800;font-size:13px;line-height:1;color:#fff;border-radius:9px;padding:4px 8px}#lapis .kl .gbr em{background:#2f7d43}#lapis .kl .lbl{display:block;text-align:center;font-size:13px;line-height:1.3;color:var(--soft);font-weight:600}#lapis .kl .lbl strong{display:block;color:var(--ink);font-size:14px}#lapis .kl.blm b{letter-spacing:2px;color:var(--soft)}
 #lapis .lpg{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}#lapis .lpg .lbl{display:block;text-align:center;font-size:14px;line-height:1.35;color:var(--soft);font-weight:600}
-#sheet header{padding-left:16px}#isi .set button{align-items:center;gap:14px;line-height:1.25;font-weight:600}#isi .set button b{flex:none;color:var(--talas);text-align:right}#isi .tg.siap{align-items:center}
+#sheet header{padding-left:16px}
+@media(hover:hover) and (pointer:fine){#sheet #isi{scrollbar-width:thin;scrollbar-color:#f0b9c4 transparent;scrollbar-gutter:stable;padding-right:5px}}
+#isi .set button{align-items:center;gap:14px;line-height:1.25;font-weight:600}#isi .set button b{flex:none;color:var(--talas);text-align:right}#isi .tg.siap{align-items:center}
 .rt canvas[data-ic="ui:koin"],.hdh canvas[data-ic="ui:koin"],.kotak canvas[data-ic="ui:koin"]{background:#fff8ee;border-radius:50%}
 @media(max-width:420px){#lapis .sub{gap:6px}#lapis .sub button{padding:4px 9px}#kep .lv{font-size:13px}#kep:has(.uang)>canvas{display:none}#lapis .grid{gap:0 10px;grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}#lapis .kart .gbr{height:92px}#lapis .kart .gbr canvas{width:78px;height:78px}.uang{font-size:20px;padding-right:11px}.uang canvas{width:28px;height:28px}#kep h2{font-size:24px}}
 </style>`);
