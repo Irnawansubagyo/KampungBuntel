@@ -7,26 +7,27 @@
 const kartu=o=>`<div class="kart ${o.c||''}"><div class="gbr">${ic(o.g)}${o.r||''}${o.s?`<em>${o.s}</em>`:''}</div><b>${o.n}</b><div class="lbl">${o.l||''}</div>${o.b||'<i></i>'}</div>`;
 const lbl=(t,k='')=>`<span class="${k}">${t}</span>`;
 // tombol harga: cukup, belum cukup, atau masih terkunci
-const harga=(n,l,a)=>S_.lv<l?`<button disabled>${ic('ui:kunci')}Level ${l}</button>`:`<button data-a="${a}" class="hrg${S_.koin<n?' krg':''}">${ic('ui:koin')}${n}</button>`;
+const harga=(n,l,a)=>S_.lv<l?`<button disabled>${ic('ui:kunci')}Level ${l}</button>`:`<button data-a="${a}" class="hrg${uangL()<n?' krg':''}">${ic('ui:koin')}${n}</button>`;
 const kotakK=L_=>`<div class="grid">${L_.join('')}</div>`;
 const judulK=(t,n)=>`<h3 class="bbj">${t}${n?` <small>${n}</small>`:''}</h3>`;
 const pita=(i,t)=>`<div class="pita">${ic(i)}<span>${t}</span></div>`;
 // ---------- toko ----------
 let TKF='semua';
+const ASALK={joglo:'Jawa',gadang:'Minang',tongkonan:'Toraja',honai:'Papua',betang:'Dayak',kebaya:'Betawi',bali:'Bali',sultan:'sultan'};
 AKSI.tkf=k=>{TKF=k;lembar.segar();$('#isi').scrollTop=0};
-const dompetP=()=>`${ic('ui:toko')}<div><h2>Mang Udin</h2><span class="lv">Toko serba ada, asal ada uang</span></div><span class="uang">${ic('ui:koin')}${S_.koin}</span>`;
+const dompetP=()=>`${ic('ui:toko')}<div><h2>Mang Udin</h2><span class="lv">Toko serba ada, asal ada uang</span></div><span class="uang">${ic(S_.byr==='saldo'&&S_.kop?'ui:bank':'ui:koin')}${S_.byr==='saldo'&&S_.kop?S_.bank:S_.koin}</span>`;
 const punyaI=k=>(S_.inv[k]||0)+S_.items.filter(a=>a.k===k).length;
 function cariRT(){const[nm,m]=tema(S_.rt),n=t=>S_.items.filter(i=>ITEM[i.k].t.includes(t)).length;return{nm,L_:Object.entries(m).map(([t,k])=>({t,k,n:n(t),ok:n(t)>=k}))}}
-function tokoPerabot(){const R_=cariRT(),mau=new Set(R_.L_.filter(a=>!a.ok).map(a=>a.t)),L_=Object.entries(ITEM).filter(([,i])=>!i.ms).sort((a,b)=>a[1].lv-b[1].lv||a[1].p-b[1].p).filter(([,i])=>TKF==='semua'||(TKF==='rt'?i.t.some(t=>mau.has(t)):TKF==='dinding'?i.z==='w':i.z!=='w')),
-  k_=([k,i])=>{const n=punyaI(k);return kartu({g:'it:'+k,n:i.n,s:n?'Punya '+n:'',l:i.t.map(t=>lbl(t,mau.has(t)?'cr':'')).join(''),b:harga(hargaP(i.p),i.lv,'beli|'+k),c:S_.lv<i.lv?'kci':''})},A_=L_.filter(([,i])=>i.lv<=S_.lv),B_=L_.filter(([,i])=>i.lv>S_.lv);
-  return`<div class="sub">${[['semua','Semua'],['rt','Tema Bu RT'],['lantai','Lantai'],['dinding','Dinding']].map(([k,n])=>`<button data-a="tkf|${k}" class="${k===TKF?'on':''}">${n}</button>`).join('')}</div>${diskon()<1?pita('ui:toko','<b>Pasar malam!</b> Semua perabot diskon 20%.'):''}
+function tokoPerabot(){const R_=cariRT(),mau=new Set(R_.L_.filter(a=>!a.ok).map(a=>a.t)),L_=Object.entries(ITEM).filter(([,i])=>!i.ms).sort((a,b)=>a[1].lv-b[1].lv||a[1].p-b[1].p).filter(([,i])=>TKF==='semua'||(TKF==='rt'?i.t.some(t=>mau.has(t)):TKF==='adat'?i.kh:TKF==='dinding'?i.z==='w':i.z!=='w')),
+  k_=([k,i])=>{const n=punyaI(k);return kartu({g:'it:'+k,n:i.n,s:n?'Punya '+n:'',l:i.t.map(t=>lbl(t,mau.has(t)?'cr':'')).join('')+(i.kh&&TKF==='adat'?lbl(ASALK[i.kh],'ok'):''),b:harga(hargaP(i.p),i.lv,'beli|'+k),c:S_.lv<i.lv?'kci':''})},A_=L_.filter(([,i])=>i.lv<=S_.lv),B_=L_.filter(([,i])=>i.lv>S_.lv);
+  return`${pilihB()}<div class="sub">${[['semua','Semua'],['rt','Tema Bu RT'],['adat','Khas daerah'],['lantai','Lantai'],['dinding','Dinding']].map(([k,n])=>`<button data-a="tkf|${k}" class="${k===TKF?'on':''}">${n}</button>`).join('')}</div>${diskon()<1?pita('ui:toko','<b>Pasar malam!</b> Semua perabot diskon 20%.'):''}
   <div class="tmb">${ic('ui:rt')}<span><b>Tema Bu RT: ${R_.nm}</b><span class="lbl">${R_.L_.map(a=>lbl(`${a.t} ${Math.min(a.n,a.k)}/${a.k}`,a.ok?'ok':'cr')).join('')}</span></span></div>
   ${A_.length?kotakK(A_.map(k_)):`<p>${TKF==='rt'?'Barang untuk tema ini sudah cukup. Panggil Bu RT dari buku catatan.':'Belum ada yang bisa dibeli di sini.'}</p>`}${B_.length?judulK('Kebuka nanti',B_.length+' barang')+kotakK(B_.map(k_)):''}`}
 function bukaToko(tab){TKF='semua';lembar('Toko Mang Udin',[['perabot','Perabot'],['ruang','Ruangan'],['makan','Makanan'],['baju','Baju'],['jual','Jual']],t=>{
   if(t==='perabot')return tokoPerabot();
-  if(t==='ruang')return[['dn',DINDING,'dinding','Dinding'],['lt',LANTAI,'lantai','Lantai']].map(([g,D,s,j])=>judulK(j)+kotakK(Object.entries(D).map(([k,d])=>kartu({g:g+':'+k,n:d.n,s:S_[s]===k?'Dipakai':S_[g].includes(k)?'Punya':'',b:S_[s]===k?'<button disabled>Lagi dipakai</button>':S_[g].includes(k)?`<button class="pk" data-a="ruang|${g}|${k}">Pasang</button>`:harga(d.p,1,`ruang|${g}|${k}`)})))).join('');
-  if(t==='makan')return(siang()?pita('fd:nasi','<b>Jam makan siang.</b> Semua makanan setengah harga.'):'')+kotakK(Object.entries(FOOD).filter(([,f])=>f.p).map(([k,f])=>kartu({g:'fd:'+k,n:f.n,s:S_.food[k]?'Punya '+S_.food[k]:'',l:lbl(ic('ui:perut')+f.ny,'ik')+(f.sen?lbl(ic('ui:senang')+f.sen,'ik'):''),b:harga(hargaMkn(f.p),1,'mkn|'+k)})));
-  if(t==='baju')return kartuBaju();
+  if(t==='ruang')return S_.rm==='kolong'?`<div class="hasil">${ic('rm:kolong')}<p>Kolong jembatan nggak bisa dicat. Punya pemerintah.</p></div>`:pilihB()+[['dn',DINDING,'dinding','Dinding'],['lt',LANTAI,'lantai','Lantai']].map(([g,D,s,j])=>judulK(j)+kotakK(Object.entries(D).filter(([k,d])=>d.p||S_[g].includes(k)).map(([k,d])=>kartu({g:g+':'+k,n:d.n,s:S_[s]===k?'Dipakai':S_[g].includes(k)?'Punya':'',b:S_[s]===k?'<button disabled>Lagi dipakai</button>':S_[g].includes(k)?`<button class="pk" data-a="ruang|${g}|${k}">Pasang</button>`:harga(d.p,1,`ruang|${g}|${k}`)})))).join('');
+  if(t==='makan')return pilihB()+(siang()?pita('fd:nasi','<b>Jam makan siang.</b> Semua makanan setengah harga.'):'')+kotakK(Object.entries(FOOD).filter(([,f])=>f.p).map(([k,f])=>kartu({g:'fd:'+k,n:f.n,s:S_.food[k]?'Punya '+S_.food[k]:'',l:lbl(ic('ui:perut')+f.ny,'ik')+(f.sen?lbl(ic('ui:senang')+f.sen,'ik'):''),b:harga(hargaMkn(f.p),1,'mkn|'+k)})));
+  if(t==='baju')return pilihB()+kartuBaju();
   const L_=Object.keys(FOOD).filter(k=>FOOD[k].jual&&S_.food[k]>0);return(dobelIkan()?pita('ui:pancing','<b>Lomba mancing.</b> Harga ikan dobel hari ini.'):'')+(L_.length?kotakK(L_.map(k=>kartu({g:'fd:'+k,n:FOOD[k].n,s:'Punya '+S_.food[k],l:S_.food[k]>1?lbl(`semua jadi ${hargaJ(k)*S_.food[k]} koin`):'',b:`<button data-a="jual|${k}" class="hrg">Jual ${ic('ui:koin')}${hargaJ(k)}</button>`}))):`<div class="hasil">${ic('fd:tomat')}<p>Belum ada yang bisa dijual.<br>Mang Udin nerima hasil kebun, ikan, dan telur.</p></div>`)},tab,dompetP)}
 const SLOTB={head:'Kepala',face:'Muka',body:'Badan'};
 const kartuBaju=()=>{const L_=Object.entries(BAJU).filter(([k,b])=>b.p||S_.baju.includes(k)).sort((a,b)=>a[1].lv-b[1].lv),k_=([k,b])=>{const pk=S_.wear[b.s]===k,ad=S_.baju.includes(k);return kartu({g:'wr:'+k,n:b.n,s:pk?'Dipakai':'',b:pk?`<button class="lps" data-a="baju|${k}">Lepas</button>`:ad?`<button class="pk" data-a="baju|${k}">Pakai</button>`:harga(b.p,b.lv,'baju|'+k),c:!ad&&S_.lv<b.lv?'kci':''})};

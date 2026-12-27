@@ -6,10 +6,10 @@ from pathlib import Path
 
 SUMBER = Path(__file__).resolve().parent
 UTAMA = SUMBER.parent
-URUTAN = ['2-gambar.js', '2b-musim.js', '2c-gubuk.js', '3-mesin.js', '3b-waktu.js', '4-rumah.js',
+URUTAN = ['2-gambar.js', '2b-musim.js', '2c-gubuk.js', '2d-rumah.js', '3-mesin.js', '3b-waktu.js', '4-rumah.js',
           '4b-emot.js', '5-kampung.js', '5d-koleksi.js', '5e-iklan.js',
           '5b-petunjuk.js', '5c-misi.js', '5g-cerita.js', '5f-dialog.js',
-          '3c-sifat.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '6-lomba.js', '6b-bola.js']
+          '3c-sifat.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '5n-uang.js', '5o-properti.js', '6-lomba.js', '6b-bola.js']
 
 lama = (UTAMA / 'index.html').read_text(encoding='utf-8')
 hal = (SUMBER / 'src/1-page.html').read_text(encoding='utf-8')

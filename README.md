@@ -12,7 +12,8 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Waktu:** siang dan malam berjalan di dunia game, sehari kira-kira 12 menit. Di Pilihan bisa diganti jadi ikut jam asli. Tanggal, musim, dan pergantian misi tetap ikut kalender asli, jadi sama untuk semua pemain.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
-- **Rumah:** mulai dari gubuk kosong yang bocor, lalu direnovasi bertahap.
+- **Rumah:** mulai dari gubuk kosong yang bocor, lalu pilih sendiri: rumah petak, rumah keluarga, tujuh rumah adat (Honai, Kebaya, Betang, Joglo, Bali, Tongkonan, Gadang), atau rumah sultan. Tiap rumah punya dinding, lantai, dan perabot khasnya.
+- **Uang:** tunai di kantong, saldo di Koperasi Kampung. Bisa nabung, gadai barang, pinjam uang dengan jaminan rumah, dan jual rumah. Kalau rumah satu-satunya dijual, pindahnya ke kolong jembatan.
 - **Koleksi:** 49 ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
@@ -28,7 +29,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
+| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |
@@ -37,3 +38,16 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 ## Di mana datanya disimpan
 
 Buntel, rumah, dan koin tersimpan di browser tiap pemain. Data circle disalin ke semua anggotanya dan dititipkan (terenkripsi) di server umum, supaya anggota yang sedang tidak main tetap kebagian perubahan. Server umum tidak menjamin titipan itu tersimpan selamanya; yang jadi pegangan adalah salinan di tiap anggota.
+
+## Isi lengkap rumah (untuk nanti di Play Store)
+
+Tombol "Isi lengkap" di halaman tiap rumah masih bertuliskan "Segera di Play Store". Kalau gamenya sudah dibungkus jadi aplikasi dan produknya sudah dibuat di Play Console, isi pengait ini sebelum game dimulai:
+
+```js
+window.BELI_ASLI = {
+  harga: id => 'Rp15.000',        // tulisan harga untuk rumah id, misalnya 'joglo'
+  beli: async id => true          // jalankan pembayaran Google Play, lalu kembalikan true kalau berhasil
+};
+```
+
+Susunan barangnya ada di `TPL` dalam `sumber/src/5o-properti.js`.

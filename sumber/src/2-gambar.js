@@ -286,6 +286,7 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
   if(a==='fd')FOOD[k].g(c);else if(a==='tm')TEMUAN[k][2](c);else if(a==='ui')UI[k](c);
   else if(a==='it'){const I=ITEM[k],s=92/Math.max(I.w,I.h);c.scale(s,s);if(!I.z)c.translate(0,I.h/2);I.g(c);I.live&&I.live(c,1.2,{})}
   else if(a==='wr'){const B=BAJU[k];const o={head:[0,1.0,166],face:[0,1.05,106],body:[0,.8,46]}[B.s];c.scale(o[1]*.62,o[1]*.62);c.translate(0,o[2]);if(B.s!=='head'){c.globalAlpha=.9;F(c,BODY,'#ffd3db');c.globalAlpha=1}else F(c,BODY,'#ffd3db');B.g(c,.2)}
+  else if(a==='rm'){c.translate(0,42);c.scale(.27,.27);const n=JENDELA.length;(LUAR[k]||LUAR.gubuk)(c);JENDELA.length=n}
   else if(a==='sr'){c.scale(1.35,1.35);SRG[k][4](c,.3)}
   else if(a==='em'){const E=EMOT[k],o=mini({d:S_.d},{noSh:1,x:0,y:0,bz:0,pitch:1,em:{k,t:0}});const p=par,n=nada,z=A.sfx;A.sfx=false;emDiam=1;try{const e={t:E.i,n:99,s0:1,s1:1};E.f(o,E.i,0,e)}finally{emDiam=0;A.sfx=z}o.z=Math.min(o.z||0,12);o.em={k,t:E.i};o.ex=(o.ex||0)*.3;c.translate(0,44);c.scale(.46,.46);drawPet(c,o)}
   else if(a==='pt'){c.translate(0,48);c.scale(.5,.5);BR&&BR.potret(c,k)}

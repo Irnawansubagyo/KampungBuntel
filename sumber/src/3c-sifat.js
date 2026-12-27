@@ -27,7 +27,7 @@ const KS={
  senang:[['(nunduk)','…'],['Sepi, ya.','Main bola boleh nggak?'],['Bosen…','Main bola, yuk?','Elus dikit, dong.'],['Hibur aku.','Bosen. Kamu joget dong.'],['Hiburannya cuma segini?','Aku mau pesta.']],
  energi:[['…ngantuk.'],['Aku merem sebentar, ya.'],['Hoaaam… ngantuk.','Mataku tinggal satu watt.'],['Kasurku udah siap?','Jangan berisik, aku mau tidur.'],['Rapatnya besok aja. Aku ngantuk.']],
  sosial:[['Kamu… nggak pergi, kan?'],['Di luar ada siapa aja?','Boleh ikut ngobrol?'],['Pengin ngobrol sama orang.','Ke kampung, yuk?'],['Aku mau ngomel, tapi nggak ada orang.','Panggilin Ucup.'],['Wargaku apa kabar, ya?','Aku butuh penonton.']]};
-const KATA={};for(const k in KS)Object.defineProperty(KATA,k,{get:()=>KS[k][sifat()]});
+const KATA={};for(const k in KS)Object.defineProperty(KATA,k,{get:()=>k==='biasa'&&S_&&S_.rm==='kolong'&&R()<.5?KKOLONG[sifat()]:KS[k][sifat()]});
 // adegan pendek tiap kali sifatnya berubah
 async function adeganSifat(k){const N=S_.nama,my=tok,A_=(t,b,o={})=>dialog({ic:'ui:aku',nm:N,p:me,t,b,...o}),C_=(t,b,o={})=>dialog({ic:'ui:rumah',nm:'Di rumah',t,b,...o}),h={jd:'Sifatnya berubah: '+SIFAT[k].n,h:{koin:[0,10,25,50,100][k]}};let j='';me.stop();
  if(k===1){await C_([`${N} udah bisa berdiri lama. Kemarin masih gemeteran.`],[['','Hebat']]);if(tok!==my)return;j=await A_(['Anu… boleh numpang di sini dulu? Aku tidurnya di pojok aja, kok.','Nggak bakal ngerepotin. Janji.'],[['a','Boleh, dong'],['b','Semalam aja, ya']],h)}
@@ -58,9 +58,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>.nbb{display:grid;grid-temp
 let TDR=null;
 const MIMPI=[['Mimpi: jadi presiden klepon.','fd:klepon'],['Mimpi: dikejar ayam. Ayamnya naik motor.','ui:halaman'],['Mimpi: menang lomba tidur. Juara dua.','ui:krupuk'],['Mimpi: hujan bakso.','fd:bakso'],['Mimpi: kamu jadi kecil, dia yang gede.','ui:aku'],['Mimpi: Mbah Lele minta maaf.','ui:pancing'],['Mimpi: punya kursi lebih tinggi dari Bu RT.','it:kursi'],['Mimpi: bisa terbang, tapi males.','em:terbang'],['Mimpi: ada pisang goreng yang nggak habis-habis.','fd:pisang'],['Mimpi: rapat sama nyamuk.','ui:ngobrol']];
 const MIMPI0=[['Mimpi: hujan. Terus ada payung.','ui:hujan'],['Mimpi: pisang goreng.','fd:pisang'],['Dia ngigau: “…jangan pergi.”','ui:senang']];
-function alasTidur(){const k=sifat(),L_=S_.items,kd=L_.find(i=>i.k==='petik'),ks=L_.find(i=>ITEM[i.k].use==='tidur'),sf=L_.find(i=>/sofa/.test(i.k)),tk=L_.find(i=>i.k==='tikar'||i.k==='karpet');
+function alasTidur(){const a=alasT();if(S_.rm==='kolong')a.q*=.7;return a}
+function alasT(){const k=sifat(),L_=S_.items,kd=L_.find(i=>i.k==='petik'),ks=L_.find(i=>ITEM[i.k].use==='tidur'),sf=L_.find(i=>/sofa|balebale/.test(i.k)),tk=L_.find(i=>i.k==='tikar'||i.k==='karpet');
  if(kd&&(k<2||!ks&&!sf&&!tk))return{it:kd,q:1.5,n:'di kardusnya'};if(kd&&ks&&R()<.34)return{it:kd,q:2.3,n:'di kardus',lucu:1};
- if(ks)return{it:ks,q:2.7,n:'di kasur'};if(sf)return{it:sf,q:2.1,n:'di sofa'};return{it:tk,q:1.8,n:'di '+ITEM[tk.k].n.toLowerCase()}}
+ if(ks)return{it:ks,q:2.7,n:'di kasur'};if(sf)return{it:sf,q:2.1,n:'di '+ITEM[sf.k].n.toLowerCase()};return{it:tk,q:1.8,n:'di '+ITEM[tk.k].n.toLowerCase()}}
 function trayTidur(){tray(`<div class="jdl"><b>Lagi tidur</b><span id="tdre"></span></div><div class="baris" style="justify-content:safe center"><button class="kue utama" id="bgn" style="min-width:150px">Bangunin</button></div>`);$('#bgn').onclick=()=>{audio();bangun()};$('#tray .tutup').hidden=true}
 async function tidur(auto){if(sceneName!=='home'||mode==='rt'||mode==='tidur'||DLG||tamu)return;if(mode)Hm.batal();if(!auto&&S_.st.energi>=94){me.talk(['Nggak ngantuk, kok.','Belum ngantuk.','Belum ngantuk. Main dulu!','Jangan ngatur jam tidurku.','Aku tidur kalau aku mau tidur.'][sifat()]);return}
  const my=tok;mode='tidur';me.stop();const a=auto?{q:1.3,n:'di lantai'}:alasTidur();TDR={...a,e0:S_.st.energi,t:-9,m:null,mt:rnd(3,5)};trayTidur();
