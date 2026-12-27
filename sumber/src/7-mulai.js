@@ -36,7 +36,7 @@ ADEGAN.judul={w:3400,lb:()=>innerWidth>innerHeight,fokus:()=>innerWidth>innerHei
   const u=this.uc,y=this.ay;if(!u.path){const k=u.dir>0;u.x=k?kn+60:kr-60;u.dir=k?-1:1;u.walk(k?kr:kn,u.y);y.x=u.x+(k?-104:104)}y.dir=u.dir;y.x+=u.dir*(226+sin(T*3)*34)*dt;y.t+=dt;y.y=730+sin(T*4)*5;u.muka('happy',.5,{arm:1,mo:.5})},
  draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);kopNpc(c);const sr=this.sr,s=me.s;petLain(c,this.km);
   petLain(c,this.rt);drawPet(c,sr);sapuA(c,sr.x+48*sr.s,sr.y-62*sr.s,sr.s*.92,-.5+sin(this.bt*5)*.32);drawAyam(c,this.ay);petLain(c,this.uc);partikel(c,dt);
-  bayangG(c,me.x,me.y+4,250*s);kardusB(c,me.x,me.y,s*.98);me.y-=16*s;const z=me.s;drawPet(c,me);me.y+=16*s;me.s=z;kardusD(c,me.x,me.y,s*.98);
+  bayangG(c,me.x,me.y+4,250*s);isiKd(c,me.x-4*s,me.y,s*1.02,()=>{const y=me.y;me.y=y-16*s;drawPet(c,me);me.y=y},1);
   depanK(c,cam.x+4,H+26,2.5,1);if(this.lb())depanK(c,cam.x+VW-10,H+40,2.8,-1);
   malam(c,3400,.8,(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,140,'#ffb84a']))}};
 ADEGAN.maker={w:1000,fokus:()=>500,

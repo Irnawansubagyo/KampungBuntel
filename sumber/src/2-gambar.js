@@ -153,7 +153,7 @@ function drawPet(c,p){
   c.translate(0,-p.z-(p.hop||0));{const zm=p.s*(p.zm||1);const bd=d.bd||[1,1];c.scale(zm*bd[0]*(p.gd||1)*(p.sx===undefined?1:abs(p.sx)<.06?.06:p.sx),zm*bd[1])}
   if(p.rot){c.translate(0,-80);c.rotate(p.rot);c.translate(0,80)}
   const q=p.sq+(p.br||0),nf=(p.nf||0)*(1-(p.wk||0));c.scale((1+q*.75)*(1+nf*.014),(1-q)*(1+nf*.024));
-  c.save();c.translate(-fx*46-p.dir*14,-40);c.scale(-p.dir,1);c.rotate(sin(p.tw)*.2);(TAIL[d.e]||TAIL.kucing)[1](c,k,b);c.restore();
+  if(!p.tbn){c.save();c.translate(-fx*46-p.dir*14,-40);c.scale(-p.dir,1);c.rotate(sin(p.tw)*.2);(TAIL[d.e]||TAIL.kucing)[1](c,k,b);c.restore()}
   for(const s of[-1,1]){const o=s>0?p.wl:p.wl+PI,ux=cos(o)*14*p.wk*p.dir,uy=Math.max(0,sin(o))*15*p.wk;{const u=s*31+fx*5+ux|0,v=-7-uy|0,kk=dk(k,.12);S(c,el(u,v,24,12),kk,4);if(!wg)L(c,P(`M${u-7+(fx*4|0)},${v+4}q1,5 0,7M${u+7+(fx*4|0)},${v+4}q-1,5 0,7`),dk(k,.4),2.6)}}
   {const[kx,ky,kg]=PKL[d.t]||PKL.kucing,ea=clamp(p.ea,-.34,.34)*kg,eb=clamp(p.eb,-.4,.42)*kg;for(const s of[-1,1]){c.save();c.translate(s*kx+fx*7,ky);c.rotate(ea+s*(.24+eb+nf*.045));c.scale(s*(1-s*fx*.15),1);(EAR[d.t]||EAR.kucing)[1](c,k,b);if(s>0&&d.a==='anting'){const[u,v]=ANT_[d.t]||ANT_.kucing;L(c,el(u+3,v+7,7.5,8.5),'#b9791c',4.6);L(c,el(u+3,v+7,7.5,8.5),'#ffd04a',3);F(c,el(u,v-1,3),'#ffe9a6')}c.restore()}}
   if(!wg)(CIRI[d.t]||CIRI.kucing).b(c,k,b,fx);S(c,BODY,k,11);
@@ -332,6 +332,8 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
   else if(a==='em'){const E=EMOT[k],o=mini({d:S_.d},{noSh:1,x:0,y:0,bz:0,pitch:1,em:{k,t:0}});const p=par,n=nada,z=A.sfx;A.sfx=false;emDiam=1;try{const e={t:E.i,n:99,s0:1,s1:1};E.f(o,E.i,0,e)}finally{emDiam=0;A.sfx=z}o.z=Math.min(o.z||0,12);o.em={k,t:E.i};o.ex=(o.ex||0)*.3;c.translate(0,44);c.scale(.46,.46);drawPet(c,o)}
   else if(a==='pt'){c.translate(0,48);c.scale(.5,.5);BR&&BR.potret(c,k)}
   else if(a==='ag'){c.translate(0,48);c.scale(.5,.5);CR&&CR.potret(c,k)}
+  else if(a==='pe'){c.translate(0,48);c.scale(.5,.5);const w={kucing:['kunyit','kucing'],beruang:['kopi','pompom'],kambing:['santan','pompom'],kelinci:['lapis','pompom'],gajah:['talas','kucing']}[k];drawPet(c,mini({d:{w:w[0],t:k,e:w[1],c:'polos',m:'bulat'}},{noSh:1}))}
+  else if(a==='ay'){c.save();c.scale(1.15,1.15);c.translate(0,32);drawAyam(c,{x:0,y:0,z:0,dir:1,t:0,s:1});c.restore()}
   else if(a==='np'){c.translate(0,48);c.scale(.5,.5);drawPet(c,mini(NPCD[k],{noSh:1}))}
   else if(a==='dn'||a==='lt'){c.beginPath();c.roundRect(-44,-44,88,88,14);c.clip();if(a==='dn'){c.scale(.24,.24);c.translate(-380,-260);DINDING[k].g(c,800)}else{c.scale(.3,.3);c.translate(-800,-745);LANTAI[k].g(c,1600)}}
   c.restore()}

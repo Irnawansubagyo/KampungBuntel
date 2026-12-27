@@ -106,7 +106,7 @@ async function selesaiCerita(k,p){const a=S_.crt[k],d=crtDef(k),tp=a.tp;await di
 // Kardus tempat Buntel ditemukan. Dia tidur di situ, dan isinya rahasia sampai keempat warga memaafkan ulahnya dulu.
 ITEM.petik={n:'Kardus bekas mi',p:0,lv:1,ms:1,t:[],w:176,h:92,use:'petik',g:c=>{kardusB(c,0,0,.7);kardusD(c,0,0,.7)},
  // sesudah dibuka, isinya kelihatan menyembul
- live(c,t){if(S_.peti){c.save();c.translate(-34,-78);c.rotate(-.3);ikon(c,'tm:sandal',44);c.restore();c.save();c.translate(20,-86);c.rotate(.2);ikon(c,'fd:pisang',42);c.restore();kardusD(c,0,0,.7)}}};
+ live(c,t){if(S_.peti){c.save();c.translate(-34,-72);c.rotate(-.3);ikon(c,'tm:sandal',44);c.restore();c.save();c.translate(18,-73);c.rotate(.2);ikon(c,'fd:pisang',42);c.restore();kardusD(c,0,0,.7)}}};
 UI.surat=c=>{c.rotate(-.08);S(c,rr(-34,-26,68,52,5),'#fff3d6',5);L(c,P('M-32,-22L0,6L32,-22'),'#d8a866',5);S(c,el(0,8,9),'#e5324b',3)};
 UI.kcp=c=>{c.rotate(-.14);S(c,el(0,0,38),'#fff3ea',5);L(c,el(0,0,31),'#e5324b',5);F(c,P('M0,20C-24,4 -26,-16 -12,-18C-5,-19 0,-13 0,-10C0,-13 5,-19 12,-18C26,-16 24,4 0,20Z'),'#e5324b')};
 UI.bantu=c=>{S(c,P('M0,-38C-24,-38 -32,-14 -20,2C-13,10 -13,14 -12,20H12C13,14 13,10 20,2C32,-14 24,-38 0,-38Z'),'#ffd84d',6);S(c,rr(-11,22,22,12,4),'#b7a9b5',4);c.fillStyle='#4b2136';c.font='800 34px Fredoka,sans-serif';c.textAlign='center';c.fillText('?',0,2)};

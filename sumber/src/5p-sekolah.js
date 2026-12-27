@@ -22,7 +22,7 @@ Object.assign(UI,{
  eja:c=>{[['A',-20,-6,'#ffc84a',-.12],['B',20,-12,'#7fc4e8',.1],['C',2,20,'#a9d99c',-.04]].forEach(([t,x,y,k,r])=>{c.save();c.translate(x,y);c.rotate(r);S(c,rr(-17,-17,34,34,7),k,4);c.fillStyle='#4b2136';c.font='400 25px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText(t,0,9);c.restore()})},
  angklung:c=>{c.translate(0,2);angklungG(c,'#d9a860',.42)},
  nusantara:c=>{S(c,rr(-38,-26,76,54,5),'#8fd3ea',5);for(const[x,y,a,b,r]of[[-22,-4,13,5,.8],[-4,14,15,4,.15],[2,-8,11,10,0],[17,-2,5,9,.3],[31,2,8,7,0]])S(c,el(x,y,a,b,r),'#5fae5c',2);S(c,P('M17,-14C4,-30 10,-42 17,-42C24,-42 30,-30 17,-14Z'),'#e5324b',3);F(c,el(17,-31,4),'#fff')},
- bayang:c=>{c.save();c.translate(9,5);c.globalAlpha=.9;const v=P('M-20,30V-6C-20,-30 20,-30 20,-6V30Z');F(c,v,'#6a5a74');c.restore();S(c,P('M-26,26V-10C-26,-34 14,-34 14,-10V26Z'),'#ffc84a',5);c.fillStyle='#4b2136';c.font='400 32px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText('?',-6,14)},
+ pipa:c=>{S(c,rr(-38,-36,76,72,12),'#8fd0b6',5);const q=P('M-38,-10H-4Q14,-10 14,8V36');L(c,q,'#3f5f78',21);L(c,q,'#2f93dc',14);L(c,P('M-36,-13H-4Q17,-13 17,8V34'),'#8fd3f8',4);S(c,rr(-25,-23,9,26,2),'#4aa6e8',3);S(c,rr(1,15,26,9,2),'#4aa6e8',3);F(c,P('M-14,8C-7,17 -7,26 -14,26C-21,26 -21,17 -14,8Z'),'#2f93dc')},
  ujian:c=>{S(c,rr(-28,-36,56,72,4),'#fffdf3',5);for(const y of[-20,-6,8])L(c,P(`M-16,${y}H8`),'#c9b3bd',4);S(c,el(12,18,17),'#fff',2);L(c,el(12,18,15),'#e5324b',4);c.fillStyle='#e5324b';c.font='400 21px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText('A',12,26)},
  toga:c=>{c.translate(0,150);c.scale(.92,.92);BAJU.toga.g(c,0)}});
 // piaraan pemain pakai seragam tiap jenjang
@@ -30,15 +30,15 @@ Object.assign(UI,{
 // angklung kecil: dipakai ikon dan pelajaran musik
 function angklungG(c,k,s=1,g=0){c.save();c.scale(s,s);S(c,rr(-46,56,92,14,6),dk(k,.3),4);for(const x of[-42,42])S(c,rr(x-4,-84,8,146,3),dk(k,.3),3);S(c,rr(-46,-88,92,9,4),dk(k,.3),3);for(const[x,h]of[[-19,112],[17,82]]){c.save();c.translate(x,54);c.rotate(sin(g*34)*.09*Math.min(1,g*3));S(c,P(`M-11,0V${-h*.52}L-7,${-h}Q0,${-h-7} 7,${-h}L11,${-h*.52}V0Z`),k,6);for(const u of[.24,.44])L(c,P(`M-11,${-h*u}h22`),dk(k,.22),3);c.restore()}c.restore()}
 // ---------- jenjang ----------
-const MP={hitung:{n:'Berhitung',t:'Pilih jawaban yang benar sebelum waktunya habis.'},eja:{n:'Mengeja',t:'Susun jadi satu kata yang benar.'},angklung:{n:'Angklung',t:'Dengarkan urutannya, lalu tirukan.'},nusantara:{n:'Nusantara',t:'Kenali rumah, makanan, dan alat musik daerah.'},bayang:{n:'Tebak bayangan',t:'Itu bayangan barang apa?'}};
+const MP={hitung:{n:'Berhitung',t:'Pilih jawaban yang benar sebelum waktunya habis.'},eja:{n:'Bahasa Inggris',t:'Lihat artinya, susun kata Inggrisnya.'},angklung:{n:'Angklung',t:'Dengarkan urutannya, lalu tirukan.'},nusantara:{n:'Nusantara',t:'Kenali rumah, makanan, dan alat musik daerah.'},pipa:{n:'Sambung pipa',t:'Ketuk pipa supaya berputar. Alirkan air dari toren ke rumah.'}};
 const JJG=[null,
  {s:'SD',n:'SD Kampung Buntel',mp:['hitung','eja','angklung'],bt:20,bea:3,by:0,wr:['seragamsd','topisd'],it:'ijazah1',k:40,w:'#d9343f'},
  {s:'SMP',n:'SMP Kampung Buntel',mp:['hitung','eja','angklung','nusantara'],bt:42,bea:12,by:500,wr:['seragamsmp'],it:'ijazah2',k:100,w:'#2f4f9e'},
- {s:'SMA',n:'SMA Kampung Buntel',mp:['hitung','eja','angklung','nusantara','bayang'],bt:68,bea:28,by:1500,wr:['seragamsma'],it:'ijazah3',k:220,w:'#6d7690'},
- {s:'Kuliah',n:'Universitas Kardus',mp:['hitung','eja','angklung','nusantara','bayang'],bt:100,bea:50,by:3600,wr:['almamater'],it:'ijazah4',k:600,w:'#c28a2f'}];
+ {s:'SMA',n:'SMA Kampung Buntel',mp:['hitung','eja','angklung','nusantara','pipa'],bt:68,bea:28,by:1500,wr:['seragamsma'],it:'ijazah3',k:220,w:'#6d7690'},
+ {s:'Kuliah',n:'Universitas Kardus',mp:['hitung','eja','angklung','nusantara','pipa'],bt:100,bea:50,by:3600,wr:['almamater'],it:'ijazah4',k:600,w:'#c28a2f'}];
 const JRS={ekonomi:{n:'Ekonomi Receh',ic:'ui:koin',t:'Upah kerja di koperasi naik 20%.',kj:'kantor'},boga:{n:'Tata Boga Klepon',ic:'fd:klepon',t:'Upah kerja di dapur naik 20%.',kj:'dapur'},teknik:{n:'Teknik Kardus',ic:'it:petik',t:'Upah jadi kurir naik 20%.',kj:'kurir'}};
 const sklBaru=()=>({l:0,j:0,m:{},h:{},u:0,jr:''});
-function bersihSkl(s,bl){const o=sklBaru();if(!s||typeof s!=='object')return o;o.l=bl(s.l,0,0,4);o.j=bl(s.j,0,0,4);if(o.j&&o.j!==o.l+1)o.j=0;for(const k in MP){const m=s.m&&+s.m[k],h=s.h&&+s.h[k];if(m>0)o.m[k]=bl(m,0,0,999);if(h>0)o.h[k]=bl(h,0,0,1e6)}o.u=bl(s.u,0,0,1e6);if(JRS[s.jr])o.jr=s.jr;return o}
+function bersihSkl(s,bl){const o=sklBaru();if(!s||typeof s!=='object')return o;o.l=bl(s.l,0,0,4);o.j=bl(s.j,0,0,4);if(o.j&&o.j!==o.l+1)o.j=0;for(const k in MP){const kl=k==='pipa'&&s.m&&s.m.bayang&&!s.m.pipa?'bayang':k,m=s.m&&+s.m[kl],h=s.h&&+s.h[kl];if(m>0)o.m[k]=bl(m,0,0,999);if(h>0)o.h[k]=bl(h,0,0,1e6)}o.u=bl(s.u,0,0,1e6);if(JRS[s.jr])o.jr=s.jr;return o}
 const jmlMenang=()=>(S_.best.krupuk||0)+(S_.best.balap||0);
 const bintangS=()=>Object.values(S_.skl.m).reduce((a,b)=>a+b,0);
 const siapUjian=()=>{const q=S_.skl,J=JJG[q.j];return!!J&&bintangS()>=J.bt&&J.mp.every(k=>q.m[k]>0)};
@@ -54,7 +54,7 @@ function isiSekolah(){const q=S_.skl,J=JJG[q.j];if(J){const b=bintangS(),sp=siap
    <p class="cil">Tiap pelajaran ngasih sampai 3 bintang, sekali sehari. Sekolah buka Senin sampai Sabtu, jam 07.00 sampai 13.00.</p>`}
   if(q.l>=4)return`${tanggaS()}<div class="hasil">${ic('ui:toga')}<strong>Sarjana ${JRS[q.jr]?JRS[q.jr].n:'Kardus'}</strong><p>Dari kardus bekas mi sampai pakai toga. Semua kerjaan di kampung sekarang kebuka.</p></div><h3 class="bbj">Kangen sekolah?</h3>${kotakK(Object.keys(MP).map(k=>kartu({g:'ui:'+k,n:MP[k].n,b:`<button class="lps" data-a="skl|belajar|${k}">Main lagi</button>`})))}`;
   const n=q.l+1,N=JJG[n],m=jmlMenang(),bea=m>=N.bea;
-  return`${tanggaS()}<div class="dft"><h3>Daftar ${N.s==='Kuliah'?'kuliah':N.s}</h3><p>${['','Masuk SD cuma lewat beasiswa buat yang sering juara. Habis lulus SD, kamu bisa kerja di toko.','Pelajarannya nambah satu: Nusantara. Ijazahnya buat kerja di dapur Mbak Sri.','Nambah tebak bayangan, dan soalnya makin panjang. Ijazahnya buat jadi kurir.','Terakhir! Pilih jurusan, lalu jadi sarjana pertama yang lahir dari kardus.'][n]}</p>
+  return`${tanggaS()}<div class="dft"><h3>Daftar ${N.s==='Kuliah'?'kuliah':N.s}</h3><p>${['','Masuk SD cuma lewat beasiswa buat yang sering juara. Habis lulus SD, kamu bisa kerja di toko.','Pelajarannya nambah satu: Nusantara. Ijazahnya buat kerja di dapur Mbak Sri.','Nambah pelajaran Sambung pipa, dan soalnya makin panjang. Ijazahnya buat jadi kurir.','Terakhir! Pilih jurusan, lalu jadi sarjana pertama yang lahir dari kardus.'][n]}</p>
    ${n===4?`<div class="jrs">${Object.entries(JRS).map(([k,j])=>`<button data-a="skl|jurusan|${k}" class="${JRP===k?'on':''}">${ic(j.ic)}<span><b>${j.n}</b>${j.t}</span></button>`).join('')}</div>`:''}
    <div class="bea${bea?' ok':''}">${ic('ui:krupuk')}<span><b>Beasiswa juara</b>Menang lomba ${Math.min(m,N.bea)} dari ${N.bea} kali<i><u style="width:${Math.min(100,m/N.bea*100)}%"></u></i></span></div>
    <div class="aksi dua">${bea?`<button class="kue utama" data-a="skl|daftar|bea" ${n===4&&!JRP?'disabled':''}>${n===4&&!JRP?'Pilih jurusan dulu':'Daftar pakai beasiswa'}</button>`:`<button class="kue${N.by?'':' utama'}" data-a="skl|lomba">Ke lapangan</button>${N.by?`<button class="kue utama" data-a="skl|daftar|bayar" ${uangL()<N.by||n===4&&!JRP?'disabled':''}>${n===4&&!JRP?'Pilih jurusan dulu':'Bayar '+rb(N.by)+' koin'}</button>`:''}`}</div></div>`}

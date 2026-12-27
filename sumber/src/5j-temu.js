@@ -12,7 +12,7 @@ function cahayaUsap(c,o,m){const p=o.us?0:1,x=p?m.x+sin(T*2.6)*62:o.ux,y=p?m.y-1
 let RUPA=null;const rupaAcak=()=>{const d={};for(const k in TABS)d[k]=pick(Object.keys(TABS[k][1]));return d};
 const KRD=1010; // letak kardusnya di kampung, di depan warung yang sudah tutup
 ADEGAN.temu={w:WD,zum:1.38,fokus:()=>KRD+(ADEGAN.temu.gs||0),
- masuk(){mode='temu';tampil(0,0,0);$('#title').hidden=true;$('#maker').hidden=true;RUPA=rupaAcak();Object.assign(me,{d:{w:'lumpur',t:RUPA.t,e:RUPA.e,c:'polos',m:'ngantuk'},wear:{},x:KRD,y:742,z:0,bz:0,dir:-1,s:.74,gd:.84,rot:0,hold:null,foam:[],dirt:.85,eye:'closed',et:0,say:null,path:null,karung:0,noSh:1});this.gs=0;this.f=0;this.ty=330;this.px=0;this.py=0;this.mk=0;this.el=0;this.o=[];
+ masuk(){mode='temu';tampil(0,0,0);$('#title').hidden=true;$('#maker').hidden=true;RUPA=rupaAcak();Object.assign(me,{d:{w:'lumpur',t:RUPA.t,e:RUPA.e,c:'polos',m:'ngantuk'},wear:{},x:KRD,y:706,z:0,bz:0,dir:-1,s:.74,gd:.84,rot:0,hold:null,foam:[],dirt:.85,eye:'closed',et:0,say:null,path:null,karung:0,noSh:1});this.gs=0;this.f=0;this.ty=330;this.px=0;this.py=0;this.mk=0;this.el=0;this.o=[];
   const b=tombolLewati(()=>this.selesai());b.hidden=false;const my=tok;jeda(.9).then(()=>tok===my&&this.cerita(my))},
  keluar(){tombolLewati().hidden=true;$('#tip').hidden=true;DLG&&DLG.tutup('');me.s=1;me.noSh=0;me.hold=null;mode=null},
  selesai(){if(tirai)return;DLG&&DLG.tutup('');pergi('maker','baru')},
@@ -33,9 +33,7 @@ ADEGAN.temu={w:WD,zum:1.38,fokus:()=>KRD+(ADEGAN.temu.gs||0),
   if(this.f===1&&!this.tr){this.px=lerp(this.px,cam.x+VW*.74,1-Math.pow(.02,dt));this.py=lerp(this.py,H-VH*.17+sin(T*3)*8,1-Math.pow(.02,dt))}
   if(this.f===1){const d=Math.hypot(this.px-me.x,this.py-(me.y-90*me.s));me.lx=clamp((this.px-me.x)/90,-1,1);me.ly=clamp((this.py-me.y+80)/90,-1,1);if(!me.makan)me.mo=clamp(1.5-d/130,0,1);if(d<72){this.f=1.5;this.tr=0;me.lx=me.ly=0;me.eye='wow';me.et=1;me.makan={id:'pisang',b:0,t:.2,f:()=>{me.muka('cinta',1.6);hati(me.x,me.y-170,2);const r=this.rs;this.rs=null;r&&r()}}}}},
  draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);const x=KRD,y=748,k=this.gy?sin(T*40)*3:0;malam(c,WD,1,[...(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,w<40?230:140,'#ffb84a']),[x-10,600,330,'#ffcf86']]);
-  bayangG(c,x,y+3,210);kardusB(c,x+k,y+4,.9);
-  c.save();c.beginPath();c.rect(x-200,y-400,400,400-34);c.clip();drawPet(c,me);c.restore();
-  kardusD(c,x+k,y+4,.9);
+  bayangG(c,x,y+3,210);isiKd(c,x+k-4,y+4,1,()=>drawPet(c,me));
   partikel(c,dt);if(this.f===1)pisangLayang(c,this.px,this.py,me.x,me.y-90*me.s,this.tr);if(this.f===2)cahayaUsap(c,this,me);gambarCuaca(c);balon(c,me)},
  down(x,y){if(this.f===1){this.tr=1;this.px=x;this.py=y-30}if(this.f===2){this.us={x,y};this.ux=x;this.uy=y}return 1},
  move(x,y){if(this.f===1&&this.tr){this.px=x;this.py=y-30}else if(this.f===2&&this.us){const d=Math.hypot(x-this.us.x,y-this.us.y);this.us={x,y};this.ux=x;this.uy=y;if(abs(x-me.x)<130&&y<me.y+20&&y>me.y-230){this.el+=d;me.eye='happy';me.et=.5;me.rot=clamp((x-me.x)/900,-.1,.1);if(this.el>150*(this.mk+1)){this.mk++;hati(me.x,me.y-160,2);nada(rnd(420,560),.12,'sine',.14,120)}if(this.el>760){this.f=3;me.rot=0;const r=this.rs;this.rs=null;r&&r()}}}},
