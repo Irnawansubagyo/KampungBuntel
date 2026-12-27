@@ -17,7 +17,7 @@ const CRT={
   {n:'Dia tidur di mana?',lv:1,t:()=>['Dia tidurnya di mana? Di kardus? Aduh, kasihan.','Beliin satu perabot, pajang, terus suruh dia nyobain. Yang murah aja, nanti juga digaruk.'],
    g:[['beli',1,'Beli satu perabot di Toko.'],['pasang',1,'Pajang perabotnya lewat Hias.'],['pakai',1,()=>`Ketuk perabotnya, biar dicobain ${S_.nama}.`]],h:{koin:30,it:'foto'},z:'Lihat mukanya, langsung merasa punya rumah. Nih bingkai foto, siapa tahu nanti kalian foto berdua.'},
   {n:'Inspeksi pertama',lv:2,t:()=>['Kampung kita mau ikut lomba Kampung Teladan. Rumahmu saya nilai juga, ya.',`Tolong ${S_.nama} jangan gigit map saya. Yang bulan lalu saja belum saya ganti.`],
-   g:[['pasang',2,'Pajang dua barang lagi. Syarat temanya ada di buku misi, tab Bu RT.'],['rt',1,'Panggil Bu RT ke rumah, lalu lulus penilaiannya.']],h:{koin:60,it:'lampu',bahan:6},z:'Rapi! Saya catat: rumah sederhana, penghuninya galak.'},
+   g:[['pasang',2,'Pajang dua barang lagi. Syarat temanya ada di buku catatan, tab Bu RT.'],['rt',1,'Panggil Bu RT ke rumah, lalu lulus penilaiannya.']],h:{koin:60,it:'lampu',bahan:6},z:'Rapi! Saya catat: rumah sederhana, penghuninya galak.'},
   {n:'Stempel yang hilang',lv:3,kc:1,t:()=>['Waktu hujan besar dulu, dia ngungsi di pos ronda. Besoknya stempel saya hilang.','Daripada dia balik ngungsi ke sana, mending atapmu yang dibenerin. Soal stempel nanti saya anggap lunas.'],
    g:[['gali',6,'Gali halaman, kumpulin kayu dan bata.'],['renov',1,'Renovasi rumahmu. Tekan Hias, lalu Renovasi.',{bila:()=>S_.rl<2}],['beli',1,'Beli satu barang buat ngerayain.',{bila:()=>S_.rl>1}]],h:{koin:80},z:'Nggak bocor lagi! Ya sudah, soal stempel saya maafkan. Nih, capnya. Eh, kan hilang. Saya tanda tangan saja.'},
   {n:'Tanah kosong di ujung',lv:4,t:()=>WEBB()?['Di sebelah Gang Teman ada tanah nganggur. Bangun rumah bareng, yuk.','Sendiri bisa, rame-rame lebih cepat. Lebih berisik juga.']:['Kampung teladan itu harus guyub.','Coba keliling, bawain tetangga makanan.'],
@@ -88,10 +88,10 @@ function temuWarga(p){const k=p.id;if(!S_.crt||!S_.crt[k]||DLG)return false;cons
  if(a.s===2){selesaiCerita(k,p);return true}
  if(a.s===0){const d=crtDef(k);if(d){tawarCerita(k,p,d);return true}}
  return false}
-async function tawarCerita(k,p,d,awal){const j=await dialog({ic:'np:'+k,nm:nW(k),p,t:val(d.t),jd:d.n,h:d.h,kc:d.kc,b:[['gantung','Siap! Gantung di layar'],['ya','Siap, catat di buku'],['','Nanti dulu']]});
+async function tawarCerita(k,p,d,awal){const j=await dialog({ic:'np:'+k,nm:nW(k),p,t:val(d.t),jd:d.n,h:d.h,kc:d.kc,b:[['gantung','Pin misi di kiri atas layar'],['ya','Siap, taruh misi di buku catatan'],['','Nanti dulu']]});
  if(!S_.crt||S_.crt[k].s)return;
  if(!j){p&&p.talk(pick(['Santai, saya tunggu.','Nggak buru-buru, kok.','Oke, kapan-kapan.']));return}
- crtTerima(k);if(j==='gantung')gantung('c:'+k,1);X.pop();if(p){p.muka('happy',1.6,{arm:1})}const q=crtLangkah(k);q&&toast(j==='gantung'?q.ct:'Masuk buku misi.',1);if(awal&&bantuan())jeda(1).then(()=>{const q=crtLangkah(k);q&&!PD&&pandu(q)})}
+ crtTerima(k);if(j==='gantung')gantung('c:'+k,1);X.pop();if(p){p.muka('happy',1.6,{arm:1})}const q=crtLangkah(k);q&&toast(j==='gantung'?'Misi dipin di kiri atas layar.':'Misinya sudah di buku catatan.',1);if(awal&&bantuan())jeda(1).then(()=>{const q=crtLangkah(k);q&&!PD&&pandu(q)})}
 async function selesaiCerita(k,p){const a=S_.crt[k],d=crtDef(k),tp=a.tp;await dialog({ic:'np:'+k,nm:nW(k),p,t:[val(d.z)],jd:d.n,dapat:1,h:d.h,kc:d.kc,gl:d.gl,b:[['ok','Terima hadiah']]});if(S_.crt[k]!==a||a.s!==2)return;
  beriK(d.h);xp(tp?20:34);if(d.gl&&!S_.gelar.includes(d.gl))S_.gelar.push(d.gl);a.s=0;a.g=[];a.l=a.c=0;a.tp=0;if(tp)a.td=hariIni();else a.i++;if(S_.pin==='c:'+k)S_.pin='';X.naik();if(p){p.muka('happy',2,{arm:1});bintang(p.x,p.y-150,24)}
  if(d.kc&&!S_.kunci[k]){S_.kunci[k]=1;const n=kunciPeti();toast(n<4?`${nW(k)} udah maafin! ${n} dari 4 warga.`:`Semua udah maafin ${S_.nama}! Coba buka kardusnya di rumah.`,1)}

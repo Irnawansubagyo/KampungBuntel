@@ -46,7 +46,7 @@ const LANGKAHT=[
  {t:()=>'Elus biar dia tenang. Tahan jarimu di badannya, usap bolak-balik.',ev:'elus',arah:()=>HINT.elus.arah()},
  {t:()=>`Udah bisa berdiri. Ketuk lantai, ${S_.nama} bakal nyoba jalan ke situ.`,ev:'jalan',arah:()=>me.path?null:pt(cam.x+VW*.3,775)},
  {t:()=>'Lantaimu berantakan. Ketuk satu sampah buat dibersihin.',ev:'sampah',arah:()=>HINT.sampah.arah(),bila:()=>S_.smp.length>0},
- {t:()=>'Kalau dapat misi, catatannya ada di buku ini. Nggak bakal nongol di layar, kecuali kamu gantung.',ok:1,arah:()=>({el:$('#quest')})}];
+ {t:()=>'Kalau dapat misi, catatannya ada di buku ini. Nggak bakal nongol di layar, kecuali kamu pin.',ok:1,arah:()=>({el:$('#quest')})}];
 function tutTampil(){const w=$('#tip');w.style.top='';if(!TUT){w.hidden=true;return}const a=LANGKAHT[TUT.i];w.innerHTML=`${ic('ui:aku')}<span>${esc(a.t())}<small>${TUT.i+1} dari ${LANGKAHT.length}</small></span><button>${a.ok?'Oke':'Lewati'}</button>`;w.hidden=false;lukis(w);w.querySelector('button').onclick=()=>{audio();X.klik();a.ok?tutMaju():tutUsai(1)};PD={f:a.arah,t:0}}
 function tutMaju(){if(!TUT)return;do TUT.i++;while(LANGKAHT[TUT.i]&&LANGKAHT[TUT.i].bila&&!LANGKAHT[TUT.i].bila());if(TUT.i>=LANGKAHT.length)return tutUsai();tutTampil()}
 const tutEmit=ev=>{if(TUT&&LANGKAHT[TUT.i].ev===ev&&!TUT.tg){const u=TUT;u.tg=1;X.ting();PD=null;$('#panah').hidden=true;jeda(ev==='makan'||ev==='sampah'?1.3:.8).then(()=>{if(TUT!==u)return;u.tg=0;tutMaju()})}};

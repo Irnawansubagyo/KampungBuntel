@@ -1,5 +1,5 @@
 // ===================================================================
-// AMBIL HADIAH: hadiah misi nunggu di buku misi sampai diambil sendiri.
+// AMBIL HADIAH: hadiah misi nunggu di buku catatan sampai diambil sendiri.
 // q.a = hadiahnya sudah diambil, S_.nunggu = hadiah sisa kemarin, minggu lalu, atau bonus level
 // ===================================================================
 const beresQ=q=>q&&q.c>=q.n&&!q.a;
@@ -52,7 +52,7 @@ function hujanKoin(Q,r){const hd=$('#lapis').hidden&&!$('#hud').hidden,d=hd?domp
     for(let c=0;c<js;c++)terbang('ui:bintang',a,t+60+c*40,bx,by,()=>{d.p+=k.p/js;if(!hd){angkaD();c||denyut(d.querySelector('.btg'),1.2)}})});
   setTimeout(()=>{if(bk>0){d.n=r.k1}akhir();X.koin();denyut(d,1.26);navigator.vibrate&&A.sfx&&navigator.vibrate([12,40,18])},lama+60);
   if(B_.length)pamer(B_,Math.min(420,Q.length*jd))}
-// hadiah di luar buku misi (cerita, sifat, koleksi): langsung diberikan sesudah tombolnya ditekan, efeknya sama
+// hadiah di luar buku catatan (cerita, sifat, koleksi): langsung diberikan sesudah tombolnya ditekan, efeknya sama
 function beriK(h,dr){const k0=S_.koin;beri(h);hujanKoin([{koin:0,p:0,hs:[h],dr:dr||{x:innerWidth/2,y:innerHeight*.86}}],{k0,k1:S_.koin,p:0})}
 // barang yang didapat dipamerkan sebentar di tengah layar
 function pamer(B_,t){setTimeout(()=>{const p=document.createElement('div');p.className='pmr';const L_=B_.slice(0,6);p.innerHTML=L_.map((b,i)=>`<div style="animation-delay:${i*110}ms"><i style="background-image:${gambarK(b.i)}"></i><b>${b.n}</b>${b.q>1?`<em>${b.q}</em>`:''}</div>`).join('')+(B_.length>6?`<div style="animation-delay:660ms"><b>dan ${B_.length-6} lagi</b></div>`:'');$('#hujan').append(p);L_.forEach((_,i)=>setTimeout(()=>{nada(520*Math.pow(2,i/6),.16,'triangle',.3,180);desis(.06,.12,3000)},i*110+60));

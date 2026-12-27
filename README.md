@@ -7,7 +7,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Kebutuhan:** perut, energi, bersih, senang, dan sosial. Dia bisa tidur, minta ini itu (titah), dan bergerak iseng sendiri kalau didiamkan.
 - **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri soal ulahnya dulu. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Kalau keempatnya sudah maafin, kardusnya boleh dibuka. Sesudah tamat, tiap warga punya titipan baru setiap hari.
 - **Teman:** sembilan cara bergaul, dan tiap warga beda selera. Ketuk kartu teman di buku untuk lihat sifat, kesukaan, hadiah pertemanan, dan ulang tahunnya.
-- **Misi lain:** harian (ganti tengah malam), mingguan (ganti Senin), bulanan, dan musiman (4 musim setahun). Semua misi tersimpan di buku misi dan tidak tampil di layar, kecuali digantung. Hadiahnya nunggu di sana sampai ditekan **Ambil** atau **Ambil semua**; yang lupa diambil tidak hangus.
+- **Misi lain:** harian (ganti tengah malam), mingguan (ganti Senin), bulanan, dan musiman (4 musim setahun). Semua misi tersimpan di buku catatan dan tidak tampil di layar, kecuali dipin. Hadiahnya nunggu di sana sampai ditekan **Ambil** atau **Ambil semua**; yang lupa diambil tidak hangus.
 - **Kalender:** tekan jam di atas. Isinya hari besar, acara kampung tiap bulan, ulang tahun warga, dan stempel hadir.
 - **Waktu:** siang dan malam berjalan di dunia game, sehari kira-kira 12 menit. Di Pilihan bisa diganti jadi ikut jam asli. Tanggal, musim, dan pergantian misi tetap ikut kalender asli, jadi sama untuk semua pemain.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
