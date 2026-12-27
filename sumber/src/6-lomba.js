@@ -15,7 +15,7 @@ const siapkan=o=>{tenaga(TNG[sceneName]||0);mode='lomba';me.stop();Object.assign
 function lapanganBg(c,W,y=600){gambarJauh(c,W);const v=lapis_('rumput'+y,1000,900-y+40,c=>{c.translate(0,-(y-40));S(c,rr(-20,y-26,1040,60,0),'#5aa857',6);rumputBatu(c,1000,y-10,900,'#8fd06f')});for(let x=Math.floor(cam.x/1000)*1000;x<cam.x+VW;x+=1000)c.drawImage(v,x,y-40,1001,900-y+40)}
 const NONTON=Object.keys(WARNA);
 function penonton(c,x0,n,y,j=112){for(let i=0;i<n;i++){const s=x0+i;const x=s*j;if(x<cam.x-90||x>cam.x+VW+90)continue;const q=((s%40)+40)%40,sn=(s+(T*.7|0))%3===0,v=wajahP(q,sn),hp=abs(sin(T*(4+q%3)+s))*16;bayangG(c,x,y,60);c.drawImage(v,x-75,y-hp-168,150,180)}}
-function wajahP(q,sn){const id='pn'+q+(sn?'h':'');let v=spr.get(id);if(!v){v=document.createElement('canvas');v.width=150*RS;v.height=180*RS;const c=v.getContext('2d');c.scale(RS,RS);drawPet(c,mini({d:{w:NONTON[(q*3)%8],t:Object.keys(EAR)[(q*2)%5],e:'pompom',c:Object.keys(CORAK)[(q*7)%5],m:'bulat'}},{x:75,y:168,s:.56,noSh:1,tw:q,eye:sn?'happy':'open',arm:q%2?1:0,mo:(q%2)*.6,fx:sin(q)*.5,dir:q%2?1:-1}));spr.set(id,v)}return v}
+function wajahP(q,sn){const id='pn'+q+(sn?'h':'');let v=spr.get(id);if(!v){v=document.createElement('canvas');v.width=150*RS;v.height=180*RS;const c=v.getContext('2d');c.scale(RS,RS);drawPet(c,mini({d:{w:NONTON[(q*3)%8],t:Object.keys(EAR)[(q*2)%5],e:'pompom',c:Object.keys(CORAK)[(q*7)%5],m:'bulat',wg:1}},{x:75,y:168,s:.56,noSh:1,tw:q,eye:sn?'happy':'open',arm:q%2?1:0,mo:(q%2)*.6,fx:sin(q)*.5,dir:q%2?1:-1}));spr.set(id,v)}return v}
 
 // ---------- MAKAN KERUPUK ----------
 // Kerupuknya bandul sungguhan: tiap gigitan bikin ayunannya makin liar, dan makan kecepetan bikin seret.

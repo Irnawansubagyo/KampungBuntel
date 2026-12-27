@@ -4,7 +4,7 @@
 // Semua tempo dihitung pakai hari di dunia game (S_.hg), jadi tidak jalan waktu gamenya ditutup
 // (kalau pakai jam asli, lama tidak main tetap dihitung sehari).
 // ===================================================================
-NPCD.jamin={n:'Bang Jamin',d:{w:'arang',t:'gajah',e:'kucing',c:'polos',m:'ngantuk'},wear:{face:'hitam',body:'sarung'},s:.7,pitch:.62};
+NPCD.jamin={n:'Bang Jamin',d:{w:'arang',t:'gajah',e:'kucing',c:'polos',m:'ngantuk',wg:1},wear:{face:'hitam',body:'sarung'},s:.7,pitch:.62};
 UI.bank=c=>{S(c,rr(-38,-26,76,52,9),'#7f61c4',6);F(c,rr(-38,-14,76,11),'#4b2f86');F(c,rr(-29,5,20,13,3),'#ffc84a');for(const x of[4,14,24])F(c,el(x,12,3.4),'#d9ccf5')};
 UI.sertif=c=>{S(c,rr(-28,-38,56,76,4),'#fff8ee',5);S(c,P('M-15,-6V-20L0,-31L15,-20V-6Z'),'#ff8fa8',3);F(c,rr(-4,-16,8,10),'#8a3b52');for(const y of[4,13])L(c,P(`M-18,${y}H18`),'#cdb3b8',4);S(c,el(12,26,11),'#e5324b',3);F(c,bintang5(6,12,26),'#ffd84d')};
 UI.gadai=c=>{S(c,P('M-36,-12L-10,-36H34V8L8,34Z'),'#ffc84a',6);F(c,el(22,-24,6),'#8a5312');c.save();c.translate(-1,-1);c.rotate(-.78);c.fillStyle='#8a3b32';c.font='400 27px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText('Rp',0,9);c.restore()};

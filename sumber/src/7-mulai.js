@@ -6,7 +6,7 @@ function gambarLogo(){const v=$('#logo');if(!v||$('#title').hidden)return;const 
   c.setTransform(1,0,0,1,0,0);c.font=fn;const jr=Z_*.045,HR=[];let lb=0;
   // miring dan naik turunnya berpola, bukan acak: ganjil ke kiri, genap ke kanan, tengah baris paling tinggi
   BR_.forEach((t,j)=>{let x=0;const A_=[];[...t].forEach((h,i)=>{const w=c.measureText(h).width;if(h!==' ')A_.push({h,x:x+w/2,w,i});x+=w+jr});x-=jr;lb=Math.max(lb,x);for(const a of A_){a.x-=x/2;const u=a.x/(x/2);a.y=j*Z_*.98+u*u*Z_*.09;a.r=(a.i%2?1:-1)*.045+u*.035;HR.push(a)}});
-  const W=lb+110,H_=Z_*(BR_.length*.98)+92,mx=Math.min(innerWidth*(pendek?$('#title').classList.contains('mn')?.5:.62:.92),660),my=innerHeight*(pendek?.26:innerWidth>innerHeight?.33:.27),z=Math.min(mx/W,my/H_),d=Math.min(2.5,devicePixelRatio||1);
+  const W=lb+110,H_=Z_*(BR_.length*.98)+92,mx=Math.min(innerWidth*(pendek?.5:.92),660),my=innerHeight*(pendek?.26:innerWidth>innerHeight?.33:$('#title').classList.contains('mn')?.16:.27),z=Math.min(mx/W,my/H_),d=Math.min(2.5,devicePixelRatio||1);
   v.width=W*z*d|0;v.height=H_*z*d|0;v.style.width=W*z+'px';v.style.height=H_*z+'px';c.setTransform(z*d,0,0,z*d,W/2*z*d,(Z_*.86+18)*z*d);c.font=fn;c.textAlign='center';c.lineJoin=c.lineCap='round';
   const tiap=(dy,f)=>{for(const a of HR){c.save();c.translate(a.x,a.y+dy);c.rotate(a.r);f(a);c.restore()}},garis=(dy,k,w)=>tiap(dy,a=>{c.strokeStyle=c.fillStyle=k;c.lineWidth=w;c.strokeText(a.h,0,0);c.fillText(a.h,0,0)});
   c.globalAlpha=.22;garis(30,LOGO_.g,30);c.globalAlpha=1;
@@ -18,11 +18,29 @@ function gambarLogo(){const v=$('#logo');if(!v||$('#title').hidden)return;const 
   const k=HR[0];c.save();c.translate(k.x-k.w*.2,k.y-Z_*.68);c.rotate(-.24);c.scale(.78,.78);c.translate(0,150);BAJU.caping.g(c);c.restore();
   const l=HR[HR.length-1];c.save();c.translate(l.x+l.w*.42,l.y+2);c.scale(1.9,1.9);F(c,el(1,2,13,12),'rgba(58,26,51,.35)');kSepatu(c,0,0,11);c.restore()}
 addEventListener('resize',()=>gambarLogo());
-ADEGAN.judul={w:3400,fokus:()=>330,get bawah(){const m=$('#menu');return m.hidden||innerWidth>innerHeight?0:m.offsetHeight+60},
- masuk(o){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';$('#title').classList.toggle('mn',!$('#menu').hidden);gambarLogo();if(o==='menu')bukaMenu();Object.assign(me,{d:S_.d,wear:S_.wear,x:330,y:762,s:1.15,z:0,bz:0,dir:1,hold:null,foam:[],dirt:0,karung:0,ox:0});this.o=[npc('ucup',{ox:-150,y:796}),npc('sri',{ox:160,y:716,dir:-1}),npc('kumis',{ox:362,y:742,dir:-1}),npc('rt',{ox:-345,y:735}),new Pet({w:'klepon',t:'gajah',e:'rubah',c:'totol',m:'bulat'},{wear:{head:'caping'},ox:560,y:716,dir:-1}),new Pet({w:'arang',t:'kucing',e:'kucing',c:'celup',m:'ngantuk'},{wear:{body:'syal'},ox:-545,y:712})];this.ay={x:0,y:806,z:0,dir:-1,t:0,run:0,s:.9};this.jt=1},
- keluar(){$('#title').hidden=true;me.s=1;mode=null},
- step(dt){const sg=innerWidth>innerHeight&&!$('#menu').hidden?-VW*.13:0;this.sg=lerp(this.sg||0,sg,1-Math.pow(.02,dt));for(const p of[me,...this.o])p.x=cam.x+VW/2+this.sg+p.ox;this.ay.x=cam.x+VW/2+this.sg+232;for(const o of this.o)o.step(dt);this.jt-=dt;if(this.jt<0){this.jt=rnd(.6,1.4);const p=pick([me,me,...this.o]);p.muka('happy',1.3,{arm:1});p.jump(rnd(260,430))}},
- draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);[me,...this.o].sort((a,b)=>a.y-b.y).forEach(p=>drawPet(c,p));drawAyam(c,this.ay);partikel(c,dt);malam(c,3400,.8,(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,140,'#ffb84a']))}};
+// Layar judul: bukan foto berjejer. Piaraanmu duduk di kardusnya seperti bos, paling besar dan paling jenuh warnanya.
+// Warga lebih jauh dan lebih kecil, sibuk sendiri: Mbak Sri menyapu, Pak Kumis nongkrong di bangku warung sambil ngobrol sama Bu RT, Dek Ucup mengejar ayam.
+ADEGAN.judul={w:3400,lb:()=>innerWidth>innerHeight,fokus:()=>innerWidth>innerHeight?862:662,get bawah(){const m=$('#menu');return m.hidden||innerWidth>innerHeight?0:m.offsetHeight+60},
+ masuk(o){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';$('#title').classList.toggle('mn',!$('#menu').hidden);gambarLogo();if(o==='menu')bukaMenu();
+  Object.assign(me,{d:S_.d,wear:S_.wear,x:600,y:752,s:1.32,z:0,bz:0,dir:1,hold:null,foam:[],dirt:0,karung:0,ox:0,mt:'ngantuk',noSh:1,path:null,eye:'open',et:0,arm:0});
+  this.sr=npc('sri',{x:this.lb()?372:490,y:706,s:.7,dir:1});this.km=npc('kumis',{x:832,y:634,s:.62,dir:1,noSh:1});this.rt=npc('rt',{x:926,y:690,s:.68,dir:-1});this.uc=npc('ucup',{x:300,y:726,s:.56,dir:1,spd:230});
+  this.ay={x:420,y:730,z:0,dir:1,t:0,run:1,s:.72};this.gg=0;this.jt=2;this.ob=1.2;this.bt=0},
+ keluar(){$('#title').hidden=true;me.s=1;me.mt=null;me.noSh=0;mode=null},
+ step(dt){const lb=this.lb(),kr=cam.x-140,kn=cam.x+VW+140;me.x=lb?cam.x+VW*.31:cam.x+VW*.4;me.s=lb?1.42:1.32;me.y=lb?770:758;
+  // sesekali menggigit kerupuk, sesekali melirik malas
+  this.jt-=dt;if(this.jt<0){this.jt=rnd(2.2,4.2);if(this.gg<3){this.gg++;me.muka('happy',.9,{mo:.7});X.makan&&this.br_&&X.makan();for(let i=0;i<5;i++)par({x:me.x+60*me.s,y:me.y-118*me.s,vx:rnd(-60,60),vy:rnd(-90,-20),g:600,l:.7,k:'remah',c:'#f3dfae',r:rnd(3,6)})}else{this.gg=0;me.muka('happy',1.4);me.sv+=2}}
+  for(const o of[this.sr,this.km,this.rt,this.uc])o.step(dt);
+  this.bt+=dt;const a=sin(this.bt*5);this.sr.fx=.95;this.sr.arm=.34;this.sr.rot=.05+a*.025;if(a>.9&&R()<dt*26)par({x:this.sr.x+rnd(56,92),y:this.sr.y-4,vx:rnd(30,90),vy:rnd(-36,-8),l:.7,k:'debu',c:'#d9cbb6',r:rnd(8,15)});
+  this.km.fx=.9;this.rt.fx=-.9;this.ob-=dt;if(this.ob<0){this.ob=rnd(1.6,2.8);const p=R()<.6?this.rt:this.km;p.muka(R()<.4?'happy':'open',1.2,{mo:.4,arm:R()<.5?.7:0})}
+  // kejar-kejaran bolak-balik
+  const u=this.uc,y=this.ay;if(!u.path){const k=u.dir>0;u.x=k?kn+60:kr-60;u.dir=k?-1:1;u.walk(k?kr:kn,u.y);y.x=u.x+(k?-104:104)}y.dir=u.dir;y.x+=u.dir*(226+sin(T*3)*34)*dt;y.t+=dt;y.y=730+sin(T*4)*5;u.muka('happy',.5,{arm:1,mo:.5})},
+ draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);kopNpc(c);const sr=this.sr,s=me.s;petLain(c,this.km);
+  petLain(c,this.rt);drawPet(c,sr);sapuA(c,sr.x+48*sr.s,sr.y-62*sr.s,sr.s*.92,-.5+sin(this.bt*5)*.32);drawAyam(c,this.ay);petLain(c,this.uc);partikel(c,dt);
+  bayangG(c,me.x,me.y+4,250*s);kardusB(c,me.x,me.y,s*.98);me.y-=16*s;const z=me.s;drawPet(c,me);me.y+=16*s;me.s=z;kardusD(c,me.x,me.y,s*.98);
+  // tangannya nongkrong di bibir kardus, kerupuk di genggaman
+  kerupukB(c,me.x+74*s,me.y-126*s+sin(T*2.2)*3,s*.82,this.gg);
+  depanK(c,cam.x+4,H+26,2.5,1);if(this.lb())depanK(c,cam.x+VW-10,H+40,2.8,-1);
+  malam(c,3400,.8,(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,140,'#ffb84a']))}};
 ADEGAN.maker={w:1000,fokus:()=>500,
  masuk(o){mode='maker';this.br=o;tampil(0,0,1);$('#back span').textContent='Menu';$('#title').hidden=true;$('#maker').hidden=false;tahapM(0);Object.assign(me,{d:S_.d,wear:{},x:500,z:0,bz:0,s:1.5,dir:1,eye:'open',et:0,dirt:0,gd:.84,ex:0,eb:0,rot:0,hold:null,makan:null,noSh:0});gTab('w');if(o==='baru')mandiPertama()},
  keluar(){$('#maker').hidden=true;$('#tip').hidden=true;MDP=null;tombolLewati().hidden=true;me.s=1;me.foam=[];mode=null},

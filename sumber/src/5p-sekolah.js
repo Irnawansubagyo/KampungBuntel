@@ -4,7 +4,7 @@
 // S_.skl = {l lulus sampai jenjang ke-, j jenjang yang sedang dijalani, m bintang tiap pelajaran,
 //           h hari game terakhir dapat bintang, u hari game terakhir gagal ujian, jr jurusan kuliah}
 // ===================================================================
-NPCD.guru={n:'Bu Tutik',d:{w:'santan',t:'kelinci',e:'pompom',c:'totol',m:'lentik'},wear:{head:'sanggul',face:'kacamata',body:'batik'},s:1,pitch:1.2};
+NPCD.guru={n:'Bu Tutik',d:{w:'santan',t:'kelinci',e:'pompom',c:'totol',m:'lentik',wg:1,bd:[.88,1.1]},wear:{head:'sanggul',face:'kacamata',body:'batik'},s:1,pitch:1.2};
 const badanB=(c,k,f)=>{c.save();c.clip(BODY);S(c,P('M-90,-88Q0,-60 90,-88V-20Q0,-6 -90,-20Z'),k,8,f);c.restore()};
 const kerah=(c,k)=>{for(const s of[-1,1])S(c,P(`M0,-68L${s*30},-80L${s*22},-54Z`),k,3)};
 Object.assign(BAJU,{

@@ -10,15 +10,34 @@ const jatuhB=(c,x,y,w,t,a=.17)=>{c.save();c.globalAlpha*=a;const dx=t*.24|0,dy=t
 // rebahan benda bertajuk (pohon, payung): batang rebah lalu tajuknya
 const jatuhT=(c,x,y,w,t,r,a=.17)=>{c.save();c.globalAlpha*=a;const dx=t*.24|0,dy=t*.09|0,q=new Path2D();q.moveTo(x-w/2,y);q.lineTo(x+w/2,y);q.lineTo(x+dx+w*.3,y+dy);q.lineTo(x+dx-w*.3,y+dy);q.closePath();q.ellipse(x+dx,y+dy,r,r*.2,0,0,TAU);F(c,q,INK);c.restore()};
 
-// ---------- pepohonan ----------
+// ---------- bahan: acak yang tetap, noda tembok, tepi tak rata ----------
+// Bahasa bentuk: bangunan siku dan rata, tanaman tak beraturan, piaraan bulat. Tiga-tiganya sengaja dibedakan.
+const acakT=(sd,i=0)=>{const v=Math.sin(sd*12.9898+i*78.233)*43758.5453;return v-Math.floor(v)};
+// tembok lama: rembesan di kaki, lelehan air di bawah atap dan ambang, retak rambut, tambalan semen
+const kusam=(c,x,y,w,h,sd,o={})=>{c.save();c.clip(rr(x,y,w,h));
+  for(let i=0;i<(o.t===undefined?2:o.t);i++){const a=x+acakT(sd,i)*w*.86,b=y+h*(.12+acakT(sd,i+9)*.5),p=26+acakT(sd,i+3)*34;F(c,P(`M${a|0},${b|0}l${p|0},${-3-acakT(sd,i)*5|0}l5,${14+acakT(sd,i+4)*16|0}l${-p*.4|0},7l${-p*.6|0},-4Z`),'rgba(172,162,152,.55)')}
+  for(let i=0;i<w/19;i++){const a=x+i*19+acakT(sd,i+20)*14|0,p=10+acakT(sd,i+30)**2*h*.62|0,l=2+acakT(sd,i+40)*4;F(c,P(`M${a},${y}h${l|0}l-1,${p}h-1Z`),'rgba(70,56,62,.11)')}
+  let d=`M${x|0},${y+h|0}`;for(let i=0;i<=w/15;i++)d+=`L${x+i*15|0},${y+h-6-acakT(sd,i+50)*(o.b||20)|0}`;F(c,P(d+`V${y+h|0}Z`),'rgba(92,100,72,.3)');
+  if(o.r!==0){const a=x+w*(.2+acakT(sd,60)*.6)|0;L(c,P(`M${a},${y|0}l5,13l-7,10l6,15l-4,9M${a-1},${y+23|0}l-9,7`),'rgba(74,48,56,.4)',1.6)}c.restore()};
+// rumput liar yang tumbuh di celah
+const liar=(c,x,y,s=1,k='#6f9a4c')=>{for(const[a,b]of[[-6,-9],[-2,-14],[3,-11],[7,-7]])L(c,P(`M${x|0},${y|0}q${a*.3*s|0},${b*.6*s|0} ${a*s|0},${b*s|0}`),k,2.4)};
+// tanah yang sering diinjak: tepinya bergerigi, rumputnya kalah
+const tanahL=(c,x,y,w,h,k='#c4a581')=>{if(!lht(x,w))return;let d=`M${x-w/2|0},${y}`;const n=Math.ceil(w/34);for(let i=0;i<=n;i++){const u=i/n;d+=`L${x-w/2+w*u|0},${y-h*Math.min(1,Math.sin(u*PI)*1.6)*(.72+acakT(x,i)*.42)|0}`}F(c,P(d+`L${x+w/2|0},${y}Z`),k);for(let i=0;i<w/40;i++){const a=x-w*.44+acakT(x,i+70)*w*.88,b=y-4-acakT(x,i+80)*h*.55;F(c,el(a,b,2+acakT(x,i)*3,1.6),i%2?'rgba(110,76,54,.4)':'rgba(240,222,190,.5)')}};
+// ---------- pepohonan: tajuk tak beraturan, bukan lingkaran ----------
+const rimbun=(c,x,y,a,b,k,sd)=>{const n=13;let d='';const T_=[];for(let i=0;i<n;i++){const t=i/n*TAU+(acakT(sd,i)-.5)*.22,r=.82+acakT(sd,i+20)*.3;T_.push([x+cos(t)*a*r,y+sin(t)*b*r,t])}for(let i=0;i<n;i++){const p=T_[i],q=T_[(i+1)%n],m=[(p[0]+q[0])/2,(p[1]+q[1])/2],g=1.13+acakT(sd,i+40)*.16;d+=(i?'L':'M')+`${p[0]|0},${p[1]|0}Q${x+(m[0]-x)*g|0},${y+(m[1]-y)*g|0} ${q[0]|0},${q[1]|0}`}F(c,P(d+'Z'),k)};
 const daunan=(c,x,y,r,k,n=7)=>{for(let i=0;i<n;i++){const a=i*2.4,d=r*Math.sqrt((i+.6)/n)*.84,u=x+cos(a)*d|0,v=y+sin(a)*d*.86|0;L(c,P(`M${u-8},${v+3}q8,-11 17,-2`),k,3)}};
-function pohon(c,x,y,s=1,k='#5aa857'){if(!lht(x,190*s))return;jatuhT(c,x,y,30*s,240*s,92*s);tapak(c,x+2*s,y,58*s);c.save();c.translate(x,y);c.scale(s,s);
-  S(c,P('M-30,2Q-15,-4 -13,-26C-11,-60 -13,-84 -18,-112H18C13,-84 11,-60 14,-26Q17,-4 32,3Q14,-1 7,5Q0,0 -8,5Q-16,0 -30,2Z'),'#8a5a3a',7);L(c,P('M-5,-20Q-3,-56 -6,-92M6,-34Q7,-62 6,-84'),'rgba(60,26,20,.3)',3);
-  L(c,P('M-8,-96L-44,-130M8,-96L42,-134'),'#7a4c30',10);
-  for(const[a,b,r]of[[-52,-138,46],[50,-144,48],[0,-192,58],[-24,-124,40],[28,-120,42]])S(c,el(a,b,r,r*.88),k,12);
-  for(const[a,b,r,n]of[[-54,-146,38,6],[46,-152,40,6],[-4,-202,48,9]])daunan(c,a,b,r,lt(k,.22),n);
-  for(const[a,b]of[[-40,-126],[34,-170],[56,-120],[-10,-150]]){const m=musimK();L(c,P(`M${a},${b-20}v10`),'#6a4a2a',3);if(m==='durian')duri(c,a,b,15,14);else if(m==='kembang'){kembang(c,a,b,13);kembang(c,a+20,b-16,9,'#fff3ea')}else if(m==='mangga')buahMangga(c,a,b,13);else S(c,el(a,b,8,11),'#ffb52e',3)}
-  if(musimK()==='layangan'&&s>1.12){c.save();c.translate(-34,-196);c.rotate(-.5);layang(c,.7);c.restore()}c.restore()}
+// pohon buah di pekarangan. Batangnya dilabur kapur setinggi pinggang, seperti kebiasaan warga
+function pohon(c,x,y,s=1,k='#5f9a4e'){if(!lht(x,190*s))return;jatuhT(c,x,y,30*s,240*s,92*s);tapak(c,x+2*s,y,58*s);const sd=x|0;c.save();c.translate(x,y);c.scale(s,s);
+  S(c,P('M-28,2Q-15,-4 -13,-26C-9,-60 -15,-84 -22,-116H12C13,-84 17,-60 14,-26Q17,-4 32,3Q14,-1 7,5Q0,0 -8,5Q-16,0 -28,2Z'),'#7f5a40',9,c=>{F(c,rr(-40,-52,80,60),'#e9e2d3');F(c,P('M-20,-52l8,5l7,-4l8,5l12,-5v-6h-40Z'),'#7f5a40')});
+  L(c,P('M-9,-104Q-20,-126 -46,-138M4,-104Q18,-128 46,-140M-4,-110V-160'),'#6d4b34',9);
+  rimbun(c,4,-150,92,54,dk(k,.3),sd);rimbun(c,-44,-146,50,38,dk(k,.13),sd+1);rimbun(c,46,-152,48,42,dk(k,.13),sd+2);rimbun(c,-2,-190,58,44,k,sd+3);rimbun(c,-30,-160,36,26,lt(k,.12),sd+4);rimbun(c,26,-178,34,24,lt(k,.12),sd+5);
+  for(const[a,b,r,n]of[[-50,-156,40,7],[44,-162,38,7],[-6,-206,44,9],[6,-150,44,7]])daunan(c,a,b,r,lt(k,.26),n);daunan(c,4,-126,70,dk(k,.38),8);
+  for(const[a,b]of[[-52,-122],[34,-158],[62,-124],[-14,-142]]){const m=musimK();L(c,P(`M${a},${b-20}v10`),'#6a4a2a',3);if(m==='durian')duri(c,a,b,15,14);else if(m==='kembang'){kembang(c,a,b,13);kembang(c,a+20,b-16,9,'#fff3ea')}else if(m==='mangga')buahMangga(c,a,b,13);else S(c,el(a,b,8,11),'#e9a13a',3)}
+  if(musimK()==='layangan'&&s>1.12){c.save();c.translate(-34,-196);c.rotate(-.5);layang(c,.7);c.restore()}c.restore();liar(c,x-26*s,y+2,s);liar(c,x+34*s,y+3,s*.8)}
+// pepaya di samping dapur: batang berbekas daun, buah menempel di batang
+function pepaya(c,x,y,s=1){if(!lht(x,120*s))return;jatuhT(c,x,y,14*s,200*s,54*s,.14);tapak(c,x,y,30*s);c.save();c.translate(x,y);c.scale(s,s);S(c,P('M-9,3Q-7,-90 -5,-172H6Q8,-90 10,3Z'),'#a8a07c',5);for(let i=0;i<11;i++)F(c,el(i%2?3:-3,-16-i*14,2.6,1.8),'#7d7658');
+  for(const[a,b,k]of[[-10,-140,'#7fa84a'],[11,-146,'#7fa84a'],[-9,-122,'#a9b84e'],[10,-126,'#e2a43f'],[0,-134,'#8fb04c']])S(c,P(`M${a},${b-13}q10,6 7,17q-3,9 -7,10q-5,-1 -7,-10q-2,-11 7,-17Z`),k,4);
+  c.translate(0,-172);for(const[a,r]of[[-2.9,46],[-2.4,54],[-1.85,50],[-1.3,50],[-.75,54],[-.25,46]]){const u=cos(a)*r|0,v=sin(a)*r|0;L(c,P(`M0,0Q${u*.5|0},${v*1.1|0} ${u},${v}`),'#9db36a',3.4);c.save();c.translate(u,v);c.rotate(a+PI/2);S(c,P('M0,6L-5,-4L-17,2L-12,-10L-24,-14L-11,-18L-16,-30L-5,-22L0,-36L5,-22L16,-30L11,-18L24,-14L12,-10L17,2L5,-4Z'),r>50?'#5c9a4a':'#4c8640',3);c.restore()}c.restore()}
 // pelepah kelapa: satu tulang daun, helainya menyirip dan melorot ke bawah
 const PLPH=(()=>{let d='M0,-3Q54,-34 128,14',a=[],b=[];for(let i=0;i<=9;i++){const u=i/9,x=(1-u)*(1-u)*0+2*u*(1-u)*54+u*u*128,y=-3*(1-u)*(1-u)+2*u*(1-u)*-34+14*u*u,l=26*sin(PI*(.18+u*.74))+6;a.push([x|0,y|0,l])}let p=`M0,2`;for(const[x,y]of a)p+=`L${x},${y-3}`;for(let i=9;i>0;i--){const[x,y,l]=a[i];p+=`L${x+7|0},${y+l|0}L${x-5|0},${y+l*.34|0}`}return p+'Z'})();
 function kelapa(c,x,y,s=1){if(!lht(x,220*s))return;jatuhT(c,x,y,20*s,300*s,86*s,.14);tapak(c,x+2*s,y,44*s);c.save();c.translate(x,y);c.scale(s,s);
@@ -34,17 +53,16 @@ function pisangP(c,x,y,s=1){if(!lht(x,200*s))return;jatuhT(c,x,y,24*s,190*s,78*s
 
 // ---------- semak dan tanaman pagar ----------
 const kSepatu=(c,x,y,r=9)=>{for(let i=0;i<5;i++){const a=i*TAU/5-.4;F(c,el(x+cos(a)*r*.62,y+sin(a)*r*.62,r*.62,r*.5,a),i%2?'#ff5c78':'#f2486b')}L(c,P(`M${x|0},${y|0}l${r*.9|0},${-r*.8|0}`),'#ffd23f',2.6);F(c,el(x+r,y-r*.86,2.4),'#ffe9a6')};
-function semak(c,x,y,s=1,k='#6dbb5c'){if(!lht(x,90*s))return;tapak(c,x+3*s,y,112*s,.26);jatuhT(c,x+14*s,y,80*s,60*s,52*s,.12);c.save();c.translate(x,y);c.scale(s,s);for(const[a,b,r]of[[-32,-16,24],[30,-17,26],[0,-28,33]])S(c,el(a,b,r,r*.82),k,8);for(const[a,b,r,n]of[[-34,-20,18,4],[28,-22,20,4],[-2,-34,26,6]])daunan(c,a,b,r,lt(k,.24),n);F(c,P('M-52,-6Q-26,8 0,1T54,-5Q30,4 0,4T-52,-6Z'),dk(k,.22));for(const[a,b]of[[-28,-24],[11,-40],[33,-22]])kSepatu(c,a,b);c.restore()}
+function semak(c,x,y,s=1,k='#5f9a4e'){if(!lht(x,90*s))return;const sd=(x|0)+7;tapak(c,x+3*s,y,112*s,.26);jatuhT(c,x+14*s,y,80*s,60*s,52*s,.12);c.save();c.translate(x,y);c.scale(s,s);rimbun(c,0,-18,54,21,dk(k,.26),sd);rimbun(c,-24,-24,28,20,k,sd+1);rimbun(c,26,-26,27,22,k,sd+2);rimbun(c,0,-36,26,18,lt(k,.12),sd+3);for(const[a,b,r,n]of[[-30,-26,20,5],[26,-28,20,5],[-2,-38,22,6]])daunan(c,a,b,r,lt(k,.3),n);for(const[a,b]of[[-30,-28],[12,-42],[36,-24]])kSepatu(c,a,b);c.restore()}
 // rumpun serai, talas, dan kunyit buat kebun toga
 const serai=(c,x,y,s=1)=>{if(!lht(x,60*s))return;tapak(c,x,y,58*s,.24);for(let i=-5;i<6;i++)L(c,P(`M${x+i*3*s|0},${y|0}Q${x+i*6*s|0},${y-34*s|0} ${x+i*11*s|0},${y-(50-abs(i)*4)*s|0}`),i%2?'#7cb65a':'#94cc6a',4*s)};
 const talasT=(c,x,y,s=1)=>{if(!lht(x,70*s))return;tapak(c,x,y,60*s,.24);c.save();c.translate(x,y);c.scale(s,s);for(const[a,h,q]of[[-22,-34,-.5],[24,-38,.5],[0,-52,0]]){L(c,P(`M0,0Q${a*.4|0},${h*.6|0} ${a},${h+10}`),'#7a5a8a',4);c.save();c.translate(a,h);c.rotate(q);S(c,P('M0,18C-20,10 -24,-10 -12,-18Q-4,-22 0,-12Q4,-22 12,-18C24,-10 20,10 0,18Z'),'#4f9f5a',4);L(c,P('M0,-10V14M0,-2L-11,-10M0,-2L11,-10'),'#a6d98a',2);c.restore()}c.restore()};
 
 // ---------- bukaan: kusen, daun pintu, jendela, lubang angin ----------
-const genteng=(c,x,y,w,h,k,o=34)=>{const q=P(`M${x-w/2-o},${y}Q${x-w/2+14},${y-h*.4} ${x-w/2+44},${y-h}H${x+w/2-44}Q${x+w/2-14},${y-h*.4} ${x+w/2+o},${y}Z`);S(c,q,k,8,c=>{for(let j=0,r=y-h;r<y+6;r+=19,j++)for(let i=x-w/2-o-20+(j%2)*13;i<x+w/2+o+20;i+=26){L(c,P(`M${i},${r-4}q13,20 26,0`),dk(k,.3),3.5)}});
-  // jurai, wuwungan, dan lisplang
-  L(c,P(`M${x-w/2-o+6},${y-4}Q${x-w/2+14},${y-h*.4} ${x-w/2+44},${y-h}M${x+w/2+o-6},${y-4}Q${x+w/2-14},${y-h*.4} ${x+w/2-44},${y-h}`),dk(k,.16),7);
-  S(c,rr(x-w/2+34,y-h-8,w-68,15,7),dk(k,.1),4);for(const s of[-1,1])S(c,el(x+s*(w/2-36),y-h-1,10),dk(k,.18),3);
-  S(c,rr(x-w/2-o+4,y-4,w+o*2-8,11,2),'#8a5a3e',3)};
+const genteng=(c,x,y,w,h,k,o=34)=>{const sd=(x|0)+h,q=P(`M${x-w/2-o},${y}Q${x-w/2+14},${y-h*.4} ${x-w/2+44},${y-h}Q${x+w*.1|0},${y-h+5} ${x+w/2-44},${y-h}Q${x+w/2-14},${y-h*.4} ${x+w/2+o},${y}Z`);S(c,q,k,9,c=>{let n=0;for(let j=0,r=y-h;r<y+6;r+=19,j++)for(let i=x-w/2-o-20+(j%2)*13;i<x+w/2+o+20;i+=26,n++){const z=acakT(sd,n);if(z<.3)F(c,P(`M${i|0},${r-15|0}h26v11q-13,20 -26,0Z`),z<.05?mix(k,'#7d8a5c',.55):z<.11?lt(k,.2):dk(k,.06+z*.5));L(c,P(`M${i},${r-4}q13,20 26,0`),dk(k,.36),3)}});
+  L(c,P(`M${x-w/2-o+6},${y-4}Q${x-w/2+14},${y-h*.4} ${x-w/2+44},${y-h}M${x+w/2+o-6},${y-4}Q${x+w/2-14},${y-h*.4} ${x+w/2-44},${y-h}`),dk(k,.2),7);
+  for(let i=0,n=Math.ceil((w-66)/24);i<n;i++){const u=x-w/2+33+i*(w-66)/n;S(c,rr(u|0,y-h-8+Math.sin(i/n*PI)*4|0,(w-66)/n+2|0,14,[6,6,1,1]),dk(k,.12+(i%3)*.04),3)}
+  S(c,rr(x-w/2-o+4,y-4,w+o*2-8,11,0),'#7d5a42',3)};
 const JENDELA=[];
 function jendela(c,x,y,w=62,h=70,k='#fff3ea'){const q=Math.max(4,Math.min(7,w*.11)),d=dk(k,.1),X=x-w/2,Y=y-h/2;
   S(c,rr(X-q,Y-q,w+q*2,h+q*2,3),k,3);F(c,rr(X,Y,w,h,1),'#5f9ab8');
@@ -55,31 +73,104 @@ function pintu(c,x,y,w,h,k){const q=8,m=Math.max(6,w*.13)|0,a=(h-m*3),t=a*.4|0;S
   for(const[v,g]of[[y-h+m,t],[y-h+m*2+t,a-t]]){F(c,rr(x-w/2+m-2,v-2,w-m*2+4,g+4,3),dk(k,.24));S(c,rr(x-w/2+m,v,w-m*2,g,2),lt(k,.12),3)}
   if(h>70)for(const v of[y-h+16,y-22])F(c,rr(x-w/2-2,v,6,11,1.5),'#d9c08a');S(c,rr(x+w/2-m*.5-4,y-h*.5-9,7,18,2.5),'#ffd23f',2);S(c,rr(x-w/2-q-3,y-5,w+q*2+6,7,2),dk(k,.4),2)}
 // lubang angin di atas pintu dan jendela
-const angin=(c,x,y,w,k='#fff3ea')=>{S(c,rr(x-w/2,y-7,w,14,2),k,2.5);const n=Math.max(2,Math.round(w/17));for(let i=0;i<n;i++){const u=x-w/2+w/n*(i+.5);F(c,pg(u-5,y,u,y-4.6,u+5,y,u,y+4.6),'#4a3040')}};
+const angin=(c,x,y,w,k='#fff3ea')=>{S(c,rr(x-w/2,y-7,w,14),k,2.5);const n=Math.max(2,Math.round(w/17));for(let i=0;i<n;i++){const u=x-w/2+w/n*(i+.5);F(c,pg(u-5,y,u,y-4.6,u+5,y,u,y+4.6),'#4a3040')}};
 // daun jendela krepyak yang dibuka ke samping
 const krepyak=(c,x,y,h,k)=>{S(c,rr(x-13,y-h/2-6,26,h+12,2),k,3);for(let v=y-h/2+2;v<y+h/2-2;v+=8)F(c,rr(x-9,v,18,4,1),dk(k,.26))};
-const papan=(c,x,y,t,k='#fff3ea',sz=24)=>{if(!lht(x,200))return;sz*=1.18;c.font=`400 ${sz}px "Cherry Bomb One",sans-serif`;const w=c.measureText(t).width+36,h=sz*1.6;c.save();c.globalAlpha*=.2;F(c,rr(x-w/2+5,y-h/2+7,w,h,8),INK);c.restore();S(c,rr(x-w/2,y-h/2,w,h,8),dk(k,.26),3);S(c,rr(x-w/2+4,y-h/2+4,w-8,h-8,5),k,3);for(const s of[-1,1])F(c,el(x+s*(w/2-10),y-h/2+10,2.6),dk(k,.42));{const[r,g,b]=hx(k);c.fillStyle=r*.3+g*.6+b*.1>150?'#4b2136':'#fff8ee'}c.textAlign='center';c.fillText(t,x,y+sz*.34)};
+const papan=(c,x,y,t,k='#fff3ea',sz=24)=>{if(!lht(x,200))return;sz*=1.18;c.font=`400 ${sz}px "Cherry Bomb One",sans-serif`;const w=c.measureText(t).width+36,h=sz*1.6;c.save();c.globalAlpha*=.2;F(c,rr(x-w/2+5,y-h/2+7,w,h,2),INK);c.restore();S(c,rr(x-w/2,y-h/2,w,h,2),dk(k,.3),3);S(c,rr(x-w/2+4,y-h/2+4,w-8,h-8,1),k,3);for(const s of[-1,1])F(c,el(x+s*(w/2-10),y-h/2+10,2.6),dk(k,.42));{const[r,g,b]=hx(k);c.fillStyle=r*.3+g*.6+b*.1>150?'#4b2136':'#fff8ee'}c.textAlign='center';c.fillText(t,x,y+sz*.34)};
 
-// ---------- rumah kampung ----------
-// o: w lebar, k tembok, a atap, b kaki tembok, d pintu, q kusen, t papan nama, r bentuk atap (limas/pelana/seng), i isi teras
-function rumah(c,x,y,o){if(!lht(x,320))return;const w=o.w||300,q=o.q||'#fff3ea',yl=y-10,am=yl-126,px=o.px||0,ju=w*.32,ya=y-10;
+// jendela nako: bilah kaca mendatar yang bisa dibuka tutup, khas rumah tahun 80-an
+function nako(c,x,y,w=76,h=60,k='#fff3ea'){const q=6,X=x-w/2,Y=y-h/2;S(c,rr(X-q,Y-q,w+q*2,h+q*2),k,3);F(c,rr(X,Y,w,h),'#41627a');const b=(w-5)/2;for(const s of[0,1]){const u=X+s*(b+5);for(let i=0;i<6;i++){const v=Y+2+i*(h-2)/6;F(c,rr(u+2,v,b-4,(h-2)/6-3),'#86b4c6');F(c,rr(u+2,v,b-4,2.4),'#cfe6ea')}}F(c,rr(X+b,Y,5,h),dk(k,.2));S(c,rr(X-q-4,Y+h+q-2,w+q*2+8,7),k,3);JENDELA.push([X,Y,w,h])}
+// sandal di depan pintu: jumlahnya menunjukkan ada berapa orang di dalam
+const SNDL=['#3f8fd8','#e5574b','#4c9a5b','#7a4a2c','#f0b23a'];
+const sandal=(c,x,y,n)=>{for(let i=0;i<n;i++){const a=x+i*21+(i%2)*3,k=SNDL[(i+(x|0))%5];for(const s of[0,1]){c.save();c.translate(a+s*8,y+(s&&i%3===1?3:0));c.rotate(i%3===1&&s?.7:(s?.08:-.08));F(c,el(0,1,4.6,3.4),'rgba(58,26,51,.25)');F(c,el(0,-1,4,3),'#f4efe4');L(c,P('M-2.5,0L0,-2.6L2.5,0'),k,1.8);c.restore()}}};
+const sapuL=(c,x,y,a=.2)=>{c.save();c.translate(x,y);c.rotate(a);L(c,P('M0,-30V-92'),'#a8773f',4);for(let i=-4;i<5;i++)L(c,P(`M${i*.6|0},-34L${i*3},0`),'#8f7a45',1.8);F(c,rr(-5,-36,10,5),'#c0463c');c.restore()};
+// bata merah yang belum diplester
+const bataE=(c,x,y,w,h,sd)=>{F(c,rr(x,y,w,h),'#b9a89a');let n=0;for(let j=0;j<h/11;j++)for(let i=-1;i<w/25+1;i++,n++){const z=acakT(sd,n);F(c,rr(x+i*25+(j%2)*12|0,y+j*11,23,9),z<.2?'#a4503c':z<.75?'#b9614a':'#c97a5e')}};
+// o: w lebar, k tembok, a atap, b kaki tembok, d pintu, q kusen, t papan nama, no nomor rumah, i isi teras,
+//    r atap (limas/pelana/seng/dak), m dinding (tembok/bata/papan), bk bukaan [jenis, geser, lebar]: p pintu, j jendela, n nako, k krepyak
+const BK0=[['j',-.32],['p',0],['j',.32]];
+function rumah(c,x,y,o){if(!lht(x,330))return;const w=o.w||300,q=o.q||'#efe6d8',yl=y-10,am=yl-126,ya=y-10,sd=(w|0)+(o.sd||((x|0)*.13)),bk=(o.bk||BK0).map(a=>[a[0],abs(a[1])<1?a[1]*w:a[1],a[2]]),pt=bk.find(a=>a[0]==='p'),px=x+(pt?pt[1]:0);
   jatuhB(c,x,y,w+12,290);tapak(c,x,y+1,w+20,.22);
-  S(c,rr(x-w/2,y-188,w,180,2),o.k,9);if(o.t2)for(let v=y-180;v<yl-34;v+=13)L(c,P(`M${x-w/2|0},${v|0}h${w|0}`),'rgba(90,40,30,.14)',2.4);
-  // plester ngelupas, kelihatan batanya
-  if(o.kl){c.save();c.clip(rr(x-w/2,y-188,w,180));for(const[a,b]of o.kl){S(c,P(`M${x+a-22},${y+b}l8,-15l18,-4l16,8l-2,15l-18,9l-16,-3Z`),'#b5644a',2);for(const[m,n]of[[-14,-4],[2,-8],[-6,4],[10,2]])L(c,rr(x+a+m,y+b+n,12,6,1),'rgba(255,230,210,.6)',1.6)}c.restore()}
-  F(c,rr(x-w/2,y-178,w,16),'rgba(58,26,51,.2)');
-  S(c,rr(x-w/2-4,y-40,w+8,32,2),o.b||'#d9775a',4);F(c,rr(x-w/2-4,y-42,w+8,4),lt(o.b||'#d9775a',.2));
-  // teras: lantai naik satu undakan, batu kali di mukanya
-  S(c,rr(x-w/2-12,y-12,w+24,14,2),'#b8aca4',3,c=>{for(let i=x-w/2-10,j=0;i<x+w/2+12;i+=19,j++)S(c,el(i+8,y-4+(j%2)*2,9,6),j%3?'#9f959c':'#c7bcb4',2)});S(c,rr(x-w/2-14,y-16,w+28,7,2),'#e8dccf',2.5);
-  const yj=am+37;for(const s of[-1,1]){if(o.r==='krepyak')for(const d of[-1,1])krepyak(c,x+s*ju+d*43,yj,66,o.d||'#7a4a2c');jendela(c,x+s*ju,yj,o.r==='krepyak'?46:56,60,q);angin(c,x+s*ju,am-19,o.r==='krepyak'?58:68,q)}
-  pintu(c,x+px,yl-5,64,121,o.d||'#7a4a2c');angin(c,x+px,am-19,78,q);S(c,rr(x+px-46,y-6,92,13,3),'#d8cabc',4);
-  if(o.r==='pelana'){const h=118;S(c,P(`M${x-w/2-2},${ya-166}L${x},${ya-166-h+8}L${x+w/2+2},${ya-166}Z`),o.k,7);angin(c,x,ya-222,60,q);angin(c,x,ya-206,92,q);
-    for(const s of[-1,1]){S(c,P(`M${x+s*(w/2+40)},${ya-156}L${x},${ya-166-h-12}V${ya-166-h+16}L${x+s*(w/2+24)},${ya-150}Z`),o.a,6,c=>{for(let i=0;i<11;i++){const u=i/11;L(c,P(`M${x+s*(w/2+36)*u|0},${ya-176-h+(h+20)*u|0}l${s*3},24`),dk(o.a,.3),3.5)}});L(c,P(`M${x},${ya-166-h+19}L${x+s*(w/2+24)},${ya-149}`),'#8a5a3e',6)}S(c,el(x,ya-168-h-6,11),dk(o.a,.14),4)}
-  else if(o.r==='seng'){const q=P(`M${x-w/2-30},${ya-158}L${x-w/2+4},${ya-250}H${x+w/2-4}L${x+w/2+30},${ya-158}Z`);S(c,q,o.a,7,c=>{for(let i=-9;i<10;i++)L(c,P(`M${x+i*(w-20)/18|0},${ya-252}L${x+i*(w+56)/18|0},${ya-154}`),i%2?dk(o.a,.2):lt(o.a,.3),3);for(const[a,b,r]of[[-.3,-178,30],[.36,-214,24],[.08,-164,20]])F(c,el(x+a*w,y+b,r,r*.42,.2),'rgba(170,84,40,.45)')});S(c,rr(x-w/2,ya-257,w,12,4),dk(o.a,.14),3);S(c,rr(x-w/2-32,ya-162,w+64,9,2),'#8a5a3e',3);for(const[a,b]of[[-.22,-232],[.2,-182]])S(c,P(`M${x+a*w-14|0},${y+b}q4,-13 14,-12q12,0 14,12Z`),'#6b6577',3)}
-  else genteng(c,x,ya-160,w,116,o.a);
-  if(o.no){S(c,rr(x+px+50,am+14,24,17,2),'#3f6fb8',2);c.fillStyle='#fff';c.font='800 11px Fredoka,sans-serif';c.textAlign='center';c.fillText(o.no,x+px+62,am+27)}
-  if(o.i)o.i(c,x,y,w);if(o.t)papan(c,x+px,y-188,o.t)}
+  const X=x-w/2,tp=y-188;
+  if(o.m==='bata'){c.save();c.clip(rr(X,tp,w,180));bataE(c,X,tp,w,180,sd);c.restore();for(const u of[X,x-w*.02,X+w-16])S(c,rr(u,tp,16,180),'#b3aaa4',3);S(c,rr(X,y-104,w,10),'#b3aaa4',2);kusam(c,X,tp,w,180,sd,{t:3,r:0})}
+  else if(o.m==='papan'){S(c,rr(X,tp,w,180),o.k,9,c=>{for(let i=0,u=X;u<X+w;i++){const l=17+acakT(sd,i)*9;F(c,rr(u,tp,l,180),i%3?dk(o.k,.03+acakT(sd,i+5)*.1):lt(o.k,.1));F(c,rr(u+l-2,tp,2.4,180),dk(o.k,.38));for(const v of[tp+14,y-34])F(c,el(u+l/2,v,1.6),dk(o.k,.5));u+=l}});kusam(c,X,tp,w,180,sd,{t:0,r:0,b:26})}
+  else{S(c,rr(X,tp,w,180),o.k,9);kusam(c,X,tp,w,148,sd,{b:8});S(c,rr(X-3,y-40,w+6,32),o.b||'#a86a52',4);kusam(c,X-3,y-40,w+6,32,sd+3,{t:0,r:0,b:18})}
+  F(c,rr(X,y-178,w,16),'rgba(58,26,51,.24)');
+  // teras semen, batu kali di mukanya, tegel di lantainya
+  S(c,rr(X-12,y-12,w+24,14),'#a89d95',3,c=>{for(let i=X-10,j=0;i<x+w/2+12;i+=17,j++)S(c,el(i+8,y-4+(j%2)*2,8+acakT(sd,j)*3,5+acakT(sd,j+8)*2),j%3?'#968c90':'#b8ada4',2)});S(c,rr(X-14,y-16,w+28,7),'#cdbfb0',2.5);for(let u=X-8;u<x+w/2+10;u+=22)F(c,rr(u|0,y-16,1.6,7),'rgba(90,60,60,.3)');
+  for(const[j,g,l]of bk){const u=x+g,yj=am+37;if(j==='p'){pintu(c,u,yl-5,l||62,121,o.d||'#7a4a2c');angin(c,u,am-19,(l||62)+14,q);S(c,rr(u-42,y-6,84,11),'#c2b3a5',4)}
+   else if(j==='n'){nako(c,u,yj,l||76,58,q);angin(c,u,am-19,(l||76)+12,q)}
+   else if(j==='k'){for(const e of[-1,1])krepyak(c,u+e*36,yj,58,o.d||'#7a4a2c');jendela(c,u,yj,42,58,q);angin(c,u,am-19,54,q)}
+   else{jendela(c,u,yj,l||52,58,q);angin(c,u,am-19,(l||52)+12,q)}
+   if(j!=='p'){const v=yj+44;for(const e of[-1,1])F(c,P(`M${u+e*(l||52)*.44|0},${v}l3,0l-1,${14+acakT(sd,e+7)*16|0}Z`),'rgba(70,56,62,.2)')}}
+  sandal(c,px+34,y-9,o.sn===undefined?1+(sd|0)%3:o.sn);
+  if(o.r==='pelana'){const h=112;S(c,P(`M${X-2},${ya-166}L${x},${ya-166-h+8}L${X+w+2},${ya-166}Z`),o.k,7);angin(c,x,ya-216,54,q);
+    for(const s of[-1,1]){S(c,P(`M${x+s*(w/2+38)},${ya-157}L${x},${ya-166-h-10}V${ya-166-h+14}L${x+s*(w/2+24)},${ya-150}Z`),o.a,6,c=>{for(let i=0;i<13;i++){const u=i/13;L(c,P(`M${x+s*(w/2+36)*u|0},${ya-174-h+(h+18)*u|0}l${s*3},24`),dk(o.a,i%4?.26:.42),3)}});L(c,P(`M${x},${ya-166-h+17}L${x+s*(w/2+24)},${ya-149}`),'#7d5a42',6)}S(c,rr(x-9,ya-168-h-10,18,12),dk(o.a,.2),3)}
+  else if(o.r==='seng'){const z=P(`M${X-30},${ya-158}L${X+6},${ya-236}L${X+w-4},${ya-244}L${X+w+30},${ya-160}Z`);S(c,z,o.a,7,c=>{for(let i=-9;i<10;i++)L(c,P(`M${x+i*(w-20)/18|0},${ya-246}L${x+i*(w+56)/18|0},${ya-152}`),i%2?dk(o.a,.22):lt(o.a,.22),3);for(const[a,b,r]of[[-.3,-176,34],[.36,-208,26],[.08,-164,24],[-.12,-218,18]]){F(c,el(x+a*w,ya+b,r,r*.36,.2),'rgba(152,82,46,.5)');for(let i=0;i<4;i++)F(c,rr(x+a*w-r*.6+i*r*.4|0,ya+b,3,16+i%2*10),'rgba(152,82,46,.35)')}S(c,P(`M${x+w*.16|0},${ya-238}l54,-1l8,32l-58,2Z`),lt(o.a,.3),3)});S(c,P(`M${X-32},${ya-162}L${X+w+32},${ya-164}v9L${X-32},${ya-153}Z`),'#7d5a42',3);for(const[a,b]of[[-.22,-226],[.3,-176]])S(c,rr(x+a*w-13|0,ya+b,26,11,5),'#6b6577',3)}
+  else if(o.r==='dak'){// rumah belum selesai: dak cor, besi behel masih nongol, lantai atasnya dipakai menjemur
+    for(const u of[X+4,X+w*.46,X+w-18]){S(c,rr(u,ya-226,14,50),'#b3aaa4',3);for(let i=0;i<4;i++)L(c,P(`M${u+2+i*3.4|0},${ya-224}l${(i-1.5)*2|0},-${26+acakT(sd,i+u)*16|0}`),'#8a5a44',2)}
+    L(c,P(`M${X+12},${ya-216}Q${X+w*.26|0},${ya-206} ${X+w*.46+6|0},${ya-216}`),'#efe6d8',2);for(const[u,k,l]of[[.09,'#c2596b',30],[.2,'#e9e2d3',36],[.32,'#4f7fa8',28]])S(c,P(`M${X+w*u|0},${ya-212}h24l2,${l}l-13,3l-14,-3Z`),k,3);
+    S(c,P(`M${X-22},${ya-184}H${X+w+22}V${ya-160}H${X-22}Z`),'#b8b0a8',5);kusam(c,X-22,ya-184,w+44,24,sd+9,{t:1,b:6})}
+  else genteng(c,x,ya-160,w,o.h||110,o.a);
+  if(o.no){S(c,rr(px-(pt&&pt[2]||62)/2-36,am+16,22,16),'#3f6fb8',2);c.fillStyle='#fff';c.font='800 11px Fredoka,sans-serif';c.textAlign='center';c.fillText(o.no,px-(pt&&pt[2]||62)/2-25,am+28)}
+  if(o.i)o.i(c,x,y,w);if(o.t)papan(c,px,y-184,o.t,'#ecdcc0',22)}
+// digambar lebih kecil atau besar, jendelanya tetap dicatat supaya lampunya pas
+const ukurR=(c,x,y,s,f)=>{if(!lht(x,340*s))return;const u=UB_,n=JENDELA.length;UB_=null;c.save();c.translate(x,y);c.scale(s,s);try{f(c)}finally{c.restore();UB_=u}for(let i=n;i<JENDELA.length;i++){const j=JENDELA[i];JENDELA[i]=[x+j[0]*s,y+j[1]*s,j[2]*s,j[3]*s]}};
+// rumah di gang belakang: cuma bidang dan atap, warnanya sudah kena udara jauh
+const rumahJ=(c,x,y,s,k,a,j)=>{if(!lht(x,150*s))return;c.save();c.translate(x,y);c.scale(s,s);F(c,rr(-74,-96,148,100),k);F(c,rr(20,-96,54,100),dk(k,.08));F(c,rr(-50,-66,30,30),'#7d9aa6');F(c,rr(28,-66,26,30),'#7d9aa6');F(c,rr(-52,-52,34,3),k);
+  if(j===1){F(c,P('M-92,-92L0,-150L92,-92Z'),a);F(c,P('M0,-150L92,-92H60Z'),dk(a,.12))}else if(j===2){F(c,rr(-84,-104,168,14),'#b3ada6');for(const u of[-70,0,62])for(let i=0;i<3;i++)L(c,P(`M${u+i*4},-104v-${18+i*6}`),'#8a6a58',2);L(c,P('M-66,-128H4'),'#ddd3c2',1.6);for(const[u,q]of[[-58,'#b86a74'],[-38,'#d9d0bd'],[-18,'#6d8fa8']])F(c,rr(u,-127,14,20),q)}
+  else{F(c,P('M-96,-90L-66,-142H62L96,-90Z'),a);for(let i=0;i<4;i++)L(c,P(`M${-92+i*8},${-98-i*12}H${90-i*8}`),dk(a,.16),2.4)}
+  if(j===0){L(c,P('M-20,-142V-178M-36,-172L-4,-178M-32,-164L-8,-168'),'#7a7288',3)}if(j===1){c.save();c.translate(-46,-124);c.rotate(-.5);F(c,el(0,0,20,18),'#c9c4cc');F(c,el(3,2,15,13),'#a8a2b0');L(c,P('M2,2L16,-8'),'#7a7288',2);c.restore()}c.restore()};
 
+// ---------- warung kelontong ----------
+// tiap barang di tempatnya: saset digantung supaya kelihatan, gas dan galon di lantai, gorengan di etalase, bangku buat yang nongkrong
+function toko(c,x,y){if(!lht(x,280))return;jatuhB(c,x,y,340,250);tapak(c,x,y+2,350,.24);S(c,rr(x-176,y-10,352,14),'#aaa199',3);
+  S(c,rr(x-160,y-186,320,178),'#d9c08f',8);kusam(c,x-160,y-186,320,178,41,{t:0});F(c,rr(x-146,y-170,292,122),'#4d3a38');F(c,rr(x-146,y-170,292,20),'rgba(20,8,18,.35)');
+  // rak: mi, sabun, kaleng, botol. Dikelompokkan, bukan diacak
+  for(const v of[-112,-74])S(c,rr(x-146,y+v,292,6),'#a87a4c',2);
+  for(let i=0;i<7;i++)S(c,rr(x-140+i*15,y-136,13,24),['#e0a62f','#e0a62f','#c9503c','#c9503c','#5f9a4e','#5f9a4e','#e0a62f'][i],2.4);for(let i=0;i<5;i++)S(c,rr(x-28+i*17,y-129+(i===3?-9:0),15,i===3?26:17),i%2?'#7fb0cf':'#e9e2d3',2.4);for(let i=0;i<6;i++){S(c,rr(x+66+i*13,y-132,10,20),'#5b3a33',2);F(c,rr(x+68+i*13,y-138,6,7),i%2?'#c9503c':'#5f9a4e');F(c,rr(x+66+i*13,y-125,10,8),'#efe0b8')}
+  for(let i=0;i<8;i++)S(c,rr(x-140+i*14,y-94,12,20),i<4?'#d9d3cc':'#c2596b',2.4,c=>F(c,rr(x-140+i*14,y-88,12,8),i<4?'#4f7fa8':'#efe6d8'));for(let i=0;i<4;i++){S(c,rr(x-20+i*24,y-98,20,24),'#c99a62',2.4);F(c,rr(x-12+i*24,y-98,4,24),'#a87b48')}for(let i=0;i<4;i++)S(c,el(x+90+i*15,y-82,7,8),i%2?'#d98a4a':'#e9c25a',2);
+  // saset renteng berderet di muka
+  for(const[u,n,K_]of[[-134,6,['#c9503c','#e0a62f']],[-118,5,['#5f9a4e','#e9e2d3']],[-102,6,['#4f7fa8','#e9e2d3']],[-86,4,['#d9783c','#efd58a']],[84,5,['#8a6fb0','#e9e2d3']],[100,6,['#c2596b','#efd58a']],[116,4,['#5f9a4e','#efd58a']],[132,6,['#4f7fa8','#c9503c']]])renteng(c,x+u,y-160,n,K_);
+  // etalase kaca dan meja kayu
+  S(c,rr(x-152,y-52,150,46),'#b9b3b0',3);F(c,rr(x-146,y-48,138,36),'#a9c9cf');F(c,rr(x-146,y-31,138,3),'#e4eef0');for(const[i,f]of[[0,'pisang'],[1,'pisang'],[2,'klepon'],[3,'telur'],[4,'telur']]){c.save();c.translate(x-130+i*27,y-38+(i%2)*17);c.scale(.23,.23);FOOD[f].g(c);c.restore()}F(c,P(`M${x-140},${y-12}L${x-112},${y-48}h12L${x-128},${y-12}Z`),'rgba(255,255,255,.4)');
+  S(c,rr(x,y-50,152,8),'#8a5a3a',3);S(c,rr(x+4,y-42,144,34),'#a8764c',3,c=>{for(let i=0;i<8;i++)L(c,P(`M${x+4+i*18},${y-42}v36`),'rgba(70,30,24,.3)',2)});
+  for(const[u,k,l]of[[16,'#e9c25a','#c9503c'],[40,'#c98a5a','#4f7fa8'],[64,'#efe0b8','#5f9a4e']]){S(c,rr(x+u-10,y-74,20,24,3),'#cfdfe0',2.4);F(c,rr(x+u-8,y-66,16,14),k);S(c,rr(x+u-11,y-79,22,7),l,2)}
+  c.save();c.translate(x+122,y-48);c.scale(.5,.5);ITEM.kerupuk.g(c);c.restore();
+  // atap seng, terpal, dan papan tulisan tangan
+  for(const u of[-164,158])S(c,rr(x+u-5,y-196,11,190),'#8a5a3a',3);
+  S(c,P(`M${x-196},${y-178}L${x-166},${y-226}L${x+170},${y-220}L${x+198},${y-176}Z`),'#a3a6ad',6,c=>{for(let i=-12;i<13;i++)L(c,P(`M${x+i*14},${y-228}L${x+i*16.6|0},${y-172}`),i%2?'#878a94':'#bcbfc4',3);F(c,el(x+110,y-196,34,11),'rgba(152,82,46,.5)');F(c,el(x-140,y-184,28,8),'rgba(152,82,46,.45)')});
+  S(c,P(`M${x-192},${y-180}H${x+194}L${x+206},${y-150}q-16,8 -34,1t-38,2t-40,-3t-44,4t-40,-3t-44,3t-42,-4t-42,3t-36,-2l-20,2Z`),'#3f6f9a',5,c=>{for(let i=0;i<13;i++)L(c,P(`M${x-190+i*32},${y-180}l${(i-6)*1.4|0},36`),'rgba(20,30,60,.22)',3);F(c,rr(x+34,y-178,38,24),'rgba(210,190,160,.8)')});
+  for(const u of[-96,96])S(c,rr(x+u-4,y-236,8,40),'#7d5a42',2);c.save();c.translate(x-6,y-244);c.rotate(-.018);S(c,rr(-142,-27,284,56),'#e9d8b4',5,c=>{for(let i=0;i<4;i++)L(c,P(`M-142,${-16+i*14}q142,5 284,-2`),'rgba(140,90,50,.18)',2)});c.fillStyle='#a8362f';c.font='400 34px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText('Toko Mang Udin',0,7);c.fillStyle='#3f5f7a';c.font='800 12.5px Fredoka,sans-serif';c.fillText('SEMBAKO   PULSA   ES BATU',0,22);for(const s of[-1,1])F(c,el(s*133,-19,2.4),'#7d5a42');c.restore();
+  // papan peringatan ngutang
+  c.save();c.translate(x-104,y-63);c.rotate(-.03);S(c,rr(-36,-14,72,28),'#fdf6e3',2);c.fillStyle='#4b2136';c.font='800 8.6px Fredoka,sans-serif';c.fillText('HARI INI BAYAR',0,-3);c.fillText('BESOK NGUTANG',0,7);c.restore();
+  // di depan: beras, gas, galon, bangku panjang
+  gasM(c,x-196,y+6,.98);gasM(c,x-166,y+10,.98);S(c,P(`M${x-140},${y+10}q-7,-22 2,-38q15,-7 30,0q8,18 2,38Z`),'#e4dccb',4);F(c,el(x-123,y-29,15,5),'#fbf7ea');c.fillStyle='#4f7fa8';c.font='800 9px Fredoka,sans-serif';c.fillText('BERAS',x-122,y-7);galonA(c,x+192,y+8,.96);galonA(c,x+222,y+10,.96);
+  jatuhB(c,x+78,y+14,120,34);for(const u of[28,38,118,128]){tapak(c,x+u,y+14,10);S(c,rr(x+u-3,y-14,6,28),'#7d5236',2)}S(c,rr(x+16,y-20,126,9),'#b8865a',3);S(c,rr(x+28,y-31,9,11),'#8a5a3a',2);S(c,rr(x+42,y-28,10,8,2),'#f4efe4',1.6)}
+
+// ---------- pagar ----------
+// pagar besi sekolah, tiangnya tembok
+const pagarB=(c,x0,x1,y,h=56,k='#4f8a5e')=>{if(UB_&&(x1<UB_[0]-60||x0>UB_[1]+20))return;c.save();c.globalAlpha*=.15;F(c,P(`M${x0},${y}H${x1}l14,6H${x0+14}Z`),INK);c.restore();for(let u=x0+16;u<x1-6;u+=10)L(c,P(`M${u|0},${y-3}V${y-h+(u/10|0)%2*5}`),k,2.8);for(const v of[y-12,y-h+12])S(c,rr(x0,v,x1-x0,4),k,2);for(const u of[x0,x1]){tapak(c,u,y+2,26);S(c,rr(u-9,y-h-8,18,h+10),'#e4d8c0',4);S(c,rr(u-12,y-h-14,24,8),'#c9503c',3);kusam(c,u-9,y-h-8,18,h+10,u,{t:0,r:0})}};
+// pagar bambu anyaman silang
+const pagarA=(c,x0,x1,y,h=46)=>{if(UB_&&(x1<UB_[0]-40||x0>UB_[1]+20))return;c.save();c.globalAlpha*=.14;F(c,P(`M${x0},${y}H${x1}l12,5H${x0+12}Z`),INK);c.restore();for(let u=x0;u<x1-8;u+=17){L(c,P(`M${u|0},${y}l${h*.62|0},${-h}`),'#b8935a',4);L(c,P(`M${u+h*.62|0},${y}l${-h*.62|0},${-h}`),'#a07c48',4)}for(const v of[y-h+4,y-10])S(c,rr(x0-4,v,x1-x0+h*.4,5),'#c9a468',2);for(let u=x0;u<=x1+4;u+=(x1-x0)/2)S(c,rr(u-4,y-h-8,8,h+10,2),'#8f6c3e',2)};
+
+// ---------- jalan cor ----------
+// dicor bertahap, jadi warnanya belang tiap petak. Ada tambalan, retak, dan bekas cat tujuhbelasan
+const CAT=[];
+function jalanC(c,W,y0,y1){const h=y1-y0,mr=-Math.round(h*.13);F(c,rr(0,y0,W,h),'#c3b8ab');let x=-60,i=0;
+  while(x<W+80){const l=250+acakT(7,i)*150|0;if(lht(x+l/2,l)){const z=acakT(11,i);F(c,P(`M${x},${y0}H${x+l}L${x+l+mr},${y1}H${x+mr}Z`),z<.3?'#bdb1a4':z<.62?'#c9beb1':'#c4b8a9');
+     for(let j=0;j<26;j++){const a=x+acakT(i,j)*l+mr*.5|0,b=y0+6+acakT(i,j+40)*(h-10)|0;F(c,el(a,b,1.4+acakT(i,j+80)*2.4,1.1),j%3?'rgba(90,74,80,.24)':'rgba(255,250,240,.4)')}
+     if(z>.66){const a=x+l*.36|0,b=y0+h*(.24+acakT(i,90)*.36)|0,p=44+acakT(i,91)*34,n=11;let d='',e='';for(let j=0;j<n;j++){const t=j/n*TAU,r=.78+acakT(i,j+93)*.42;d+=(j?'L':'M')+`${a+cos(t)*p*r+sin(t)*mr*.4|0},${b+sin(t)*p*.34*r|0}`;e+=(j?'L':'M')+`${a+3+cos(t)*p*r*.82|0},${b+1+sin(t)*p*.28*r|0}`}F(c,P(d+'Z'),'#a39a97');F(c,P(e+'Z'),'#989090');for(let j=0;j<9;j++)F(c,el(a+(acakT(i,j+110)-.5)*p*1.3,b+(acakT(i,j+120)-.5)*p*.4,1.5,1),'rgba(230,222,214,.5)')}
+     if(z<.45){const a=x+l*.62|0;const r=j=>acakT(i,j+130)*18-9|0;L(c,P(`M${a},${y0+4+(z>.2?0:h*.4|0)}l${8+r(1)},${16+r(2)*.5|0}l${-10+r(3)},${14+r(4)*.5|0}l${12+r(5)},${20+r(6)*.6|0}l${-6+r(7)},12M${a+8+r(1)},${y0+30+(z>.2?0:h*.4|0)}l${16+r(8)},9l9,${r(9)*.4|0}`),'rgba(84,66,74,.42)',2)}
+     L(c,P(`M${x+2},${y0}L${x+mr+2},${y1}`),'rgba(255,250,240,.35)',2.4);L(c,P(`M${x},${y0}L${x+mr},${y1}`),'#93878a',3);if(z>.3)liar(c,x+mr*.12|0,y0+22,.8);if(z>.5)liar(c,x+mr*.72|0,y0+h*.7|0,.9)}
+    x+=l;i++}
+  for(const v of[.3,.64])F(c,rr(0,y0+h*v,W,h*.11),'rgba(255,250,240,.12)');F(c,rr(0,y0,W,7),'rgba(70,60,56,.16)');
+  // lapangan bulu tangkis dadakan dan engklek
+  const cat=(x,y,f)=>{if(!lht(x,260))return;c.save();c.translate(x,y);c.transform(1,0,mr/h,1,0,0);f(c);c.restore()};
+  cat(1745,y0+16,c=>{const k='rgba(250,246,236,.72)';for(const v of[0,14,100,114])L(c,P(`M-170,${v}H170`),k,3.4);for(const u of[-170,-148,-52,0,52,148,170])L(c,P(`M${u},0V114`),k,abs(u)<1?2.4:3.4);L(c,P('M-52,57H-170M52,57H170'),k,3.4)});
+  cat(3010,y0+34,c=>{const k='rgba(250,240,220,.85)';for(const[a,b]of[[0,0],[34,0],[68,-17],[68,17],[102,0],[136,-17],[136,17]])L(c,rr(a,b+16,34,34),k,2.6);L(c,P('M170,16A24,34 0 0 1 170,50'),k,2.6);c.fillStyle=k;c.font='800 19px Fredoka,sans-serif';c.textAlign='center';[[17,40,1],[51,40,2],[85,23,3],[85,57,4],[119,40,5],[153,23,6],[153,57,7]].forEach(([a,b,n])=>c.fillText(n,a,b))});
+  for(const[a,b]of[[2360,.62],[5230,.44]])if(lht(a,40)){F(c,el(a,y0+h*b,26,10),'#7d7377');F(c,el(a,y0+h*b-1.5,23,8),'#948a8c');for(let j=-2;j<3;j++)L(c,P(`M${a+j*7-4},${y0+h*b-4|0}l7,6`),'#7d7377',2)}
+  for(const[a,b,r]of[[1130,.86,46],[3560,.8,54],[6120,.88,40]])if(lht(a,90)){F(c,el(a,y0+h*b,r,r*.2),'#a39aa0');F(c,el(a-3,y0+h*b+1,r*.86,r*.15),'#a9c6d4');L(c,P(`M${a-r*.5|0},${y0+h*b-1|0}h${r*.5|0}`),'rgba(255,255,255,.7)',2)}}
 // ---------- benda-benda kampung ----------
 const barangL=(c,k,x,y,s=1,f=1)=>{if(!lht(x,160*s))return;const I=ITEM[k];jatuhB(c,x,y,I.w*s*.8,I.h*s);tapak(c,x,y,I.w*s*.84);c.save();c.translate(x,y);c.scale(s*f,s);I.g(c);c.restore()};
 const potK=(c,x,y,j,k='#e5574b',s=1)=>{if(!lht(x,60*s))return;jatuhB(c,x,y,30*s,76*s);tapak(c,x,y,38*s);c.save();c.translate(x,y);c.scale(s,s);
@@ -100,6 +191,9 @@ const kurungan=(c,x,y,s=1)=>{if(!lht(x,90*s))return;jatuhT(c,x,y,70*s,70*s,46*s)
 const sepeda=(c,x,y,s=1)=>{if(!lht(x,90*s))return;jatuhB(c,x,y,92*s,60*s,.12);tapak(c,x-32*s,y,30*s);tapak(c,x+32*s,y,30*s);c.save();c.translate(x,y);c.scale(s,s);for(const u of[-32,32]){L(c,el(u,-22,20),'#443a4e',5);L(c,el(u,-22,15),'#d6dde8',2);for(let i=0;i<6;i++){const a=i*TAU/12;L(c,P(`M${u+cos(a)*15|0},${-22+sin(a)*15|0}L${u-cos(a)*15|0},${-22-sin(a)*15|0}`),'rgba(120,120,140,.5)',1.2)}}L(c,P('M-32,-22L-14,-52H20L-2,-22ZM-14,-52L-2,-22M32,-22L20,-60'),'#e5574b',5);L(c,P('M20,-60L18,-68H32'),'#443a4e',4);S(c,P('M-26,-62H-4Q-4,-56 -14,-56Q-26,-56 -26,-62Z'),'#443a4e',2);F(c,el(-2,-22,5),'#ffc84a');L(c,P('M31,-68l9,3M31,-67l8,8'),'#ff8fa8',2.4);c.restore()};
 // tampah kerupuk yang dijemur di atas dipan bambu
 const jemurK=(c,x,y,s=1)=>{if(!lht(x,120*s))return;jatuhB(c,x,y,128*s,46*s);for(const u of[-58,58])tapak(c,x+u*s,y,16*s);c.save();c.translate(x,y);c.scale(s,s);for(const u of[-60,-46,46,60])S(c,rr(u-4,-38,8,40,2),abs(u)>50?'#b8803f':'#96642f',3);S(c,pg(-70,-34,70,-34,56,-50,-56,-50),'#d8a860',3,c=>{for(let i=-9;i<10;i++)L(c,P(`M${i*8},-50L${i*9.6|0},-34`),'rgba(110,64,24,.3)',2)});for(const u of[-30,30]){S(c,el(u,-46,27,9),'#c98d52',3);F(c,el(u,-47,23,7),'#f0d9a8');for(const[a,b]of[[-14,-48],[-5,-45],[4,-49],[13,-46],[0,-52]])S(c,el(u+a,b,6,3),a%2?'#fff3dc':'#ffb7c4',1.6)}c.restore()};
+// jemuran bambu di samping rumah
+const jemurB=(c,x,y,w=110)=>{if(!lht(x,w))return;for(const s of[-1,1]){jatuhB(c,x+s*w/2,y,8,118,.13);tapak(c,x+s*w/2,y,16);L(c,P(`M${x+s*w/2-9|0},${y}L${x+s*w/2+4|0},${y-122}M${x+s*w/2+9|0},${y}L${x+s*w/2-4|0},${y-122}`),'#a07c48',4)}S(c,rr(x-w/2-10,y-116,w+20,5),'#c9a468',2);
+  const n=Math.floor(w/27);for(let i=0;i<n;i++){const u=x-w/2+10+i*(w-10)/n|0,z=(i+(x|0))%4,k=['#b8606c','#e9e2d3','#4f7fa8','#d9a544'][z],h=y-113;if(z===1)S(c,P(`M${u},${h}h21l5,10l-6,4l-2,-3v28h-15v-28l-2,3l-6,-4Z`),k,3);else if(z===2)S(c,P(`M${u},${h}h22l1,42h-9l-3,-22l-3,22h-9Z`),k,3);else S(c,P(`M${u-1},${h}h24v${z?46:36}q-12,5 -24,0Z`),k,3,z?c=>{for(let e=0;e<3;e++)F(c,rr(u+2+e*8,h,3,50),'rgba(255,255,255,.35)')}:0);for(const e of[3,18])F(c,rr(u+e,h-5,3,8),'#e9dcc0')}};
 const toren=(c,x,y,s=1)=>{if(!lht(x,90*s))return;c.save();c.translate(x,y);c.scale(s,s);for(const u of[-26,26])S(c,rr(u-4,-190,8,192,2),'#8a8496',3);L(c,P('M-26,-20L26,-90M26,-20L-26,-90M-26,-100L26,-170M26,-100L-26,-170'),'#8a8496',4);S(c,rr(-38,-198,76,9,2),'#6b6577',3);S(c,P('M-32,-198V-256Q-32,-262 -26,-264L-12,-272H12L26,-264Q32,-262 32,-256V-198Z'),'#f08a2c',6);for(const v of[-212,-228,-244])L(c,P(`M-31,${v}H31`),'rgba(120,50,10,.28)',3);S(c,rr(-11,-278,22,8,3),'#d9701c',2);L(c,P('M34,-206H44V-120'),'#b9c3d2',4);c.restore()};
 // tiang listrik beton: lampu jalan, meteran, dan tempelan sedot WC
 function tiangL(c,x,y,j=0){if(!lht(x,90))return;jatuhB(c,x,y,14,330,.15);tapak(c,x,y,30);S(c,P(`M${x-8},${y+2}L${x-5},${y-338}H${x+5}L${x+8},${y+2}Z`),'#b9b3bd',4);for(let i=0;i<5;i++)F(c,rr(x-3,y-60-i*52,6,20,3),'rgba(80,66,92,.3)');S(c,rr(x-26,y-330,52,8,2),'#7a7288',2.5);for(const u of[-20,0,20]){S(c,rr(x+u-3,y-340,6,11,2),'#e8f0f4',2)}
@@ -136,13 +230,13 @@ function umbul(c,x,y,h,k){jatuhB(c,x,y,8,h,.13);tapak(c,x,y,16);L(c,P(`M${x},${y
 const renteng=(c,x,y,n,K_)=>{L(c,P(`M${x},${y-4}v4`),'#6a4a3a',2);for(let i=0;i<n;i++){S(c,rr(x-7,y+i*13,14,12,1.5),K_[i%K_.length],1.6);F(c,rr(x-4,y+4+i*13,8,3),'rgba(255,255,255,.7)')}};
 
 // ---------- pemandangan jauh: gunung berapi, sawah bertingkat, dangau ----------
-const KWH=[748,160];
-function jauh(c,W){const f=W/2000;c.save();c.scale(f,1);
-  S(c,P('M200,474Q540,270 668,168Q690,150 708,158Q730,176 752,170Q776,178 800,158Q818,150 838,168Q980,280 1380,474Z'),'#8fb4d6',26);
-  F(c,P('M676,164Q690,150 708,158Q730,176 752,170Q776,178 800,158Q818,150 830,162Q792,190 752,184Q712,190 676,164Z'),'#6f92bb');
-  for(const d of['M700,176Q660,250 560,330T420,440','M728,184Q716,270 660,350T600,460','M764,186Q782,270 812,350T850,460','M802,176Q860,250 940,320T1130,440','M748,186Q744,260 740,330'])L(c,P(d),'rgba(62,96,146,.2)',12);
-  for(const d of['M686,180Q640,240 560,300','M740,190Q726,270 700,330','M786,186Q820,260 860,310'])L(c,P(d),'rgba(255,255,255,.24)',7);
-  F(c,P('M200,474Q420,350 520,372T760,392T1010,360T1380,474Z'),'rgba(96,164,150,.42)');c.restore();
+const KWH=[751,248];
+function jauh(c,W){const f=W/2000;c.save();c.scale(f,1);c.translate(760,474);c.scale(.78,.72);c.translate(-760,-474);
+  S(c,P('M200,474Q540,270 668,168Q690,150 708,158Q730,176 752,170Q776,178 800,158Q818,150 838,168Q980,280 1380,474Z'),'#a3bfd6',26);
+  F(c,P('M676,164Q690,150 708,158Q730,176 752,170Q776,178 800,158Q818,150 830,162Q792,190 752,184Q712,190 676,164Z'),'#86a5c4');
+  for(const d of['M700,176Q660,250 560,330T420,440','M728,184Q716,270 660,350T600,460','M764,186Q782,270 812,350T850,460','M802,176Q860,250 940,320T1130,440','M748,186Q744,260 740,330'])L(c,P(d),'rgba(74,108,150,.15)',11);
+  for(const d of['M686,180Q640,240 560,300','M740,190Q726,270 700,330','M786,186Q820,260 860,310'])L(c,P(d),'rgba(255,255,255,.2)',7);
+  F(c,P('M200,474Q420,350 520,372T760,392T1010,360T1380,474Z'),'rgba(104,164,150,.4)');for(const[a,b,r]of[[470,372,120],[610,384,150],[900,366,140],[1040,386,120]])F(c,el(a,b,r,15),'rgba(240,247,250,.42)');c.restore();
   S(c,P(`M0,440Q${W*.14},330 ${W*.3},420T${W*.62},400T${W},380V620H0Z`),'#8ecbb0',14);
   for(let j=0;j<5;j++){const y=440+j*30;F(c,P(`M0,${y}Q${W*.18},${y-44+j*4} ${W*.36},${y}T${W*.72},${y-4}T${W*1.08},${y}V640H0Z`),['#a8d98a','#8fcc78','#b9e08c','#94cf74','#a4d880'][j]);L(c,P(`M0,${y}Q${W*.18},${y-44+j*4} ${W*.36},${y}T${W*.72},${y-4}T${W*1.08},${y}`),'rgba(255,255,220,.65)',5);for(let i=0;i<W/46;i++){const x=i*46+(j*23+i*7)%30;L(c,P(`M${x},${y+20+(i*5)%9}l-3,-6M${x},${y+20+(i*5)%9}l3,-6`),'rgba(80,140,60,.35)',2)}}
   // dusun kecil di lereng, dangau, orang-orangan sawah, kerbau
@@ -154,3 +248,14 @@ function jauh(c,W){const f=W/2000;c.save();c.scale(f,1);
 const asapK=(c,x0,f)=>{for(let i=0;i<5;i++){const u=(T*.045+i/5)%1,r=10+u*34;c.globalAlpha=sin(u*PI)*.42;F(c,el(x0+(KWH[0]+u*u*96+sin(T*.3+i)*5)*f,KWH[1]-u*98,r*1.15,r*.8),'#f4f7fb')}c.globalAlpha=1};
 // bayangan benda yang bergerak atau bisa digeser: rebahan lembut di kanan, garis tapak pas di bawahnya
 const bayangG=(c,x,y,w,a=1)=>{c.save();const g=c.globalAlpha;c.globalAlpha=g*.13*a;F(c,el(x+w*.13,y+2,w*.62,Math.max(4,w*.12)),INK);c.globalAlpha=g*.25*a;F(c,el(x+w*.02,y,w*.46,Math.max(3,w*.055)),INK);c.restore()};
+
+// ---------- untuk layar judul ----------
+// kardus bekas mi tempat piaraan ditemukan, sekarang jadi singgasananya
+const kardusB=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);S(c,P('M-96,-92L-80,-118H84L98,-92Z'),'#9c7343',4);F(c,P('M-92,-92L-78,-114H82L94,-92Z'),'#6f4f30');c.restore()};
+const kardusD=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);S(c,P('M-98,-94L-138,-70L-128,-58L-92,-78Z'),'#d6ab72',4);S(c,P('M98,-94L144,-104L146,-88L96,-76Z'),'#d6ab72',4);S(c,P('M-100,-94H101L92,2L4,5L-90,1Z'),'#c4955a',9,c=>{F(c,rr(-16,-98,34,110),'#dcc08e');for(const[a,b]of[[-70,-20],[60,-60],[70,-14]])F(c,el(a,b,15,8),'rgba(110,70,40,.16)');L(c,P('M-96,-6Q-40,-16 0,-5T92,-8'),'rgba(90,56,36,.35)',5)});S(c,P('M-101,-95L-78,-56Q-10,-48 60,-58L102,-95Z'),'#d2a468',5);
+  c.save();c.rotate(-.015);c.textAlign='center';c.fillStyle='#9a3a2c';c.font='400 33px "Cherry Bomb One",sans-serif';c.fillText('MI',-52,-25);c.font='400 18px "Cherry Bomb One",sans-serif';c.fillText('AYAM',-52,-9);L(c,P('M42,-12V-38M34,-29L42,-39L50,-29M66,-13V-39M58,-30L66,-40L74,-30'),'#9a3a2c',4);c.restore();c.restore()};
+const kerupukB=(c,x,y,s,g)=>{c.save();c.translate(x,y);c.scale(s,s);c.rotate(.2);c.beginPath();c.rect(-60,-60,120,120);for(let i=0;i<g;i++)c.arc(-22-i*4,-16+i*17,14,0,TAU);c.clip('evenodd');S(c,el(0,0,34,32),'#f3dfae',6);for(let i=0;i<5;i++)L(c,P(`M${-28+i*3},${-20+i*10}q8,-8 16,0t16,0t16,0`),'#d9b878',4);c.restore()};
+// sapu lidi yang sedang dipakai
+const sapuA=(c,x,y,s,a)=>{c.save();c.translate(x,y);c.scale(s,s);c.rotate(a);L(c,P('M0,-96V-6'),'#a8773f',5);for(let i=-5;i<6;i++)L(c,P(`M${i*.8|0},-8Q${i*3},22 ${i*5+6},54`),i%2?'#8f7a45':'#a58f58',2.4);S(c,rr(-7,-12,14,8),'#c0463c',2);c.restore()};
+// gerobak bakso sangat dekat ke kamera, terpotong tepi layar
+const depanK=(c,x,y,s,f)=>{c.save();c.translate(x,y);c.scale(s*f,s);RATA=1;try{talasT(c,0,0,1);serai(c,34,6,.9);talasT(c,-34,10,.8)}finally{RATA=0}c.restore()};

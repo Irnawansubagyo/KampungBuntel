@@ -3,7 +3,7 @@
 // S_.krj = {iz hari game izin berlaku, mr hari game Babeh marah, h/s hari & jumlah kerja hari itu,
 //           n berapa kali kerja tiap jenis, b nilai terbaik}
 // ===================================================================
-NPCD.babeh={n:'Babeh Jali',d:{w:'kunyit',t:'beruang',e:'kucing',c:'polos',m:'ngantuk'},wear:{head:'kopiah',face:'kumis',body:'sarung'},s:1.02,pitch:.6};
+NPCD.babeh={n:'Babeh Jali',d:{w:'kunyit',t:'beruang',e:'kucing',c:'polos',m:'ngantuk',wg:1,bd:[1.18,.95]},wear:{head:'kopiah',face:'kumis',body:'sarung'},s:1.02,pitch:.6};
 Object.assign(UI,{
  kerja:c=>{L(c,P('M-14,-20V-31Q-14,-38 -7,-38H7Q14,-38 14,-31V-20'),'#7a4a2c',7);S(c,rr(-38,-21,76,54,9),'#c58a3f',7);F(c,rr(-38,0,76,7),'#8a5430');S(c,rr(-9,-5,18,17,4),'#ffc84a',3)},
  kentrung:c=>{c.rotate(.6);S(c,rr(-5,-46,10,52,3),'#8a5430',3);S(c,rr(-9,-54,18,13,4),'#6a3f2a',3);S(c,P('M0,-10C16,-10 18,4 12,10C24,16 20,40 0,40C-20,40 -24,16 -12,10C-18,4 -16,-10 0,-10Z'),'#e0a35a',6);F(c,el(0,15,7),'#5a3524');for(const x of[-2.5,0,2.5])L(c,P(`M${x},-44V32`),'#fff3dc',1.5)},

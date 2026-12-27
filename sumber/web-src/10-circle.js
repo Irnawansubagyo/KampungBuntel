@@ -141,7 +141,7 @@ CR={terima,masuk,cegah(){cegahT=1},
  nyambung(k){r=k;mulaiT=T;kotorT=T+4;catatAku()},
  pintu(){if(!D()||keadaan().st<3)bukaC();else pergi('circle')},
  potret(c,k){const a=D()&&D().agt[k];if(a)drawPet(c,mini({d:k===S_.id?S_.d:a.d,wear:k===S_.id?S_.wear:a.w},{noSh:1}))},
- luar(c){const st=D()?keadaan().st:0,v=lapis_('rmh'+st,560,700,c=>rumahC(c,280,660,st));c.drawImage(v,5060-280,640-660,560,700);if(gelap(S_.tod)>.3&&st>=3){c.globalAlpha=gelap(S_.tod)*.85;for(const[x,y,w,h]of this.lampu())if(w>40)F(c,rr(x,y,w,h,2),'#ffd77a');c.globalAlpha=1}papan(c,5060,st<2?558:st<3?438:st<5?470:st===5?318:318,D()&&D().nama[0]?D().nama[0]:'Rumah Bareng','#7f61c4',24)},
+ luar(c){const st=D()?keadaan().st:0,v=lapis_('rmh'+st,560,700,c=>{RATA=1;try{rumahC(c,280,660,st)}finally{RATA=0}redamK(c.canvas,.14)});c.drawImage(v,5060-280,640-660,560,700);if(gelap(S_.tod)>.3&&st>=3){c.globalAlpha=gelap(S_.tod)*.85;for(const[x,y,w,h]of this.lampu())if(w>40)F(c,rr(x,y,w,h,2),'#ffd77a');c.globalAlpha=1}papan(c,5060,st<2?558:st<3?438:st<5?470:st===5?318:318,D()&&D().nama[0]?D().nama[0]:'Rumah Bareng','#7f61c4',24)},
  lampu(){const st=D()?keadaan().st:0;if(st<3)return[];const L_=[[4897,504,70,76],[5153,504,70,76]];if(st>=5)L_.push([4927,345,58,66],[5135,345,58,66]);return L_},
  step(){const d=D();if(!d)return;if(!agtLama)susun();
   if(BR.status==='mati'&&!cegahT&&T>cobaT&&S_.jadi&&mode!=='judul'&&navigator.onLine!==false){cobaT=T+(BR.tolakT&&T-BR.tolakT<90?90:25);gabungC()}

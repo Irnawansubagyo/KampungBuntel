@@ -40,11 +40,17 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 
 ## Aturan gambar
 
-Semua ada di `sumber/src/2a-rupa.js`, supaya benda baru ikut gaya yang sama:
+Piaraannya imut, kampungnya nyata. Tiga kelompok sengaja digambar dengan bahasa bentuk yang berbeda:
+
+- **Bangunan:** siku dan rata, warnanya kusam, bahannya kelihatan (tembok rembes, bata belum diplester, seng karatan, genteng tambalan). Digambar dengan `rumah`, `toko`, `kusam`, dan `bataE` di `sumber/src/2a-rupa.js`.
+- **Tanaman:** tepinya tidak beraturan (`rimbun`), dan tumbuh sesuai tempatnya: pisang di tanah basah, pepaya di samping dapur, pot kaleng cat di dekat pintu.
+- **Piaraan:** bulat, warnanya paling jenuh, matanya besar, dan memakai kalung tali rafia dengan sobekan kardus tempat dia ditemukan. Warga lebih sederhana: warna diredam (`warnaW`), mata titik, perbandingan badan beda-beda (`bd`). Ciri tiap jenis ada di `CIRI` dalam `sumber/src/2-gambar.js`.
+
+Aturan lain:
 
 - Cahaya datang dari kiri atas. Tiap benda memakai dua bayangan: `tapak` (garis gelap tepat di bawahnya) dan `jatuhB` atau `jatuhT` (rebah ke kanan bawah). Benda yang bergerak memakai `bayangG`.
-- Pintu, jendela, dan lubang angin digambar dengan `pintu`, `jendela`, dan `angin`. Ambang atasnya selalu rata.
-- Ciri tiap jenis piaraan ada di `CIRI` dalam `sumber/src/2-gambar.js`.
+- Latar digambar dengan `RATA = 1`, jadi tidak ada tepi mengilap, lalu kejenuhannya dikurangi lewat `REDAM`.
+- Benda baru di kampung harus punya alasan ada di situ. Kalau cuma pengisi ruang, jangan ditambahkan.
 
 ## Di mana datanya disimpan
 
