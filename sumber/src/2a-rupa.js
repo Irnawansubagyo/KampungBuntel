@@ -257,12 +257,16 @@ const pathG=(a,b,d,e)=>{const p=new Path2D();p.moveTo(a,b);p.lineTo(d,e);return 
 // satu lembar kardus: warna, garis gelombang tipis searah serat, dan lipatan di engselnya
 const lembarK=(c,q,k,f)=>{F(c,q,k);c.save();c.clip(q);f&&f(c);c.restore()};
 const seratKd=(c,x0,x1,y0,y1,mr=0,a=.075,g=6.4)=>{for(let x=x0;x<x1;x+=g)F(c,P(`M${x|0},${y0}h1.4L${(x+1.4+mr)|0},${y1}h-1.4Z`),`rgba(104,62,30,${a})`)};
+// serat lidah samping: garisnya jalan dari lipatan (a-b) ke ujung (d-e), melengkung ikut lidahnya. k0, k1 = lengkung sisi dekat dan sisi jauh, m = lengkung ujungnya
+const seratLd=(c,[a,b,k0,k1,d,m,e],n,w)=>{const l=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u],q=new Path2D();for(let i=1;i<n;i++){const u=i/n,h=l(a,b,u),k=l(k0,k1,u),z=l(l(d,m,u),l(m,e,u),u);q.moveTo(...h);q.quadraticCurveTo(...k,...z)}L(c,q,w,1.3)};
+// tepi yang sejajar seratnya: cuma lapisan kertas, tanpa gelombang
+const tepiK=(c,q0,dx,dy)=>{const w=Math.hypot(dx,dy);c.save();c.lineCap='butt';c.translate(dx/2,dy/2);for(const[k,z]of[['#8a5d30',w+1.2],['#b98a52',w-1.2]]){c.strokeStyle=k;c.lineWidth=z;c.stroke(q0)}c.restore();L(c,q0,'#f2d9ab',1.7)};
 // belakang: lidah belakang, dalamnya kotak, lidah kiri
 const kardusB=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);
   lembarK(c,P('M-63,-121L-74,-157Q18,-163 116,-155L105,-121Z'),'#d9b27a',c=>{seratKd(c,-80,122,-166,-118,4);F(c,P('M-90,-138H130V-116H-90Z'),'rgba(110,66,34,.16)');F(c,P('M60,-170H124V-110H72Z'),'rgba(110,66,34,.1)');F(c,P('M14,-170H44L42,-150l-6,-5l-6,6l-7,-6l-6,5Z'),'rgba(246,230,190,.7)')});tebalK(c,-74,-157,116,-155,-.6,-4.6);
   F(c,pg(-98,-90,-62,-122,104,-122,72,-90),'#4f3521');F(c,pg(-62,-122,104,-122,99,-100,-58,-100),'#80593a');F(c,pg(-98,-90,-62,-122,-58,-100,-78,-90),'#6b482c');F(c,pg(104,-122,72,-90,84,-90,99,-104),'#8f6844');F(c,pg(-62,-122,104,-122,104,-117,-62,-117),'rgba(40,20,14,.28)');
-  lembarK(c,P('M-98,-90L-62,-122Q-90,-122 -117,-115Q-136,-98 -148,-75Q-122,-86 -98,-90Z'),'#e6c18b',c=>{for(let i=0;i<9;i++)L(c,pathG(-98-i*6.2,-90+i*1.9,-62-i*6.6,-122+i*.9),'rgba(120,74,36,.12)',1.3);F(c,P('M-98,-90L-62,-122H-74L-112,-86Z'),'rgba(110,66,34,.2)');F(c,P('M-117,-115Q-136,-98 -148,-75L-138,-79Q-128,-98 -110,-114Z'),'rgba(255,244,214,.55)')});
-  tebalK(c,-148,-75,-98,-90,1.2,5.4);c.restore()};
+  lembarK(c,P('M-98,-90L-62,-122Q-90,-122 -117,-115Q-136,-98 -148,-75Q-122,-86 -98,-90Z'),'#e6c18b',c=>{seratLd(c,[[-98,-90],[-62,-122],[-122,-86],[-90,-122],[-148,-75],[-136,-98],[-117,-115]],8,'rgba(120,74,36,.17)');F(c,P('M-98,-90L-62,-122H-74L-112,-86Z'),'rgba(110,66,34,.2)');F(c,P('M-117,-115Q-136,-98 -148,-75L-138,-79Q-128,-98 -110,-114Z'),'rgba(255,244,214,.55)')});
+  tepiK(c,P('M-148,-75Q-122,-86 -98,-90'),1,4.6);c.restore()};
 // depan: muka, sisi kanan, lidah kanan, lidah depan. kn = 1: ada kain perca nyampir di bibirnya
 const kardusD=(c,x,y,s,kn)=>{c.save();c.translate(x,y);c.scale(s,s);
   // sisi kanan, kena bayangan
@@ -278,7 +282,7 @@ const kardusD=(c,x,y,s,kn)=>{c.save();c.translate(x,y);c.scale(s,s);
   // cap pabrik: gelas, payung, panah. Tintanya tipis dan pudar
   c.save();c.globalAlpha*=.72;const T_='#a8412f';F(c,P('M-80,-38h17l-2.4,12q-.8,4 -4.4,4.6v7h5v3h-14v-3h5.4v-7q-3.6,-.6 -4.4,-4.6Z'),T_);F(c,P('M-52,-24q1,-13 12,-14q10,1 11,14q-3,-3 -5.4,0q-2.8,-3 -5.6,0q-3,-3 -6,0q-3,-3 -6,0Z'),T_);L(c,P('M-40.5,-24v11q0,3.4 -3.6,3.4'),T_,2.2);L(c,P('M26,-10V-34M18,-26L26,-35L34,-26M48,-10V-34M40,-26L48,-35L56,-26M16,-5H58'),T_,3.4);c.restore();for(let i=1;i<26;i++)F(c,rr(-96+i*6.4,-40,1.2,36),'rgba(205,161,104,.3)');
   // lidah kanan, terkulai menutupi sisi samping
-  lembarK(c,P('M72,-90L104,-122Q122,-110 137,-90Q121,-74 102,-55Q90,-76 72,-90Z'),'#d3a66c',c=>{for(let i=0;i<8;i++)L(c,pathG(73+i*4,-90+i*4.6,105+i*4.4,-122+i*4.4),'rgba(104,60,30,.13)',1.3);F(c,P('M72,-90L104,-122L113,-117L80,-83Z'),'rgba(110,66,34,.18)');F(c,P('M137,-90Q121,-74 102,-55L99,-61Q117,-78 131,-95Z'),'rgba(255,240,206,.45)')});tebalK(c,102,-55,137,-90,1.6,4.6);tebalK(c,72,-90,102,-55,-2.6,3.4);
+  lembarK(c,P('M72,-90L104,-122Q122,-110 137,-90Q121,-74 102,-55Q90,-76 72,-90Z'),'#d3a66c',c=>{seratLd(c,[[72,-90],[104,-122],[90,-76],[122,-110],[102,-55],[121,-74],[137,-90]],8,'rgba(104,60,30,.18)');F(c,P('M72,-90L104,-122L113,-117L80,-83Z'),'rgba(110,66,34,.18)');F(c,P('M137,-90Q121,-74 102,-55L99,-61Q117,-78 131,-95Z'),'rgba(255,240,206,.45)')});tepiK(c,P('M72,-90Q90,-76 102,-55'),-2.4,3.2);tebalK(c,102,-55,137,-90,1.6,4.6);
   // lidah depan, terlipat ke bawah
   lembarK(c,P('M-99,-91H73L78,-54Q-10,-43 -106,-55Z'),'#e2bd86',c=>{F(c,rr(-110,-94,200,54),G(c,0,-92,0,-46,'rgba(255,246,220,.45)','rgba(255,246,220,0)'));seratKd(c,-106,80,-94,-40,2,.07);F(c,P('M-27,-96H4L5,-60l-5,6l-6,-5l-7,7l-6,-6l-5,5l-4,-6Z'),'rgba(248,232,192,.78)');F(c,P('M48,-96H84V-40H58Z'),'rgba(110,64,40,.1)');F(c,P('M-104,-62Q-80,-68 -66,-52H-110Z'),'rgba(110,64,40,.12)')});
   {let d='M-106,-55Q-10,-43 78,-54L78,-49Q-10,-37.5 -106,-50Z';F(c,P(d),'#b98a52');let w='M-106,-52';for(let i=0;i<46;i++){const u=i/46,X_=u=>-106+184*u,Y_=u=>-55+(1-(u*2-1)**2)*6.1+u*1;w+=`Q${X_(u+.25/46).toFixed(1)},${(Y_(u)+.6).toFixed(1)} ${X_(u+.5/46).toFixed(1)},${(Y_(u)+2.6).toFixed(1)}Q${X_(u+.75/46).toFixed(1)},${(Y_(u)+4.8).toFixed(1)} ${X_(u+1/46).toFixed(1)},${(Y_(u)+2.6).toFixed(1)}`}L(c,P(w),'#8a5d30',1);L(c,P('M-106,-55Q-10,-43 78,-54'),'#f2d9ab',1.7)}

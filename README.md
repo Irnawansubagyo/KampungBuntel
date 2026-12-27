@@ -49,7 +49,7 @@ Piaraannya imut, kampungnya nyata. Tiga kelompok sengaja digambar dengan bahasa 
 
 - **Bangunan:** siku dan rata, warnanya kusam, bahannya kelihatan (tembok rembes, bata belum diplester, seng karatan, genteng tambalan). Digambar dengan `rumah`, `toko`, `kusam`, dan `bataE` di `sumber/src/2a-rupa.js`.
 - **Tanaman:** tepinya tidak beraturan (`rimbun`), dan tumbuh sesuai tempatnya: pisang di tanah basah, pepaya di samping dapur, pot kaleng cat di dekat pintu.
-- **Piaraan:** bulat, warnanya paling jenuh, matanya besar, dan memakai kalung tali rafia dengan sobekan kardus tempat dia ditemukan. Warga lebih sederhana: warna diredam (`warnaW`), mata titik, perbandingan badan beda-beda (`bd`). Ciri tiap jenis ada di `CIRI` dalam `sumber/src/2-gambar.js`.
+- **Piaraan:** bulat, warnanya paling jenuh, matanya besar, dan memakai kalung merah dengan lonceng kecil. Warga lebih sederhana: warna diredam (`warnaW`), mata titik, perbandingan badan beda-beda (`bd`). Ciri tiap jenis ada di `CIRI` dalam `sumber/src/2-gambar.js`.
 
 Aturan lain:
 
