@@ -105,7 +105,7 @@ const BAJU={
 const AIR='#8fdcf5';
 function wajah(c,p,k,b){
   const e=p.eye,ls=p.lx||0,ly=p.ly||0,kedip=p.kd?0.08:1;
-  F(c,el(0,-96,23,15),b);
+  F(c,p.d.t==='gajah'?el(0,-96-NBL*.8,23,16):el(0,-96,23,15),b);
   for(const s of[-1,1]){const x=s*27,y=-115,w=s*p.fx<-.35?.86:1;
     if(e==='happy')L(c,P(`M${x-11},${y+3}Q${x},${y-13} ${x+11},${y+3}`),INK,5.5);
     else if(e==='closed')L(c,P(`M${x-10},${y}Q${x},${y+8} ${x+10},${y}`),INK,5);
@@ -122,6 +122,8 @@ function wajah(c,p,k,b){
     const pp=p.d.wg?.26:.55;c.globalAlpha*=pp;F(c,el(s*46,-96,11,7),'#ff6f8d');c.globalAlpha/=pp}
   const m=p.mo;
   if(m>.05){const h=5+m*15,w=8+m*7;c.save();const q=P(`M${-w},-91Q0,-94 ${w},-91Q${w},${-91+h*1.25} 0,${-91+h*1.25}Q${-w},${-91+h*1.25} ${-w},-91Z`);F(c,q,'#7a2136');c.clip(q);F(c,el(0,-91+h*1.2,w*.75,h*.55),'#ff7f95');c.restore()}
+  // mulut yang lagi mingkem ketutup belalai, kecuali belalainya pendek
+  else if(p.d.t==='gajah'&&p.d.h!=='pendek');
   else if(p.mouth==='sad')L(c,P('M-9,-83Q0,-93 9,-83'),INK,3.6);
   else if(p.mouth==='flat')L(c,P('M-7,-87H7'),INK,3.6);
   else L(c,P('M-10,-91Q-5,-83 0,-90Q5,-83 10,-91'),INK,3.6);
@@ -133,12 +135,13 @@ const JAMBANG='M-50,-126L-69,-117L-60,-110L-75,-97L-61,-93L-66,-80L-46,-84Z',JAM
 const perutB=fx=>{const x=fx*13|0;return P(`M${x-40},-50Q${x-37},-57 ${x-31},-61Q${x-25},-65 ${x-20},-72Q${x-11},-72 ${x-5},-78Q${x+1},-74 ${x+6},-78Q${x+12},-72 ${x+20},-72Q${x+25},-65 ${x+31},-61Q${x+37},-57 ${x+40},-50A43,40 0 1 1 ${x-40},-50Z`)};
 const jambul=(c,k)=>S(c,P('M-15,-166Q-16,-184 -5,-191Q-6,-181 0,-178Q4,-190 14,-189Q8,-180 14,-168Q0,-162 -15,-166Z'),k,3);
 const KUMISH=P('M-40,-98L-70,-103M-40,-92L-69,-89M40,-98L70,-103M40,-92L69,-89');
+const NBL=11; // seberapa naik belalainya
 const CIRI={
  kucing:{b:(c,k)=>{S(c,P(JAMBANG),k,3);S(c,P(JAMBANG2),k,3)},m:(c,k,b,p)=>{if(p.d.c!=='belang')L(c,P('M-15,-141Q-12,-148 -11,-155M0,-139V-156M15,-141Q12,-148 11,-155'),k==='#ffefdc'?'#e3b98e':dk(k,.24),5);c.save();c.globalAlpha*=.42;L(c,KUMISH,INK,2);c.restore()}},
  kelinci:{b:(c,k)=>{S(c,P(JAMBANG),k,3);S(c,P(JAMBANG2),k,3);jambul(c,k)},m:(c,k,b,p)=>{if(p.mo<.05&&p.mouth!=='sad'&&p.mouth!=='flat'){S(c,rr(-6,-88,6,9,2),'#fffef8',1.6);S(c,rr(0,-88,6,9,2),'#fffef8',1.6)}F(c,P('M-20,-101h.1M-14,-96h.1'),INK);for(const[x,y]of[[-17,-97],[-13,-92],[17,-97],[13,-92]])F(c,el(x,y,1.5),dk(k,.34))}},
  beruang:{b:(c,k)=>jambul(c,k),m:(c,k,b,p)=>{if(!(p.wear&&p.wear.body)&&!p.karung)S(c,P('M-33,-73Q0,-52 33,-73Q27,-49 0,-48Q-27,-49 -33,-73Z'),b==='#ffffff'?'#f4d08e':mix(b,'#ffc86a',.62),3)}},
  kambing:{b:(c,k)=>{S(c,P(JAMBANG),k,3);S(c,P(JAMBANG2),k,3)},m:(c,k,b,p)=>{const o=(p.mo||0)*13|0;S(c,P(`M-11,${-79+o}Q-9,${-62+o} 1,${-57+o}Q0,${-64+o} 5,${-61+o}Q11,${-70+o} 11,${-79+o}Q0,${-74+o} -11,${-79+o}Z`),mix(b,k,.42),3);jambul(c,b)}},
- gajah:{b:()=>{},m:(c,k,b,p)=>{const g=sin(p.t*2.1)*2|0;const[a,r]=(BELALAI[p.d.h]||BELALAI.lengkung)[1](g);S(c,P(a),k,4);L(c,P(r),dk(k,.24),2.4);for(const s of[-1,1])S(c,P(`M${s*13},-90q${s*3},12 ${s*13},13q${s*-1},-10 ${s*-5},-16Z`),'#fffdf3',2.4)}}};
+ gajah:{b:()=>{},m:(c,k,b,p)=>{c.save();c.translate(0,-NBL);const g=sin(p.t*2.1)*2|0;const[a,r]=(BELALAI[p.d.h]||BELALAI.lengkung)[1](g);S(c,P(a),k,4);L(c,P(r),dk(k,.24),2.4);for(const s of[-1,1])S(c,P(`M${s*13},-90q${s*3},12 ${s*13},13q${s*-1},-10 ${s*-5},-16Z`),'#fffdf3',2.4);c.restore()}}};
 // warga: warna diredam ke arah tanah, supaya piaraanmu yang paling menonjol
 const _WW={};const warnaW=w=>_WW[w]||(_WW[w]=[mix((WARNA[w]||WARNA.lapis)[0],'#a3907f',.36),mix((WARNA[w]||WARNA.lapis)[1],'#e9dccb',.5)]);
 // tanda pengenal piaraanmu: tali rafia merah dengan sobekan kardus tempat dia ditemukan
