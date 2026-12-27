@@ -294,7 +294,7 @@ const kainK=c=>{const q=P('M-86,-95Q-60,-99 -36,-95L-33,-66Q-38,-60 -44,-64T-56,
 // Kuping lebar boleh nangkring di atas lidahnya
 // tepi kardus yang kena hujan dari atas: bibir depan (bukan di depan mukanya), dua lidah samping, ujung lidah belakang
 const TEPIK=[[-95,-91,-58,-91],[38,-91,70,-91],[-142,-77,-104,-102],[78,-90,128,-91],[-72,-159,-58,-160],[78,-158,113,-157]];
-const isiKd=(c,x,y,s,f,kn)=>{kardusB(c,x,y,s);c.save();c.beginPath();c.rect(x-900,y-1400,1800,1400-88*s);c.clip();me.tbn=1;try{f()}finally{me.tbn=0}c.restore();kardusD(c,x,y,s,kn);if(HJ>.02){c.save();c.translate(x,y);c.scale(s,s);percik(c,TEPIK,9);c.restore()}};
+const isiKd=(c,x,y,s,f,kn,dlm)=>{kardusB(c,x,y,s);c.save();c.beginPath();c.rect(x-900,y-1400,1800,1400-88*s);c.clip();me.tbn=1;try{f()}finally{me.tbn=0}c.restore();kardusD(c,x,y,s,kn);if(HJ>.02&&!dlm){c.save();c.translate(x,y);c.scale(s,s);percik(c,TEPIK,9);c.restore()}};
 // sapu lidi yang sedang dipakai
 const sapuA=(c,x,y,s,a)=>{c.save();c.translate(x,y);c.scale(s,s);c.rotate(a);L(c,P('M0,-96V-6'),'#a8773f',5);for(let i=-5;i<6;i++)L(c,P(`M${i*.8|0},-8Q${i*3},22 ${i*5+6},54`),i%2?'#8f7a45':'#a58f58',2.4);S(c,rr(-7,-12,14,8),'#c0463c',2);c.restore()};
 // gerobak bakso sangat dekat ke kamera, terpotong tepi layar

@@ -339,5 +339,12 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
   else if(a==='np'){c.translate(0,48);c.scale(.5,.5);drawPet(c,mini(NPCD[k],{noSh:1}))}
   else if(a==='dn'||a==='lt'){c.beginPath();c.roundRect(-44,-44,88,88,14);c.clip();if(a==='dn'){c.scale(.24,.24);c.translate(-380,-260);DINDING[k].g(c,800)}else{c.scale(.3,.3);c.translate(-800,-745);LANTAI[k].g(c,1600)}}
   c.restore()}
-function lukis(root){const d=Math.min(2,devicePixelRatio||1);root.querySelectorAll('canvas[data-ic]').forEach(v=>{const w=(v.clientWidth||48)*d;if(v._k===v.dataset.ic+w)return;v._k=v.dataset.ic+w;v.width=v.height=w;const c=v.getContext('2d');c.translate(w/2,w/2);ikon(c,v.dataset.ic,w)})}
+// gambar yang bentuknya tetap cukup digambar sekali, sesudah itu tinggal disalin. Yang bergantung pada rupa piaraan tidak ikut disimpan
+const IKJ=new Map(),TETAP=/^(it|fd|wr|dn|lt|rm|tm|sr):/;
+function lukisSatu(v,w){const id=v.dataset.ic;if(v._k===id+w)return;v._k=id+w;v.width=v.height=w;const c=v.getContext('2d'),g=c=>{c.translate(w/2,w/2);ikon(c,id,w)};if(!TETAP.test(id)||id==='it:petik')return g(c);
+  let q=IKJ.get(id+w);if(!q){q=document.createElement('canvas');q.width=q.height=w;g(q.getContext('2d'));if(IKJ.size>=170)IKJ.delete(IKJ.keys().next().value);IKJ.set(id+w,q)}c.drawImage(q,0,0)}
+let NTI=null; // di dalam jendela, gambar di bawah lipatan menunggu sampai digulir mendekat
+const nantiGbr=()=>NTI||(NTI=new IntersectionObserver(L_=>{const A_=L_.filter(e=>e.isIntersecting).map(e=>[e.target,ukurIc(e.target)]);for(const[v,w]of A_){NTI.unobserve(v);v.gbr?v.gbr():lukisSatu(v,w)}},{root:document.querySelector('#isi'),rootMargin:'320px 160px'}));
+const ukurIc=v=>(v.clientWidth||48)*Math.min(2,devicePixelRatio||1);
+function lukis(root){const y=innerHeight+60,A_=[];root.querySelectorAll('canvas[data-ic]').forEach(v=>{const isi=v.closest('#isi');A_.push([v,ukurIc(v),isi&&v.getBoundingClientRect().top>y])});for(const[v,w,nt]of A_)nt?v._k||nantiGbr().observe(v):lukisSatu(v,w);if(typeof lukisDenah==='function')lukisDenah(root)}
 const ic=(k,s='')=>`<canvas class="ic" data-ic="${k}"${s?` style="${s}"`:''}></canvas>`;

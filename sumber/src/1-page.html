@@ -163,10 +163,10 @@ body.nata #hud{display:none!important}
 .prf{display:flex;gap:12px;align-items:center;margin-bottom:14px}.prf canvas{width:64px;height:64px;flex:none;border-radius:16px;background:var(--muda)}.prf span{flex:1;color:var(--soft);font-weight:800;font-size:14px}.prf b{display:block;color:var(--ink);font:400 25px/1.2 "Cherry Bomb One",sans-serif}.prf button{min-height:44px;padding:4px 14px;border-radius:13px;background:var(--talas);color:#fff;font-weight:800;flex:none}
 .gsr i{width:0;height:0;border:13px solid transparent;border-top:17px solid var(--talas);border-bottom:0;margin:0}.ub.gsr{width:41px;place-items:center;align-content:center}
 .set{display:grid;gap:12px}.set button{min-height:48px;text-align:left;padding:8px 18px;border-radius:14px;background:#ffe6ea;font-weight:800;display:flex;justify-content:space-between}
-#toast{position:fixed;left:50%;top:150px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(92%,420px)}
-#lapis:not([hidden])~#toast{top:auto;bottom:16px}
+#toast{position:fixed;left:50%;top:150px;height:max-content;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;align-content:start;pointer-events:none;width:min(92%,420px)}
+#lapis:not([hidden])~#toast{top:auto!important;bottom:16px}
 #toast div{background:var(--ink);color:var(--santan);font-weight:800;padding:9px 18px;border-radius:14px;text-align:center;animation:toas 2.8s both;line-height:1.3}
-body.main #toast{top:auto;bottom:calc(10px + var(--sab))}body.main #toast div{padding:5px 14px;font-size:14px}
+body.main #toast{top:auto!important;bottom:calc(10px + var(--sab))}body.main #toast div{padding:5px 14px;font-size:14px}
 #toast div.bsr{background:var(--kunyit);color:var(--ink);font-size:18px}
 @keyframes toas{0%{opacity:0;transform:translateY(-14px) scale(.9)}8%,86%{opacity:1;transform:none}100%{opacity:0}}
 </style>

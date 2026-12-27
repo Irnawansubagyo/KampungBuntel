@@ -9,7 +9,7 @@ UTAMA = SUMBER.parent
 URUTAN = ['2-gambar.js', '2a-rupa.js', '2e-plang.js', '2b-musim.js', '2c-gubuk.js', '2d-rumah.js', '2f-perabot.js', '2g-perabot2.js', '2h-dinding.js', '3-mesin.js', '3a-suara.js', '3b-waktu.js', '3d-hari.js', '4-rumah.js',
           '4b-emot.js', '4d-kebun.js', '5-kampung.js', '5d-koleksi.js', '5e-iklan.js',
           '5b-petunjuk.js', '5c-misi.js', '5g-cerita.js', '5f-dialog.js',
-          '3c-sifat.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '5n-uang.js', '5o-properti.js',
+          '3c-sifat.js', '3e-butuh.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '5n-uang.js', '5o-properti.js', '5w-impian.js',
           '5p-sekolah.js', '5q-kerja.js', '5r-peta.js', '5s-ahli.js', '5t-masak.js', '5u-gotong.js', '5v-rapor.js', '6-lomba.js', '6b-bola.js', '6c-kelas.js', '6c-bank.js', '6d-jalanan.js', '6e-kantor.js']
 
 lama = (UTAMA / 'index.html').read_text(encoding='utf-8')

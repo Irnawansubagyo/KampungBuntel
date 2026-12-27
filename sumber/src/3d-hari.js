@@ -6,9 +6,9 @@ const ATH={bangun:6,ngantuk:22,habis:24};
 const LAJUN=['Santai','Sedang','Cepat'],LAJUD=[62,42,28]; // detik nyata untuk satu jam di game
 // tenaga dan jam yang dihabiskan tiap kegiatan
 const TNG={krupuk:12,balap:15,bola:6,pancing:12,kelas:14,ngamen:16,tisu:18,sol:18,kasir:22,dapur:24,kurir:26,kantor:22,proyek:18};
-const JAM={krupuk:1,balap:1,bola:.5,pancing:1.5,kelas:2,ngamen:2,tisu:2.5,sol:2.5,kasir:4,dapur:4,kurir:4,kantor:5,proyek:2,makan:.25,mandi:.5,sosial:.2,salam:.1,gali:.12,tanam:.1,siram:.04,petik:.05,masak:.5,rt:1,nap:2};
+const JAM={krupuk:1,balap:1,bola:.5,pancing:1.5,kelas:2,ngamen:2,tisu:2.5,sol:2.5,kasir:4,dapur:4,kurir:4,kantor:5,proyek:2,makan:.25,mandi:.5,sosial:.2,salam:.1,gali:.12,tanam:.1,siram:.04,petik:.05,masak:.5,rt:1,nap:2,wc:.15};
 // kebutuhan yang turun tiap jam di game
-const TRN={perut:5.2,bersih:3.4,senang:3.6,sosial:3,energi:1.2};
+const TRN={perut:5.2,bersih:3.4,senang:3.6,sosial:3,energi:1.2,air:4.4};
 UI.jam=c=>{S(c,el(0,0,36),'#fff8ee',6);S(c,el(0,0,36),'rgba(0,0,0,0)',6);for(let i=0;i<12;i++){const a=i/12*TAU;F(c,el(cos(a)*27,sin(a)*27,i%3?1.8:3.2),'#8a5a6a')}L(c,P('M0,0V-20'),INK,6);L(c,P('M0,0L14,9'),'#e5324b',5);F(c,el(0,0,4.5),INK)};
 UI.hati=c=>S(c,P('M0,34C-44,4 -40,-32 -16,-32C-6,-32 0,-24 0,-18C0,-24 6,-32 16,-32C40,-32 44,4 0,34Z'),'#f2486b',6);
 UI.hati0=c=>S(c,P('M0,34C-44,4 -40,-32 -16,-32C-6,-32 0,-24 0,-18C0,-24 6,-32 16,-32C40,-32 44,4 0,34Z'),'#ecd3d8',6);
@@ -32,8 +32,8 @@ function cekBuka(n){if(lagiBuka(n))return true;X.kalah();toast(tutupT(n),1);retu
 const jamBukaH=()=>`<p style="margin-bottom:8px"><b>Jam buka hari ini</b></p><div class="jbk">${Object.keys(TMP).map(n=>{const j=jamBuka(n),b=lagiBuka(n);return`<div class="${b?'ok':''}"><span>${TMP[n][0]}</span><b>${j?jamS(j[0])+' sampai '+jamS(j[1]):'Libur'}</b></div>`}).join('')}</div>`;
 // ---------- waktu berjalan ----------
 let RKH=null;
-const berhenti=()=>!!(RKH||tirai||DLG||TUT||!$('#lapis').hidden||$('#iklan:not([hidden])')||['judul','lomba','maker','temu','tidur','rt','hias','mandi'].includes(mode));
-function kebutuhanJam(j,td=0){const s=S_.st,h=S_.hri;for(const k in TRN)if(!(td&&k==='energi'))s[k]=Math.max(0,s[k]-TRN[k]*j*(td?.45:1));h.sm+=(s.perut+s.bersih+s.senang+s.sosial)/4*j;h.n+=j}
+const berhenti=()=>!!(RKH||tirai||DLG||TUT||!$('#lapis').hidden||$('#iklan:not([hidden])')||['judul','lomba','maker','temu','tidur','rt','hias','mandi','wc'].includes(mode));
+function kebutuhanJam(j,td=0){const s=S_.st,h=S_.hri;for(const k in TRN)if(!(td&&k==='energi'))s[k]=Math.max(0,s[k]-TRN[k]*j*(td?.45:1)*awetS(k));suasanaJam(j);h.sm+=(s.perut+s.bersih+s.senang+s.sosial)/4*j;h.n+=j}
 function hariStep(dt){if(berhenti())return;const j=dt/LAJUD[S_.pj];S_.tod=Math.min(ATH.habis,S_.tod+j);kebutuhanJam(j);const h=S_.hri;
   if(S_.tod>=jamNgt()&&h.ng<1){h.ng=1;me.talk('Hoaaam…');X.ting();toast(`Sudah jam ${jamNgt()-12} malam. Lewat tengah malam dia bisa ketiduran di mana saja.`,1)}
   if(S_.tod>=23.2&&h.ng<2){h.ng=2;X.ting();toast(sceneName==='home'?'Bentar lagi tengah malam. Tidurin sekarang, ya.':'Bentar lagi tengah malam. Cepat pulang!',1)}
@@ -49,7 +49,7 @@ const sakit=()=>(S_.skt||0)>=S_.hg&&(S_.skt||0)>0;
 const jatuhSakit=n=>{S_.skt=S_.hg+n};
 // ---------- malam ----------
 const mutuT=a=>clamp(Math.round(28+a.q*27),45,100);
-function tenagaBesok(q,tod,tb){const s=S_.st;let e=q-Math.max(0,tod-jamNgt())*8-(s.perut<15?12:0)-(tb===2?40:tb===1?20:0);return clamp(Math.round(e),25,100)}
+function tenagaBesok(q,tod,tb){const s=S_.st;let e=q+tidurS()-Math.max(0,tod-jamNgt())*8-(s.perut<15?12:0)-(tb===2?40:tb===1?20:0);return clamp(Math.round(e),25,100)}
 const BTG=[['Hari yang berat',''],['Terlantar','Besok dirawat yang bener, ya.'],['Seadanya','Masih kurang makan, mandi, atau ditemenin.'],['Lumayan','Kebutuhannya cukup.'],['Terawat','Dia tidur sambil senyum.'],['Dimanja','Nggak ada yang kurang hari ini.']];
 function hitungHari(q,tb=0){const h=S_.hri,r=h.n>.5?h.sm/h.n:(S_.st.perut+S_.st.bersih+S_.st.senang+S_.st.sosial)/4,b=r>=75?5:r>=63?4:r>=49?3:r>=33?2:1,hg0=S_.hg,basah=tb===2&&HJ>.3;let e=tenagaBesok(q,S_.tod,tb),hl=0;
  if(tb===2&&!gr('ronda')){hl=Math.min(40,Math.floor(S_.koin*.1));S_.koin-=hl}
@@ -57,7 +57,7 @@ function hitungHari(q,tb=0){const h=S_.hri,r=h.n>.5?h.sm/h.n:(S_.st.perut+S_.st.
  const R_={hg:hg0,b,m:h.m,k:h.k,tb,hl,ev:h.ev.slice(),lv:S_.lv};
  if(basah||b===1&&S_.br===1&&R()<.6)S_.skt=hg0+2;S_.br=b;S_.rwt[0]+=b;S_.rwt[1]++;
  hariBaru(1);S_.tod=ATH.bangun;S_.hri=hriBaru();S_.kgt=0;S_.gali=jago('jelajah',3)?11:8;S_.hari=S_.hg;
- if(sakit())e=Math.min(55,e);const s=S_.st;s.energi=e;s.perut=Math.max(12,s.perut-14);s.bersih=Math.max(0,s.bersih-6);s.senang=clamp(s.senang+(b>=4?6:0),0,100);
+ if(sakit())e=Math.min(55,e);const s=S_.st;s.energi=e;s.perut=Math.max(12,s.perut-14);s.bersih=Math.max(0,s.bersih-6);s.senang=clamp(s.senang+(b>=4?6:0),0,100);s.air=clamp(s.air-34,26,58);s.suasana=lerp(s.suasana,suasanaR(),.75);
  R_.e=e;R_.skt=sakit();gantiMisi();simpan();return R_}
 const hatiB=b=>`<div class="hti" role="img" aria-label="${b} dari 5">${[1,2,3,4,5].map(i=>ic(i<=b?'ui:hati':'ui:hati0')).join('')}</div>`;
 function rangkuman(r){const t=tgl(),c=cuacaHari(),ac=acaraDi(S_.hg).filter(a=>a.tepat),U=typeof ultahDi==='function'?ultahDi(S_.hg):null;

@@ -80,7 +80,7 @@ let ptr=null;
 new ResizeObserver(ukurBawah).observe($('#bawah'));
 cv.addEventListener('pointerdown',e=>{audio();JARI=e.pointerType==='mouse'?0:20;if(tirai||!scene)return;cv.setPointerCapture?.(e.pointerId);const[x,y]=keDunia(e.clientX,e.clientY);if(kenaTitah(x,y)&&!DLG){X.pop();toast(`${TH.c} Sisa ${Math.ceil(TH.sisa)} detik.`);ptr=null;return}ptr={x:e.clientX,y:e.clientY,m:0,h:scene.down&&scene.down(x,y)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=keDunia(e.clientX,e.clientY);if(!ptr){if(e.pointerType==='mouse'&&me&&!me.path&&(mode===null||mode==='maker')){me.lx=clamp((x-me.x)/200,-1,1);me.ly=clamp((y-me.y+110)/200,-1,1)}return}
-  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='temu'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
+  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='temu'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=mode==='mandi'||mode==='makan'||mode==='sosial'?1.6:10;ptr.x=e.clientX}});
 const angkat=e=>{if(!ptr)return;const p=ptr;ptr=null;if(!scene)return;const[x,y]=keDunia(e.clientX,e.clientY);scene.up&&scene.up(x,y,!p.m);if(!p.h&&!p.m&&scene.tap){cam.manual=0;scene.tap(x,y);if(me.path&&!mode)tutEmit('jalan')}};
 cv.addEventListener('pointerup',angkat);cv.addEventListener('pointercancel',()=>{if(ptr&&scene.up)scene.up(-1,-1,0);ptr=null});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -114,7 +114,7 @@ function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T
   if(tirai){tirai.t+=dt*2.6;if(tirai.t>=1&&!tirai.d){tirai.d=1;tirai.ganti()}if(tirai.t>=2)tirai=null}}
 function lukisan(dt){layarnya();C.fillStyle='#ff9fb4';C.fillRect(0,0,innerWidth,innerHeight);dunia();scene.draw(C,dt);
   if(pegang&&pegang.x){C.save();C.translate(pegang.x,pegang.y);C.rotate(sin(T*8)*.06);if(pegang.k.startsWith('it:')){const I=ITEM[pegang.k.slice(3)];if(!I.z)C.translate(0,I.h/2);I.g(C);I.live&&I.live(C,T,{})}else ikon(C,pegang.k,92);C.restore()}
-  if(mode==='mandi'&&ptr&&alat){const[x,y]=[ptr.lx||0,ptr.ly||0];if(x){C.save();C.translate(x,y);if(alat==='gayung')C.rotate(-.7);ikon(C,'ui:'+alat,92);C.restore()}}
+  if(mode==='mandi'&&ptr&&ptr.h&&alat){const[x,y]=[ptr.lx||0,ptr.ly||0];if(x){C.save();C.translate(x,y);if(alat==='gayung')C.rotate(-.7);ikon(C,'ui:'+alat,92);C.restore()}}
   if(tirai){const t=tirai.t;layarnya();const w=innerWidth,h=innerHeight,m=Math.hypot(w,h)/2+90,u=t<1?1-t:t-1,r=m*u*u,cx=w/2,cy=h*.52;for(const[a,k]of[[0,'#ff8fa8'],[26,'#fff8ee'],[52,'#ff8fa8'],[78,'#ffc7d2']]){const q=new Path2D();q.rect(0,0,w,h);q.addPath(el(cx,cy,r+a*(u>.02?1:0)));C.fillStyle=k;C.fill(q,'evenodd')}}}
 cv.addEventListener('pointerdown',e=>{if(ptr)[ptr.lx,ptr.ly]=keDunia(e.clientX,e.clientY)});cv.addEventListener('pointermove',e=>{if(ptr)[ptr.lx,ptr.ly]=keDunia(e.clientX,e.clientY)});
 addEventListener('resize',ukur);addEventListener('visibilitychange',()=>{if(document.hidden){simpan();kirim();A.c&&A.c.suspend()}else A.c&&A.c.resume()});addEventListener('pagehide',()=>{simpan();kirim()});
