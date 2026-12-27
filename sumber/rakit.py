@@ -21,6 +21,7 @@ for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'r
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
 skrip = ['window.WEB_BARENG=1'] + [(SUMBER / 'src' / f).read_text(encoding='utf-8') for f in URUTAN]
 skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js')]
+skrip += [(SUMBER / 'src/7a-coba.js').read_text(encoding='utf-8')]
 skrip += [(SUMBER / 'src/7-mulai.js').read_text(encoding='utf-8')]  # terakhir, karena langsung membaca simpanan
 kamar = (SUMBER / 'web-src/sambung.js').read_bytes()
 (UTAMA / 'bareng').mkdir(exist_ok=True)

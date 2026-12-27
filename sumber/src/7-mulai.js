@@ -21,7 +21,7 @@ addEventListener('resize',()=>gambarLogo());
 // Layar judul: bukan foto berjejer. Piaraanmu duduk di kardusnya seperti bos, paling besar dan paling jenuh warnanya.
 // Warga lebih jauh dan lebih kecil, sibuk sendiri: Mbak Sri menyapu, Pak Kumis nongkrong di bangku warung sambil ngobrol sama Bu RT, Dek Ucup mengejar ayam.
 ADEGAN.judul={w:3400,lb:()=>innerWidth>innerHeight,fokus:()=>innerWidth>innerHeight?862:662,get bawah(){const m=$('#menu');return m.hidden||innerWidth>innerHeight?0:m.offsetHeight+60},
- masuk(o){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';$('#title').classList.toggle('mn',!$('#menu').hidden);gambarLogo();if(o==='menu')bukaMenu();
+ masuk(o){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';$('#title').classList.toggle('mn',!$('#menu').hidden);gambarLogo();if(o==='menu')bukaMenu();if(o==='coba')bukaCoba();
   Object.assign(me,{d:S_.d,wear:S_.wear,x:600,y:752,s:1.32,z:0,bz:0,dir:1,hold:null,foam:[],dirt:0,karung:0,ox:0,mt:'ngantuk',noSh:1,path:null,eye:'open',et:0,arm:0});
   this.sr=npc('sri',{x:this.lb()?372:490,y:706,s:.7,dir:1});this.km=npc('kumis',{x:832,y:634,s:.62,dir:1,noSh:1});this.rt=npc('rt',{x:926,y:690,s:.68,dir:-1});this.uc=npc('ucup',{x:300,y:726,s:.56,dir:1,spd:230});
   this.ay={x:420,y:730,z:0,dir:1,t:0,run:1,s:.72};this.lr=0;this.jt=2;this.ob=1.2;this.bt=0},
@@ -89,7 +89,7 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return
   if(/^Arrow/.test(e.key)&&mode===null&&me.y){e.preventDefault();const d={ArrowLeft:[-170,0],ArrowRight:[170,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];me.walk(clamp(me.x+d[0],90,scene.w-90),clamp(me.y+d[1],655,812),330)}});
 addEventListener('keyup',e=>{if(e.key===' '&&sceneName==='pancing'&&g)g.tahan=0});
 $('#mulai').onclick=()=>{audio();X.menang();bukaMenu()};
-function bukaMenu(){$('#mulai').hidden=true;$('#menu').hidden=false;$('#title').classList.add('mn');siapJudul();gambarLogo();ukurBawah()}
+function bukaMenu(){if(COBA)return bukaCoba();$('#mulai').hidden=true;$('#menu').hidden=false;$('#title').classList.add('mn');siapJudul();gambarLogo();ukurBawah()}
 $('#lanjut').onclick=()=>{audio();if(tirai)return;if(!S_.jadi){X.klik();return bukaKode()}X.menang();masukRumah()};
 $('#baru_').onclick=()=>{audio();X.klik();if(tirai)return;if(!S_.jadi)return bukaMaker();
   lembar('Game baru?',null,()=>`<div class="crt">${ic('ui:aku')}<p><b>${esc(S_.nama)}, level ${S_.lv}</b>Kalau mulai baru, dia digantikan Buntel yang baru.</p></div><p>${esc(S_.nama)} disimpan dulu di perangkat ini dan bisa dibalikin lewat Pilihan. Cuma muat satu, jadi kalau mau aman, salin juga kodenya.</p><div class="aksi"><button class="kue" data-a="kode">Salin kode simpanan</button><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="barulagi">Mulai baru</button></div>`)};
@@ -121,12 +121,12 @@ addEventListener('resize',ukur);addEventListener('visibilitychange',()=>{if(docu
 
 // di HP: layar penuh supaya bilah alamat browser tidak makan tempat
 {const b=$('#penuhb'),u=()=>{b.hidden=!SENTUH||!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};document.addEventListener('fullscreenchange',u);u()}
-function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML='<span>Ketuk untuk mulai</span>';const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;
+function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML=`<span>${COBA?'Pilih mini game':'Ketuk untuk mulai'}</span>`;const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;
   if(S_.jadi){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,116,116);c.translate(58,146);c.scale(.76,.76);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))}}
 function pakaiSimpanan(s){S_=rapikan(s);S_.hari=S_.hg;gantiMisi();me.d=S_.d;me.wear=S_.wear}
 async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.getItem('buntel-suara'));if(q)[A.sfx,A.musik,A.alam=true]=q}catch(e){}
   let s=d;if(!s)try{s=JSON.parse(localStorage.getItem(KUNCI))}catch(e){lokal=false}
-  S_=baru();me=new Pet(S_.d,{});if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);
+  S_=baru();me=new Pet(S_.d,{});if(COBA)mulaiCoba();else if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);
   try{await Promise.race([Promise.all(['400 30px "Cherry Bomb One"','500 20px Fredoka','800 20px Fredoka'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]);PLC.clear();lap.clear();spr.clear();UBN.clear()}catch(e){}
   // huruf papan nama yang telat datang di jaringan pelan: gambar ulang sekali lagi begitu siap
   document.fonts.ready.then(()=>{PLC.clear();lap.clear();spr.clear();UBN.clear();gambarLogo()}).catch(()=>{});

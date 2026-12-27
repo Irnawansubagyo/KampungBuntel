@@ -37,7 +37,7 @@ function hadiahTangga(i,mk=musimK()){const m=MUSIM[mk]||MUSIM[musimK()];if(i%3==
 // ---------- hadiah ----------
 function beri(h){if(h.koin)S_.koin+=h.koin;if(h.it)S_.inv[h.it]=(S_.inv[h.it]||0)+1;if(h.wr){if(S_.baju.includes(h.wr))S_.koin+=60;else S_.baju.push(h.wr)}if(h.fd)S_.food[h.fd]=(S_.food[h.fd]||0)+(h.fn||2);if(h.bahan&&WEBB()){const n=h.bahan>>1;S_.bahan.kayu+=h.bahan-n;S_.bahan.bata+=n}hud()}
 const teksHadiah=h=>[h.koin?`${ic('ui:koin')}${h.koin} koin`:'',h.it?`${ic('it:'+h.it)}${ITEM[h.it].n}`:'',h.wr?`${ic('wr:'+h.wr)}${BAJU[h.wr].n}`:'',h.fd?`${ic('fd:'+h.fd)}${h.fn||2} ${FOOD[h.fd].n}`:'',h.bahan&&WEBB()?`${ic('ui:kayu')}${h.bahan-(h.bahan>>1)} kayu, ${h.bahan>>1} bata`:''].filter(Boolean).map(t=>`<li>${t}</li>`).join('');
-function emit(ev,n=1){if(!S_||!S_.jadi)return;gantiMisi();tutEmit(ev);titahEmit(ev);let ada=crtEmit(ev,n);const cek=(L_,f)=>{for(const q of L_)if(q&&q.e===ev&&q.c<q.n){q.c=Math.min(q.n,q.c+n);ada=1;if(q.c>=q.n)f(q)}};
+function emit(ev,n=1){if(COBA||!S_||!S_.jadi)return;gantiMisi();tutEmit(ev);titahEmit(ev);let ada=crtEmit(ev,n);const cek=(L_,f)=>{for(const q of L_)if(q&&q.e===ev&&q.c<q.n){q.c=Math.min(q.n,q.c+n);ada=1;if(q.c>=q.n)f(q)}};
   const biasa=j=>q=>{X.menang();toast(`Misi ${{hr:'harian',mg:'mingguan',ms:'musim',mb:'bareng'}[j]} beres: ${isiT(q)[0]}. Ambil hadiahnya!`,1)};
   const hr=S_.hr,mg=S_.mg;cek(hr.q,biasa('hr'));if(!hr.ok&&hr.q.every(q=>q.c>=q.n)){hr.ok=1;hr.br++;jeda(1).then(()=>{toast(`Semua misi harian beres! Kotaknya nunggu dibuka. ${hr.br} hari beruntun.`,1);X.naik()});emit('hariLengkap')}
   cek(mg.q,biasa('mg'));if(!mg.ok&&mg.q.every(q=>q.c>=q.n)){mg.ok=1;jeda(1).then(()=>{toast('Semua misi mingguan beres! Petinya nunggu dibuka.',1);X.naik()})}

@@ -1,0 +1,27 @@
+// ===================================================================
+// RUANG COBA: buka alamat game dengan ?coba di belakangnya.
+// Semua mini game bisa langsung dimainkan. Tidak ada yang disimpan: rupa dan nama piaraan cuma dibaca dari simpanan asli,
+// tidak pernah ditulis balik. Tenaga, jam, dan jatah harian diisi ulang tiap kali mulai.
+// ===================================================================
+let CBL=0; // 0 = seperti pemain baru, 1 = sedang, 2 = sudah jago
+const CBT=['Awal main','Sedang','Susah'];
+// [kunci, adegan, bekal, nama, ikon, cara main singkat]
+const CBI=[
+ ['Lomba dan main',[['krupuk','krupuk',,'Makan kerupuk','ui:krupuk','Geser, mulutnya ikut'],['balap','balap',,'Balap karung','ui:balap','Ketuk pas kuning'],['bola','bola',,'Timang bola','ui:bola','Jangan sampai jatuh'],['pancing','pancing',,'Mancing','ui:pancing','Tahan, lepas, tarik']]],
+ ['Sekolah',[['hitung','kelas',{mp:'hitung'},'Berhitung','ui:hitung','Pilih yang benar'],['eja','kelas',{mp:'eja'},'Mengeja','ui:eja','Susun hurufnya'],['angklung','kelas',{mp:'angklung'},'Angklung','ui:angklung','Tiru nadanya'],['nusantara','kelas',{mp:'nusantara'},'Nusantara','ui:nusantara','Kenali daerahnya'],['bayang','kelas',{mp:'bayang'},'Tebak bayangan','ui:bayang','Barang apa ini?'],['ujian','kelas',{mp:'ujian'},'Ujian','ui:ujian','Boleh salah dua kali']]],
+ ['Kerja jalanan',[['ngamen','ngamen',,'Ngamen','ui:kentrung','Ikuti nadanya'],['tisu','tisu',,'Jual tisu','ui:tisu','Awas lampu hijau'],['sol','sol',,'Sol sepatu','ui:sol','Jahit yang pas'],['babeh','ngamen',{nk:1},'Kabur dari Babeh','np:babeh','Ngamen tanpa izin']]],
+ ['Kerja pakai ijazah',[['kasir','kasir',,'Kasir','ui:kasir','Hitung kembalian'],['dapur','dapur',,'Tukang goreng','ui:wajan','Jangan gosong'],['kurir','kurir',,'Kurir','ui:kurir','Hindari rintangan'],['kantor','kantor',,'Koperasi','ui:stempel','Setuju atau tolak']]]];
+const CBS=['krupuk','balap','bola','pancing','kelas','ngamen','tisu','sol','kasir','dapur','kurir','kantor'];
+let cbk=null;
+function siapCoba(n,o){const j=[1,2,4][CBL],s=S_;Object.assign(s,{lv:30,xp:0,koin:500,bank:0,hg:1,hari:1,tod:10,kgt:0,skt:0,hri:hriBaru(),nunggu:[],sl:{krupuk:[0,4,8][CBL],balap:[-2.5,2,6][CBL]},skl:{...sklBaru(),l:KRJ[n]?4:j-1,j:KRJ[n]?0:j},krj:{...krjBaru(),iz:1,mr:o&&o.nk?1:0,n:Object.fromEntries(Object.keys(KRJ).map(k=>[k,[0,8,20][CBL]]))}});for(const k in s.st)s.st[k]=90;s.st.energi=100}
+// dipanggil dari pergi(): selain mini game, semua jalan pulangnya ke daftar
+function ruteCoba(n,o){if(n==='judul')return[n,o];if(!CBS.includes(n))return['judul','coba'];siapCoba(n,o);return[n,o]}
+function isiCoba(){return`${pita('ui:aku',`<b>Ruang coba.</b> ${esc(S_.nama)} yang asli aman. Koin, waktu, dan kemajuannya nggak ikut berubah.`)}<div class="sub">${CBT.map((t,i)=>`<button data-a="cbl|${i}" class="${i===CBL?'on':''}">${t}</button>`).join('')}</div>${CBI.map(([j,L_])=>judulK(j)+kotakK(L_.map(([k,,,n,i,t])=>kartu({g:i,n,s:k===cbk?'Terakhir':'',l:lbl(t),b:`<button class="pk" data-a="coba|${k}">Main</button>`})))).join('')}<div class="aksi"><button class="kue" data-a="cbkeluar">Balik ke game asli</button></div>`}
+function bukaCoba(){tutup.f=null;lembar('Coba mini game',null,isiCoba);$('#mulai').innerHTML='<span>Pilih mini game</span>';const q=cbk&&$(`#isi [data-a="coba|${cbk}"]`);q&&q.closest('.kart').scrollIntoView({block:'center'})}
+AKSI.cbl=i=>{CBL=clamp(+i|0,0,2);X.klik();lembar.segar()};
+AKSI.coba=k=>{for(const[,L_]of CBI)for(const a of L_)if(a[0]===k){cbk=k;tutup.f=null;tutup();X.menang();return void pergi(a[1],a[2])}};
+AKSI.cbkeluar=()=>{location.href=location.pathname};
+// tombol 'main lagi' di hasil lomba dan kerja langsung mengulang, tanpa cek jam dan jatah
+if(COBA){AKSI.lomba=k=>AKSI.coba(k)}
+// pinjam rupa dan nama dari simpanan asli, cuma dibaca
+function mulaiCoba(){S_=baru();const a=bacaLokal('buntel-v1');if(a){const r=rapikan(a);S_.nama=r.nama;S_.d=r.d;S_.wear=r.wear}Object.assign(S_,{jadi:1,lihat:1e3,tut:1,bt:240});siapCoba('');gantiMisi();me.d=S_.d;me.wear=S_.wear}

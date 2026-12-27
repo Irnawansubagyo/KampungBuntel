@@ -57,6 +57,10 @@ Aturan lain:
 - Latar digambar dengan `RATA = 1`, jadi tidak ada tepi mengilap, lalu kejenuhannya dikurangi lewat `REDAM`.
 - Benda baru di kampung harus punya alasan ada di situ. Kalau cuma pengisi ruang, jangan ditambahkan.
 
+## Mencoba semua mini game
+
+Buka alamat gamenya dengan `?coba` di belakangnya. Ke-18 mini game langsung bisa dimainkan, dengan tiga pilihan tingkat susah. Ruang ini cuma membaca nama dan rupa piaraan dari simpanan asli, dan tidak pernah menyimpan apa pun (`7a-coba.js`).
+
 ## Aturan plang dan tulisan
 
 Tulisan di dunia game tidak boleh ditempel di atas gambar. Semua lewat `2e-plang.js`:
