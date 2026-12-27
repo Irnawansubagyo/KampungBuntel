@@ -25,7 +25,7 @@ const SMP={
  debu:{n:'gumpalan debu',g:c=>{for(const[x,y,r]of[[-14,-16,16],[12,-17,17],[0,-27,17],[-22,-8,10],[24,-9,10]])F(c,el(x,y,r),'#8d8391');F(c,el(-7,-20,4,6),INK);F(c,el(9,-20,4,6),INK);F(c,el(-8,-22,1.6),'#fff');F(c,el(8,-22,1.6),'#fff');L(c,P('M-3,-11Q1,-8 5,-11'),INK,2.4)}},
  genteng:{n:'pecahan genteng',g:c=>{S(c,P('M-34,0Q-26,-24 -4,-20L-8,0Z'),'#c65a3c',4);S(c,P('M6,0L12,-18Q32,-20 36,-2Z'),'#b04a32',4)}}};
 const SMPK=Object.keys(SMP);
-const sampahAwal=()=>[['kardus',250,770],['daun',620,705],['debu',360,680],['koran',545,790],['kaleng',700,765],['genteng',205,690],['debu',165,748]].map(([k,x,y])=>({k,x,y}));
+const sampahAwal=()=>[['kardus',250,770],['daun',620,705],['debu',455,796],['koran',600,792],['kaleng',735,760],['genteng',205,690],['debu',165,748]].map(([k,x,y])=>({k,x,y}));
 const gambarSampah=(c,s)=>{c.save();c.translate(s.x,s.y);c.globalAlpha=.18;F(c,el(4,0,40,9),INK);c.globalAlpha=1;if(s.k==='debu')c.translate(0,-abs(sin(T*2+s.x))*3);SMP[s.k].g(c);c.restore()};
 // ---------- tampak luar ----------
 function rumahKu(c,x,y,rl){if(!lht(x,300))return;if(rl===2)return rumah(c,x,y,{w:320,k:'#ffd9a0',a:'#e0633f',d:'#3f9c9a',t:'Rumahku'});

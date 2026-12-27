@@ -35,7 +35,7 @@ function waktuStep(dt){const c=cuaca();MD=lerp(MD,c==='cerah'?0:c==='mendung'?.6
   suaraHujan();waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;
   const h=lokalHari()-S_.h0+1;if(h!==S_.hari){const naik_=h>S_.hari;S_.hari=Math.max(1,h);if(naik_&&S_.rl<2)for(let i=0;i<2&&S_.smp.length<8;i++)S_.smp.push({k:pick(SMPK),x:rnd(130,LBR[S_.rl]-130)|0,y:rnd(670,790)|0});if(naik_&&mode!=='judul')toast('Hari ke-'+S_.hari+'. Misi harian ganti baru!')}
   gantiMisi();hudWaktu();
-  if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1)siramP(p)})}
+  if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1){siramP(p);emit('siram')}})}
 const siramP=p=>{p.w=1;const s=p.d*(1-umur(p))/2;p.t=Date.now()-(p.d-s)*1000};
 // bunyi hujan: desis panjang yang diputar berulang
 function suaraHujan(){if(!A.c||A.c.state!=='running')return;const v=A.sfx&&mode!=='judul'?HJ*(['home','tamu','rumahteman','circle'].includes(sceneName)?.018:.05):0;

@@ -1,0 +1,125 @@
+// ===================================================================
+// CERITA WARGA: tiap warga punya rangkaian cerita sendiri. Pemain bebas
+// memilih mulai dari siapa. Satu langkah menyambung ke langkah berikutnya.
+// benang merahnya peti kakek: kuncinya dipecah empat, dititipkan ke empat warga.
+// ===================================================================
+const WARGA=['rt','kumis','sri','ucup'];
+const nW=k=>NPCD[k].n;
+// kejadian khusus per warga: ngobrol_sri, salam_kumis, kado_ucup, kadoikan_kumis, kadopanen_sri
+for(const k of WARGA){EV['ngobrol_'+k]=['Ngobrol sama '+nW(k),'np:'+k];if(k!=='rt'){EV['salam_'+k]=['Salaman sama '+nW(k),'np:'+k];EV['kado_'+k]=['Kasih makanan ke '+nW(k),'np:'+k];EV['kadoikan_'+k]=['Kasih ikan ke '+nW(k),'np:'+k];EV['kadopanen_'+k]=['Kasih hasil kebun ke '+nW(k),'np:'+k]}}
+Object.assign(EV,{pasang:['Pajang perabot di rumah','ui:hias'],pakai:['Coba perabotmu','it:kursi'],siram:['Siram tanaman','ui:siram'],boslele:['Tarik penunggu empang','ui:pancing']});
+// t = yang dia omongin, g = langkah berurutan, z = kata penutup, h = hadiah, kc = dapat potongan kunci peti
+// langkah: [kejadian, jumlah, catatan, {beri: dikasih di awal langkah, bila: syarat langkah dipakai}]
+const CRT={
+ rt:[
+  {n:'Lantainya masih ada, kan?',lv:1,t:['Rumah kakekmu ini dulu paling rapi se-RT. Sekarang… ya, minimal dindingnya masih berdiri.','Kita cari lantainya dulu, yuk. Saya yakin ada di bawah sana.'],
+   g:[['sampah',()=>Math.min(5,S_.smp.length),'Bersihin sampah di rumah satu-satu.',{bila:()=>S_.smp.length>0}],['mandi',1,'Habis bersih-bersih, badan jadi bau. Mandi dulu.']],h:{koin:25,fd:'nasi'},z:'Nah, kelihatan. Ternyata lantainya ada.'},
+  {n:'Rumah kok bergema',lv:1,t:['Sudah bersih, tapi kosong. Kamu bersin, yang jawab temboknya.','Beli satu perabot, pajang, terus dicobain. Kalau nggak enak, minimal jadi pajangan.'],
+   g:[['beli',1,'Beli satu perabot di Toko.'],['pasang',1,'Pajang perabotnya lewat Hias.'],['pakai',1,'Ketuk perabotnya buat nyobain.']],h:{koin:30,it:'foto'},z:'Nah, gemanya berkurang. Ini ada foto lama kakekmu, dipajang, ya.'},
+  {n:'Inspeksi pertama',lv:2,t:['Kampung kita mau ikut lomba Kampung Teladan. Saya mulai dari rumah kamu.','Saya nilai pelan-pelan. Jangan panik, panik itu ada nilainya juga.'],
+   g:[['pasang',2,'Pajang dua barang lagi. Syarat temanya ada di buku misi, tab Bu RT.'],['rt',1,'Panggil Bu RT ke rumah, lalu lulus penilaiannya.']],h:{koin:60,it:'lampu',bahan:6},z:'Sederhana, tapi rapi! Saya catat sebagai rumah yang punya harapan.'},
+  {n:'Atap baru',lv:3,kc:1,t:['Musim hujan masih nadahin ember? Sudah waktunya direnovasi.','Kakekmu dulu ngerjain atap ini sendirian, sambil nyanyi. Suaranya sumbang, tapi atapnya awet.'],
+   g:[['gali',6,'Gali halaman, kumpulin kayu dan bata.'],['renov',1,'Renovasi rumahmu. Tekan Hias, lalu Renovasi.',{bila:()=>S_.rl<2}],['beli',1,'Beli satu barang buat ngerayain.',{bila:()=>S_.rl>1}]],h:{koin:80},z:'Saya masuk nggak perlu nunduk lagi! Oh iya, ini titipan kakekmu. Katanya, kasih kalau cucu saya sudah betah.'},
+  {n:'Tanah kosong di ujung',lv:4,t:()=>WEBB()?['Di sebelah Gang Teman ada tanah nganggur. Bangun rumah bareng, yuk.','Sendiri bisa, rame-rame lebih cepat. Lebih berisik juga.']:['Kampung teladan itu harus guyub.','Coba keliling, bawain tetangga makanan.'],
+   g:[['urunan',3,'Tekan Circle di kampung, lalu taruh bahan bangunan.',{bila:()=>WEBB()}],['kado',3,'Kasih makanan ke tetangga.',{bila:()=>!WEBB()}],['ngobrol',2,'Ceritain ke warga.']],h:{koin:90,bahan:10},z:'Begini baru namanya gotong royong.'},
+  {n:'Kampung Teladan',lv:6,t:['Juri datang sebentar lagi! Satu dorongan terakhir.','Rumahmu kinclong, lombanya menang, musimnya rapi. Bisa, kan?'],
+   g:[['rt',2,'Lulus dua penilaian Bu RT.'],['juara',3,'Juara 1 tiga kali, lomba apa saja.'],['musim',5,'Rapikan yang berjatuhan di Halaman dan Kampung.']],h:{koin:200,it:'piala'},gl:'Warga Teladan',z:'Kampung Buntel resmi jadi Kampung Teladan! Dari gubuk bocor sampai begini. Saya terharu. Pialanya di rumah kamu saja.'}],
+ kumis:[
+  {n:'Dikira hantu',lv:1,t:['Orang baru itu wajib mampir. Dulu saya nggak mampir, sepuluh tahun dikira hantu.','Masuk rumah saya, salaman dulu. Habis itu saya kasih sesuatu yang susah mati.'],
+   g:[['salam_kumis',1,'Masuk rumah Pak Kumis, lalu tekan Salam.'],['pasang',1,'Dikasih lidah mertua! Pajang di rumah lewat Hias.',{beri:{it:'lidah'}}],['ngobrol_sri',1,'Sekarang kenalan sama Mbak Sri di kampung.']],h:{koin:30},z:'Bagus, sudah kenal semua. Tanamannya masih hidup? Sudah saya bilang, susah mati.'},
+  {n:'Cacing nomor satu',lv:2,t:['Kakekmu itu pemancing paling sabar di kampung ini. Saya pemancing paling ngantuk.','Cari cacing dulu, baru ke empang. Ikan pertamamu bawa ke sini, ya.'],
+   g:[['gali',3,'Gali halaman, cari cacing buat umpan.'],['ikan',1,'Ke Empang, tangkap satu ikan.'],['kadoikan_kumis',1,'Masuk rumah Pak Kumis, tekan Kasih, pilih ikannya.']],h:{koin:45,it:'kursi'},z:'Persis tangkapan kakekmu. Sama-sama kecil. Duduk dulu, nih kursinya.'},
+  {n:'Penunggu empang',lv:3,kc:1,t:['Di empang ada penunggunya. Mbah Lele. Tiga generasi nggak ada yang bisa narik.','Dia cuma mau serangga hidup. Kalau tarikannya ngamuk, lepas dulu. Jangan dilawan.'],
+   g:[['serangga',3,'Tangkap serangga di Halaman buat umpan.'],['boslele',1,'Mbah Lele muncul di Empang! Cari bayangan paling besar.']],h:{koin:90},z:'Itu… itu beneran dia! Kakekmu nunggu dua puluh tahun buat lihat ini. Nih, titipannya. Sudah boleh saya kasih.'},
+  {n:'Halaman terakhir',lv:5,t:['Kakekmu nyatet semua ikan yang pernah dia lihat. Halaman terakhirnya kosong.','Kayaknya itu jatahmu.'],
+   g:[['ikan',5,'Mancing lima ikan lagi.'],['koleksi',4,'Tambah empat jenis baru ke buku koleksi.'],['kadoikan_kumis',1,'Bagi satu ikan ke Pak Kumis.']],h:{koin:120,it:'akuarium'},gl:'Juragan Empang',z:'Penuh juga bukunya. Ini akuarium saya, sudah lama nganggur. Isinya terserah kamu.'}],
+ sri:[
+  {n:'Tanah yang baik',lv:1,t:['Tanah kampung ini subur, lho. Ditanami tumbuh, digali kadang dapat sandal.','Coba satu tanaman, dari awal sampai metik. Bibitnya saya yang modalin.'],
+   g:[['gali',2,'Gemburin dulu tanah di Halaman.'],['tanam',1,'Dikasih uang bibit. Ketuk gundukan di kebun, pilih Tomat.',{beri:{koin:8}}],['siram',1,'Ketuk tanamannya buat nyiram, biar cepat.'],['panen',1,'Tunggu buahnya muncul, terus ketuk buat metik.']],h:{koin:35,it:'tikar'},z:'Tanganmu dingin. Ini tikar pandan, biar nggak duduk di tanah terus.'},
+  {n:'Bayar pakai tomat',lv:2,t:['Kakekmu langganan klepon saya. Bayarnya pakai tomat.','Kamu penerusnya, kan? Berarti tomatnya diterusin juga.'],
+   g:[['panen',3,'Panen kebunmu.'],['kadopanen_sri',2,'Masuk rumah Mbak Sri, tekan Kasih, pilih hasil kebun.']],h:{koin:40,fd:'klepon',fn:4},z:'Lunas! Nih kleponnya. Awas, gulanya suka muncrat.'},
+  {n:'Katering hajatan',lv:3,kc:1,t:['Ada hajatan, pesanan numpuk. Saya masak, kamu yang antar.','Jangan dimakan di jalan, ya. Kakekmu dulu begitu.'],
+   g:[['panen',4,'Panen bahan buat dapur Mbak Sri.'],['kado_kumis',1,'Dikasih kotak klepon. Antar ke rumah Pak Kumis.',{beri:{fd:'klepon',fn:3}}],['kado_ucup',1,'Satu lagi buat Dek Ucup.']],h:{koin:90},z:'Sampai semua? Utuh? Wah, beda sama kakekmu. Ini titipannya, saya bungkus daun pisang biar nggak karatan.'},
+  {n:'Yang aneh-aneh',lv:5,t:['Kampung ini banyak nyimpen barang aneh. Kakekmu hobi ngumpulin.','Terusin koleksinya, yuk. Siapa tahu ada yang nyari giginya.'],
+   g:[['album',3,'Gali barang temuan di Halaman.'],['serangga',5,'Tangkap serangga, siang dan malam beda jenisnya.'],['ngobrol_sri',1,'Pamerin ke Mbak Sri.']],h:{koin:110,it:'rak'},gl:'Tangan Dingin',z:'Gigi palsunya jangan dicoba. Punya Pak Kumis itu.'}],
+ ucup:[
+  {n:'Anak lapangan',lv:1,t:['Kamu cucunya Kakek Buntel? Katanya jago. Buktiin!','Pemanasan main bola dulu di rumah, baru ke lapangan.'],
+   g:[['main',1,'Di rumah, tekan Main buat pemanasan.'],['lomba',1,'Ikut lomba apa saja di Lapangan.']],h:{koin:35,it:'layangan',fd:'cilok'},z:'Oke, kamu boleh main sama aku. Ciloknya aku yang traktir.'},
+  {n:'Latihan rahasia',lv:2,t:['Rahasia juara itu latihan. Sama nyontek. Tapi jangan bilang Bu RT.','Kombo bola delapan kali, habis itu juara satu. Gampang. Kata aku.'],
+   g:[['bola',1,'Bikin kombo 8 di timang bola.'],['juara',1,'Juara 1 lomba apa saja.']],h:{koin:55,fd:'doger',fn:3},z:'Hah, beneran bisa? Aku aja baru sampai lima. Eh, lupain.'},
+  {n:'Karung juara',lv:3,kc:1,t:['Pak Kumis pernah juara balap karung tiga kali. Yang ngalahin dia itu kakekmu!','Rekornya belum pecah. Aku mau lihat langsung dari pinggir.'],
+   g:[['lomba',2,'Latihan dua lomba lagi.'],['juara_balap',1,'Menang balap karung.']],h:{koin:100,wr:'ultah'},z:'KAMU HEBAT! Eh, maksudku, lumayan. Nih, titipan kakekmu. Aku simpan di kaus kaki.'},
+  {n:'Ekspedisi malam',lv:4,t:['Di halamanmu ada cahaya kecil-kecil kalau malam. Kata Mbak Sri kunang-kunang. Kataku alien.','Tangkap, terus kita lihat siapa yang bener.'],
+   g:[['kunang',3,'Tangkap kunang-kunang di Halaman, malam hari.'],['ngobrol_ucup',1,'Kabarin Dek Ucup.']],h:{koin:90,it:'tumblr'},gl:'Jagoan Lapangan',z:'Oke, kunang-kunang. Tapi alien juga bisa nyamar.'}]};
+// titipan harian: sesudah ceritanya habis atau naik level dulu, tiap warga punya satu titipan per hari
+const TITIP={
+ kumis:[[['gali',4,'Cari cacing dulu.'],['ikan',2,'Terus mancing dua ikan.'],['kadoikan_kumis',1,'Satu buat Pak Kumis.']],[['serangga',2,'Tangkap serangga buat umpan.'],['ikan',2,'Mancing dua ikan.']],[['main',1,'Pemanasan dulu.'],['ngobrol_ucup',1,'Cek Dek Ucup masih latihan.']]],
+ sri:[[['tanam',2,'Tanam dua bibit.'],['siram',2,'Siram dua-duanya.'],['panen',3,'Petik hasilnya.']],[['panen',4,'Panen kebunmu.'],['kadopanen_sri',1,'Kasih satu ke Mbak Sri.']],[['musim',3,'Pungut yang berjatuhan.'],['kado_kumis',1,'Anterin makanan ke Pak Kumis.']]],
+ ucup:[[['main',1,'Pemanasan main bola.'],['lomba',2,'Ikut dua lomba.']],[['serangga',3,'Tangkap tiga serangga.'],['ngobrol_ucup',1,'Pamerin ke Dek Ucup.']],[['lomba',1,'Latihan sekali.'],['juara',1,'Terus juara satu.']]],
+ rt:[[['mandi',1,'Mandi dulu, biar warga nggak kabur.'],['salam',2,'Salaman sama dua tetangga.']],[['musim',4,'Rapikan yang berjatuhan.'],['ngobrol_rt',1,'Lapor ke Bu RT.']],[['gali',5,'Kumpulin bahan bangunan.'],['kado',1,'Kasih makanan ke tetangga.']]]};
+const KATATITIP={kumis:['Kumis saya rontok sehelai. Biar nggak kepikiran, bantu saya, ya.','Hari ini saya sibuk. Sibuk istirahat. Titip ini, ya.','Ayam saya bikin ulah lagi. Sekalian beresin yang ini.'],sri:['Pesanan klepon lagi banyak. Saya butuh orang yang bisa diandalkan.','Kebun warga mulai sepi. Yuk, ramaikan.','Dapur saya ngebul, tangan saya cuma dua.'],ucup:['Ada tantangan baru! Aku yang bikin, jadi susah.','PR-ku banyak. Kamu ngerjain yang ini, aku ngerjain PR.','Yang kalah beliin cilok. Ayo!'],rt:['Kampung teladan harus tetap teladan. Ini daftarnya.','Ada tamu dari kampung sebelah. Kita tunjukkan yang terbaik.','Saya keliling dari pagi. Yang ini tolong, ya.']};
+const TRIMS=['Makasih! Kampung jadi enak lagi.','Kamu memang bisa diandalkan.','Besok saya cari kamu lagi, ya.'];
+
+// ---------- keadaan ----------
+// tiap warga: i = cerita ke berapa, s = 0 belum diambil / 1 jalan / 2 siap lapor, l = langkah, c = hitungan,
+// g = langkah yang dipakai [kejadian, jumlah, nomor asli], tp = titipan (nomor hari), td = titipan terakhir selesai
+const crtBaru=()=>Object.fromEntries(WARGA.map(k=>[k,{i:0,s:0,l:0,c:0,g:[],tp:0,td:0}]));
+const hariIni=()=>lokalHari();
+function defTitip(k,h){const L_=TITIP[k].filter(g=>g.every(([e])=>S_.lv>=(LV[e]||1))),A_=L_.length?L_:[[['gali',4,'Rapikan halaman.'],['salam',1,'Mampir ke tetangga.']]];return{n:'Titipan '+nW(k),tp:h,t:[KATATITIP[k][acakTetap('kt'+k+h)*KATATITIP[k].length|0]],g:A_[acakTetap('tt'+k+h)*A_.length|0],h:{koin:28+Math.min(60,S_.lv*4),bahan:3},z:TRIMS[acakTetap('tz'+k+h)*TRIMS.length|0]}}
+// cerita yang sedang dipegang warga k (atau yang akan ditawarkan)
+function crtDef(k){const a=S_.crt[k];if(a.s&&a.tp)return defTitip(k,a.tp);const d=CRT[k][a.i];if(a.s)return d;if(d&&S_.lv>=d.lv)return d;return a.td<hariIni()&&(a.i>0||S_.lv>1)?defTitip(k,hariIni()):null}
+// tawar: mau ngasih cerita, lapor: tunggu dilapori, cari: langkah sekarang ketemu dia
+function crtTanda(k){const a=S_.crt[k];if(a.s===2)return'lapor';if(!a.s)return crtDef(k)?'tawar':WARGA.some(j=>crtLangkah(j)&&ketemu(crtLangkah(j).e)===k)?'cari':'';return WARGA.some(j=>{const q=crtLangkah(j);return q&&ketemu(q.e)===k})?'cari':''}
+const ketemu=e=>{const m=/^(?:ngobrol|salam|kado|kadoikan|kadopanen)_(\w+)$/.exec(e);return m?m[1]:null};
+// langkah sekarang dalam bentuk yang sama dengan misi lain {e,n,c}, supaya petunjuknya bisa dipakai bareng
+function crtLangkah(k){const a=S_.crt[k];if(a.s!==1)return null;const q=a.g[a.l];return q?{e:q[0],n:q[1],c:a.c,w:k,ct:catatan(k,a.l)}:null}
+const catatan=(k,l)=>{const a=S_.crt[k],d=crtDef(k),q=d&&d.g[a.g[l][2]];return q?q[2]:EV[a.g[l][0]]?val(EV[a.g[l][0]][0]):''};
+function crtTerima(k){const a=S_.crt[k],d=crtDef(k);if(!d||a.s)return;a.g=d.g.map((q,j)=>[q[0],val(q[1]),j,q[3]]).filter(q=>!(q[3]&&q[3].bila)||q[3].bila()).map(q=>[q[0],Math.max(1,q[1]),q[2]]);a.s=1;a.l=0;a.c=0;a.tp=d.tp||0;crtMulaiLangkah(k)}
+function crtMulaiLangkah(k){const a=S_.crt[k],d=crtDef(k),q=d.g[a.g[a.l][2]];if(q&&q[3]&&q[3].beri){beri(q[3].beri);const h=q[3].beri;toast(h.it?ITEM[h.it].n+' masuk gudang.':h.fd?`Dapat ${h.fn||2} ${FOOD[h.fd].n}.`:'+'+h.koin+' koin.',1)}simpan();hud()}
+function crtEmit(ev,n){let ada=0;for(const k of WARGA){const a=S_.crt[k];if(a.s!==1)continue;const q=a.g[a.l];if(!q||q[0]!==ev)continue;ada=1;a.c=Math.min(q[1],a.c+n);if(a.c<q[1])continue;S_.koin+=6;xp(12);X.menang();const t=catatan(k,a.l);a.l++;a.c=0;
+  if(a.l>=a.g.length){a.s=2;jeda(.9).then(()=>toast(`Beres! Balik ke ${nW(k)}, ya.`,1))}
+  else{const x=catatan(k,a.l);jeda(.9).then(()=>toast('Lanjut: '+x,1));crtMulaiLangkah(k)}}
+ return ada}
+const kunciPeti=()=>WARGA.filter(k=>S_.kunci[k]).length;
+
+// ---------- ngobrol sama warga ----------
+// true kalau obrolannya soal cerita, jadi basa-basi biasa tidak perlu
+function temuWarga(p){const k=p.id;if(!S_.crt||!S_.crt[k]||DLG)return false;const a=S_.crt[k];
+ if(a.s===2){selesaiCerita(k,p);return true}
+ if(a.s===0){const d=crtDef(k);if(d){tawarCerita(k,p,d);return true}}
+ return false}
+async function tawarCerita(k,p,d,awal){const j=await dialog({ic:'np:'+k,nm:nW(k),p,t:val(d.t),jd:d.n,h:d.h,kc:d.kc,b:[['gantung','Siap! Gantung di layar'],['ya','Siap, catat di buku'],['','Nanti dulu']]});
+ if(!S_.crt||S_.crt[k].s)return;
+ if(!j){p&&p.talk(pick(['Santai, saya tunggu.','Nggak buru-buru, kok.','Oke, kapan-kapan.']));return}
+ crtTerima(k);if(j==='gantung')gantung('c:'+k,1);X.pop();if(p){p.muka('happy',1.6,{arm:1})}const q=crtLangkah(k);q&&toast(j==='gantung'?q.ct:'Masuk buku misi.',1);if(awal&&bantuan())jeda(1).then(()=>{const q=crtLangkah(k);q&&!PD&&pandu(q)})}
+async function selesaiCerita(k,p){const a=S_.crt[k],d=crtDef(k),tp=a.tp;await dialog({ic:'np:'+k,nm:nW(k),p,t:[d.z],jd:d.n,dapat:1,h:d.h,kc:d.kc,gl:d.gl,b:[['ok','Terima hadiah']]});if(S_.crt[k]!==a||a.s!==2)return;
+ beri(d.h);xp(tp?20:34);if(d.gl&&!S_.gelar.includes(d.gl))S_.gelar.push(d.gl);a.s=0;a.g=[];a.l=a.c=0;a.tp=0;if(tp)a.td=hariIni();else a.i++;if(S_.pin==='c:'+k)S_.pin='';X.naik();if(p){p.muka('happy',2,{arm:1});bintang(p.x,p.y-150,24)}
+ if(d.kc&&!S_.kunci[k]){S_.kunci[k]=1;const n=kunciPeti();toast(n<4?`Potongan kunci ke-${n} dari 4!`:'Kuncinya lengkap! Buka peti di rumah.',1)}
+ simpan();hud()}
+
+// ---------- peti kakek ----------
+ITEM.petik={n:'Peti kakek',p:0,lv:1,ms:1,t:['jadul'],w:150,h:104,use:'petik',g:c=>{S(c,rr(-72,-62,144,60,8),'#8a5430',7,c=>{for(const x of[-40,0,40])F(c,rr(x-1.5,-62,3,60),'rgba(50,20,10,.3)')});S(c,P('M-72,-62C-72,-104 72,-104 72,-62Z'),'#a8683a',7);for(const x of[-46,46])S(c,rr(x-8,-96,16,94,3),'#d9a53a',4);S(c,rr(-18,-74,36,34,7),'#ffc832',5);F(c,el(0,-60,5.5),INK);F(c,pg(-3,-58,3,-58,5,-46,-5,-46),INK)},
+ // sesudah dibuka: tutupnya nganga, suratnya kelihatan
+ live(c,t){if(!S_.peti)return;S(c,P('M-72,-60C-78,-112 78,-112 72,-60Z'),'#4a2c1a',6);c.save();c.translate(-8,-72);c.rotate(-.12);S(c,rr(-24,-18,48,36,4),'#fff3d6',4);L(c,P('M-22,-15L0,4L22,-15'),'#d8a866',4);c.restore();S(c,P('M-74,-92C-80,-136 80,-136 74,-92L70,-86C50,-104 -50,-104 -70,-86Z'),'#a8683a',6);for(const x of[-46,46])S(c,rr(x-8,-122,16,24,3),'#d9a53a',4);S(c,rr(-74,-64,148,10,4),'#8a5430',4)}};
+UI.surat=c=>{c.rotate(-.08);S(c,rr(-34,-26,68,52,5),'#fff3d6',5);L(c,P('M-32,-22L0,6L32,-22'),'#d8a866',5);S(c,el(0,8,9),'#e5324b',3)};
+UI.kcp=c=>{c.rotate(-.6);S(c,el(-16,0,17),'#ffc832',5);F(c,el(-16,0,7),'#fff8ee');S(c,rr(0,-5,36,10,3),'#ffc832',4);S(c,rr(20,3,7,12,2),'#ffc832',3)};
+UI.bantu=c=>{S(c,P('M0,-38C-24,-38 -32,-14 -20,2C-13,10 -13,14 -12,20H12C13,14 13,10 20,2C32,-14 24,-38 0,-38Z'),'#ffd84d',6);S(c,rr(-11,22,22,12,4),'#b7a9b5',4);c.fillStyle='#4b2136';c.font='800 34px "M PLUS Rounded 1c",sans-serif';c.textAlign='center';c.fillText('?',0,2)};
+const petiAda=s=>{if(!s.items.some(i=>i.k==='petik'))s.items.push({k:'petik',x:s.rl?ruangRL(s.rl).jd[0]:592,y:664})};
+async function petikKakek(it){const n=kunciPeti();it.gy=.5;X.klik();
+ if(S_.peti)return void dialog({ic:'ui:surat',nm:'Surat kakek',t:['Buat cucuku. Yang bikin betah itu bukan rumahnya, tapi orang-orang di sekitarnya.','Sekolah yang tinggi, ya. Kakek nonton dari sini.'],b:[['ok','Lipat lagi']]});
+ if(n<4){me.talk(n?`Baru ${n} potong kuncinya.`:'Terkunci. Di gemboknya ada tulisan…',2.4);return void dialog({ic:'it:petik',nm:'Peti kakek',kp:1,t:n?[`Sudah ada ${n} dari 4 potongan kunci. Sisanya masih di ${WARGA.filter(k=>!S_.kunci[k]).map(nW).join(', ')}.`]:['Di gemboknya ada ukiran: “Kuncinya Kakek pecah empat. Tanya Bu RT, Pak Kumis, Mbak Sri, sama Ucup.”'],b:[['ok','Oke']]})}
+ const my=tok;me.muka('wow',2);X.gosok();for(let i=0;i<4;i++){nada(500+i*140,.12,'square',.12);it.gy=.3;bintang(it.x,it.y-70,8);await jeda(.35)}if(tok!==my)return;X.naik();
+ await dialog({ic:'ui:surat',nm:'Surat kakek',t:['Buat cucuku. Kalau surat ini kebaca, berarti kamu sudah kenal mereka semua. Itu warisan yang sebenarnya.','Kakek cuma sekolah sampai kelas tiga SD. Habis itu kerja di jalan, jualan apa saja yang laku.','Di dasar peti ada tabungan, sedikit-sedikit sejak kamu lahir. Itu uang sekolahmu. Pakai baik-baik, ya.'],jd:'Isi peti kakek',dapat:1,h:{koin:300,wr:'blangkon'},gl:'Cucu Kakek',b:[['ok','Makasih, Kek']]});
+ if(S_.peti)return;S_.peti=1;beri({koin:300,wr:'blangkon'});if(!S_.gelar.includes('Cucu Kakek'))S_.gelar.push('Cucu Kakek');xp(120);bintang(me.x,me.y-140,34);me.muka('nangis',2.4);simpan();hud()}
+
+// ---------- tanda di atas kepala ----------
+function tandaWarga(c,p){if(!S_.crt||!S_.crt[p.id]||p.say||DLG)return;const t=crtTanda(p.id);if(!t)return;const y=p.y-p.z-(p.d.t==='kelinci'?270:p.wear.head?252:232)*p.s-abs(sin(T*3.4))*10;c.save();c.translate(p.x,y);
+ if(t==='cari'){S(c,rr(-26,-18,52,32,14),'#fff8ee',4);for(const x of[-12,0,12])F(c,el(x,-2,4),'#7f61c4')}
+ else{c.font='400 58px "Mochiy Pop One",sans-serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=13;c.strokeStyle='#4b2136';c.strokeText(t==='tawar'?'!':'?',0,18);c.fillStyle=t==='tawar'?'#ffd23f':'#9be27a';c.fillText(t==='tawar'?'!':'?',0,18)}c.restore()}
+
+// ---------- simpanan ----------
+// pemain lama: bab yang sudah lewat dihitung sebagai cerita yang sudah selesai
+function pindahBab(b){const n=b-1,o=crtBaru(),kc={};o.rt.i=n>=11?6:n>=8?5:n>=7?4:n>=5?3:n>=1?1:0;o.kumis.i=n>=6?2:n>=2?1:0;o.sri.i=n>=10?4:n>=8?2:n>=3?1:0;o.ucup.i=n>=9?3:n>=4?1:0;if(o.rt.i>3)kc.rt=1;if(o.ucup.i>2)kc.ucup=1;if(o.sri.i>2)kc.sri=1;return[o,kc]}
+function bersihCrt(s,n){const o=crtBaru(),v=s&&typeof s==='object'?s:{};for(const k of WARGA){const a=v[k];if(!a||typeof a!=='object')continue;const q=o[k];q.i=Math.floor(n(a.i,0,0,CRT[k].length));q.td=Math.floor(n(a.td,0,0,1e6));q.tp=Math.floor(n(a.tp,0,0,1e6));q.s=Math.floor(n(a.s,0,0,2));
+  q.g=(Array.isArray(a.g)?a.g:[]).slice(0,6).filter(g=>Array.isArray(g)&&Object.prototype.hasOwnProperty.call(EV,g[0])).map(g=>[g[0],Math.floor(n(g[1],1,1,99)),Math.floor(n(g[2],0,0,5))]);q.l=Math.floor(n(a.l,0,0,q.g.length));q.c=Math.floor(n(a.c,0,0,99));
+  if(!q.g.length||!q.tp&&!CRT[k][q.i])q.s=0;if(q.s===1&&q.l>=q.g.length)q.s=2;if(!q.s){q.g=[];q.l=q.c=q.tp=0}}return o}

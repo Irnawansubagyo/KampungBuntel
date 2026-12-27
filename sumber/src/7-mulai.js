@@ -1,13 +1,13 @@
 // ===================================================================
 // JUDUL, PEMBUATAN PET, INPUT, PUTARAN UTAMA
 // ===================================================================
-ADEGAN.judul={w:3400,fokus:()=>330,
- masuk(){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';Object.assign(me,{d:S_.d,wear:S_.wear,x:330,y:762,s:1.15,z:0,bz:0,dir:1,hold:null,foam:[],dirt:0,karung:0,ox:0});this.o=[npc('ucup',{ox:-150,y:796}),npc('sri',{ox:160,y:716,dir:-1}),npc('kumis',{ox:362,y:742,dir:-1}),npc('rt',{ox:-345,y:735}),new Pet({w:'klepon',t:'gajah',e:'rubah',c:'totol',m:'bulat'},{wear:{head:'caping'},ox:560,y:716,dir:-1}),new Pet({w:'arang',t:'kucing',e:'kucing',c:'celup',m:'ngantuk'},{wear:{body:'syal'},ox:-545,y:712})];this.ay={x:0,y:806,z:0,dir:-1,t:0,run:0,s:.9};this.jt=1},
+ADEGAN.judul={w:3400,fokus:()=>330,get bawah(){const m=$('#menu');return m.hidden?0:m.offsetHeight+60},
+ masuk(o){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';if(o==='menu')bukaMenu();Object.assign(me,{d:S_.d,wear:S_.wear,x:330,y:762,s:1.15,z:0,bz:0,dir:1,hold:null,foam:[],dirt:0,karung:0,ox:0});this.o=[npc('ucup',{ox:-150,y:796}),npc('sri',{ox:160,y:716,dir:-1}),npc('kumis',{ox:362,y:742,dir:-1}),npc('rt',{ox:-345,y:735}),new Pet({w:'klepon',t:'gajah',e:'rubah',c:'totol',m:'bulat'},{wear:{head:'caping'},ox:560,y:716,dir:-1}),new Pet({w:'arang',t:'kucing',e:'kucing',c:'celup',m:'ngantuk'},{wear:{body:'syal'},ox:-545,y:712})];this.ay={x:0,y:806,z:0,dir:-1,t:0,run:0,s:.9};this.jt=1},
  keluar(){$('#title').hidden=true;me.s=1;mode=null},
  step(dt){for(const p of[me,...this.o])p.x=cam.x+VW/2+p.ox;this.ay.x=cam.x+VW/2+232;for(const o of this.o)o.step(dt);this.jt-=dt;if(this.jt<0){this.jt=rnd(.6,1.4);const p=pick([me,me,...this.o]);p.muka('happy',1.3,{arm:1});p.jump(rnd(260,430))}},
  draw(c,dt){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);[me,...this.o].sort((a,b)=>a.y-b.y).forEach(p=>drawPet(c,p));drawAyam(c,this.ay);partikel(c,dt);malam(c,3400,.8,(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,140,'#ffb84a']))}};
 ADEGAN.maker={w:1000,fokus:()=>500,
- masuk(){mode='maker';tampil(0,0,0);$('#maker').hidden=false;Object.assign(me,{d:S_.d,wear:{},x:500,z:0,bz:0,s:1.5,dir:1,eye:'open',et:0,dirt:0});gTab('w')},
+ masuk(){mode='maker';tampil(0,0,1);$('#back span').textContent='Menu';$('#title').hidden=true;$('#maker').hidden=false;tahapM(0);Object.assign(me,{d:S_.d,wear:{},x:500,z:0,bz:0,s:1.5,dir:1,eye:'open',et:0,dirt:0});gTab('w')},
  keluar(){$('#maker').hidden=true;me.s=1;mode=null},
  step(){const f=$('#maker form'),p=innerHeight<480&&innerWidth>innerHeight;me.x=p?cam.x+VW*.215:500;me.y=p?H-VH*.13:H-VH+(innerHeight-f.offsetHeight-22)/SC-54;me.s=p?VH/390:clamp((me.y-(H-VH))/330,.8,1.7)},
  draw(c,dt){const y0=H-VH;['#ffd3db','#fff0ee','#ff9fb4','#fff0ee','#a9d99c','#fff0ee','#ffb9c6','#ff8fa8'].forEach((k,i)=>{const y=y0+(i-.4)*VH*.13+sin(T*.6+i)*6;F(c,P(`M-900,${y}Q-400,${y-34} 100,${y}T1100,${y}T2100,${y}V1200H-900Z`),k)});
@@ -18,25 +18,55 @@ function gTab(k){mt=k;$('#mtab').innerHTML=Object.entries(TABS).map(([a,v])=>`<b
   document.querySelectorAll('#opsi button').forEach(b=>{const c=b.querySelector('canvas').getContext('2d'),d={...S_.d,[k]:b.dataset.o};c.translate(66,k==='m'||k==='w'?148:k==='t'?146:124);const s=k==='m'?.94:k==='w'?.74:k==='t'?.56:.62;c.scale(s,s);if(k==='m')c.translate(0,20);if(k==='e')c.translate(18,0);drawPet(c,mini({d},{noSh:1,fx:k==='e'?.9:.2}))})}
 $('#mtab').onclick=e=>{const b=e.target.closest('button');if(b){audio();X.klik();gTab(b.dataset.t)}};
 $('#opsi').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();X.pop();S_.d[mt]=b.dataset.o;me.d=S_.d;me.sv+=2.6;me.muka('happy',.7);const x=$('#opsi').scrollLeft;gTab(mt);$('#opsi').scrollLeft=x};
-const NAMA=['Klepon','Cimol','Onde','Buntel','Moci','Getuk','Combro','Lemper','Cireng','Serabi','Risol','Bakwan'];
-$('#acak').onclick=()=>{audio();X.pop();for(const k in TABS)S_.d[k]=pick(Object.keys(TABS[k][1]));me.d=S_.d;me.jump();$('#nama').value=pick(NAMA);gTab(mt)};
-$('#maker form').onsubmit=e=>{e.preventDefault();audio();S_.nama=$('#nama').value.trim()||pick(NAMA);S_.jadi=1;S_.bab=1;S_.lihat=BARU_V;S_.smp=sampahAwal();mulaiBab();S_.h0=lokalHari();S_.hari=1;gantiMisi();X.menang();$('#nama').blur();masukRumah();const my=S_;setTimeout(()=>{if(S_===my&&sceneName==='home'){me.talk(`Halo! Aku ${S_.nama}. Ini… rumah kita?`,4);pandu(S_.tugas[0])}},1700)};
+const NAMA=['Klepon','Cimol','Onde','Moci','Getuk','Combro','Lemper','Cireng','Serabi','Risol','Bakwan','Cenil','Nastar','Lupis','Cilok','Wajik'];
+$('#acak').onclick=()=>{audio();X.pop();for(const k in TABS)S_.d[k]=pick(Object.keys(TABS[k][1]));me.d=S_.d;me.jump();gTab(mt)};
+// dua tahap: bikin rupanya, lalu kasih nama
+function tahapM(n){$('#rupa').hidden=!!n;$('#namai').hidden=!n;if(!n)return;usulan();me.muka('wow',1.6);me.talk('Namaku siapa?',3)}
+function usulan(){const L_=[...NAMA].sort(()=>R()-.5).slice(0,4);$('#usul').innerHTML=L_.map(n=>`<button type="button">${n}</button>`).join('')+'<button type="button" data-u="1">Yang lain</button>'}
+const namaJadi=()=>$('#nama').value.replace(/\s+/g,' ').trim().slice(0,12);
+const tombolNama=()=>{const n=namaJadi();$('#jadi').textContent=n?`Halo, ${n}!`:'Pakai nama ini'};
+$('#lnama').onclick=()=>{audio();X.klik();tahapM(1);tombolNama();if(!SENTUH)$('#nama').focus()};
+$('#balikr').onclick=()=>{audio();X.klik();$('#nama').blur();tahapM(0)};
+$('#usul').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();X.pop();if(b.dataset.u)return usulan();$('#nama').value=b.textContent;tombolNama();me.jump();me.muka('happy',1.2);me.talk(b.textContent+'?',1.6)};
+$('#nama').addEventListener('input',()=>{tombolNama();me.sv+=1.2});
+// papan ketik HP: naikkan kotaknya supaya tidak ketutup
+if(window.visualViewport){const f=()=>{const v=visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
+$('#maker form').onsubmit=e=>{e.preventDefault();if(sceneName!=='maker'||tirai)return;if($('#namai').hidden)return $('#lnama').onclick();audio();const n=namaJadi();if(!n){X.kalah();me.talk('Kasih nama dulu, dong.');me.muka('open',1.4,{m:'sad'});return}
+  cadangkan();S_.nama=n;S_.jadi=1;S_.lihat=BARU_V;S_.smp=sampahAwal();petiAda(S_);S_.bantu=Date.now()+36e5;S_.h0=lokalHari();S_.hari=1;gantiMisi();X.menang();$('#nama').blur();me.d=S_.d;me.wear=S_.wear;potret();simpan();siapJudul();pergi('awal')};
+// Buntel yang diganti tidak langsung hilang: disimpan satu, bisa dikembalikan dari Pilihan
+const KLAMA=KUNCI+'-lama';
+const bacaLokal=k=>{try{const s=JSON.parse(localStorage.getItem(k));return s&&s.jadi?s:null}catch(e){return null}};
+function cadangkan(){const s=bacaLokal(KUNCI);if(s&&s.id!==S_.id)try{localStorage.setItem(KLAMA,JSON.stringify(s))}catch(e){}}
+function batalMaker(){const s=bacaLokal(KUNCI);S_=baru();if(s)pakaiSimpanan(s);me.d=S_.d;me.wear=S_.wear;siapJudul();pergi('judul','menu')}
 function bukaMaker(){$('#title').hidden=true;pergi('maker')}
-function masukRumah(){me.d=S_.d;me.wear=S_.wear;potret();pergi('home');simpan()}
+function masukRumah(){me.d=S_.d;me.wear=S_.wear;potret();pergi('home');simpan();mauSambut(1500)}
 
 // ---------- INPUT ----------
 let ptr=null;
 new ResizeObserver(ukurBawah).observe($('#bawah'));
 cv.addEventListener('pointerdown',e=>{audio();JARI=e.pointerType==='mouse'?0:20;if(tirai||!scene)return;cv.setPointerCapture?.(e.pointerId);const[x,y]=keDunia(e.clientX,e.clientY);ptr={x:e.clientX,y:e.clientY,m:0,h:scene.down&&scene.down(x,y)}});
 cv.addEventListener('pointermove',e=>{const[x,y]=keDunia(e.clientX,e.clientY);if(!ptr){if(e.pointerType==='mouse'&&me&&!me.path&&(mode===null||mode==='maker')){me.lx=clamp((x-me.x)/200,-1,1);me.ly=clamp((y-me.y+110)/200,-1,1)}return}
-  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
-const angkat=e=>{if(!ptr)return;const p=ptr;ptr=null;if(!scene)return;const[x,y]=keDunia(e.clientX,e.clientY);scene.up&&scene.up(x,y,!p.m);if(!p.h&&!p.m&&scene.tap){cam.manual=0;scene.tap(x,y)}};
+  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='awal'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
+const angkat=e=>{if(!ptr)return;const p=ptr;ptr=null;if(!scene)return;const[x,y]=keDunia(e.clientX,e.clientY);scene.up&&scene.up(x,y,!p.m);if(!p.h&&!p.m&&scene.tap){cam.manual=0;scene.tap(x,y);if(me.path&&!mode)tutEmit('jalan')}};
 cv.addEventListener('pointerup',angkat);cv.addEventListener('pointercancel',()=>{if(ptr&&scene.up)scene.up(-1,-1,0);ptr=null});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){if(!$('#lapis').hidden)tutup();else if(!$('#tray').hidden)scene.batal?scene.batal():tray();return}if(!$('#lapis').hidden||!scene||tirai)return;if((e.key===' '||e.key==='Enter')&&mode==='lomba'&&!e.repeat){e.preventDefault();if(sceneName==='pancing'&&g&&g.st==='siap')return;scene.down(500,600)}
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){if(!$('#lapis').hidden)tutup();else if(!$('#tray').hidden)scene.batal?scene.batal():tray();return}if(!$('#lapis').hidden||!scene||tirai||DLG)return;if(mode==='lomba'&&scene.tombol){if(!e.repeat&&scene.tombol(e.key))e.preventDefault();return}
+  if((e.key===' '||e.key==='Enter')&&mode==='lomba'&&!e.repeat){e.preventDefault();if(sceneName==='pancing'&&g&&g.st==='siap')return;scene.down(500,600)}
   if(/^Arrow/.test(e.key)&&mode===null&&me.y){e.preventDefault();const d={ArrowLeft:[-170,0],ArrowRight:[170,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];me.walk(clamp(me.x+d[0],90,scene.w-90),clamp(me.y+d[1],655,812),330)}});
 addEventListener('keyup',e=>{if(e.key===' '&&sceneName==='pancing'&&g)g.tahan=0});
-$('#mulai').onclick=()=>{audio();X.menang();if(S_.jadi)masukRumah();else bukaMaker()};
+$('#mulai').onclick=()=>{audio();X.menang();bukaMenu()};
+function bukaMenu(){$('#mulai').hidden=true;$('#menu').hidden=false;siapJudul();ukurBawah()}
+$('#lanjut').onclick=()=>{audio();if(tirai)return;if(!S_.jadi){X.klik();return bukaKode()}X.menang();masukRumah()};
+$('#baru_').onclick=()=>{audio();X.klik();if(tirai)return;if(!S_.jadi)return bukaMaker();
+  lembar('Game baru?',null,()=>`<div class="crt">${ic('ui:aku')}<p><b>${esc(S_.nama)}, level ${S_.lv}</b>Kalau mulai baru, dia digantikan Buntel yang baru.</p></div><p>${esc(S_.nama)} disimpan dulu di perangkat ini dan bisa dibalikin lewat Pilihan. Cuma muat satu, jadi kalau mau aman, salin juga kodenya.</p><div class="aksi"><button class="kue" data-a="kode">Salin kode simpanan</button><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="barulagi">Mulai baru</button></div>`)};
+AKSI.barulagi=()=>{tutup.f=null;tutup();simpan();if(BR&&BR.status!=='mati')BR.keluar(1);S_=baru();$('#nama').value='';bukaMaker()};
+AKSI.lama=()=>{const s=bacaLokal(KLAMA);if(!s)return;lembar('Balikin '+String(s.nama).slice(0,12)+'?',null,()=>`<p><b>${esc(String(s.nama).slice(0,12))}</b>, level ${+s.lv||1}, bakal dimainkan lagi.${S_.jadi?` ${esc(S_.nama)} gantian yang disimpan, jadi nggak ada yang hilang.`:''}</p><div class="aksi"><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="lamaya">Balikin</button></div>`)};
+AKSI.lamaya=()=>{const s=bacaLokal(KLAMA);if(!s)return;tutup.f=null;tutup();if(S_.jadi)simpan();const kini=bacaLokal(KUNCI);if(BR&&BR.status!=='mati')BR.keluar(1);pakaiSimpanan(s);try{kini?localStorage.setItem(KLAMA,JSON.stringify(kini)):localStorage.removeItem(KLAMA)}catch(e){}X.menang();masukRumah()};
+AKSI.kemenu=()=>{tutup.f=null;tutup();if(mode&&scene.batal&&mode!=='rt')scene.batal();simpan();TUT=null;tutTampil();pandu();siapJudul();pergi('judul','menu')};
+$('#pilihan').onclick=()=>{audio();X.klik();setelan()};
+// browser cuma mau menutup tab yang dibuka oleh skrip, jadi selalu ada layar pamit yang jelas
+$('#keluarg').onclick=()=>{audio();X.kalah();simpan();kirim();if(BR&&BR.status!=='mati')BR.keluar(1);const w=$('#dadah'),c=w.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,440,440);c.translate(220,410);c.scale(1.5,1.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy',arm:1}));w.querySelector('p').textContent=S_.jadi?`${S_.nama} sudah kesimpan. Tab ini aman ditutup.`:'Sampai ketemu lagi. Tab ini aman ditutup.';w.hidden=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});A.c&&setTimeout(()=>$('#dadah').hidden||A.c.suspend(),900);setTimeout(()=>{try{window.close()}catch(e){}},700)};
+$('#dadah button').onclick=()=>{$('#dadah').hidden=true;A.c&&A.c.resume();audio();X.klik()};
 
 // ---------- PUTARAN ----------
 let akhir=0,sv=0,kr=0,rata=.016,tq=0;
@@ -44,7 +74,7 @@ let akhir=0,sv=0,kr=0,rata=.016,tq=0;
 function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;
   if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt)}
 function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T);for(const a of L_)a[1]();musik();
-  waktuStep(dt);ceritaStep();if(S_.jadi&&mode!=='judul'){if(mode!=='lomba'&&$('#lapis').hidden){const s=S_.st;s.perut=Math.max(0,s.perut-dt*.075);s.bersih=Math.max(0,s.bersih-dt*.05);s.senang=Math.max(0,s.senang-dt*.06)}S_.gali=Math.min(8,S_.gali+dt/22);sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
+  waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){if(mode!=='lomba'&&$('#lapis').hidden&&!DLG){const s=S_.st;s.perut=Math.max(0,s.perut-dt*.075);s.bersih=Math.max(0,s.bersih-dt*.05);s.senang=Math.max(0,s.senang-dt*.06)}S_.gali=Math.min(8,S_.gali+dt/22);sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
   if(cam.manual>0)cam.manual=Math.max(0,cam.manual-dt);
   me.step(dt);BR&&BR.step(dt);scene.step&&scene.step(dt);panduStep(dt);kamera(0,dt);
   if(tirai){tirai.t+=dt*2.6;if(tirai.t>=1&&!tirai.d){tirai.d=1;tirai.ganti()}if(tirai.t>=2)tirai=null}}
@@ -57,9 +87,9 @@ addEventListener('resize',ukur);addEventListener('visibilitychange',()=>{if(docu
 
 // di HP: layar penuh supaya bilah alamat browser tidak makan tempat
 {const b=$('#penuhb'),u=()=>{b.hidden=!SENTUH||!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};document.addEventListener('fullscreenchange',u);u()}
-$('#punya').onclick=()=>{audio();X.klik();bukaKode()};
-function siapJudul(){$('#punya').hidden=!!S_.jadi;const b=$('#mulai');b.disabled=false;b.textContent=S_.jadi?`Lanjut sama ${S_.nama}`:'Mulai'}
-function pakaiSimpanan(s){S_=rapikan(s);if(!S_.tugas){S_.bab=1;mulaiBab()}if(!S_.h0)S_.h0=lokalHari()-S_.hari+1;if(S_.tugas.every(q=>q.c>=q.n))CERITA=3;gantiMisi();me.d=S_.d;me.wear=S_.wear}
+function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML='<span>Ketuk untuk mulai</span>';const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;
+  if(S_.jadi){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,116,116);c.translate(58,146);c.scale(.76,.76);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))}}
+function pakaiSimpanan(s){S_=rapikan(s);if(!S_.h0)S_.h0=lokalHari()-S_.hari+1;gantiMisi();me.d=S_.d;me.wear=S_.wear}
 async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.getItem('buntel-suara'));if(q)[A.sfx,A.musik]=q}catch(e){}
   let s=d;if(!s)try{s=JSON.parse(localStorage.getItem(KUNCI))}catch(e){lokal=false}
   S_=baru();me=new Pet(S_.d,{});if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);

@@ -3,13 +3,14 @@
 Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 **https://irnawansubagyo.github.io/KampungBuntel/**
 
-- **Misi:** cerita per bab yang tidak pernah habis, misi harian (ganti tengah malam), mingguan (ganti Senin), dan musiman (4 musim setahun, masing-masing punya hadiah sendiri).
+- **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Masing-masing memegang satu potongan kunci peti kakek. Sesudah tamat, tiap warga punya titipan baru setiap hari.
+- **Misi lain:** harian (ganti tengah malam), mingguan (ganti Senin), dan musiman (4 musim setahun, masing-masing punya hadiah sendiri). Semua misi tersimpan di buku misi dan tidak tampil di layar, kecuali digantung.
 - **Waktu:** jam game ikut jam asli. Cuaca dan musim dihitung dari tanggal, jadi sama untuk semua pemain.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
 - **Rumah:** mulai dari gubuk kosong yang bocor, lalu direnovasi bertahap.
 - **Koleksi:** 49 ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
-- **Petunjuk misi:** kebuka sesudah iklan 5 detik. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
+- **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
 
 ## Isi folder
@@ -17,7 +18,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, lomba, bola. |
+| `sumber/src/` | Isi game: gambar, waktu, rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |

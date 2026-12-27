@@ -34,13 +34,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <canvas id="stage" role="img" aria-label="Dunia Kampung Buntel"></canvas>
 
 <style>
-#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(28px,8vh,84px) 16px clamp(30px,7vh,64px);pointer-events:none;text-align:center}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(clamp(28px,8vh,84px) + var(--sat)) 16px calc(clamp(24px,6vh,60px) + var(--sab));pointer-events:none;text-align:center}
 #title h1{font-size:clamp(46px,12vw,92px);line-height:.98;color:var(--santan);text-shadow:0 4px 0 #ffc7d2,0 8px 0 #ff8fa8,0 12px 0 #ffc7d2,0 16px 0 #e8607f,0 24px 26px rgba(75,33,54,.35)}
-#title button{pointer-events:auto}#mulai{font-size:22px;padding:14px 44px;min-height:60px;font-family:"Mochiy Pop One",sans-serif;font-weight:400}
-#punya,#penuhb{margin:20px 5px 0;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800}
-@media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#title h1{font-size:46px}#title br{display:none}#title>div{display:flex;gap:16px;align-items:center}#mulai{min-height:50px;padding:8px 38px}#punya{margin:0;min-height:48px}}
+#title button{pointer-events:auto}
+#mulai{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(13vh + var(--sab))}
+#mulai span{font:400 clamp(20px,5.6vw,28px)/1.2 "Mochiy Pop One",sans-serif;color:var(--santan);background:rgba(75,33,54,.82);border-radius:18px;padding:13px 26px 15px;animation:denyut 1.1s infinite alternate ease-in-out}
+#mulai:disabled span{animation:none;opacity:.7}@keyframes denyut{to{transform:scale(1.06)}}
+#menu{width:min(100%,340px);display:grid;gap:15px;animation:naik .3s cubic-bezier(.2,1.5,.5,1)}
+#menu .kue{min-height:56px;font:400 20px/1.15 "Mochiy Pop One",sans-serif;padding:8px 18px}#menu .dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#lanjut{display:flex;align-items:center;gap:12px;text-align:left;background:var(--kunyit)}#lanjut canvas{width:58px;height:58px;border-radius:16px;background:var(--muda);flex:none}#lanjut small{display:block;font:800 14px/1.3 "M PLUS Rounded 1c",sans-serif}
+#penuhb{min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800;justify-self:center}
+#dadah{position:fixed;inset:0;z-index:12;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:#33244f;color:var(--santan)}#dadah canvas{width:220px;height:220px}#dadah h2{font-size:32px}#dadah p{margin:0 0 8px;max-width:34ch}#dadah button{color:var(--ink);min-height:52px;padding:8px 30px}
+@media(max-height:480px) and (orientation:landscape){#title{padding-block:12px 18px}#title h1{font-size:44px}#title br{display:none}#mulai{padding-bottom:24px}#menu{width:min(100%,640px);grid-template-columns:1.3fr 1fr;gap:12px}#menu .kue{min-height:50px;font-size:18px}#lanjut canvas{width:44px;height:44px}#dadah canvas{width:120px;height:120px}}
 </style>
-<div id="title"><h1>Kampung <br>Buntel</h1><div><button id="mulai" class="kue utama" disabled>Menyiapkan…</button><br><button id="punya" hidden>Punya kode simpanan?</button><button id="penuhb" hidden>Layar penuh</button></div></div>
+<div id="title"><h1>Kampung <br>Buntel</h1><button id="mulai" disabled><span>Menyiapkan…</span></button><nav id="menu" aria-label="Menu utama" hidden><button id="lanjut" class="kue"><canvas width="116" height="116"></canvas><span>Lanjutkan<small></small></span></button><button id="baru_" class="kue">Game baru</button><div class="dua"><button id="pilihan" class="kue">Pilihan</button><button id="keluarg" class="kue">Keluar</button></div><button id="penuhb" hidden>Layar penuh</button></nav></div>
+<div id="dadah" hidden><canvas width="440" height="440"></canvas><h2>Dadah!</h2><p></p><button class="kue utama">Main lagi</button></div>
 
 <style>
 #hud{position:fixed;left:0;right:0;top:0;padding:calc(12px + var(--sat)) calc(12px + var(--sar)) 0 calc(12px + var(--sal));display:grid;grid-template-columns:auto 1fr auto;gap:10px;pointer-events:none;align-items:start}
@@ -51,7 +59,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #badge i{display:block;height:7px;width:76px;border-radius:9px;background:var(--muda);margin-top:4px;overflow:hidden}
 #badge i u{display:block;height:100%;background:var(--talas);border-radius:9px}
 #badge small{font-size:13px;color:var(--soft);font-weight:800}
-#stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:460px;justify-self:center;width:100%}
+body.nata #hud{display:none!important}
+#stats{pointer-events:none!important;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:460px;justify-self:center;width:100%}
 .st{flex:1 1 74px;max-width:140px;display:flex;align-items:center;gap:0;height:34px}
 .st canvas{width:36px;height:36px;flex:none;z-index:1;margin-right:-12px}
 .st i{flex:1;height:18px;border-radius:0 10px 10px 0;background:rgba(75,33,54,.62);padding:3px 3px 3px 12px}
@@ -62,21 +71,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #koin{display:flex;align-items:center;gap:6px;padding:0 14px 0 6px;height:44px;font-variant-numeric:tabular-nums;font-size:18px}
 #koin canvas{width:32px;height:32px}
 #set{width:44px;height:44px;display:grid;place-items:center}#set canvas{width:30px;height:30px}
-#quest{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;max-width:min(100%,430px);text-align:left;font-size:15px;line-height:1.25;border-radius:15px}
+#quest{display:flex;min-width:0;align-items:center;gap:8px;padding:6px 14px 6px 8px;max-width:min(100%,430px);text-align:left;font-size:15px;line-height:1.25;border-radius:15px}
 #quest canvas{width:28px;height:28px;flex:none}
 #quest small{display:block;font-size:13px;color:var(--soft);font-weight:800}
 #panah{position:fixed;left:0;top:0;width:64px;height:64px;pointer-events:none;z-index:7;filter:drop-shadow(0 4px 3px rgba(75,33,54,.35))}#panah canvas{width:64px;height:64px}
 #quest b{color:var(--talas);white-space:nowrap;margin-left:auto;padding-left:6px}
 #back{position:fixed;left:calc(12px + var(--sal));top:calc(12px + var(--sat));height:46px;padding:0 18px 0 12px;display:flex;align-items:center;gap:6px}
 #back canvas{width:26px;height:26px}
-@media(max-width:620px){#hud{grid-template-columns:1fr auto}#badge{justify-self:start}#stats{grid-column:1/-1;order:3;max-width:none}#quest{order:4}}
-@media(max-height:480px) and (orientation:landscape){#hud{grid-template-columns:auto auto minmax(0,1fr) auto}#badge,#quest,#stats,#kanan{order:0;grid-column:auto}#quest{grid-column:2;grid-row:1;max-width:210px}#stats{grid-column:3;grid-row:1;flex-wrap:nowrap}#kanan{grid-column:4;grid-row:1}}
+@media(max-width:620px){#hud{grid-template-columns:1fr auto}#badge{justify-self:start}#stats{grid-column:1/-1;order:3;max-width:none}#misi{order:4}}
+@media(max-height:480px) and (orientation:landscape){#hud{grid-template-columns:auto auto minmax(0,1fr) auto}#badge,#misi,#stats,#kanan{order:0;grid-column:auto}#misi{grid-column:2;grid-row:1;max-width:260px}#stats{grid-column:3;grid-row:1;flex-wrap:nowrap}#kanan{grid-column:4;grid-row:1}}
 </style>
 <div id="hud" hidden>
   <button id="badge" class="kue" aria-label="Profil, baju, dan album"><canvas id="muka" width="100" height="100"></canvas><span><b id="nm"></b><small id="lv"></small><i><u id="xp"></u></i></span></button>
   <div id="stats"></div>
   <div id="kanan"><span id="koin" class="kue"><canvas class="ic" data-ic="ui:koin"></canvas><b id="kn">0</b></span><button id="set" class="kue" aria-label="Setelan"><canvas class="ic" data-ic="ui:setel"></canvas></button></div>
-  <button id="quest" class="kue"></button>
+  <div id="misi"><button id="quest" class="kue"></button><button id="bantu" class="kue" aria-label="Bantuan misi"></button></div>
 </div>
 <button id="back" class="kue" hidden><canvas class="ic" data-ic="ui:balik"></canvas><span>Kampung</span></button>
 
@@ -112,13 +121,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #opsi button{border-radius:15px;background:#ffe6ea;display:grid;justify-items:center;padding:5px 2px 6px;font-weight:800;font-size:13px}
 #opsi button.on{background:var(--kunyit)}
 #opsi canvas{width:66px;height:66px}
-.nama{display:flex;gap:10px;align-items:center}
-.nama input{flex:1;height:48px;border-radius:14px;border:3px solid var(--muda);background:#fff;padding:0 14px;font-weight:800;font-size:17px;user-select:text;-webkit-user-select:text}
+#maker{bottom:var(--kb,0px)}#maker h2{font-size:21px;text-align:center;padding-top:2px}#rupa,#namai{display:grid;gap:12px;min-width:0}
+.usul{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.usul button{min-height:44px;padding:4px 16px;border-radius:13px;background:#ffe6ea;font-weight:800}
+.nama{display:flex;gap:12px;align-items:center}
+.nama input,#nama,#ganti-nama{width:100%;height:58px;border-radius:14px;border:3px solid var(--muda);background:#fff;padding:0 14px;font-weight:800;font-size:24px;text-align:center;user-select:text;-webkit-user-select:text}
 .nama button{height:48px;padding:0 16px;flex:none}
 @media(max-height:480px) and (orientation:landscape){#maker{justify-content:flex-end}#maker form{max-width:56%}#opsi canvas{width:52px;height:52px}}
 </style>
-<div id="maker" hidden><form class="kue"><div class="tab" id="mtab"></div><div id="opsi"></div>
-<div class="nama"><input id="nama" maxlength="12" autocomplete="off" aria-label="Nama Buntel kamu" placeholder="Namanya siapa?"><button type="button" id="acak" class="kue">Acak</button><button class="kue utama" id="jadi">Jadi!</button></div></form></div>
+<div id="maker" hidden><form class="kue"><div id="rupa"><h2>Bikin Buntelmu</h2><div class="tab" id="mtab"></div><div id="opsi"></div><div class="nama"><button type="button" id="acak" class="kue">Acak</button><button type="button" id="lnama" class="kue utama" style="flex:1">Lanjut, kasih nama</button></div></div>
+<div id="namai" hidden><h2>Siapa nama Buntelmu?</h2><input id="nama" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nama Buntel kamu" placeholder="Tulis namanya"><div class="usul" id="usul"></div><div class="nama"><button type="button" id="balikr" class="kue">Balik</button><button class="kue utama" id="jadi" style="flex:1">Pakai nama ini</button></div></div></form></div>
 
 <style>
 #lapis{position:fixed;inset:0;background:rgba(75,33,54,.42);display:grid;place-items:center;padding:14px}
@@ -149,6 +160,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .aksi{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:12px 0 10px}
 .aksi button{min-height:48px;padding:6px 22px}
 .kode{width:100%;height:92px;resize:none;border-radius:14px;border:3px solid var(--muda);background:#fff;padding:10px 12px;font:500 16px/1.35 ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.prf{display:flex;gap:12px;align-items:center;margin-bottom:14px}.prf canvas{width:64px;height:64px;flex:none;border-radius:16px;background:var(--muda)}.prf span{flex:1;color:var(--soft);font-weight:800;font-size:14px}.prf b{display:block;color:var(--ink);font:400 22px/1.2 "Mochiy Pop One",sans-serif}.prf button{min-height:44px;padding:4px 14px;border-radius:13px;background:var(--talas);color:#fff;font-weight:800;flex:none}
+.gsr i{width:0;height:0;border:13px solid transparent;border-top:17px solid var(--talas);border-bottom:0;margin:0}.ub.gsr{width:41px;place-items:center;align-content:center}
 .set{display:grid;gap:12px}.set button{min-height:48px;text-align:left;padding:8px 18px;border-radius:14px;background:#ffe6ea;font-weight:800;display:flex;justify-content:space-between}
 #toast{position:fixed;left:50%;top:150px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(92%,420px)}
 #lapis:not([hidden])~#toast{top:auto;bottom:16px}
