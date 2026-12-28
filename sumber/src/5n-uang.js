@@ -14,22 +14,28 @@ const ATUR={shu:.01,shuMaks:10,balik:.03,balikMaks:30,gadai:.4,tebus:1.1,hariGad
 const uangL=()=>S_.koin+S_.bank;
 const rb=n=>Math.round(n).toLocaleString('id-ID');
 // tunai:1 = penjualnya cuma nerima tunai, polos:1 = tanpa uang kembali, saldo:1 = saldo dipakai duluan
+// pajak pemerintah untuk semua jual beli
+const PPN=.11,pajak=n=>n>0?Math.max(n+1,Math.round(n*(1+PPN))):0;
 function bayar(n,o={}){const ada=o.tunai?S_.koin:uangL();
   if(ada<n){toast(o.tunai&&uangL()>=n?'Di sini cuma nerima tunai. Saldomu bisa ditarik di koperasi.':`Uangnya kurang ${rb(n-ada)}. Coba beresin misi, gali tanah, atau ikut lomba.`);X.kalah();return false}
-  const s=o.tunai?0:o.saldo||S_.byr==='saldo'?Math.min(n,S_.bank):n-Math.min(n,S_.koin);S_.bank-=s;S_.koin-=n-s;S_.hri.k+=n;
+  const s=o.tunai?0:o.saldo||S_.byr==='saldo'?Math.min(n,S_.bank):n-Math.min(n,S_.koin);S_.bank-=s;S_.koin-=n-s;S_.hri.k+=n;if(!o.polos)S_.pjk=(S_.pjk||0)+Math.round(n-n/(1+PPN));
   if(s===n&&!o.polos){const b=Math.min(ATUR.balikMaks,Math.floor(n*ATUR.balik));if(b>0){S_.bank+=b;toast(`Bayar pakai saldo, balik ${b} koin.`)}}
   hud();return true}
 // pilihan bayar di toko, baru muncul sesudah kenal koperasi
 const pilihB=()=>S_.kop?`<div class="byr" role="group" aria-label="Bayar pakai">${[['tunai','ui:koin','Tunai',S_.koin],['saldo','ui:bank','Saldo',S_.bank]].map(([k,i,n,v])=>`<button data-a="byr|${k}" class="${S_.byr===k?'on':''}" aria-pressed="${S_.byr===k}">${ic(i)}<span>${n}<b>${rb(v)}</b></span></button>`).join('')}</div>`:'';
 AKSI.byr=k=>{S_.byr=k;simpan();lembar.segar()};
 // ---------- hari berganti ----------
-function hariBaru(n=1){const hg0=S_.hg;S_.hg+=n;malamKebun(hg0);malamGotong();malamRapor(hg0);malamIuran();const b=Math.min(ATUR.shuMaks,Math.floor(S_.bank*ATUR.shu));if(b>0)S_.shu=Math.min(100,S_.shu+b*Math.min(n,7));
+function hariBaru(n=1){const hg0=S_.hg;S_.hg+=n;malamKebun(hg0);malamGotong();malamRapor(hg0);malamIuran();malamPbb(hg0);malamLahan();const b=Math.min(ATUR.shuMaks,Math.floor(S_.bank*ATUR.shu));if(b>0)S_.shu=Math.min(100,S_.shu+b*Math.min(n,7));
   for(const g of[...S_.gad]){const s=g.tmp-S_.hg;if(s<0){S_.gad=S_.gad.filter(a=>a!==g);toast(ITEM[g.k].n+' lewat tempo. Sekarang punya koperasi.')}else if(s===1)toast(`Besok terakhir nebus ${ITEM[g.k].n.toLowerCase()} di koperasi.`,1)}
   const u=S_.utang;if(!u||u.sita)return;const s=u.tmp-S_.hg;if(s===3||s===1)toast(`Pinjaman ${rb(u.sisa)} koin jatuh tempo ${s===1?'besok':'3 hari lagi'}.`,1);
   if(s<0){if(u.tl)u.sita=1;else{const d=Math.ceil(u.sisa*ATUR.denda);u.tl=1;u.sisa+=d;u.tmp=S_.hg+ATUR.tambah;toast(`Pinjamanmu telat. Kena denda ${d} koin, dikasih waktu ${ATUR.tambah} hari lagi.`,1);X.kalah()}}}
 // iuran RT dan listrik, dipotong tiap Senin pagi. Kalau uangnya kurang, dicatat dulu, tidak ada yang disita
-const IURAN={kolong:0,gubuk:5,petak:12,keluarga:25,adat:35,sultan:140};
-const iuranN=()=>(IURAN[S_.rm]??IURAN.adat)+S_.items.filter(i=>ITEM[i.k].t.includes('elektronik')).length*2;
+const IURAN={kolong:0,gubuk:12,petak:32,keluarga:70,adat:100,sultan:400};
+const iuranN=()=>(IURAN[S_.rm]??IURAN.adat)+S_.items.filter(i=>ITEM[i.k].t.includes('elektronik')).length*4;
+// pajak rumah tiap tanggal 1: mulai 1% dari harga semua rumah yang dipunya, naik 1% tiap bulan, berhenti di 12%
+const nilaiPbb=()=>punyaR().reduce((a,k)=>a+nilaiRm(k),0),pbbN=(r=S_.pbb.r)=>Math.round(nilaiPbb()*r/100),pbbBesok=()=>Math.min(12,S_.pbb.r+1);
+function malamPbb(h0){const a=tgl(h0),b=tgl();if(a.ms===b.ms&&a.th===b.th)return;S_.pbb.r=pbbBesok();const p=pbbN(),n=p+(S_.pbb.t||0);if(!n)return;if(uangL()<n){const d=Math.max(1,Math.ceil(n*.05));S_.pbb.t=n+d;KBM.push(['ui:sertif',`Pajak rumah ${rb(n)} koin belum kebayar. Kena denda ${rb(d)}, ditagih lagi bulan depan. Bisa dilunasi lewat Dompet.`]);return}const t=Math.min(S_.koin,n);S_.koin-=t;S_.bank-=n-t;S_.pbb.t=0;S_.pjk=(S_.pjk||0)+n;KBM.push(['ui:sertif',`Pajak rumah bulan ini ${S_.pbb.r}%, ${rb(n)} koin.`])}
+AKSI.lunaspbb=()=>{const n=S_.pbb.t;if(!n||!bayar(n,{polos:1}))return;S_.pbb.t=0;S_.pjk=(S_.pjk||0)+n;X.menang();toast('Pajak rumahnya lunas.');simpan();lembar.segar()};
 function malamIuran(){if(tgl().hr!==0)return;const n=iuranN()+(S_.ngk||0);if(!n)return;if(uangL()<n){S_.ngk=n;KBM.push(['ui:rt',`Iuran ${rb(n)} koin belum kebayar. Bu RT nyatat, minggu depan ditagih lagi.`]);return}const a=Math.min(S_.koin,n);S_.koin-=a;S_.bank-=n-a;S_.ngk=0;KBM.push(['ui:rt',`Iuran RT dan listrik minggu ini ${rb(n)} koin.`])}
 const genting=()=>!!S_.utang&&(!!S_.utang.tl||S_.utang.tmp-S_.hg<=2)||S_.gad.some(g=>g.tmp-S_.hg<=1);
 // rumah jaminan diambil waktu pemain lagi santai, bukan di tengah lomba
@@ -65,7 +71,7 @@ function isiPinjam(){const u=S_.utang;
   if(PNJ)return`<div class="utg">${ic('ui:pinjam')}<span>Kamu terima<strong>${rb(PNJ)}</strong>Total yang dibayar balik ${rb(totalP(PNJ))} koin.</span></div><ul class="rzk kp">${[['ui:kalender',`Waktunya ${ATUR.hariPinjam} hari game. Boleh dicicil.`],['ui:sertif',`Jaminannya ${RMH[JMN].n.toLowerCase()}. Tetap bisa ditinggali.`],['ui:kunci','Telat sekali kena denda 10%. Telat lagi, rumahnya jadi punya koperasi.']].map(([i,t])=>`<li>${ic(i)}<span>${t}</span></li>`).join('')}</ul><div class="aksi dua"><button class="kue" data-a="kop|batal">Nggak jadi</button><button class="kue utama" data-a="kop|pinjam">Setuju, pinjam</button></div>`;
   return`<p>Pinjam uang pakai jaminan sertifikat rumah. Jasa koperasinya 15%, dan rumahnya tetap bisa ditinggali.</p>${R_.length>1?`<div class="sub">${R_.map(k=>`<button data-a="kop|jamin|${k}" class="${k===JMN?'on':''}">${RMH[k].n}</button>`).join('')}</div>`:''}
   ${[1/3,2/3,1].map(q=>Math.max(10,Math.round(b*q/10)*10)).filter((n,i,A_)=>A_.indexOf(n)===i).map(n=>bariK('ui:pinjam','Terima '+rb(n),'Bayar balik '+rb(totalP(n)),`<button class="kue" data-a="kop|mau|${n}">Pilih</button>`)).join('')}`}
-const hargaR=k=>Math.round(nilaiRm(k)*ATUR.jual/5)*5;
+const hargaR=k=>Math.round(nilaiRm(k)*ATUR.jual*(1-PPN)/5)*5;
 const rumahLain=()=>punyaR().sort((a,b)=>RMH[b].p-RMH[a].p)[0]||'kolong';
 function isiJual(){const R_=punyaR();
   if(JRM&&R_.includes(JRM)){const ak=R_.length===1,di=S_.rm===JRM,ke_=R_.filter(k=>k!==JRM).sort((a,b)=>RMH[b].p-RMH[a].p)[0];return`<div class="pdh">${ic('rm:'+JRM)}${di?`<i></i>${ic('rm:'+(ke_||'kolong'))}`:''}</div><p style="text-align:center">${RMH[JRM].n} laku <b>${rb(hargaR(JRM))} koin</b>, masuk ke saldo. ${ak?`Ini rumah satu-satunya, jadi kamu dan ${esc(S_.nama)} bakal tinggal di <b>kolong jembatan</b>. Tidurnya di kardus.`:di?`Kalian pindah ke ${RMH[ke_].n.toLowerCase()}.`:'Rumah yang kamu tinggali tetap sama.'}</p>${ak?`<p style="text-align:center">Di sana cuma muat ${muatK} barang. Sisanya masuk gudang, nggak hilang.</p>`:''}<div class="aksi dua"><button class="kue" data-a="kop|batal">Nggak jadi</button><button class="kue utama" data-a="kop|jualya">Ya, jual</button></div>`}
@@ -88,7 +94,7 @@ AKSI.kop=(f,...a)=>KF[f]&&KF[f](...a);
 // ---------- dompet: ditekan dari angka koin di layar ----------
 function bukaDompet(){lembar('Dompet',null,()=>`${duaUang()}${S_.kop?`<p class="kcl_">Belanja pakai yang mana dulu?</p>${pilihB()}`:''}
   ${S_.utang?bariK('ui:pinjam','Pinjaman '+rb(S_.utang.sisa),`Jatuh tempo ${sisaH(S_.utang.tmp)}`):''}${S_.gad.map(g=>bariK('it:'+g.k,ITEM[g.k].n+' digadai',`Tebus ${rb(tebusG(g))}, sisa ${sisaH(g.tmp)}`)).join('')}
-  ${bariK('ui:rt','Iuran RT dan listrik',`${rb(iuranN()+(S_.ngk||0))} koin, dipotong ${tgl().hr===6?'besok pagi':7-tgl().hr+' hari lagi'}`)}<p>${S_.kop?'Setor, tarik, gadai, dan pinjam ada di koperasi.':'Di sebelah toko Mang Udin ada Koperasi Kampung. Bisa nabung, gadai barang, dan pinjam uang.'}</p><div class="aksi"><button class="kue utama" data-a="kekop">Ke koperasi</button></div>`)}
+  ${bariK('ui:rt','Iuran RT dan listrik',`${rb(iuranN()+(S_.ngk||0))} koin, dipotong ${tgl().hr===6?'besok pagi':7-tgl().hr+' hari lagi'}`)}${nilaiPbb()?bariK('ui:sertif',`Pajak rumah ${S_.pbb.t?'nunggak':'bulan depan '+pbbBesok()+'%'}`,S_.pbb.t?`${rb(S_.pbb.t)} koin, sudah kena denda`:`${rb(pbbN(pbbBesok()))} koin, dipotong ${29-tgl().d} hari lagi`,S_.pbb.t?`<button class="kue" data-a="lunaspbb">Lunasi</button>`:''):''}${bariK('ui:toko','Pajak jual beli 11%',`Sudah termasuk di semua harga. Sejauh ini kamu bayar pajak ${rb(S_.pjk||0)} koin.`)}<p>${S_.kop?'Setor, tarik, gadai, dan pinjam ada di koperasi.':'Di sebelah toko Mang Udin ada Koperasi Kampung. Bisa nabung, gadai barang, dan pinjam uang.'}</p><div class="aksi"><button class="kue utama" data-a="kekop">Ke koperasi</button></div>`)}
 $('#koin').onclick=()=>{audio();X.klik();if(mode!=='rt')bukaDompet()};
 AKSI.kekop=()=>{tutup.f=null;tutup();if(mode&&scene.batal)scene.batal();if(sceneName!=='desa')pergi('desa','koperasi');const t0=Date.now(),i=setInterval(()=>{if(Date.now()-t0>6000)return clearInterval(i);if(sceneName!=='desa'||tirai)return;clearInterval(i);jalanKe('koperasi')},60)};
 // ---------- loketnya di kampung ----------

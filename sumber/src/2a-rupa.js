@@ -156,14 +156,14 @@ const pagarA=(c,x0,x1,y,h=46)=>{if(UB_&&(x1<UB_[0]-40||x0>UB_[1]+20))return;c.sa
 // ---------- jalan cor ----------
 // dicor bertahap, jadi warnanya belang tiap petak. Ada tambalan, retak, dan bekas cat tujuhbelasan
 const CAT=[];
-function jalanC(c,W,y0,y1){const h=y1-y0,mr=-Math.round(h*.13);F(c,rr(0,y0,W,h),'#c3b8ab');let x=-60,i=0;
+function jalanC(c,W,y0,y1,x0=0){const h=y1-y0,mr=-Math.round(h*.13);F(c,rr(x0,y0,W-x0,h),'#c3b8ab');let x=x0-60,i=0;
   while(x<W+80){const l=250+acakT(7,i)*150|0;if(lht(x+l/2,l)){const z=acakT(11,i);F(c,P(`M${x},${y0}H${x+l}L${x+l+mr},${y1}H${x+mr}Z`),z<.3?'#bdb1a4':z<.62?'#c9beb1':'#c4b8a9');
      for(let j=0;j<26;j++){const a=x+acakT(i,j)*l+mr*.5|0,b=y0+6+acakT(i,j+40)*(h-10)|0;F(c,el(a,b,1.4+acakT(i,j+80)*2.4,1.1),j%3?'rgba(90,74,80,.24)':'rgba(255,250,240,.4)')}
      if(z>.66){const a=x+l*.36|0,b=y0+h*(.24+acakT(i,90)*.36)|0,p=44+acakT(i,91)*34,n=11;let d='',e='';for(let j=0;j<n;j++){const t=j/n*TAU,r=.78+acakT(i,j+93)*.42;d+=(j?'L':'M')+`${a+cos(t)*p*r+sin(t)*mr*.4|0},${b+sin(t)*p*.34*r|0}`;e+=(j?'L':'M')+`${a+3+cos(t)*p*r*.82|0},${b+1+sin(t)*p*.28*r|0}`}F(c,P(d+'Z'),'#a39a97');F(c,P(e+'Z'),'#989090');for(let j=0;j<9;j++)F(c,el(a+(acakT(i,j+110)-.5)*p*1.3,b+(acakT(i,j+120)-.5)*p*.4,1.5,1),'rgba(230,222,214,.5)')}
      if(z<.45){const a=x+l*.62|0;const r=j=>acakT(i,j+130)*18-9|0;L(c,P(`M${a},${y0+4+(z>.2?0:h*.4|0)}l${8+r(1)},${16+r(2)*.5|0}l${-10+r(3)},${14+r(4)*.5|0}l${12+r(5)},${20+r(6)*.6|0}l${-6+r(7)},12M${a+8+r(1)},${y0+30+(z>.2?0:h*.4|0)}l${16+r(8)},9l9,${r(9)*.4|0}`),'rgba(84,66,74,.42)',2)}
      L(c,P(`M${x+2},${y0}L${x+mr+2},${y1}`),'rgba(255,250,240,.35)',2.4);L(c,P(`M${x},${y0}L${x+mr},${y1}`),'#93878a',3);if(z>.3)liar(c,x+mr*.12|0,y0+22,.8);if(z>.5)liar(c,x+mr*.72|0,y0+h*.7|0,.9)}
     x+=l;i++}
-  for(const v of[.3,.64])F(c,rr(0,y0+h*v,W,h*.11),'rgba(255,250,240,.12)');F(c,rr(0,y0,W,7),'rgba(70,60,56,.16)');
+  for(const v of[.3,.64])F(c,rr(x0,y0+h*v,W-x0,h*.11),'rgba(255,250,240,.12)');F(c,rr(x0,y0,W-x0,7),'rgba(70,60,56,.16)');
   // lapangan bulu tangkis dadakan dan engklek
   const cat=(x,y,f)=>{if(!lht(x,260))return;c.save();c.translate(x,y);c.transform(1,0,mr/h,1,0,0);f(c);c.restore()};
   cat(1745,y0+16,c=>{const k='rgba(250,246,236,.72)';for(const v of[0,14,100,114])L(c,P(`M-170,${v}H170`),k,3.4);for(const u of[-170,-148,-52,0,52,148,170])L(c,P(`M${u},0V114`),k,abs(u)<1?2.4:3.4);L(c,P('M-52,57H-170M52,57H170'),k,3.4)});
@@ -202,8 +202,8 @@ function tiangL(c,x,y,j=0){if(!lht(x,90))return;jatuhB(c,x,y,14,330,.15);tapak(c
 const kabel=(c,A_,y,o={})=>{for(let i=0;i+1<A_.length;i++){const a=A_[i],b=A_[i+1];if(UB_&&(b<UB_[0]||a>UB_[1]))continue;const m=(a+b)/2,t=Math.min(56,(b-a)*.055);for(const[d,e,g]of[[-20,0,1],[0,2,1.14],[20,0,.9]])L(c,P(`M${a+d|0},${y+e}Q${m|0},${y+t*2*g|0} ${b+d|0},${y+e}`),'#5d4c6c',2.4);
   const di=u=>[lerp(lerp(a,m,u),lerp(m,b,u),u),lerp(lerp(y,y+t*2,u),lerp(y+t*2,y,u),u)];if(o.b)for(const u of[.3,.345,.7]){const[p,q]=di(u+i*.03);if(!lht(p,20))continue;S(c,P(`M${p-9|0},${q-3|0}q2,-11 11,-11q8,0 9,5l5,2l-5,2q-2,7 -10,7Z`),i%2?'#7a5a4c':'#5a4a5c',2);F(c,el(p+7,q-10,1.5),'#fff')}if(o.l===i){const[p,q]=di(.52);c.save();c.translate(p,q+10);c.rotate(.5);layang(c,.62);c.restore();L(c,P(`M${p|0},${q+26|0}q12,18 -4,34t6,26`),'#fff3ea',1.8)}}};
 // selokan depan rumah, dengan jembatan beton di tiap pintu
-function selokan(c,W,y,J){F(c,rr(0,y,W,20),'#5d6b78');F(c,rr(0,y,W,5),'rgba(40,24,50,.4)');F(c,rr(0,y+9,W,9),'#7fa8a6');for(let i=0;i<W/70;i++){const x=i*70+(i*37)%50;if(lht(x,40))L(c,P(`M${x},${y+12+i%3*2}h${16+i%4*7}`),'rgba(255,255,255,.4)',2)}
-  for(const v of[y-6,y+18]){S(c,rr(0,v,W,8,1),v<y?'#ddd2c8':'#efe4d8',3);for(let x=0;x<W;x+=120)if(lht(x,10))F(c,rr(x,v+1,2,6),'rgba(80,60,80,.28)')}
+function selokan(c,W,y,J,x0=0){F(c,rr(x0,y,W-x0,20),'#5d6b78');F(c,rr(x0,y,W-x0,5),'rgba(40,24,50,.4)');F(c,rr(x0,y+9,W-x0,9),'#7fa8a6');for(let i=0;i<(W-x0)/70;i++){const x=x0+i*70+(i*37)%50;if(lht(x,40))L(c,P(`M${x},${y+12+i%3*2}h${16+i%4*7}`),'rgba(255,255,255,.4)',2)}
+  for(const v of[y-6,y+18]){S(c,rr(x0-9,v,W-x0+9,8,1),v<y?'#ddd2c8':'#efe4d8',3);for(let x=x0;x<W;x+=120)if(lht(x,10))F(c,rr(x,v+1,2,6),'rgba(80,60,80,.28)')}
   for(const[x,w]of J){if(!lht(x,w))continue;F(c,rr(x-w/2+6,y+2,w,24,2),'rgba(58,26,51,.22)');S(c,P(`M${x-w/2+4},${y-8}H${x+w/2-4}L${x+w/2+4},${y+27}H${x-w/2-4}Z`),'#d6cabd',4);for(let i=1;i<4;i++)L(c,P(`M${x-w/2+w/4*i|0},${y-6}L${x-w/2+w/4*i+(i-2)*2|0},${y+22}`),'rgba(90,70,80,.18)',2)}}
 // pos ronda: bale-bale, kentongan, sarung, papan wajib lapor
 function posRonda(c,x,y){if(!lht(x,190))return;jatuhB(c,x,y,190,210);for(const u of[-88,88]){tapak(c,x+u,y,24);S(c,rr(x+u-6,y-170,12,172,2),'#8a5430',4)}

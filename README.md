@@ -23,7 +23,11 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Kerja jalanan:** ngamen, jual tisu, dan sol sepatu, tanpa ijazah. Izin dulu ke Babeh Jali yang punya lapak; hasilnya dibagi dua. Mangkal diam-diam boleh dicoba, tapi Babeh suka patroli.
 - **Kerja pakai ijazah:** kasir (SD), tukang goreng (SMP), kurir (SMA), staf koperasi (kuliah). Tiap kerjaan satu giliran sehari. Pangkat naik dari Magang sampai Andalan.
 - **Peta:** semua tempat di kampung bisa dituju dari tombol Peta.
-- **Koleksi:** 49 ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
+- **Mancing:** 114 jenis ikan di empang, sungai, dan laut, semuanya digambar sendiri. Enam joran dan umpan bertingkat dari biasa sampai legenda; umpannya bisa digali, diracik, atau dibeli di Toko Pancing Kang Joran. Ikan yang hampir punah difoto lalu dilepas lagi, tidak bisa dijual.
+- **Buka lahan:** halaman bisa dilebarkan lima kali (kebun, kolam lele, kebun buah, taman bunga, kandang bebek). Bayar, lalu semaknya ditebas sendiri.
+- **Pajak:** semua jual beli kena 11%, sudah termasuk di harganya. Rumah kena pajak tiap awal bulan, mulai 1% dan naik 1% tiap bulan sampai 12%. Iuran RT dan listrik dipotong tiap Senin.
+- **Zoom:** cubit dua jari di HP atau roda mouse di komputer.
+- **Koleksi:** ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
 
@@ -37,7 +41,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), sekolah (`5p`, `6c`), kerja (`5q`, `6d`, `6e`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
+| `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), buka lahan (`4f`), ikan (`2j`, `5d-ikan`), joran dan umpan (`5w`), mancing (`6a`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), sekolah (`5p`, `6c`), kerja (`5q`, `6d`, `6e`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |

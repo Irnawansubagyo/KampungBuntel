@@ -23,7 +23,7 @@ const kaliH=k=>S_.hri.c[k]||0,tambahH=(k,n=1)=>S_.hri.c[k]=(S_.hri.c[k]||0)+n;
 const catatH=(i,t)=>{const E=S_.hri.ev;if(E.length<8&&!E.some(e=>e[1]===t))E.push([i,t])};
 // ---------- jam buka ----------
 const TMP={toko:['Toko Mang Udin',()=>[6,21]],koperasi:['Koperasi',d=>d===6?null:[8,16]],sekolah:['Sekolah',d=>d===6?null:[7,13]],
- lapangan:['Lapangan',(d,h)=>d>4||acaraDi(h).some(a=>a.a.id==='merdeka')?[8,21]:[15,21]],empang:['Empang',()=>[5,23]],lapak:['Lapak Babeh',()=>[6,20]],
+ lapangan:['Lapangan',(d,h)=>d>4||acaraDi(h).some(a=>a.a.id==='merdeka')?[8,21]:[15,21]],empang:['Empang',()=>[5,23]],lapak:['Lapak Babeh',()=>[6,20]],joran:['Toko Pancing',()=>[5,21]],
  kumis:['Rumah Pak Kumis',()=>[8,20]],sri:['Rumah Mbak Sri',()=>[8,20]],ucup:['Rumah Dek Ucup',d=>d<6?[13,20]:[8,20]]};
 const jamBuka=(n,h=lokalHari())=>TMP[n][1](tgl(h).hr,h);
 const lagiBuka=n=>{if(!TMP[n])return true;const j=jamBuka(n);return!!j&&S_.tod>=j[0]&&S_.tod<j[1]};

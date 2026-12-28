@@ -78,15 +78,20 @@ function masukRumah(){me.d=S_.d;me.wear=S_.wear;potret();pergi('home');simpan();
 // ---------- INPUT ----------
 let ptr=null;
 new ResizeObserver(ukurBawah).observe($('#bawah'));
-cv.addEventListener('pointerdown',e=>{audio();JARI=e.pointerType==='mouse'?0:20;if(tirai||!scene)return;cv.setPointerCapture?.(e.pointerId);const[x,y]=keDunia(e.clientX,e.clientY);if(kenaTitah(x,y)&&!DLG){X.pop();toast(`${TH.c} Sisa ${Math.ceil(TH.sisa)} detik.`);ptr=null;return}ptr={x:e.clientX,y:e.clientY,m:0,h:scene.down&&scene.down(x,y)}});
-cv.addEventListener('pointermove',e=>{const[x,y]=keDunia(e.clientX,e.clientY);if(!ptr){if(e.pointerType==='mouse'&&me&&!me.path&&(mode===null||mode==='maker')){me.lx=clamp((x-me.x)/200,-1,1);me.ly=clamp((y-me.y+110)/200,-1,1)}return}
-  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='temu'){cam.tx=clamp(cam.tx-dx/SC,0,Math.max(0,scene.w-VW));cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
-const angkat=e=>{if(!ptr)return;const p=ptr;ptr=null;if(!scene)return;const[x,y]=keDunia(e.clientX,e.clientY);scene.up&&scene.up(x,y,!p.m);if(!p.h&&!p.m&&scene.tap){cam.manual=0;scene.tap(x,y);if(me.path&&!mode)tutEmit('jalan')}};
-cv.addEventListener('pointerup',angkat);cv.addEventListener('pointercancel',()=>{if(ptr&&scene.up)scene.up(-1,-1,0);ptr=null});
+// dua jari: mencubit untuk zoom, digeser untuk melihat-lihat
+const JR_=new Map();let CUB=null;
+const jr2=()=>{const[a,b]=[...JR_.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+function jrLepas(e){JR_.delete(e.pointerId);if(CUB&&!JR_.size)CUB=null}
+cv.addEventListener('wheel',e=>{if(!bisaZoom()||!$('#lapis').hidden)return;e.preventDefault();if(abs(e.deltaX)>abs(e.deltaY)){const X0=scene.x0||0;cam.tx=cam.x=scene.w-X0<=VW?cam.x:clamp(cam.x+e.deltaX/SC,X0,scene.w-VW);cam.manual=10}else setZoom((menata?Zt:ZU)*Math.exp(-clamp(e.deltaY*(e.deltaMode?30:1),-120,120)*.0016),e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('pointerdown',e=>{audio();JARI=e.pointerType==='mouse'?0:clamp(20/Zt,16,34);if(tirai||!scene)return;if(e.pointerType==='touch'){if(e.isPrimary)JR_.clear();JR_.set(e.pointerId,[e.clientX,e.clientY]);if(JR_.size===2&&bisaZoom()&&!(ptr&&ptr.h&&mode==='mandi')){if(ptr&&scene.up)scene.up(-1,-1,0);ptr=null;const j=jr2();CUB={d:j.d,z:menata?Zt:ZU,x:j.x,y:j.y}}if(CUB||JR_.size>1)return}cv.setPointerCapture?.(e.pointerId);const[x,y]=keDunia(e.clientX,e.clientY);if(kenaTitah(x,y)&&!DLG){X.pop();toast(`${TH.c} Sisa ${Math.ceil(TH.sisa)} detik.`);ptr=null;return}ptr={x:e.clientX,y:e.clientY,m:0,h:scene.down&&scene.down(x,y)}});
+cv.addEventListener('pointermove',e=>{if(JR_.has(e.pointerId))JR_.set(e.pointerId,[e.clientX,e.clientY]);if(CUB){if(JR_.size>1){const j=jr2(),z=CUB.z*j.d/CUB.d;setZoom(z,j.x,j.y);const X0=scene.x0||0;if(scene.w-X0>VW)cam.tx=cam.x=clamp(cam.x-(j.x-CUB.x)/SC,X0,scene.w-VW);CUB.x=j.x}return}const[x,y]=keDunia(e.clientX,e.clientY);if(!ptr){if(e.pointerType==='mouse'&&me&&!me.path&&(mode===null||mode==='maker')){me.lx=clamp((x-me.x)/200,-1,1);me.ly=clamp((y-me.y+110)/200,-1,1)}return}
+  const dx=e.clientX-ptr.x;if(!ptr.m&&Math.hypot(dx,e.clientY-ptr.y)>(e.pointerType==='mouse'?8:16))ptr.m=1;if(ptr.h)scene.move&&scene.move(x,y);else if(ptr.m&&mode!=='lomba'&&mode!=='judul'&&mode!=='maker'&&mode!=='temu'){{const X0=scene.x0||0;cam.tx=scene.w-X0<=VW?(scene.w+X0-VW)/2:clamp(cam.tx-dx/SC,X0,scene.w-VW)}cam.x=cam.tx;cam.manual=10;ptr.x=e.clientX}});
+const angkat=e=>{jrLepas(e);if(!ptr)return;const p=ptr;ptr=null;if(!scene)return;const[x,y]=keDunia(e.clientX,e.clientY);scene.up&&scene.up(x,y,!p.m);if(!p.h&&!p.m&&scene.tap){cam.manual=0;scene.tap(x,y);if(me.path&&!mode)tutEmit('jalan')}};
+cv.addEventListener('pointerup',angkat);cv.addEventListener('pointercancel',e=>{jrLepas(e);if(ptr&&scene.up)scene.up(-1,-1,0);ptr=null});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape'){if(!$('#lapis').hidden)tutup();else if(!$('#tray').hidden)scene.batal?scene.batal():tray();return}if(!$('#lapis').hidden||!scene||tirai||DLG)return;if(mode==='lomba'&&scene.tombol){if(!e.repeat&&scene.tombol(e.key))e.preventDefault();return}
   if((e.key===' '||e.key==='Enter')&&mode==='lomba'&&!e.repeat){e.preventDefault();if(sceneName==='pancing'&&g&&g.st==='siap')return;scene.down(500,600)}
-  if(/^Arrow/.test(e.key)&&mode===null&&me.y){e.preventDefault();const d={ArrowLeft:[-170,0],ArrowRight:[170,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];me.walk(clamp(me.x+d[0],90,scene.w-90),clamp(me.y+d[1],655,812),330)}});
+  if(/^Arrow/.test(e.key)&&mode===null&&me.y){e.preventDefault();const d={ArrowLeft:[-170,0],ArrowRight:[170,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];me.walk(clamp(me.x+d[0],(scene.x0||0)+90,scene.w-90),clamp(me.y+d[1],655,812),330)}});
 addEventListener('keyup',e=>{if(e.key===' '&&sceneName==='pancing'&&g)g.tahan=0});
 $('#mulai').onclick=()=>{audio();X.menang();bukaMenu()};
 function bukaMenu(){if(COBA)return bukaCoba();$('#mulai').hidden=true;$('#menu').hidden=false;$('#title').classList.add('mn');siapJudul();gambarLogo();ukurBawah()}

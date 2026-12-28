@@ -52,7 +52,7 @@ function layangJauh(c){if(musimK()!=='layangan'||HJ>.3||gelap(S_.tod)>.7)return;
 
 // ---------- barang musiman yang bisa dipungut ----------
 let JTH=[],jthT=6;
-const TJTH={yard:[300,920,672,772],desa:[180,3200,694,772]};
+const TJTH={yard:[300,920,672,772],desa:[-2300,5600,694,772]};
 function jatuhBaru(n){const m=musimK(),[a,b,y0,y1]=TJTH[n];const x=n==='desa'?clamp(me.x+rnd(-520,520),a,b):rnd(a,b);JTH.push({m,x,y:rnd(y0,y1),z:m==='kembang'?230:520,vz:0,t:0,rot:rnd(-.3,.3),nyala:0})}
 function jatuhMasuk(){JTH=[];jthT=rnd(3,8)}
 function jatuhStep(dt){const n=sceneName;if(!TJTH[n])return;jthT-=dt;if(jthT<0){jthT=rnd(26,50);if(JTH.length<3)jatuhBaru(n)}

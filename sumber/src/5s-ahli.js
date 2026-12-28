@@ -5,7 +5,7 @@
 UI.jago=c=>{for(const[x,r]of[[-13,.28],[13,-.28]]){c.save();c.translate(x,14);c.rotate(r);S(c,rr(-8,-14,16,38,2),x<0?'#e5324b':'#f2738e',4);c.restore()}S(c,el(0,-8,27),'#ffc84a',7);S(c,el(0,-8,18),'#ffe08a',2.5);F(c,bintang5(13,0,-8),'#e08a1f')};
 const AHLI={
  kebun:['Berkebun','ui:halaman','Nanam, nyiram, metik','Hasil kebun dijual 4% lebih mahal tiap tingkat.',{3:'Nyiram nggak pakai tenaga',6:'Tiap petik dapat satu lebih banyak',9:'Bibit setengah harga'}],
- pancing:['Memancing','ui:pancing','Mancing di empang','Ikan dijual 4% lebih mahal tiap tingkat.',{3:'Umpan nambah satu',6:'Ikan langka lebih sering nongol',9:'Benang lebih kuat'}],
+ pancing:['Memancing','ui:pancing','Mancing di empang','Ikan dijual 4% lebih mahal tiap tingkat.',{3:'Lemparan nambah satu',6:'Ikan langka lebih sering nongol',9:'Benang lebih kuat'}],
  jelajah:['Menjelajah','ui:album','Gali tanah, tangkap serangga','Makin sering nemu barang, bukan cacing.',{3:'Bisa gali 11 kali sehari',6:'Gali lebih hemat tenaga',9:'Barang langka lebih sering ketemu'}],
  lomba:['Lomba','ui:krupuk','Kerupuk, karung, timang bola','Hadiah lomba naik 4% tiap tingkat.',{3:'Lomba lebih hemat tenaga',6:'Senangnya dobel habis lomba',9:'Juara dapat bonus 10 koin'}],
  kerja:['Kerja','ui:kerja','Jalanan sampai kantoran','Upah naik 3% tiap tingkat.',{3:'Kerja lebih hemat tenaga',6:'Selesai setengah jam lebih cepat',9:'Tip pelanggan: upah tambah 10%'}],

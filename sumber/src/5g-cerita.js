@@ -6,7 +6,7 @@
 const WARGA=['rt','kumis','sri','ucup'];
 const nW=k=>NPCD[k].n;
 // kejadian khusus per warga: ngobrol_sri, salam_kumis, kado_ucup, kadoikan_kumis, kadopanen_sri
-for(const k of WARGA){EV['ngobrol_'+k]=['Ngobrol sama '+nW(k),'np:'+k];if(k!=='rt'){EV['salam_'+k]=['Salaman sama '+nW(k),'np:'+k];EV['kado_'+k]=['Kasih makanan ke '+nW(k),'np:'+k];EV['kadoikan_'+k]=['Kasih ikan ke '+nW(k),'np:'+k];EV['kadopanen_'+k]=['Kasih hasil kebun ke '+nW(k),'np:'+k]}}
+for(const k of WARGA){EV['ngobrol_'+k]=['Ngobrol sama '+nW(k),'np:'+k];if(k!=='rt'){EV['salam_'+k]=['Sapa '+nW(k),'np:'+k];EV['kado_'+k]=['Kasih makanan ke '+nW(k),'np:'+k];EV['kadoikan_'+k]=['Kasih ikan ke '+nW(k),'np:'+k];EV['kadopanen_'+k]=['Kasih hasil kebun ke '+nW(k),'np:'+k]}}
 Object.assign(EV,{pasang:['Pajang perabot di rumah','ui:hias'],pakai:['Coba perabotmu','it:kursi'],siram:['Siram tanaman','ui:siram'],boslele:['Tarik penunggu empang','ui:pancing']});
 // t = yang dia omongin, g = langkah berurutan, z = kata penutup, h = hadiah, kc = dapat cap maaf
 // langkah: [kejadian, jumlah, catatan, {beri: dikasih di awal langkah, bila: syarat langkah dipakai}]
@@ -25,8 +25,8 @@ const CRT={
   {n:'Kampung Teladan',lv:10,t:()=>['Juri datang sebentar lagi! Satu dorongan terakhir.',`Rumahmu kinclong, lombanya menang, musimnya rapi. ${S_.nama} juga tolong jangan kentut di depan juri.`],
    g:[['rt',2,'Lulus dua penilaian Bu RT.'],['juara',3,'Juara 1 tiga kali, lomba apa saja.'],['musim',5,'Rapikan yang berjatuhan di Halaman dan Kampung.']],h:{koin:120,it:'piala'},gl:'Warga Teladan',z:()=>`Kampung Buntel resmi jadi Kampung Teladan! ${S_.nama}, dari ngorek sampah sampai megang piala. Saya terharu. Dia juga. Eh, dia ngantuk.`}],
  kumis:[
-  {n:'Maling ikan asin',lv:1,t:()=>['Eh! Itu dia yang nyolong ikan asin saya! Tiga kali!','Masuk dulu ke rumah saya, salaman baik-baik. Habis itu baru kita bahas.'],
-   g:[['salam_kumis',1,'Masuk rumah Pak Kumis, lalu tekan Salam.'],['pasang',1,()=>`Dikasih lidah mertua, biar ada yang bikin ${S_.nama} segan. Pajang di rumah lewat Hias.`,{beri:{it:'lidah'}}],['ngobrol_sri',1,'Pak Kumis bilang Mbak Sri juga punya cerita soal dia. Ketuk Mbak Sri di kampung.']],h:{koin:20},z:'Tanamannya masih hidup? Digigit? Nah, kan. Sudah saya bilang susah mati.'},
+  {n:'Maling ikan asin',lv:1,t:()=>['Eh! Itu dia yang nyolong ikan asin saya! Tiga kali!','Sapa dulu yang sopan, baik-baik. Habis itu baru kita bahas.'],
+   g:[['salam_kumis',1,'Ketuk Pak Kumis, lalu tekan Sapa.'],['pasang',1,()=>`Dikasih lidah mertua, biar ada yang bikin ${S_.nama} segan. Pajang di rumah lewat Hias.`,{beri:{it:'lidah'}}],['ngobrol_sri',1,'Pak Kumis bilang Mbak Sri juga punya cerita soal dia. Ketuk Mbak Sri di kampung.']],h:{koin:20},z:'Tanamannya masih hidup? Digigit? Nah, kan. Sudah saya bilang susah mati.'},
   {n:'Ganti rugi ikan',lv:2,t:()=>['Ikan asin saya tiga ekor. Saya nggak minta duit, saya minta diganti ikan.',`Cari cacing dulu, baru ke empang. Suruh ${S_.nama} yang megang pancing. Biar tahu rasanya kerja.`],
    g:[['gali',3,'Gali halaman, cari cacing buat umpan.'],['ikan',1,'Ke Empang, tangkap satu ikan.'],['kadoikan_kumis',1,'Masuk rumah Pak Kumis, tekan Kasih, pilih ikannya.']],h:{koin:25,it:'kursi'},z:'Satu lunas, dua lagi saya ikhlasin. Dari tadi dia ngeliatin ikannya terus, ya? Nih kursi, biar duduk manis.'},
   {n:'Penunggu empang',lv:3,kc:1,t:()=>['Waktu masih di jalan, dia suka duduk di pinggir empang. Nungguin Mbah Lele. Badannya tinggal tulang, nungguinnya sampai subuh.','Sekarang dia nggak sendirian lagi. Tarik bareng, gih. Kalau ngamuk, lepas dulu.'],
@@ -56,7 +56,7 @@ const TITIP={
  kumis:[[['gali',4,'Cari cacing dulu.'],['ikan',2,'Terus mancing dua ikan.'],['kadoikan_kumis',1,'Satu buat Pak Kumis.']],[['serangga',2,'Tangkap serangga buat umpan.'],['ikan',2,'Mancing dua ikan.']],[['main',1,'Pemanasan dulu.'],['ngobrol_ucup',1,'Cek Dek Ucup masih latihan.']]],
  sri:[[['tanam',2,'Tanam dua bibit.'],['siram',2,'Siram dua-duanya.'],['panen',3,'Petik hasilnya.']],[['panen',4,'Panen kebunmu.'],['kadopanen_sri',1,'Kasih satu ke Mbak Sri.']],[['musim',3,'Pungut yang berjatuhan.'],['kado_kumis',1,'Anterin makanan ke Pak Kumis.']]],
  ucup:[[['main',1,'Pemanasan main bola.'],['lomba',2,'Ikut dua lomba.']],[['serangga',3,'Tangkap tiga serangga.'],['ngobrol_ucup',1,'Pamerin ke Dek Ucup.']],[['lomba',1,'Latihan sekali.'],['juara',1,'Terus juara satu.']]],
- rt:[[['mandi',1,'Mandi dulu, biar warga nggak kabur.'],['salam',2,'Salaman sama dua tetangga.']],[['musim',4,'Rapikan yang berjatuhan.'],['ngobrol_rt',1,'Lapor ke Bu RT.']],[['gali',5,'Kumpulin bahan bangunan.'],['kado',1,'Kasih makanan ke tetangga.']]]};
+ rt:[[['mandi',1,'Mandi dulu, biar warga nggak kabur.'],['salam',2,'Sapa dua tetangga.']],[['musim',4,'Rapikan yang berjatuhan.'],['ngobrol_rt',1,'Lapor ke Bu RT.']],[['gali',5,'Kumpulin bahan bangunan.'],['kado',1,'Kasih makanan ke tetangga.']]]};
 const KATATITIP={kumis:['Kumis saya rontok sehelai. Biar nggak kepikiran, bantu saya, ya.','Hari ini saya sibuk. Sibuk istirahat. Titip ini, ya.','Ayam saya bikin ulah lagi. Sekalian beresin yang ini.'],sri:['Pesanan klepon lagi banyak. Saya butuh orang yang bisa diandalkan.','Kebun warga mulai sepi. Yuk, ramaikan.','Dapur saya ngebul, tangan saya cuma dua.'],ucup:['Ada tantangan baru! Aku yang bikin, jadi susah.','PR-ku banyak. Kamu ngerjain yang ini, aku ngerjain PR.','Yang kalah beliin cilok. Ayo!'],rt:['Kampung teladan harus tetap teladan. Ini daftarnya.','Ada tamu dari kampung sebelah. Kita tunjukkan yang terbaik.','Saya keliling dari pagi. Yang ini tolong, ya.']};
 const TRIMS=['Makasih! Kampung jadi enak lagi.','Kamu memang bisa diandalkan.','Besok saya cari kamu lagi, ya.'];
 

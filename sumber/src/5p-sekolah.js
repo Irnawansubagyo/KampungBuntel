@@ -36,6 +36,7 @@ const JJG=[null,
  {s:'SMP',n:'SMP Kampung Buntel',mp:['hitung','eja','angklung','nusantara'],bt:42,bea:12,by:500,wr:['seragamsmp'],it:'ijazah2',k:100,w:'#2f4f9e'},
  {s:'SMA',n:'SMA Kampung Buntel',mp:['hitung','eja','angklung','nusantara','pipa'],bt:68,bea:28,by:1500,wr:['seragamsma'],it:'ijazah3',k:220,w:'#6d7690'},
  {s:'Kuliah',n:'Universitas Kardus',mp:['hitung','eja','angklung','nusantara','pipa'],bt:100,bea:50,by:3600,wr:['almamater'],it:'ijazah4',k:600,w:'#c28a2f'}];
+for(const J of JJG)if(J&&J.by)J.by=pajak(J.by);
 const JRS={ekonomi:{n:'Ekonomi Receh',ic:'ui:koin',t:'Upah kerja di koperasi naik 20%.',kj:'kantor'},boga:{n:'Tata Boga Klepon',ic:'fd:klepon',t:'Upah kerja di dapur naik 20%.',kj:'dapur'},teknik:{n:'Teknik Kardus',ic:'it:petik',t:'Upah jadi kurir naik 20%.',kj:'kurir'}};
 const sklBaru=()=>({l:0,j:0,m:{},h:{},u:0,jr:''});
 function bersihSkl(s,bl){const o=sklBaru();if(!s||typeof s!=='object')return o;o.l=bl(s.l,0,0,4);o.j=bl(s.j,0,0,4);if(o.j&&o.j!==o.l+1)o.j=0;for(const k in MP){const kl=k==='pipa'&&s.m&&s.m.bayang&&!s.m.pipa?'bayang':k,m=s.m&&+s.m[kl],h=s.h&&+s.h[kl];if(m>0)o.m[k]=bl(m,0,0,999);if(h>0)o.h[k]=bl(h,0,0,1e6)}o.u=bl(s.u,0,0,1e6);if(JRS[s.jr])o.jr=s.jr;return o}

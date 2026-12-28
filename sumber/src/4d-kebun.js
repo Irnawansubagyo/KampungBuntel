@@ -35,7 +35,7 @@ const musimnya=(k,m=musimK())=>!BIBIT[k].ms||BIBIT[k].ms.includes(m);
 const PLOT=[...[0,1,2,3,4,5].map(i=>({x:1090+i%3*160-(i>2?30:0),y:i>2?800:695})),...[0,1,2,3,4,5].map(i=>({x:1690+i%3*160-(i>2?30:0),y:i>2?800:695}))];
 const jmlPetak=()=>S_&&S_.gr&&S_.gr.kebun?12:6;
 const umur=p=>{const b=BIBIT[p.k];return b?clamp((p.u||0)/b.h,0,1):0};
-const bersihPlot=(s,ada,n)=>Array.from({length:12},(_,i)=>{const p=Array.isArray(s)?s[i]:0;if(!p||!ada(BIBIT,p.k))return 0;const b=BIBIT[p.k],u=p.u===undefined?p.t&&p.d?Math.round(clamp((Date.now()-p.t)/1000/n(p.d,60,1,1e5),0,1)*b.h):0:Math.floor(n(p.u,0,0,b.h));return{k:p.k,u,w:p.w?1:0}});
+const bersihPlot=(s,ada,n)=>Array.from({length:18},(_,i)=>{const p=Array.isArray(s)?s[i]:0;if(!p||!ada(BIBIT,p.k))return 0;const b=BIBIT[p.k],u=p.u===undefined?p.t&&p.d?Math.round(clamp((Date.now()-p.t)/1000/n(p.d,60,1,1e5),0,1)*b.h):0:Math.floor(n(p.u,0,0,b.h));return{k:p.k,u,w:p.w?1:0}});
 // malam di kebun: yang disiram tumbuh sehari. Pergantian musim bikin tanaman musim lama layu
 let KBM=[];
 function malamKebun(h0){KBM=[];const m0=musimK(h0),m1=musimK(S_.hg);let ly=0,pt_={},mt=0;for(let i=0;i<S_.plot.length;i++){const p=S_.plot[i];if(!p)continue;const b=BIBIT[p.k];if(p.w&&p.u<b.h){p.u++;if(p.u>=b.h)mt++}p.w=0;
@@ -59,7 +59,7 @@ function tanaman(c,p,i){const o=PLOT[i],b=BIBIT[p.k],u=umur(p),m=u>=1,z=m?1+sin(
   else{const h=lerp(.42,1,clamp((u-.2)/.7,0,1));c.scale(h*z,h*z);c.rotate(sin(T*1.8+i)*.045);RUPAK[b.gb](c,b,m,u)}
   c.restore();if(m){const y=o.y-118+sin(T*4+i)*5;c.save();c.translate(o.x,y);S(c,el(0,0,23),'#fff8ee',3);c.scale(.36,.36);FOOD[p.k].g(c);c.restore()}else if(!p.w){c.save();c.translate(o.x+42,o.y-52+sin(T*4+i)*4);c.scale(.3,.3);UI.siram(c);c.restore()}}
 // ---------- pilih bibit ----------
-const hargaB=k=>Math.max(1,Math.round(BIBIT[k].p*(jago('kebun',9)?.5:1)));
+const hargaB=k=>pajak(Math.max(1,Math.round(BIBIT[k].p*(jago('kebun',9)?.5:1))));
 let plotP=-1;
 function trayBibit(){const m=musimK(),ss=musimSisa(),L_=Object.entries(BIBIT).filter(([k])=>musimnya(k,m)).sort((a,b)=>(S_.lv<a[1].lv)-(S_.lv<b[1].lv)||a[1].p-b[1].p);
  tray(`<div class="jdl"><b>Tanam apa?</b>${ss<9?`Musimnya tinggal ${ss} hari.`:'Siram tiap hari biar tumbuh.'}</div><div class="baris">${L_.map(([k,b])=>{const kc=S_.lv<b.lv,kb=b.h>=ss&&!musimnya(k,URM[(tgl().ms+1)%4]);return`<button class="ub bbt" data-bn="${k}" ${kc||kb?'disabled':''}>${ic('fd:'+k)}${FOOD[k].n}<span>${kc?'Level '+b.lv:kb?'Nggak keburu':`${hargaB(k)} koin`}</span><small>${b.h} hari${b.ul?', berbuah terus':''}</small></button>`}).join('')}</div>`)}
