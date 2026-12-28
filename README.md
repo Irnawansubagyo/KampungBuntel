@@ -4,9 +4,12 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 **https://irnawansubagyo.github.io/KampungBuntel/**
 
 - **Ceritanya:** malam hujan, kamu nemu makhluk dekil dan kelaparan di kardus bekas mi. Kamu bawa pulang ke gubukmu. Makin dirawat, sifatnya berubah: Lemes, Numpang, Betah, Ngelunjak, sampai Bos rumah.
-- **Kebutuhan:** perut, energi, bersih, senang, dan sosial. Dia bisa tidur, minta ini itu (titah), dan bergerak iseng sendiri kalau didiamkan.
+- **Kebutuhan:** perut, energi, bersih, senang, sosial, buang air, dan suasana rumah. Ketuk lingkarannya di atas buat lihat rinciannya. Dia bisa tidur, minta ini itu (titah), dan bergerak iseng sendiri kalau didiamkan.
+- **Suasana rumah:** makin bagus rumah, perabot, dinding, dan kebersihannya, makin hilang stresnya. Senangnya lebih awet dan tidurnya nambah tenaga.
+- **Buang air:** tekan WC. Yang belum punya kloset numpang WC umum dulu, lebih lama dan pulangnya agak kucel. Telat sedikit, ada genangan di lantai.
+- **Kasih makan:** makanannya digeser sampai ke mulutnya, bukan diketuk.
 - **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri soal ulahnya dulu. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Kalau keempatnya sudah maafin, kardusnya boleh dibuka. Babnya kebuka pelan-pelan menurut hari dan kedekatan; di sela-selanya ada titipan harian.
-- **Teman:** sembilan cara bergaul, dan tiap warga beda selera. Ketuk kartu teman di buku untuk lihat sifat, kesukaan, hadiah pertemanan, dan ulang tahunnya.
+- **Teman:** sembilan cara bergaul, dan tiap warga beda selera. Ketuk orangnya di jalan, lalu tekan **Sapa** atau **Kasih**. Bertamu ke rumahnya buat bantu beres-beres. Warga punya jadwal: kalau dia lagi pergi, rumahnya kosong dan di pintunya ada papan kecil. Ketuk kartu teman di buku untuk lihat sifat, kesukaan, hadiah pertemanan, dan ulang tahunnya.
 - **Misi lain:** harian (ganti tiap pagi), mingguan (ganti Senin), dan musiman, semuanya ikut kalender di game. Misi tersimpan di buku catatan dan tidak tampil di layar, kecuali dipin. Hadiahnya nunggu di sana sampai ditekan **Ambil** atau **Ambil semua**; yang lupa diambil tidak hangus.
 - **Kalender:** setahun 4 musim (Durian, Kembang, Layangan, Mangga), semusim 28 hari. Tekan garis hari di atas untuk lihat hari besar, acara kampung, ulang tahun warga, jam buka, dan ramalan cuaca besok.
 - **Waktu itu terbatas:** sehari mulai jam 6 pagi dan habis tengah malam. Tiap kegiatan makan jam dan tenaga, tempat-tempat punya jam buka, warga punya jadwal, dan lewat tengah malam piaraannya ketiduran di mana saja. Tidur mengganti hari dan menampilkan rangkumannya. Jamnya berhenti waktu buka jendela, dan panjang harinya bisa dipilih di Pilihan.
@@ -17,11 +20,14 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Rapor tahunan:** Bu RT menilai delapan hal tiap akhir tahun, sampai 40 bintang.
 - **Main bareng:** sampai 6 orang sekaligus. Tekan **Bareng**, bikin kamar, lalu bagikan kodenya.
 - **Circle:** grup tetap yang punya rumah bareng. Dibangun patungan dan dihias bersama.
-- **Rumah:** mulai dari gubuk kosong yang bocor, lalu pilih sendiri: rumah petak, rumah keluarga, tujuh rumah adat (Honai, Kebaya, Betang, Joglo, Bali, Tongkonan, Gadang), atau rumah sultan. Tiap rumah punya dinding, lantai, dan perabot khasnya. Ada lebih dari 130 perabot buat ruang tamu, kamar, dapur, kamar mandi, tempat main, taman, dan lampu. Banyak yang bisa ganti warna, dan barang kecil bisa ditaruh di atas meja. Tiap ruangan bisa punya dinding dan lantai sendiri, dan rumahnya bisa ditambah ruangan.
+- **Rumah:** mulai dari gubuk kosong yang bocor, lalu pilih sendiri: rumah petak, rumah keluarga, tujuh rumah adat (Honai, Kebaya, Betang, Joglo, Bali, Tongkonan, Gadang), atau rumah sultan. Tiap rumah punya dinding, lantai, dan perabot khasnya. Ada lebih dari 135 perabot buat ruang tamu, kamar, dapur, kamar mandi, tempat main, taman, dan lampu. Banyak yang bisa ganti warna, dan barang kecil bisa ditaruh di atas meja. Tiap ruangan bisa punya dinding dan lantai sendiri, dan rumahnya bisa ditambah ruangan.
+- **Rumah impian:** sembilan denah gratis yang dikejar pelan-pelan. Pilih satu, lalu gamenya nunjukin langkah berikutnya. Waktu Hias, letak barang yang belum ada kelihatan sebagai bayangan dan bisa langsung diketuk buat dibeli dan dipasang.
+- **Toko perabot:** dibagi sembilan kategori: duduk dan tidur, meja dan rak, kamar mandi, alat rumah, hobi, elektronik, hiasan, lampu, dan luar rumah (segera).
 - **Uang:** tunai di kantong, saldo di Koperasi Kampung. Bisa nabung, gadai barang, pinjam uang dengan jaminan rumah, dan jual rumah. Kalau rumah satu-satunya dijual, pindahnya ke kolong jembatan.
-- **Sekolah:** SD, SMP, SMA, lalu kuliah, harus urut. Masuk SD cuma bisa pakai beasiswa: menang lomba 3 kali. Jenjang berikutnya pakai beasiswa lagi (lebih banyak menang) atau bayar. Ada lima pelajaran yang dimainkan: berhitung, bahasa Inggris, angklung, Nusantara, dan sambung pipa. Soalnya tidak diulang sampai sebagian besar banknya habis dipakai, dan soal ujian dua kali lebih susah dari pelajarannya. Kumpulkan bintang, ikut ujian, dapat ijazah.
+- **Sekolah:** SD (6 kelas), SMP (3), SMA (3), lalu kuliah (4 tahun), harus urut. Masuk SD cuma bisa pakai beasiswa: menang lomba 3 kali. Jenjang berikutnya pakai beasiswa lagi (lebih banyak menang) atau bayar. Tiap kelas butuh bintang, beberapa hari belajar, dan lulus ulangan; kelas terakhir ditutup ujian. Pelajarannya berhitung, bahasa Inggris, angklung, Nusantara, sambung pipa, IPA, Kimia, dan praktik sesuai jurusan. Soalnya tidak diulang sampai sebagian besar banknya habis dipakai.
 - **Kerja jalanan:** ngamen, jual tisu, dan sol sepatu, tanpa ijazah. Izin dulu ke Babeh Jali yang punya lapak; hasilnya dibagi dua. Mangkal diam-diam boleh dicoba, tapi Babeh suka patroli.
-- **Kerja pakai ijazah:** kasir (SD), tukang goreng (SMP), kurir (SMA), staf koperasi (kuliah). Tiap kerjaan satu giliran sehari. Pangkat naik dari Magang sampai Andalan.
+- **Kerja pakai ijazah:** kasir (SD), tukang goreng (SMP), kurir (SMA), staf koperasi (kuliah). Tiap kerjaan satu giliran sehari.
+- **Jenjang karir:** ketujuh kerjaan punya empat pangkat, dan tiap pangkat mini gamenya lain: memilah, mengingat, mencari, menakar, mengatur rute, memuat barang, menumpuk, menjaga, menghitung, menawar, meracik warna, sampai goyang bareng. Naik pangkat butuh masa kerja, beberapa giliran bagus, dan permintaan bosnya. Upahnya naik sekitar 12% tiap pangkat.
 - **Peta:** semua tempat di kampung bisa dituju dari tombol Peta.
 - **Mancing:** 114 jenis ikan di empang, sungai, dan laut, semuanya digambar sendiri. Enam joran dan umpan bertingkat dari biasa sampai legenda; umpannya bisa digali, diracik, atau dibeli di Toko Pancing Kang Joran. Ikan yang hampir punah difoto lalu dilepas lagi, tidak bisa dijual.
 - **Buka lahan:** halaman bisa dilebarkan lima kali (kebun, kolam lele, kebun buah, taman bunga, kandang bebek). Bayar, lalu semaknya ditebas sendiri.
@@ -41,7 +47,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | Folder / berkas | Isinya |
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
-| `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), buka lahan (`4f`), ikan (`2j`, `5d-ikan`), joran dan umpan (`5w`), mancing (`6a`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), sekolah (`5p`, `6c`), kerja (`5q`, `6d`, `6e`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
+| `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), buka lahan (`4f`), ikan (`2j`, `5d-ikan`), joran dan umpan (`5w-joran`), mancing (`6a`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), suasana rumah dan buang air (`3e`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), denah rumah impian dan etalase paket siap huni (`5w-impian`), sekolah (`5p`, `6c`), kerja dan jenjang karir (`5q`, `6d`, `6e`, `6f`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
 | `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |
@@ -89,6 +95,15 @@ Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
 | Upah dan jam kerja | `KRJ`, `JKR` di `5q-kerja.js` |
 | Daftar perabot, warna, dan harganya | `2f-perabot.js`, `2g-perabot2.js` |
 | Dinding, lantai, dan ukuran ruangan | `2h-dinding.js` |
+| Kategori toko | `KTG`, `KTI` di `5m-toko.js` |
+| Nilai suasana rumah dan pengaruhnya | `SRM`, `rinciS`, `awetS`, `tidurS` di `3e-butuh.js` |
+| Denah rumah impian | `BP` di `5w-impian.js` |
+| Jadwal warga | `JDWL` di `5-kampung.js` |
+| Pangkat, syarat, dan permintaan bos | `PKT`, `JNJ`, `KRQ` di `5q-kerja.js` |
+| Skor mini game karir | `nilai` di tiap mesin `GMK`, `6f-karir.js` |
+| Kelas, bintang, dan hari sekolah | `JJG` di `5p-sekolah.js` |
+| Pajak dan iuran | `PPN`, `IURAN`, `malamPbb` di `5n-uang.js` |
+| Harga dan syarat lahan | `LHN` di `4f-lahan.js` |
 | Susunan tombol di layar HP | `sumber/web-src/12-ringkas.js` |
 | Harga rumah dan proyek | `RMH` di `2d-rumah.js`, `GR` di `5u-gotong.js` |
 | Pengalaman untuk naik level | `butuh` di `3-mesin.js` |
@@ -105,7 +120,7 @@ Buntel, rumah, dan koin tersimpan di browser tiap pemain. Data circle disalin ke
 
 ## Isi lengkap rumah (untuk nanti di Play Store)
 
-Tombol "Isi lengkap" di halaman tiap rumah masih bertuliskan "Segera di Play Store". Kalau gamenya sudah dibungkus jadi aplikasi dan produknya sudah dibuat di Play Console, isi pengait ini sebelum game dimulai:
+Semua paketnya sudah bisa dilihat di game dalam keadaan terkunci: menu kanan atas, lalu **Paket siap huni**. Dari situ tiap rumah bisa dimasuki dan dicek isinya. Tombol belinya masih bertuliskan "Terkunci" atau "Segera di Play Store". Kalau gamenya sudah dibungkus jadi aplikasi dan produknya sudah dibuat di Play Console, isi pengait ini sebelum game dimulai:
 
 ```js
 window.BELI_ASLI = {

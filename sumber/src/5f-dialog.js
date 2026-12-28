@@ -42,7 +42,7 @@ addEventListener('keydown',e=>{if(!DLG||e.repeat)return;if(e.key===' '||e.key===
 // tiap langkah selesai begitu pemain melakukannya; tidak ada yang mengunci layar
 let TUT=null;
 const LANGKAHT=[
- {t:()=>`${S_.nama} masih lemes, belum makan dari kemarin. Tekan Makan di bawah, terus pilih makanannya.`,ev:'makan',arah:()=>HINT.makan.arah()},
+ {t:()=>`${S_.nama} belum makan dari kemarin. Tekan Makan, terus geser makanannya ke mulutnya.`,ev:'makan',arah:()=>HINT.makan.arah()},
  {t:()=>'Elus biar dia tenang. Tahan jarimu di badannya, usap bolak-balik.',ev:'elus',arah:()=>HINT.elus.arah()},
  {t:()=>`Udah bisa berdiri. Ketuk lantai, ${S_.nama} bakal nyoba jalan ke situ.`,ev:'jalan',arah:()=>me.path?null:pt(cam.x+VW*.3,775)},
  {t:()=>'Lantaimu berantakan. Ketuk satu sampah buat dibersihin.',ev:'sampah',arah:()=>HINT.sampah.arah(),bila:()=>S_.smp.length>0},

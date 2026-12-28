@@ -44,14 +44,14 @@ const laju=()=>(S_.st.energi<12?.7:sifat()===0?.66:1)*(sceneName==='desa'&&gr('j
 // kegiatan berat ditolak kalau tenaganya habis
 function kuat(n){if(S_.st.energi>=n)return true;X.kalah();me.muka('closed',1.6,{m:'flat'});me.talk(['…nggak kuat.','Maaf, aku capek.','Capek. Tidur dulu, ya.','Nggak. Aku capek. Titik.','Jadwalku tidur. Jangan diganggu.'][sifat()],2.4);toast(sakit()?'Dia lagi sakit. Kasih jamu, atau istirahat dulu.':'Tenaganya habis. Makan, tidur siang, atau lanjut besok.');return false}
 // perasaan utama saat ini, dipakai di buku Buntel
-function rasa(){const s=S_.st,k=sifat(),L_=[['perut','Kelaparan','em:nangis'],['energi','Ngantuk berat','em:ngantuk'],['bersih','Risih, badannya bau','em:ngambek'],['sosial','Kesepian','em:nangis'],['senang','Bosen','em:ngambek']].filter(a=>s[a[0]]<25).sort((a,b)=>s[a[0]]-s[b[0]]);if(L_[0])return L_[0].slice(1);
- const r=NB_.reduce((a,b)=>a+s[b],0)/5;return r>=75?[['Tenang banget','Seneng, tapi malu ngomongnya','Bahagia','Sombong bahagia','Puas sama pelayananmu'][k],'em:'+(k>2?'pamer':'ketawa')]:r>=50?[['Mulai nyaman','Lumayan betah','Santai','Biasa aja, katanya','Lagi mantau kamu'][k],'em:dadah']:[['Masih lemes','Agak sungkan','Agak bete','Mau ngomel','Nyiapin surat teguran'][k],'em:mikir']}
+function rasa(){const s=S_.st,k=sifat(),L_=[['air','Kebelet banget','em:nangis'],['perut','Kelaparan','em:nangis'],['energi','Ngantuk berat','em:ngantuk'],['bersih','Risih, badannya bau','em:ngambek'],['sosial','Kesepian','em:nangis'],['senang','Bosen','em:ngambek']].filter(a=>s[a[0]]<25).sort((a,b)=>s[a[0]]-s[b[0]]);if(L_[0])return L_[0].slice(1);
+ const r=NB_.reduce((a,b)=>a+s[b],0)/NB_.length;return r>=75?[['Tenang banget','Seneng, tapi malu ngomongnya','Bahagia','Sombong bahagia','Puas sama pelayananmu'][k],'em:'+(k>2?'pamer':'ketawa')]:r>=50?[['Mulai nyaman','Lumayan betah','Santai','Biasa aja, katanya','Lagi mantau kamu'][k],'em:dadah']:[['Masih lemes','Agak sungkan','Agak bete','Mau ngomel','Nyiapin surat teguran'][k],'em:mikir']}
 const SARAN={perut:'Kasih makan di rumah.',energi:'Tidurin di rumah. Makin bagus alasnya, makin banyak tenaganya besok.',bersih:'Mandiin di rumah.',senang:'Elus, main bola, atau joget.',sosial:'Ajak ngobrol warga di kampung, atau main bareng teman.'};
 
 function isiKeadaan(){const k=sifat(),a=SIFAT[k],b=SIFAT[k+1],r=rasa(),rd=NB_.filter(n=>S_.st[n]<35);
  return`<div class="kbr">${ic(r[1])}<span><strong>${r[0]}</strong>${a.t}</span></div>${NB_.map(n=>`<div class="nbb"><span>${ic(NBI[n][2])}${NBI[n][0]}</span><i><u style="width:${S_.st[n]}%;background:${S_.st[n]<25?'#e5324b':NBI[n][1]}"></u></i></div>`).join('')}${rd.length?`<p style="margin-top:12px!important">${rd.map(n=>SARAN[n]).join(' ')}</p>`:''}
- <div class="sft"><b>Sifat: ${a.n}</b><div>${SIFAT.map((q,i)=>`<span class="${i<k?'dah':i===k?'kini':''}">${i<=k?q.n:'???'}</span>`).join('')}</div>${b?`<i><u style="width:${(S_.bt-a.b)/(b.b-a.b)*100}%"></u></i><small>Makin dirawat, sifatnya makin berubah. Ke arah mana, lihat sendiri.</small>`:'<small>Sudah mentok. Nggak ada yang bisa lebih bos dari ini.</small>'}</div><p class="wkt" style="margin-top:14px!important">Hari ke-${S_.hg} serumah.${sakit()?' Lagi sakit.':''}</p>`}
-document.head.insertAdjacentHTML('beforeend',`<style>.nbb{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;margin-bottom:8px;font-weight:800}.nbb span{display:flex;align-items:center;gap:6px}.nbb canvas{width:30px;height:30px}.nbb i,.sft i{display:block;height:16px;border-radius:9px;background:#f3dbe0;overflow:hidden}.nbb u,.sft u{display:block;height:100%;border-radius:9px}
+ ${kartuS()}<div class="sft"><b>Sifat: ${a.n}</b><div>${SIFAT.map((q,i)=>`<span class="${i<k?'dah':i===k?'kini':''}">${i<=k?q.n:'???'}</span>`).join('')}</div>${b?`<i><u style="width:${(S_.bt-a.b)/(b.b-a.b)*100}%"></u></i><small>Makin dirawat, sifatnya makin berubah. Ke arah mana, lihat sendiri.</small>`:'<small>Sudah mentok. Nggak ada yang bisa lebih bos dari ini.</small>'}</div><p class="wkt" style="margin-top:14px!important">Hari ke-${S_.hg} serumah.${sakit()?' Lagi sakit.':''}</p>`}
+document.head.insertAdjacentHTML('beforeend',`<style>.nbb{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;margin-bottom:8px;font-weight:800}.nbb span{display:flex;align-items:center;gap:6px}.nbb canvas{width:30px;height:30px}.nbb i,.sft i{display:block;height:16px;border-radius:9px;background:#f3dbe0;overflow:hidden}.nbb u,.sft u{display:block;height:100%;border-radius:9px}
 .sft{background:var(--kunyit);border-radius:18px;padding:14px;margin-top:14px;display:grid;gap:8px}.sft>b{font:400 23px/1.1 "Cherry Bomb One",sans-serif}.sft>div{display:flex;gap:6px;flex-wrap:wrap}.sft span{padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.45);font-weight:800;font-size:14px}.sft .dah{opacity:.6}.sft .kini{background:var(--talas);color:#fff}.sft i{background:rgba(75,33,54,.22);height:12px}.sft u{background:var(--talas)}.sft small{font-size:14px}
 </style>`);
 
@@ -72,13 +72,13 @@ AKSI.tdr=k=>{tutup.f=null;tutup();tidur(0,k==='malam')};
 async function tidur(auto,mlm){if(sceneName!=='home'||mode==='rt'||mode==='tidur'||DLG||tamu)return;if(mode)Hm.batal();if(!mlm&&S_.hri.nap)return;
  const my=tok;mode='tidur';me.stop();const a=auto?{q:1.3,n:'di lantai'}:alasTidur();TDR={...a,e0:S_.st.energi,t:-9,m:null,mt:mlm?.9:rnd(1.4,2),mlm:mlm?1:0,t0:S_.tod,lm:3.4};if(!mlm)S_.hri.nap=1;trayTidur();
  if(a.it){const i=a.it,I=ITEM[i.k],kd=i.k==='petik';const ok=await me.walk(i.x+(kd?-8:0),i.y+(kd?24:I.z?0:16),300);if(tok!==my||mode!=='tidur'||!ok)return;
-  if(kd){me.y=i.y-3;me.jump(520);me.bz=30;X.lompat();me.land=()=>{i.gy=.3;X.pop();me.land=null}}else if(I.seat){me.y=i.y+1;me.jump(560);me.bz=I.seat;X.lompat();me.land=()=>{i.gy=.3;X.pop();me.land=null}}}
+  if(kd){me.x=i.x;me.y=i.y;me.jump(520);me.bz=13;X.lompat();me.land=()=>{i.gy=.3;X.pop();me.land=null}}else if(I.seat){me.y=i.y+1;me.jump(560);me.bz=I.seat;X.lompat();me.land=()=>{i.gy=.3;X.pop();me.land=null}}}
  if(a.lucu)toast('Kasur dibeliin mahal-mahal, tidurnya tetap di kardus.');else if(auto)me.talk('Bentar… lima menit…',1.4);await jeda(auto?1.2:.9);if(tok!==my||mode!=='tidur')return;TDR.t=0;nada(420*me.pitch,.7,'sine',.14,-230)}
 function tidurStep(dt){if(!TDR||mode!=='tidur'||RKH)return;if(TDR.t<0)return;const d=TDR;d.t+=dt;me.eye='closed';me.et=.3;me.sq=.03+sin(d.t*1.9)*.03;if(!d.it||!ITEM[d.it.k].seat&&d.it.k!=='petik'){me.rot=lerp(me.rot,1.38,1-Math.pow(.02,dt))}
  if(d.mlm){S_.tod=Math.min(23.9,S_.tod+dt*Math.max(1.4,(23.9-d.t0)/2.4));if(d.t>d.lm){mode='tidur';return tutupHari(d.tb||0)}}else{const u=Math.min(dt,NAPT-d.t+dt)/NAPT;S_.tod=Math.min(23.9,S_.tod+JAM.nap*u);kebutuhanJam(JAM.nap*u,1);S_.st.energi=Math.min(sakit()?55:100,S_.st.energi+u*d.q*11)}
  d.mt-=dt;if(d.mt<0){d.m=d.m?null:pick(sifat()?MIMPI:MIMPI0);d.mt=d.m?3:9;if(d.m)nada(rnd(700,900),.3,'sine',.07,160)}
  const e=$('#tdre');if(!d.mlm&&e&&(d.et=(d.et||0)-dt)<0){d.et=.3;e.textContent=`Jam ${jamT()}, tenaga ${Math.round(S_.st.energi)}`;hud();hudWaktu()}if(!d.mlm&&d.t>=NAPT)bangun(1)}
-function bangun(sendiri){const d=TDR;if(d&&d.mlm&&!RKH)S_.tod=d.t0;TDR=null;if(mode==='tidur')mode=null;me.rot=0;me.eye='open';me.et=0;me.sq=0;if(me.bz){me.bz=0;me.vz=260;me.z=Math.max(me.z,20)}if(d&&d.it&&d.it.k==='petik')me.y=d.it.y+34;tray();if(!d)return;const n=S_.st.energi-d.e0,k=sifat();
+function bangun(sendiri){const d=TDR;if(d&&d.mlm&&!RKH)S_.tod=d.t0;TDR=null;if(mode==='tidur')mode=null;me.rot=0;me.eye='open';me.et=0;me.sq=0;if(me.bz){me.bz=0;me.vz=260;me.z=Math.max(me.z,20)}if(d&&d.it&&d.it.k==='petik')me.y=d.it.y+40;tray();if(!d)return;const n=S_.st.energi-d.e0,k=sifat();
  if(d.mlm)return void simpan();if(d.t<0){S_.hri.nap=0;simpan();return}if(sendiri){betah(1);xp(2);naik('senang',4)}
  if(sendiri){me.muka('happy',1.8,{arm:1});X.menang();me.talk(['…makasih.','Tidurku nyenyak. Makasih.','Seger! Lanjut ngapain?','Aku bangun. Mana cemilan?','Rapatnya boleh dilanjut.'][k],2.4)}
  else if(d.t<NAPT*.7){naik('senang',-4);me.muka(k>1?'marah':'closed',1.8,{m:'flat'});me.talk(['Maaf, aku ketiduran…','Eh, iya, iya. Aku bangun.','Lima menit lagiii…','APAAN SIH.','Siapa yang ngizinin kamu bangunin aku?'][k],2.6)}else me.talk(['…iya?','Udah, udah bangun.','Hoaaam.','Kenapa? Penting nggak?','Lapor.'][k]);simpan()}
@@ -87,7 +87,7 @@ function gambarTidur(c){const d=TDR;if(!d||d.t<0)return;const u=Math.min(1,d.t*.
 
 // ---------- titah ----------
 // Dari permintaan sungkan sampai perintah. Dituruti dapat hadiah, dicuekin dia bikin ulah
-let TH=null,thT=55,ppT=0,mkn=0,olT=150;
+let TH=null,thT=55,olT=150;
 const JJN=['klepon','pisang','cilok','nasi','doger','bakso'];
 const TITAH=[
  {k:'makan',w:4,f:()=>{const L_=Object.keys(FOOD).filter(k=>S_.food[k]>0),x=L_.length&&R()<.6?pick(L_):pick(JJN);return{ev:'makan:'+x,ic:'fd:'+x,t:[`Kalau boleh… aku pengin ${FOOD[x].n.toLowerCase()}.`,`Pengin ${FOOD[x].n.toLowerCase()}. Sekarang, ya?`,`${FOOD[x].n}. Dua menit lagi udah di depanku.`],c:`Kasih makan ${FOOD[x].n.toLowerCase()}. Bisa dibeli di Toko.`}},bila:()=>S_.st.perut<88},
@@ -108,14 +108,14 @@ async function pup(ulah){const my=tok;me.stop();me.eye='kencang';me.et=1.3;me.sq
 async function oleh2(){const my=tok;me.stop();await me.walk(Hm.W-(Hm.rl?150:130),668,360);if(tok!==my||mode)return;me.talk('Tunggu.',1);await jeda(1.4);if(tok!==my||mode)return;const r=R();let ic_,t,f;if(r<.5){const n=3+(R()*6|0);ic_='ui:koin';t=`Nemu ${n} koin. Jangan tanya di mana.`;f=()=>koin(n,me.x,me.y-180)}else if(r<.85){const k=pick(JJN);ic_='fd:'+k;t=`${FOOD[k].n}. Baru aku gigit dikit.`;f=()=>{S_.food[k]=(S_.food[k]||0)+1}}else{ic_='tm:sandal';t='Sandal. Sebelah. Buat kamu.';f=()=>{S_.album.sandal=(S_.album.sandal||0)+1;koin(4,me.x,me.y-180)}}
  me.hold=ic_;me.muka('happy',2.6,{arm:1});X.menang();me.talk('Nih.',1.1);await jeda(1.3);if(tok!==my){me.hold=null;return}me.talk(t,2.4);f();hati(me.x,me.y-150,4);await jeda(2.6);me.hold=null;if(tok!==my)return;me.dir*=-1;me.talk(sifat()>2?'Nggak usah terharu.':'Buat kamu. Beneran.',2);simpan()}
 const santai_=()=>!mode&&!DLG&&!tirai&&!TUT&&!tamu&&$('#lapis').hidden&&['home','desa','yard'].includes(sceneName);
-function sifatStep(dt){if(!S_.jadi)return;me.gd=lerp(me.gd||1,gemuk(),1-Math.pow(.3,dt));me.mt=(S_.st.energi<12||sakit()||S_.tod>=jamNgt()||sifat()===0)&&S_.d.m!=='lentik'?'ngantuk':null;
- tidurStep(dt);if(!santai_())return;
+function sifatStep(dt){if(!S_.jadi)return;nganga();me.gd=lerp(me.gd||1,gemuk(),1-Math.pow(.3,dt));me.mt=(S_.st.energi<12||sakit()||S_.tod>=jamNgt()||sifat()===0)&&S_.d.m!=='lentik'?'ngantuk':null;
+ tidurStep(dt);cekImpian(dt);if(!santai_())return;
  if(naikSf&&sceneName==='home'&&!me.makan&&!me.em&&!me.path&&!me.say){const k=naikSf;naikSf=0;adeganSifat(k);return}
  if(me.ex&&!me.em&&sifat()<2)me.ex=0;
  if(S_.st.energi<=0&&!S_.hri.nap&&S_.tod<18&&sceneName==='home'&&!me.path&&!me.makan)return void tidur(1);
+ if(airStep())return;
  if(TH){TH.sisa-=dt;if(TH.sisa<=0)titahGagal();return}
  if(me.path||me.makan||me.say||me.em)return;thT-=dt;if(thT<0&&(sifat()>0)){thT=rnd(120,220);titahBaru();return}
- if(mkn>=4&&sceneName==='home'&&S_.smp.length<8){ppT+=dt;if(ppT>26){ppT=0;mkn=0;pup();return}}
  if(sifat()>1&&sceneName==='home'){olT-=dt;if(olT<0){olT=rnd(260,480);oleh2()}}}
 // balon permintaan di samping kepala, dengan lingkaran waktu
 const letakTH=()=>[clamp(me.x+me.dir*96,cam.x+52,cam.x+VW-52),Math.max(H-VH+230,me.y-me.z-212*me.s)];

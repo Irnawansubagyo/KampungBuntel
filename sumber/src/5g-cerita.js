@@ -28,7 +28,7 @@ const CRT={
   {n:'Maling ikan asin',lv:1,t:()=>['Eh! Itu dia yang nyolong ikan asin saya! Tiga kali!','Sapa dulu yang sopan, baik-baik. Habis itu baru kita bahas.'],
    g:[['salam_kumis',1,'Ketuk Pak Kumis, lalu tekan Sapa.'],['pasang',1,()=>`Dikasih lidah mertua, biar ada yang bikin ${S_.nama} segan. Pajang di rumah lewat Hias.`,{beri:{it:'lidah'}}],['ngobrol_sri',1,'Pak Kumis bilang Mbak Sri juga punya cerita soal dia. Ketuk Mbak Sri di kampung.']],h:{koin:20},z:'Tanamannya masih hidup? Digigit? Nah, kan. Sudah saya bilang susah mati.'},
   {n:'Ganti rugi ikan',lv:2,t:()=>['Ikan asin saya tiga ekor. Saya nggak minta duit, saya minta diganti ikan.',`Cari cacing dulu, baru ke empang. Suruh ${S_.nama} yang megang pancing. Biar tahu rasanya kerja.`],
-   g:[['gali',3,'Gali halaman, cari cacing buat umpan.'],['ikan',1,'Ke Empang, tangkap satu ikan.'],['kadoikan_kumis',1,'Masuk rumah Pak Kumis, tekan Kasih, pilih ikannya.']],h:{koin:25,it:'kursi'},z:'Satu lunas, dua lagi saya ikhlasin. Dari tadi dia ngeliatin ikannya terus, ya? Nih kursi, biar duduk manis.'},
+   g:[['gali',3,'Gali halaman, cari cacing buat umpan.'],['ikan',1,'Ke Empang, tangkap satu ikan.'],['kadoikan_kumis',1,'Ketuk Pak Kumis, tekan Kasih, lalu geser ikannya ke mulutnya.']],h:{koin:25,it:'kursi'},z:'Satu lunas, dua lagi saya ikhlasin. Dari tadi dia ngeliatin ikannya terus, ya? Nih kursi, biar duduk manis.'},
   {n:'Penunggu empang',lv:3,kc:1,t:()=>['Waktu masih di jalan, dia suka duduk di pinggir empang. Nungguin Mbah Lele. Badannya tinggal tulang, nungguinnya sampai subuh.','Sekarang dia nggak sendirian lagi. Tarik bareng, gih. Kalau ngamuk, lepas dulu.'],
    g:[['serangga',3,'Tangkap serangga di Halaman buat umpan.'],['boslele',1,'Mbah Lele muncul di Empang! Cari bayangan paling besar.']],h:{koin:55},z:'Dapat juga! Lihat mukanya, sombongnya minta ampun. Sudah, soal ikan asin saya maafkan. Semuanya.'},
   {n:'Halaman terakhir',lv:7,t:()=>['Saya nyatet semua ikan di empang ini. Halaman terakhirnya masih kosong.',`Nanti yang nangkep saya tulis ${S_.nama}. Nama kamu di catatan kaki, ya.`],
@@ -37,9 +37,9 @@ const CRT={
   {n:'Kurang sayur',lv:1,t:()=>['Aduh, kurusnya! Ini yang dulu suka tidur di depan dapur saya, kan?','Dia butuh sayur. Tanam sendiri, yuk, biar hemat. Bibitnya saya yang modalin.'],
    g:[['gali',2,'Gemburin dulu tanah di Halaman.'],['tanam',1,'Dikasih uang bibit. Ketuk gundukan di kebun, terus pilih bibitnya.',{beri:{koin:8}}],['siram',1,'Ketuk tanamannya buat nyiram. Tumbuhnya cuma kalau disiram.'],['panen',1,'Siram tiap hari. Bayam dua hari sudah bisa dipetik.']],h:{koin:20,it:'tikar'},z:()=>`Tumbuh! ${S_.nama} yang jagain, ya? Pantesan tanahnya bekas ditiduri. Ini tikar, biar nungguinnya nggak di tanah.`},
   {n:'Utang klepon',lv:2,t:()=>['Dulu tiap pagi klepon saya kurang satu. Saya pura-pura nggak tahu.','Bukan soal kleponnya. Saya cuma mau dia bayar pakai sayur, biar belajar.'],
-   g:[['panen',3,'Panen kebunmu.'],['kadopanen_sri',2,'Masuk rumah Mbak Sri, tekan Kasih, pilih hasil kebun.']],h:{koin:25,fd:'klepon',fn:4},z:'Lunas! Nih, saya tambahin. Mulai sekarang minta aja, nggak usah nyolong.'},
+   g:[['panen',3,'Panen kebunmu.'],['kadopanen_sri',2,'Ketuk Mbak Sri, tekan Kasih, lalu geser hasil kebunmu ke mulutnya.']],h:{koin:25,fd:'klepon',fn:4},z:'Lunas! Nih, saya tambahin. Mulai sekarang minta aja, nggak usah nyolong.'},
   {n:'Katering hajatan',lv:3,kc:1,t:()=>['Ada hajatan, pesanan numpuk. Saya masak, kalian yang antar.',`Kotaknya jangan dititipin ke ${S_.nama}. Pokoknya jangan.`],
-   g:[['panen',4,'Panen bahan buat dapur Mbak Sri.'],['kado_kumis',1,'Dikasih kotak klepon. Antar ke rumah Pak Kumis.',{beri:{fd:'klepon',fn:3}}],['kado_ucup',1,'Satu lagi buat Dek Ucup.']],h:{koin:55},z:'Sampai semua? Utuh? … Kurang satu? Ya sudah, saya maafin. Memang sengaja saya lebihin satu buat dia.'},
+   g:[['panen',4,'Panen bahan buat dapur Mbak Sri.'],['kado_kumis',1,'Dikasih kotak klepon. Antar ke Pak Kumis.',{beri:{fd:'klepon',fn:3}}],['kado_ucup',1,'Satu lagi buat Dek Ucup.']],h:{koin:55},z:'Sampai semua? Utuh? … Kurang satu? Ya sudah, saya maafin. Memang sengaja saya lebihin satu buat dia.'},
   {n:'Hartanya aneh-aneh',lv:6,t:()=>['Dari zaman di jalan dia hobi ngumpulin barang aneh. Dibawa ke mana-mana.','Temenin nyari, gih. Buat kita sampah, buat dia harta.'],
    g:[['album',3,'Gali barang temuan di Halaman.'],['serangga',5,'Tangkap serangga, siang dan malam beda jenisnya.'],['ngobrol_sri',1,'Pamerin ke Mbak Sri.']],h:{koin:65,it:'rak'},gl:'Tangan Dingin',z:'Gigi palsunya jangan dicoba. Punya Pak Kumis itu.'}],
  ucup:[
@@ -104,9 +104,10 @@ async function selesaiCerita(k,p){const a=S_.crt[k],d=crtDef(k),tp=a.tp;await di
 
 // ---------- kardus bekas mi ----------
 // Kardus tempat Buntel ditemukan. Dia tidur di situ, dan isinya rahasia sampai keempat warga memaafkan ulahnya dulu.
-ITEM.petik={n:'Kardus bekas mi',p:0,lv:1,ms:1,t:[],w:176,h:92,use:'petik',g:c=>{kardusB(c,0,0,.7);kardusD(c,0,0,.7)},
+const SKD=.9; // kardusnya cukup besar buat ditiduri
+ITEM.petik={n:'Kardus bekas mi',p:0,lv:1,ms:1,t:[],w:226,h:118,use:'petik',g:c=>{kardusB(c,0,0,SKD);kardusD(c,0,0,SKD)},
  // sesudah dibuka, isinya kelihatan menyembul
- live(c,t){if(S_.peti){c.save();c.translate(-34,-72);c.rotate(-.3);ikon(c,'tm:sandal',44);c.restore();c.save();c.translate(18,-73);c.rotate(.2);ikon(c,'fd:pisang',42);c.restore();kardusD(c,0,0,.7)}}};
+ live(c,t){if(S_.peti){c.save();c.scale(SKD/.7,SKD/.7);c.save();c.translate(-34,-72);c.rotate(-.3);ikon(c,'tm:sandal',44);c.restore();c.save();c.translate(18,-73);c.rotate(.2);ikon(c,'fd:pisang',42);c.restore();c.restore();kardusD(c,0,0,SKD)}}};
 UI.surat=c=>{c.rotate(-.08);S(c,rr(-34,-26,68,52,5),'#fff3d6',5);L(c,P('M-32,-22L0,6L32,-22'),'#d8a866',5);S(c,el(0,8,9),'#e5324b',3)};
 UI.kcp=c=>{c.rotate(-.14);S(c,el(0,0,38),'#fff3ea',5);L(c,el(0,0,31),'#e5324b',5);F(c,P('M0,20C-24,4 -26,-16 -12,-18C-5,-19 0,-13 0,-10C0,-13 5,-19 12,-18C26,-16 24,4 0,20Z'),'#e5324b')};
 UI.bantu=c=>{S(c,P('M0,-38C-24,-38 -32,-14 -20,2C-13,10 -13,14 -12,20H12C13,14 13,10 20,2C32,-14 24,-38 0,-38Z'),'#ffd84d',6);S(c,rr(-11,22,22,12,4),'#b7a9b5',4);c.fillStyle='#4b2136';c.font='800 34px Fredoka,sans-serif';c.textAlign='center';c.fillText('?',0,2)};

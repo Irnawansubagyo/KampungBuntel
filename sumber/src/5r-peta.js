@@ -9,12 +9,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>.peta{display:grid;grid-tem
 const tTempat=(n,t)=>{const b=diLembar(`[data-a="peta|${n}"]`);return b?{el:b}:$('#lapis').hidden?{el:tDock(t)||tDock('Peta')}:null};
 // ---------- kejadian, petunjuk, dan misi ----------
 Object.assign(EV,{daftar:['Daftar sekolah','ui:sekolah'],belajar:['Ikut pelajaran di sekolah','ui:eja'],lulus:['Lulus ujian sekolah','ui:toga'],lulus2:['Lulus SMP','it:ijazah2'],lulus4:['Lulus kuliah','ui:toga'],izin:['Minta izin Babeh','np:babeh'],kerja:['Selesaikan satu kerjaan','ui:kerja'],kerjajalan:['Kerja di jalanan','ui:kentrung'],kerja_dapur:['Jadi tukang goreng','ui:wajan'],kerja_kantor:['Kerja di koperasi','ui:stempel']});
-const kePintu=(n,t,q)=>()=>{const b=q&&diLembar(q);if(b)return{el:b};if(KRJ[sceneName]||sceneName==='kelas')return;if(!$('#lapis').hidden)return tTempat(n,t);if(ke('desa',n)||mode||me.path)return;return tTempat(n,t)};
+const kePintu=(n,t,q)=>()=>{const b=q&&diLembar(q);if(b)return{el:b};if(KRJ[sceneName]||sceneName==='kelas'||sceneName==='karir')return;if(!$('#lapis').hidden)return tTempat(n,t);if(ke('desa',n)||mode||me.path)return;return tTempat(n,t)};
 const hSek=(s,t,q)=>({s,t,arah:kePintu('sekolah','Sekolah',q)}),hKrj=(s,t,q)=>({s,t,arah:kePintu('lapak','Kerja',q)});
 Object.assign(HINT,{
  daftar:hSek('Buka Peta, tekan Sekolah',()=>{const J=JJG[Math.min(4,S_.skl.l+1)];return`Di Kampung, buka Peta, lalu Sekolah. ${jmlMenang()>=J.bea?'Beasiswamu sudah cukup, tinggal tekan Daftar.':`Beasiswa ${J.s} butuh menang lomba ${J.bea} kali, kamu baru ${jmlMenang()}.`}`},'[data-a^="skl|daftar"]:not(:disabled)'),
  belajar:hSek('Buka Peta, tekan Sekolah',()=>'Di Kampung, buka Peta, lalu Sekolah, lalu Belajar. Sekolah buka Senin sampai Sabtu, jam 07.00 sampai 13.00. Kalau belum jadi murid, daftar dulu.','[data-a^="skl|belajar"]'),
- lulus:hSek('Kumpulin bintang, lalu ujian',()=>'Kumpulin bintang dari tiap pelajaran sampai cukup. Nanti muncul tombol Ikut ujian. Boleh salah dua kali.','[data-a="skl|ujian"]:not(:disabled)'),
+ lulus:hSek('Kumpulin bintang, lalu ujian',()=>'Tiap kelas butuh bintang, beberapa hari belajar, dan lulus ulangan. Di kelas terakhir ada ujian kelulusan. Bukanya dari Sekolah.','[data-a="skl|ujian"]:not(:disabled)'),
  izin:hKrj('Lapak Babeh, sebelah sekolah',()=>'Di Kampung, buka Peta, tekan Kerja, lalu Minta izin. Kadang Babeh minta makanan atau minta dihibur. Izinnya berlaku satu hari di dunia game.','[data-a="krj|izin"]'),
  kerja:hKrj('Buka Peta, tekan Kerja',()=>'Di Kampung, buka Peta, tekan Kerja, lalu pilih kerjaannya. Kerja jalanan butuh izin Babeh, yang lain butuh ijazah. Hasilnya dihitung kalau kerjanya nggak asal-asalan.','[data-a^="krj|mulai"]:not(:disabled)'),
  kerjajalan:hKrj('Ngamen, jual tisu, atau sol sepatu',()=>'Di Kampung, buka Peta, tekan Kerja, buka Jalanan. Minta izin Babeh dulu, baru mulai.','[data-a="krj|izin"],[data-a="krj|mulai|ngamen"]:not(:disabled)'),
