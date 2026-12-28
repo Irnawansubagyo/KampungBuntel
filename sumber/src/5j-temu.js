@@ -18,7 +18,7 @@ ADEGAN.temu={w:WD,zum:1.38,fokus:()=>KRD+(ADEGAN.temu.gs||0),
  selesai(){if(tirai)return;DLG&&DLG.tutup('');pergi('maker','baru')},
  petunjuk(t){const w=$('#tip');w.innerHTML=`${ic(this.f===1?'fd:pisang':'ui:elus')}<span>${t}</span>`;w.style.top='calc(76px + var(--sat))';w.hidden=!t;t&&lukis(w)},
  async cerita(my){const N_=(t,b)=>dialog({ic:'ui:hujan',nm:'Malam itu',t,b,jln:1}),sah=()=>tok===my;
-  await N_(['Hujan deras. Kamu baru pulang kerja, uang di dompet tinggal lima belas ribu.','Di depan warung Mang Udin yang sudah tutup, ada kardus bekas mi. Kardusnya gerak.']);if(!sah())return;this.gy=1;X.gosok();await jeda(1);if(!sah())return;
+  await N_(['Hujan deras. Kamu baru pulang kerja, uang di dompet tinggal lima belas ribu.','Di depan warung Mang Udin yang sudah tutup, ada kardus. Kardusnya gerak.']);if(!sah())return;this.gy=1;X.gosok();await jeda(1);if(!sah())return;
   let j=await N_(['Isinya makhluk kecil. Dekil, kurus, badannya dingin. Napasnya tinggal satu-satu.','Kamu cuma punya satu pisang goreng. Rencananya buat makan malam.'],[['a','Kasih pisangnya'],['b','Pura-pura nggak lihat']]);if(!sah())return;
   if(j==='b'){for(let i=0;i<10;i++){this.gt=-(i+1)*46;desis(.05,.16,700);await jeda(.2);if(!sah())return}await N_(['Sepuluh langkah. Dia nggak manggil. Cuma ngeliatin.','…']);if(!sah())return;this.gt=0;for(let i=0;i<5;i++){desis(.05,.2,900);await jeda(.12)}if(!sah())return;await N_(['Ah, sudahlah.']);if(!sah())return}
   // 1: seret pisangnya ke mulut

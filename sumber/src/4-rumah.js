@@ -54,7 +54,7 @@ const buntelKd=(c,i)=>{const p=Object.create(me);p.s=me.s*.88;p.noSh=1;p.x=0;p.y
 const Hm={get rl(){return S_?S_.rl:2},get ex(){return S_?S_.ex||0:0},get W(){return lebarR(this.rl,this.ex)},get w(){return this.W},/* tempat kumpul tamu: tengah rumah, tapi tidak terlalu jauh dari pintu depan */get tgh(){return Math.max(this.W/2,this.W-1000)},get jd(){return ruangRL(this.rl,S_&&S_.rm,this.ex).jd},get pt(){return ruangRL(this.rl,0,this.ex).pt},get km(){return Math.max(0,2-this.rl)},kunci:'home'};
 let mode=null,alat=null,ayam=null,pilih=null,pegang=null,tamu=null,ayamT=45,aiT=3,usap=0,tunjuk=null;
 const lalat=(c,p)=>{for(let i=0;i<3;i++){const a=T*(4+i)+i*2,x=p.x+cos(a)*(50+i*14),y=p.y-p.z-130+sin(a*1.4)*46;F(c,el(x,y,4),INK);F(c,el(x-4,y-4,4,2.4,.6+sin(T*60)),'rgba(255,255,255,.85)');F(c,el(x+4,y-4,4,2.4,-.6+sin(T*60)),'rgba(255,255,255,.85)')}};
-const gambarBuntel=(c,p)=>{drawPet(c,p);if(p===me&&S_.st.bersih<25)lalat(c,p)};
+const gambarBuntel=(c,p)=>{drawPet(c,p);if(p===me&&(S_.st.bersih<25||S_.sht.bau))lalat(c,p)};
 const bak=(c,x,y,d)=>{c.save();c.translate(x,y);if(!d){bayangG(c,0,2,250);S(c,el(0,-62,132,30),'#3b7fc4',5);F(c,el(0,-58,118,23),AIR)}else{const q=P('M-132,-62C-126,-36 -70,-30 0,-30C70,-30 126,-36 132,-62L112,-2Q0,18 -112,-2Z');S(c,q,'#4f9fe4',8);L(c,P('M-131,-62C-122,-36 -70,-31 0,-31C70,-31 122,-36 131,-62'),'#8cc8f5',8)}c.restore()};
 
 
@@ -62,10 +62,10 @@ function aiRumah(dt){if(mode||me.path||me.makan||me.say)return;aiT-=dt;if(aiT>0)
   if(low.length&&R()<.65){const k=pick(low);me.talk(pick(KATA[k]));me.muka('open',2,{m:'sad'});return}
   if(me.bz&&R()<.6){if(me.eye==='closed')me.talk('Zzz…');return}
   const u=S_.items.filter(i=>ITEM[i.k].use&&!/^(petik|lemari|rias|masak|mandi|wc|kopi)$/.test(ITEM[i.k].use)&&abs(i.x-me.x)<900);
-  if(u.length&&R()<.34)return pakai(pick(u));if(R()<.34)return me.talk(pick(KATA.biasa));
+  if(u.length&&R()<.34){const q=pick(u);return ITEM[q.k].use==='hobi'?ITEM[q.k].use0&&pakai(q,ITEM[q.k].use0):pakai(q)}if(R()<.34)return me.talk(pick(KATA.biasa));
   me.walk(clamp(me.x+rnd(-330,330),150,Hm.W-150),rnd(660,790)).then(()=>{aiT=rnd(2,5)})}
 
-async function pakai(it){const I=ITEM[it.k],my=tok;it.gy=.35;
+async function pakai(it,u_){const I=u_?{...ITEM[it.k],use:u_}:ITEM[it.k],my=tok;it.gy=.35;
   if(I.use==='petik'){const ok=await me.walk(clamp(it.x+(me.x<it.x?-120:120),110,Hm.W-110),it.y+18);if(ok&&tok===my){me.dir=it.x>me.x?1:-1;petikKakek(it)}return}
   emit('pakai');
   if(!I.use){X.klik();return}
@@ -81,10 +81,10 @@ async function pakai(it){const I=ITEM[it.k],my=tok;it.gy=.35;
   if(I.use==='musik'){me.talk('Goyang!');for(let i=0;i<12;i++){nada(pick([523,587,659,784,880]),.16,'square',.07);me.jump(210);me.dir*=-1;it.gy=.2;par({x:it.x+rnd(-60,60),y:it.y-120,vy:-110,vx:rnd(-40,40),l:1,k:'bintang',c:pick(['#ffd23f','#ff8fa8','#8fe4ff']),r:11});await jeda(.24)}me.muka('happy',1.4,{arm:1});naik('senang',6)}
 }
 // makan
-function trayMakan(){mode='makan';const L_=Object.keys(FOOD).filter(k=>S_.food[k]>0);tray(`<div class="jdl"><b>Makan</b>Geser makanannya ke mulut ${esc(S_.nama)}.</div><div class="baris">${L_.map(k=>`<button class="ub" data-f="${k}">${ic('fd:'+k)}${FOOD[k].n}<em>${S_.food[k]}</em></button>`).join('')||'<p style="margin:8px">Dapur kosong.</p>'}<button class="ub" data-msk="1">${ic('ui:wajan')}Masak</button><button class="ub" data-toko="1">${ic('ui:toko')}Beli</button></div>`)}
+let trayMakan=function(){mode='makan';const L_=Object.keys(FOOD).filter(k=>S_.food[k]>0);tray(`<div class="jdl"><b>Makan</b>Geser makanannya ke mulut ${esc(S_.nama)}.</div><div class="baris">${L_.map(k=>`<button class="ub" data-f="${k}">${ic('fd:'+k)}${FOOD[k].n}<em>${S_.food[k]}</em></button>`).join('')||'<p style="margin:8px">Dapur kosong.</p>'}<button class="ub" data-msk="1">${ic('ui:wajan')}Masak</button><button class="ub" data-toko="1">${ic('ui:toko')}Beli</button></div>`)};
 function kasih(p,id,f){const m=FOOD[id];S_.food[id]--;p.stop();p.lx=p.ly=0;p.makan={id,b:0,t:.3,f:()=>{p.muka('happy',1.4);hati(p.x,p.y-190*p.s,4);p===me&&naik('air',-9);f&&f(m)}};if(mode==='makan')trayMakan()}
-function makan(id){if(me.makan||!S_.food[id])return;if(S_.st.perut>=97){me.talk('Udah kenyang, perutku bulat.');me.muka('closed',1.4,{m:'flat'});return}
-  kasih(me,id,m=>{naik('perut',m.ny);naik('senang',m.sen||3);naik('bersih',-3);me.talk(sifat()?sifat()>2?pick(['Hmm. Boleh.','Kurang garam. Lagi.','Nyam. Tambah.','Kremes!']):pick(['Nyam!','Enak banget!','Lagi, lagi!','Kremes!']):pick(['…enak.','…makasih.','Hangat.']));xp(1);betah(sifat()?1:4);if(m.en){naik('energi',sakit()?Math.min(enM(m),Math.max(0,55-S_.st.energi)):enM(m))}if(m.obat&&sakit()){S_.skt=0;toast('Badannya enakan. Sembuh!',1);X.naik()}lewat(JAM.makan);titahEmit('makan:'+id);emit('makan')})}
+function makan(id){if(me.makan||!S_.food[id])return;if(id==='obatpkm'){if(!sakit())return void me.talk('Aku sehat. Jangan dicekokin.');return kasih(me,id,()=>minumObat())}if(S_.st.perut>=97){me.talk('Udah kenyang, perutku bulat.');me.muka('closed',1.4,{m:'flat'});return}
+  kasih(me,id,m=>{const mth=mentah(id)&&!/^(tomat|timun|stroberi|nanas|semangka)$/.test(id);naik('perut',mth?Math.round(m.ny*.45):m.ny);if(mth){naik('air',-16);naik('senang',-3);toast(`${m.n} mentah nggak enak dimakan begitu saja. Masak dulu, yuk.`)}else naik('senang',m.sen||3);naik('bersih',-3);me.talk(mth?pick(['Mentah…','Perutku mules.','Ini harusnya dimasak.']):sifat()?sifat()>2?pick(['Hmm. Boleh.','Kurang garam. Lagi.','Nyam. Tambah.','Kremes!']):pick(['Nyam!','Enak banget!','Lagi, lagi!','Kremes!']):pick(['…enak.','…makasih.','Hangat.']));xp(1);betah(sifat()?1:4);if(m.en){naik('energi',sakit()?Math.min(enM(m),Math.max(0,55-S_.st.energi)):enM(m))}if(m.obat&&sakit()&&S_.sht.sk)toast('Jamunya anget, tapi ini butuh obat dari puskesmas.');else if(m.obat&&sakit()){S_.skt=0;toast('Badannya enakan. Sembuh!',1);X.naik()}if(id==='durian'){tambahH('mdur');if(kaliH('mdur')>2){naik('senang',-8);naik('air',-18);me.muka('dizzy',2.6);me.talk('Hik. Mabuk durian.',2.6);toast('Kebanyakan durian. Dua sehari cukup, ya.')}}lewat(JAM.makan);titahEmit('makan:'+(m.asal||id));emit('makan')})}
 // mandi
 let MND=null; // mandinya di mana: bak rendam terdekat kalau punya, kalau tidak bak biasa di dekatnya
 async function mandi(t){const br=t&&t.k==='bakrendam'?t:S_.items.filter(i=>i.k==='bakrendam').sort((a,b)=>abs(a.x-me.x)-abs(b.x-me.x))[0];MND=br?{x:br.x,y:br.y-1,it:br}:{x:clamp(me.x,240,Hm.W-240),y:704};mode='mandi';alat='sabun';cam.manual=0;const my=tok;tray('<div class="jdl"><b>Mandi</b>Masuk bak dulu…</div>');const bx=MND.x,ok=await me.walk(bx,MND.it?Math.min(806,MND.y+26):704,340);if(tok!==my||mode!=='mandi')return;me.y=MND.y;me.jump(520);me.bz=MND.it?38:16;X.lompat();me.land=()=>{X.plung();for(let i=0;i<14;i++)par({x:bx+rnd(-90,90),y:MND.y-52,vx:rnd(-160,160),vy:rnd(-420,-160),g:1000,l:.8,k:'tetes',r:rnd(5,10)});me.land=null};trayMandi()}
@@ -94,7 +94,7 @@ const dekatB=(x,y)=>abs(x-me.x)<140*me.s&&y<me.y-me.z+70&&y>me.y-me.z-250*me.s;
 let gosokT=0;function gosok(x,y){if(!me.bz||!me.kena(x,y))return;const lx=x-me.x,ly=y-me.y+me.z;if(T<gosokT)return;gosokT=T+.045;me.eye='closed';me.et=.5;me.sv+=rnd(-.5,.5);
   if(alat==='sabun'){if(me.foam.length<36){me.foam.push({x:clamp(lx+rnd(-20,20),-72,72),y:clamp(ly+rnd(-20,20),-180,-40),r:rnd(9,19)});S_.st.bersih=Math.min(92,S_.st.bersih+1.4);hud();if(R()<.4)X.gosok();if(R()<.3)par({x,y,vx:rnd(-40,40),vy:rnd(-90,-30),l:1.1,k:'busa',r:rnd(4,9)});if(me.foam.length>=36){me.talk('Penuh busa! Ambil gayungnya.');X.pop();trayMandi()}}else{const f=pick(me.foam);f.r=clamp(f.r+rnd(-2,3),9,20);if(R()<.4)X.gosok();if(R()<.3)par({x,y,vx:rnd(-40,40),vy:rnd(-90,-30),l:1.1,k:'busa',r:rnd(4,9)})}}
   else{X.basah();gosokT=T+.09;for(let i=0;i<5;i++)par({x:x+rnd(-26,26),y:y-20,vx:rnd(-50,50),vy:rnd(60,220),g:900,l:.5,k:'tetes',r:rnd(5,10)});me.foam=me.foam.filter(f=>Math.hypot(f.x-lx,f.y-ly)>46);if(!me.foam.length&&!gosok.b){gosok.b=1;if(S_.st.bersih>=75)kinclong();else{me.talk('Belum bersih. Sabunin lagi, dong.');gosok.b=0;trayMandi()}}}}
-async function kinclong(){S_.st.bersih=100;naik('senang',6);me.muka('happy',1.8,{arm:1});me.talk(sifat()>2?'Aku memang selalu kinclong.':'Kinclong!');betah(2);X.menang();bintang(me.x,me.y-110,20);if(!kaliH('mandi'))xp(3);tambahH('mandi');emit('mandi');lewat(JAM.mandi);await jeda(1.2);gosok.b=0;Hm.batal()}
+async function kinclong(){S_.st.bersih=100;S_.sht.bau=0;naik('senang',6);me.muka('happy',1.8,{arm:1});me.talk(sifat()>2?'Aku memang selalu kinclong.':'Kinclong!');betah(2);X.menang();bintang(me.x,me.y-110,20);if(!kaliH('mandi'))xp(3);tambahH('mandi');emit('mandi');lewat(JAM.mandi);await jeda(1.2);gosok.b=0;Hm.batal()}
 // hias
 // Buntelnya minggir dulu supaya tidak menutupi barang yang mau digeser
 function hias(){mode='hias';lepasP();HSK='';pilihB_=null;me.stop();trayHias();if(sceneName==='home')me.walk(Hm.W-(Hm.rl?90:62),642,360).then(ok=>{if(ok)me.dir=-1})}
@@ -225,8 +225,8 @@ const PAKE={
  async barbel(it,I,my){if(!await deketin(it,I,my))return;if(S_.st.energi<12)return void me.talk('Nanti. Angkat badan sendiri aja berat.');for(let i=0;i<4;i++){me.muka('kencang',.5,{arm:1});me.sv+=3;nada(150+i*26,.14,'square',.09,40);tulis(me.x,me.y-200,['satu','dua','dua','…dua'][i],'#fff8ee');await jeda(.55);if(tok!==my)return}tenaga(3);naik('senang',6);me.muka('dizzy',1.2);me.talk(pick(['Lihat ototku. Lihat.','Besok lagi. Atau lusa.','Yang gerak cuma perutku.']))},
  async radio(it,I,my){if(!await deketin(it,I,my))return;me.talk(pick(['Lagu kesukaan Pak Kumis!','Kresek kresek… nah, dapat.','Ini berita atau dangdut?']));for(let i=0;i<8;i++){nada(pick([392,440,523,587,659]),.2,'triangle',.08);it.gy=.12;if(i%2)notM(it,1);await jeda(.22);if(tok!==my)return}me.muka('happy',1.4);naik('senang',4)},
  async telepon(it,I,my){if(!await deketin(it,I,my))return;for(let i=0;i<2;i++){for(let j=0;j<8;j++)nada(j%2?1180:980,.05,'square',.05,0,i*.6+j*.05);it.gy=.3}await jeda(1.3);if(tok!==my)return;me.talk(pick(['Halo? Salah sambung.','Iya. Iya. Oke. Siapa ini?','Halo, pesan bakso satu.','Nggak ada yang ngomong…']),2.4);naik('sosial',3)},
- async lemari(it,I,my){if(await deketin(it,I,my)){X.pop();bukaProfil('baju')}},
- async rias(it,I,my){if(await deketin(it,I,my)){me.muka('happy',1.2);X.ting();bukaProfil('baju')}},
+ async lemari(it,I,my){if(await deketin(it,I,my)){X.pop();bukaLemari()}},
+ async rias(it,I,my){if(await deketin(it,I,my)){me.muka('happy',1.2);X.ting();bukaLemari('muka')}},
  async masak(it,I,my){if(await deketin(it,I,my)){desis(.4,.2,1500);bukaMasak()}},
  mandi(it){mandi(it)},
  async air(it,I,my){if(!await deketin(it,I,my))return;it.ar=1.6;desis(1.5,.22,2400);naik('bersih',4);me.talk(pick(['Seger!','Cuci tangan dulu.','Airnya nyala!']))},

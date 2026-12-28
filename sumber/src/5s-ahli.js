@@ -7,7 +7,7 @@ const AHLI={
  kebun:['Berkebun','ui:halaman','Nanam, nyiram, metik','Hasil kebun dijual 4% lebih mahal tiap tingkat.',{3:'Nyiram nggak pakai tenaga',6:'Tiap petik dapat satu lebih banyak',9:'Bibit setengah harga'}],
  pancing:['Memancing','ui:pancing','Mancing di empang','Ikan dijual 4% lebih mahal tiap tingkat.',{3:'Lemparan nambah satu',6:'Ikan langka lebih sering nongol',9:'Benang lebih kuat'}],
  jelajah:['Menjelajah','ui:album','Gali tanah, tangkap serangga','Makin sering nemu barang, bukan cacing.',{3:'Bisa gali 11 kali sehari',6:'Gali lebih hemat tenaga',9:'Barang langka lebih sering ketemu'}],
- lomba:['Lomba','ui:krupuk','Kerupuk, karung, timang bola','Hadiah lomba naik 4% tiap tingkat.',{3:'Lomba lebih hemat tenaga',6:'Senangnya dobel habis lomba',9:'Juara dapat bonus 10 koin'}],
+ lomba:['Lomba','ui:krupuk','Kerupuk, karung, gelang, timang bola','Hadiah lomba naik 4% tiap tingkat.',{3:'Lomba lebih hemat tenaga',6:'Senangnya dobel habis lomba',9:'Juara dapat bonus 10 koin'}],
  kerja:['Kerja','ui:kerja','Jalanan sampai kantoran','Upah naik 3% tiap tingkat.',{3:'Kerja lebih hemat tenaga',6:'Selesai setengah jam lebih cepat',9:'Tip pelanggan: upah tambah 10%'}],
  gaul:['Bergaul','ui:ngobrol','Ngobrol dan ngasih kado','Kedekatan naik 4% lebih cepat tiap tingkat.',{3:'Ngobrol nggak pakai tenaga',6:'Boleh kasih kado dua kali sehari',9:'Titipan warga dibayar lebih'}],
  masak:['Memasak','ui:wajan','Masak di rumah','Resep baru kebuka hampir tiap tingkat.',{3:'Masakan nambah tenaga 2 lebih banyak',6:'Kadang jadi dua porsi',9:'Masakan dijual 20% lebih mahal'}]};

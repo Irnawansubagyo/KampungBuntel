@@ -42,7 +42,9 @@ async function adeganSifat(k){const N=S_.nama,my=tok,A_=(t,b,o={})=>dialog({ic:'
 const tenaga=n=>{S_.st.energi=clamp(S_.st.energi-n,0,100)};
 const laju=()=>(S_.st.energi<12?.7:sifat()===0?.66:1)*(sceneName==='desa'&&gr('jalan')?1.35:1);
 // kegiatan berat ditolak kalau tenaganya habis
-function kuat(n){if(S_.st.energi>=n)return true;X.kalah();me.muka('closed',1.6,{m:'flat'});me.talk(['…nggak kuat.','Maaf, aku capek.','Capek. Tidur dulu, ya.','Nggak. Aku capek. Titik.','Jadwalku tidur. Jangan diganggu.'][sifat()],2.4);toast(sakit()?'Dia lagi sakit. Kasih jamu, atau istirahat dulu.':'Tenaganya habis. Makan, tidur siang, atau lanjut besok.');return false}
+// tenaga kurang boleh dipaksa: peringatan dulu, tekan sekali lagi baru jalan. Kalau sampai nol, dia pingsan
+let pks=-99;
+function kuat(n){if(S_.st.energi>=n)return true;if(S_.st.energi>.5&&T-pks<25){pks=T;return true}pks=T;X.kalah();me.muka('closed',1.6,{m:'flat'});me.talk(['…nggak kuat.','Maaf, aku capek.','Capek. Tidur dulu, ya.','Nggak. Aku capek. Titik.','Jadwalku tidur. Jangan diganggu.'][sifat()],2.4);toast(`Tenaganya tinggal ${Math.round(S_.st.energi)}, ini butuh ${Math.ceil(n)}. Kalau dipaksa sampai habis, dia pingsan. Tekan lagi kalau tetap mau.`,1);return false}
 // perasaan utama saat ini, dipakai di buku Buntel
 function rasa(){const s=S_.st,k=sifat(),L_=[['air','Kebelet banget','em:nangis'],['perut','Kelaparan','em:nangis'],['energi','Ngantuk berat','em:ngantuk'],['bersih','Risih, badannya bau','em:ngambek'],['sosial','Kesepian','em:nangis'],['senang','Bosen','em:ngambek']].filter(a=>s[a[0]]<25).sort((a,b)=>s[a[0]]-s[b[0]]);if(L_[0])return L_[0].slice(1);
  const r=NB_.reduce((a,b)=>a+s[b],0)/NB_.length;return r>=75?[['Tenang banget','Seneng, tapi malu ngomongnya','Bahagia','Sombong bahagia','Puas sama pelayananmu'][k],'em:'+(k>2?'pamer':'ketawa')]:r>=50?[['Mulai nyaman','Lumayan betah','Santai','Biasa aja, katanya','Lagi mantau kamu'][k],'em:dadah']:[['Masih lemes','Agak sungkan','Agak bete','Mau ngomel','Nyiapin surat teguran'][k],'em:mikir']}
@@ -90,7 +92,7 @@ function gambarTidur(c){const d=TDR;if(!d||d.t<0)return;const u=Math.min(1,d.t*.
 let TH=null,thT=55,olT=150;
 const JJN=['klepon','pisang','cilok','nasi','doger','bakso'];
 const TITAH=[
- {k:'makan',w:4,f:()=>{const L_=Object.keys(FOOD).filter(k=>S_.food[k]>0),x=L_.length&&R()<.6?pick(L_):pick(JJN);return{ev:'makan:'+x,ic:'fd:'+x,t:[`Kalau boleh… aku pengin ${FOOD[x].n.toLowerCase()}.`,`Pengin ${FOOD[x].n.toLowerCase()}. Sekarang, ya?`,`${FOOD[x].n}. Dua menit lagi udah di depanku.`],c:`Kasih makan ${FOOD[x].n.toLowerCase()}. Bisa dibeli di Toko.`}},bila:()=>S_.st.perut<88},
+ {k:'makan',w:4,f:()=>{const L_=Object.keys(FOOD).filter(k=>S_.food[k]>0&&!FOOD[k].obat),x=L_.length&&R()<.6?pick(L_):pick(JJN);return{ev:'makan:'+x,ic:'fd:'+x,t:[`Kalau boleh… aku pengin ${FOOD[x].n.toLowerCase()}.`,`Pengin ${FOOD[x].n.toLowerCase()}. Sekarang, ya?`,`${FOOD[x].n}. Dua menit lagi udah di depanku.`],c:`Kasih makan ${FOOD[x].n.toLowerCase()}. Bisa dibeli di Toko.`}},bila:()=>S_.st.perut<88},
  {k:'elus',w:3,ev:'elus',ic:'ui:senang',t:['Anu… boleh dielus?','Elus. Yang lama.','Punggungku nggak bisa ngelus sendiri.'],c:'Usap badannya bolak-balik.'},
  {k:'main',w:2,ev:'main',ic:'ui:bola',t:['Boleh main bola?','Main bola, yuk!','Hibur aku. Bola. Sekarang.'],c:'Main timang bola sekali.',bila:()=>sceneName==='home'&&S_.st.energi>25},
  {k:'emot',w:2,ev:'emot',ic:'ui:emot',t:['Boleh joget dikit?','Joget, yuk!','Putar musik. Aku mau joget.'],c:'Pakai emot apa saja.'},
@@ -112,7 +114,7 @@ function sifatStep(dt){if(!S_.jadi)return;nganga();me.gd=lerp(me.gd||1,gemuk(),1
  tidurStep(dt);cekImpian(dt);if(!santai_())return;
  if(naikSf&&sceneName==='home'&&!me.makan&&!me.em&&!me.path&&!me.say){const k=naikSf;naikSf=0;adeganSifat(k);return}
  if(me.ex&&!me.em&&sifat()<2)me.ex=0;
- if(S_.st.energi<=0&&!S_.hri.nap&&S_.tod<18&&sceneName==='home'&&!me.path&&!me.makan)return void tidur(1);
+ if(sehatStep())return;
  if(airStep())return;
  if(TH){TH.sisa-=dt;if(TH.sisa<=0)titahGagal();return}
  if(me.path||me.makan||me.say||me.em)return;thT-=dt;if(thT<0&&(sifat()>0)){thT=rnd(120,220);titahBaru();return}

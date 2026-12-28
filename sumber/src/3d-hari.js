@@ -17,7 +17,7 @@ const lamaJ=j=>{const m=Math.round(j*60);return m<60?m+' menit':(m%60===30?`${m/
 const jamS=j=>String(j|0).padStart(2,'0')+'.'+(j%1?'30':'00');
 // ---------- catatan hari ini ----------
 const hriBaru=()=>({m:0,k:0,sm:0,n:0,bt:0,nap:0,ng:0,c:{},ev:[]});
-function bersihHri(s,bl,n){const o=hriBaru();if(!s||typeof s!=='object')return o;for(const k of['m','k'])o[k]=bl(s[k],0,0,1e7);o.sm=n(s.sm,0,0,1e5);o.n=n(s.n,0,0,48);o.bt=n(s.bt,0,0,99);o.nap=s.nap?1:0;o.ng=bl(s.ng,0,0,2);if(s.c&&typeof s.c==='object')for(const k in s.c)if(/^[a-z0-9_]{2,20}$/.test(k)&&+s.c[k]>0)o.c[k]=bl(s.c[k],0,0,999);if(Array.isArray(s.ev))o.ev=s.ev.filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&/^[a-z]{2}:[a-z0-9]+$/i.test(e[0])&&typeof e[1]==='string').slice(0,8).map(e=>[e[0],e[1].slice(0,90)]);return o}
+function bersihHri(s,bl,n){const o=hriBaru();if(!s||typeof s!=='object')return o;for(const k of['m','k'])o[k]=bl(s[k],0,0,1e7);o.sm=n(s.sm,0,0,1e5);o.n=n(s.n,0,0,48);o.bt=n(s.bt,0,0,99);o.nap=s.nap?1:0;o.ng=bl(s.ng,0,0,2);if(s.c&&typeof s.c==='object')for(const k in s.c)if(/^[a-z0-9_]{2,20}$/.test(k)&&+s.c[k]>0)o.c[k]=k==='sng'?n(s.c[k],0,0,999):bl(s.c[k],0,0,999);if(Array.isArray(s.ev))o.ev=s.ev.filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&/^[a-z]{2}:[a-z0-9]+$/i.test(e[0])&&typeof e[1]==='string').slice(0,8).map(e=>[e[0],e[1].slice(0,90)]);return o}
 const kaliH=k=>S_.hri.c[k]||0,tambahH=(k,n=1)=>S_.hri.c[k]=(S_.hri.c[k]||0)+n;
 // kejadian yang pantas diceritakan malam ini
 const catatH=(i,t)=>{const E=S_.hri.ev;if(E.length<8&&!E.some(e=>e[1]===t))E.push([i,t])};
@@ -45,25 +45,25 @@ const lunasi=()=>{const j=S_.kgt||0;if(j>0){S_.kgt=0;lewat(j)}};
 function bisa(k){lunasi();const j=jmK(k);if(S_.tod+j>ATH.habis){X.kalah();toast(`Kemalaman. Ini butuh ${lamaJ(j)}, besok aja.`);return false}return kuat(tg(k))}
 const biaya=k=>`<span class="by">${ic('ui:jam')}${lamaJ(jmK(k))}</span><span class="by">${ic('ui:energi')}${tg(k)}</span>`;
 // ---------- sehat ----------
-const sakit=()=>(S_.skt||0)>=S_.hg&&(S_.skt||0)>0;
+const sakit=()=>!!S_.sht.sk||(S_.skt||0)>=S_.hg&&(S_.skt||0)>0;
 const jatuhSakit=n=>{S_.skt=S_.hg+n};
 // ---------- malam ----------
 const mutuT=a=>clamp(Math.round(28+a.q*27),45,100);
-function tenagaBesok(q,tod,tb){const s=S_.st;let e=q+tidurS()-Math.max(0,tod-jamNgt())*8-(s.perut<15?12:0)-(tb===2?40:tb===1?20:0);return clamp(Math.round(e),25,100)}
+function tenagaBesok(q,tod,tb){const s=S_.st;let e=q+tidurS()-Math.max(0,tod-jamNgt())*8-(s.perut<15?12:0)-(tb>2?22:tb===2?40:tb===1?20:0);return clamp(Math.round(e),25,100)}
 const BTG=[['Hari yang berat',''],['Terlantar','Besok dirawat yang bener, ya.'],['Seadanya','Masih kurang makan, mandi, atau ditemenin.'],['Lumayan','Kebutuhannya cukup.'],['Terawat','Dia tidur sambil senyum.'],['Dimanja','Nggak ada yang kurang hari ini.']];
 function hitungHari(q,tb=0){const h=S_.hri,r=h.n>.5?h.sm/h.n:(S_.st.perut+S_.st.bersih+S_.st.senang+S_.st.sosial)/4,b=r>=75?5:r>=63?4:r>=49?3:r>=33?2:1,hg0=S_.hg,basah=tb===2&&HJ>.3;let e=tenagaBesok(q,S_.tod,tb),hl=0;
  if(tb===2&&!gr('ronda')){hl=Math.min(40,Math.floor(S_.koin*.1));S_.koin-=hl}
  betah([0,0,1,2,3,4][b],1);if(b>=3)stempelHari();xp([0,0,2,4,7,10][b]);
  const R_={hg:hg0,b,m:h.m,k:h.k,tb,hl,ev:h.ev.slice(),lv:S_.lv};
  if(basah||b===1&&S_.br===1&&R()<.6)S_.skt=hg0+2;S_.br=b;S_.rwt[0]+=b;S_.rwt[1]++;
- hariBaru(1);S_.tod=ATH.bangun;S_.hri=hriBaru();S_.kgt=0;S_.gali=jago('jelajah',3)?11:8;S_.hari=S_.hg;
- if(sakit())e=Math.min(55,e);const s=S_.st;s.energi=e;s.perut=Math.max(12,s.perut-14);s.bersih=Math.max(0,s.bersih-6);s.senang=clamp(s.senang+(b>=4?6:0),0,100);s.air=clamp(s.air-34,26,58);s.suasana=lerp(s.suasana,suasanaR(),.75);
+ {const K=[];for(let i=0;i<(tb>3?SHT.rawat:1);i++){hariBaru(1);K.push(...KBM)}KBM=K.slice(-8)}S_.tod=tb>2?SHT.bangun:ATH.bangun;if(tb===3)R_.hp=S_.sht.p;if(tb>3){R_.bn=biayaRw(tb===5);R_.by=tagih(R_.bn);Object.assign(S_.sht,{p:0,pd:0,k:0,kd:0,sk:'',bau:0});S_.sht.rw++}S_.hri=hriBaru();S_.kgt=0;S_.gali=jago('jelajah',3)?11:8;S_.hari=S_.hg;
+ if(sakit())e=Math.min(55,e);const s=S_.st;s.energi=e;s.perut=Math.max(12,s.perut-14);s.bersih=Math.max(0,s.bersih-6);s.senang=clamp(s.senang+(b>=4?6:0),0,100);s.air=clamp(s.air-34,26,58);s.suasana=lerp(s.suasana,suasanaR(),.75);if(tb>3){S_.skt=0;e=78;Object.assign(s,{energi:78,perut:70,bersih:76,air:62,senang:Math.min(s.senang,38),sosial:Math.min(s.sosial,46)})}
  R_.e=e;R_.skt=sakit();gantiMisi();simpan();return R_}
 const hatiB=b=>`<div class="hti" role="img" aria-label="${b} dari 5">${[1,2,3,4,5].map(i=>ic(i<=b?'ui:hati':'ui:hati0')).join('')}</div>`;
 function rangkuman(r){const t=tgl(),c=cuacaHari(),ac=acaraDi(S_.hg).filter(a=>a.tepat),U=typeof ultahDi==='function'?ultahDi(S_.hg):null;
- const E=[...(r.tb===2?[['np:kumis',`Ketiduran di luar. Pak Kumis yang gendong pulang.${r.hl?` ${r.hl} koin jatuh di jalan.`:''}`]]:r.tb===1?[['ui:tidur','Ketiduran di lantai, badannya pegal.']]:[]),...(r.skt?[['em:nangis','Badannya anget. Tenaganya terbatas dulu sampai minum jamu atau istirahat.']]:[]),...r.ev];
+ const E=[...(r.tb===2?[['np:kumis',`Ketiduran di luar. Pak Kumis yang gendong pulang.${r.hl?` ${r.hl} koin jatuh di jalan.`:''}`]]:r.tb===1?[['ui:tidur','Ketiduran di lantai, badannya pegal.']]:[]),...kabarSht(r),...(r.skt?[['em:nangis',S_.sht.sk?'Dia masih sakit. Belum minum obat dari puskesmas.':'Badannya anget. Tenaganya terbatas dulu sampai minum jamu atau istirahat.']]:[]),...r.ev];
  const B=[...ac.map(a=>[a.a.ic,a.a.n+(a.a.k?'. '+a.a.k:'')]),...(U&&!ac.some(a=>a.a.id==='ultah'+U)?[['ui:kue',nW(U)+' ulang tahun.']]:[]),...KBM,...(musimSisa()<=3?[[MUSIM[musimK()].ic,`Musimnya tinggal ${musimSisa()} hari. Tanaman musim ini layu kalau belum dipetik.`]]:t.d===1?[[MUSIM[musimK()].ic,`${MUSIM[musimK()].n} mulai hari ini.`]]:[])];
- lembar(`Hari ke-${r.hg} selesai`,null,()=>`<div class="rkh">${hatiB(r.b)}<strong>${BTG[r.b][0]}</strong><p>${BTG[r.b][1]}</p></div>
+ lembar(r.tb>3?`Hari ke-${r.hg} sampai ${S_.hg-1}`:`Hari ke-${r.hg} selesai`,null,()=>`<div class="rkh">${r.tb>2?ic(r.tb>3?'ui:pusk':'ui:pingsan'):hatiB(r.b)}<strong>${r.tb>3?'Dirawat tiga hari':r.tb>2?'Pingsan':BTG[r.b][0]}</strong><p>${r.tb>3?'Kampungnya jalan terus tanpa kamu.':r.tb>2?'Besok jangan dipaksa sampai habis, ya.':BTG[r.b][1]}</p></div>
  <ul class="rinci"><li><span>${ic('ui:koin')}Uang masuk</span><b class="${r.m?'ij':''}">${r.m?'+':''}${rb(r.m)}</b></li><li><span>${ic('ui:toko')}Uang keluar</span><b>${r.k?'−':''}${rb(r.k)}</b></li><li><span>${ic('ui:energi')}Tenaga pagi ini</span><b>${r.e} dari 100</b></li></ul>
  ${E.length?`<ul class="rzk">${E.map(([i,t])=>`<li>${ic(i)}<span>${esc(t)}</span></li>`).join('')}</ul>`:''}
  <div class="kbr" style="margin-bottom:${B.length?8:12}px">${ic(c==='hujan'?'ui:hujan':c==='mendung'?'ui:mendung':'ui:cerah')}<span><strong>${HRL[t.hr]}, ${tglT()}</strong>${c==='hujan'?'Hujan. Kebunnya kesiram sendiri.':c==='mendung'?'Mendung, tapi nggak hujan.':'Cerah.'}</span></div>
@@ -75,6 +75,6 @@ function tutupHari(tb=0){if(RKH)return;const a=TDR||{q:1.3},q=tb?63:mutuT(a);if(
 function tumbang(){if(RKH||tirai||mode==='tidur')return;const luar=sceneName!=='home';if(mode&&scene.batal)scene.batal();if(typeof tutupSosial==='function'&&SOSP)tutupSosial();mode='tidur';tray();$('#dock').hidden=true;me.stop();me.em&&akhirEmot(me);TH=null;me.talk(luar?'Udah… nggak… kuat…':'Bentar… lima menit…',1.4);const my=tok;
  jeda(1.3).then(()=>{if(tok!==my)return;TDR={q:1.3,t:0,t0:ATH.habis,n:'',mt:9,e0:0,mlm:1,tb:luar?2:1,lm:2.6}})}
 document.head.insertAdjacentHTML('beforeend',`<style>#jamku::after{content:attr(data-l);position:absolute;right:10px;top:100%;font:400 22px/1 "Cherry Bomb One",sans-serif;color:#fff8ee;-webkit-text-stroke:5px #4b2136;paint-order:stroke fill;opacity:0;pointer-events:none}#jamku.lnc::after{animation:lwt 1.6s ease-out}@keyframes lwt{0%{opacity:0;transform:translateY(-10px) scale(.7)}18%{opacity:1;transform:translateY(4px) scale(1.12)}70%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(16px)}}
-.hti{display:flex;gap:6px;justify-content:center}.hti canvas{width:46px;height:46px}.rkh{text-align:center;margin-bottom:12px}.rkh strong{font:400 30px/1.15 "Cherry Bomb One",sans-serif;display:block;margin-top:6px}.rkh p{margin:2px auto 0!important}.rkh~.rinci{margin-bottom:12px}.rinci li span canvas{width:26px;height:26px;vertical-align:-7px;margin-right:6px}.rinci .ij{color:#2f8a4a}
+.rkh>canvas{width:104px;height:104px}.hti{display:flex;gap:6px;justify-content:center}.hti canvas{width:46px;height:46px}.rkh{text-align:center;margin-bottom:12px}.rkh strong{font:400 30px/1.15 "Cherry Bomb One",sans-serif;display:block;margin-top:6px}.rkh p{margin:2px auto 0!important}.rkh~.rinci{margin-bottom:12px}.rinci li span canvas{width:26px;height:26px;vertical-align:-7px;margin-right:6px}.rinci .ij{color:#2f8a4a}
 .jbk{display:grid;gap:4px;margin-bottom:14px}.jbk div{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:12px;background:#f6ebe6;font-weight:700;opacity:.7}.jbk .ok{background:#e3f3dc;opacity:1}.jbk b{font-variant-numeric:tabular-nums}
 .by{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:14px;margin-right:8px;white-space:nowrap}.by canvas,.grid .by canvas{width:20px!important;height:20px!important;margin:0!important}</style>`);

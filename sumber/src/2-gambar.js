@@ -145,6 +145,19 @@ const CIRI={
 const _WW={};const warnaW=w=>_WW[w]||(_WW[w]=[mix((WARNA[w]||WARNA.lapis)[0],'#a3907f',.36),mix((WARNA[w]||WARNA.lapis)[1],'#e9dccb',.5)]);
 // tanda pengenal piaraanmu: tali rafia merah dengan sobekan kardus tempat dia ditemukan
 const kalungK=(c,fx,t)=>{const x=fx*12|0,o=t==='kambing'||t==='gajah'?22:0;L(c,P(`M-58,-86Q${x},${-60+o} 58,-86`),'#b3202f',7);L(c,P(`M-58,-87Q${x},${-62+o} 58,-87`),'#ee4a55',4);c.save();c.translate(x,-61+o*.62);c.rotate(-fx*.08);L(c,el(0,-9,3.4,3.8),'#b9791c',2.6);S(c,el(0,1,10.5,10),'#ffcb3d',4);c.save();c.beginPath();c.ellipse(0,1,10.5,10,0,0,TAU);c.clip();F(c,rr(-13,.4,26,3.4,0),'#e29a1f');F(c,el(-4,-4.4,3.4,2.3,-.5),'rgba(255,255,255,.85)');c.restore();F(c,el(0,6.6,1.9),'#7a4a12');L(c,P('M0,7V11'),'#7a4a12',1.8);c.restore()};
+const KRG=new Map();
+// tekstur goni cukup dibuat sekali
+const goni=k=>{let v=KRG.get(k);if(!v){v=document.createElement('canvas');v.width=v.height=24;const c=v.getContext('2d');c.fillStyle=k;c.fillRect(0,0,24,24);c.fillStyle='rgba(120,76,34,.2)';for(let i=0;i<4;i++)for(let j=0;j<4;j++)c.fillRect(i*6+(j%2)*3,j*6,3,2.4);c.fillStyle='rgba(255,240,205,.26)';for(let i=0;i<4;i++)for(let j=0;j<4;j++)c.fillRect(i*6+(j%2)*3,j*6+3,3,2);KRG.set(k,v)}return v};
+function karungG(c,p){const u=clamp((p.z-(p.bz||0))/90,0,1),q=clamp(-(p.sq||0)*2.2,-.5,.7),g_=sin((p.t||0)*13)*u*5|0,b=lerp(9,-3,u)|0,l=lerp(90,64,u)+q*-16|0,k='#d8b07a';
+ // badan karung: melebar waktu menapak, menguncup waktu di udara
+ const Q=P(`M-78,-80C-86,-58 ${-l-3},-34 ${-l},${b-14}Q${-l+2},${b+3} ${-l+24},${b+2}Q${-28+g_},${b-(u>.3?9:3)} ${g_},${b+3}Q${28+g_},${b-(u>.3?9:3)} ${l-24},${b+2}Q${l-2},${b+3} ${l},${b-14}C${l+3},-34 86,-58 78,-80Q0,-64 -78,-80Z`);
+ S(c,Q,k,9,c=>{const t=c.createPattern(goni(k),'repeat');c.fillStyle=t;c.fillRect(-110,-100,220,130);
+  // lipatan kain mengikuti kaki
+  for(const[x,w]of[[-56,8],[-30,-6],[31,7],[57,-8]])L(c,P(`M${x},-76Q${x+w},-44 ${x+w*.4-Math.sign(x)*u*12|0},${b-4}`),'rgba(104,62,26,.3)',5);for(const s of[-1,1])F(c,el(s*lerp(38,24,u),b-12,24,15),'rgba(255,238,200,.28)');
+  // tambalan merah di kanan, jahitan samping di kiri
+  c.save();c.translate(52,-26);c.rotate(.16);S(c,rr(-15,-14,30,27,3),'#c9503c',3);c.setLineDash([4,3.4]);L(c,rr(-11.5,-10.5,23,20,2),'#ffe9c4',2.2);c.setLineDash([]);c.restore();c.setLineDash([6,5]);L(c,P(`M-70,-74Q-80,-40 ${-l+10},${b-8}`),'#8a5430',3);c.setLineDash([])});
+ // bibir karung digulung
+ S(c,P('M-84,-83Q-88,-70 -78,-66Q0,-48 78,-66Q88,-70 84,-83Q80,-88 74,-84Q0,-67 -74,-84Q-80,-88 -84,-83Z'),'#c4975c',5);for(let i=-5;i<6;i++)L(c,P(`M${i*14},${-73+(25-i*i)*.42|0}l5,9`),'rgba(104,62,26,.35)',3)}
 function drawPet(c,p){
   const d=p.d,wg=d.wg,W=wg?warnaW(d.w):WARNA[d.w]||WARNA.lapis,k=W[0],b=W[1],fx=p.fx,wr=p.wear||{};
   c.save();c.translate(p.x+(p.ex||0),p.y+(p.ey||0));
@@ -163,7 +176,7 @@ function drawPet(c,p){
   // corak dada digambar sebelum kalung, supaya loncengnya selalu di depan
   if(!wg&&(CIRI[d.t]||{}).d){c.save();c.translate(fx*14,5);CIRI[d.t].d(c,k,b,p);c.restore()}
   if(!wg&&!wr.body&&!p.karung&&!p.polos&&d.w!=='lumpur'&&S_&&(S_.jadi||sceneName==='judul'))kalungK(c,fx,d.t);
-  if(p.karung){S(c,P('M-80,-74Q0,-60 80,-74L88,-6Q0,14 -88,-6Z'),'#d9b27c',9,c=>{for(let i=-9;i<10;i++)L(c,P(`M${i*10},-90V20`),'rgba(110,70,30,.16)',2)});L(c,P('M-80,-74Q0,-60 80,-74'),'#a97c45',6);hurufB(c,0,-34,[{t:'BERAS',sz:24,y:9,f:'800 24px Fredoka,sans-serif'}],120,40,'sablon','#8a3b32','#d9b27c',{gy:.04,id:'kr',al:g=>{for(let i=0;i<15;i++)F(g,rr(i*8+2,0,1.4,40),'rgba(217,178,124,.45)')}})}
+  if(p.karung){karungG(c,p);hurufB(c,-2,-36,[{t:'BERAS',sz:22,y:9,f:'800 22px Fredoka,sans-serif'}],104,38,'sablon','#8a3b32','#d9b27c',{gy:.04,id:'kr',al:g=>{for(let i=0;i<15;i++)F(g,rr(i*8+2,0,1.4,40),'rgba(217,178,124,.45)')}})}
   for(const s of[-1,1]){const a=p.arm;c.save();c.translate(s*57+fx*4,-76);c.rotate(s*(-.35-nf*.075-a*2.1+(p.wk?sin(p.wl)*.45*s*p.dir:0)+(a?sin(p.t*16)*.2*a:0)));S(c,P('M-12,-6C-12,-16 12,-16 12,-6C14,12 12,34 0,34C-12,34 -14,12 -12,-6Z'),k,5);if(!wg)L(c,P('M-4,25v6M4,25v6'),dk(k,.36),2.2);c.restore()}
   c.save();c.translate(fx*15,(p.ly||0)*3);wajah(c,p,k,b);if(!wg||d.t==='gajah'||d.t==='kambing')(CIRI[d.t]||CIRI.kucing).m(c,k,b,p);if(wr.face&&BAJU[wr.face]){c.save();BAJU[wr.face].g(c,p.t);c.restore()}c.restore();
   {const x=AKSES[d.a];if(x&&x[1]==='k'&&!wr.head){c.save();c.translate(fx*(d.a==='perban'?9:7),0);x[2](c,k,b,p);c.restore()}}
@@ -323,15 +336,18 @@ const NPCD={
  rt:{n:'Bu RT',d:{w:'talas',t:'beruang',e:'kucing',c:'polos',m:'lentik',wg:1,bd:[.95,1.1]},wear:{head:'sanggul',face:'kacamata',body:'kebaya'},s:1.04,pitch:1.05}};
 const mini=(n,o)=>Object.assign({d:n.d,wear:n.wear||{},x:0,y:0,z:0,s:1,sq:0,rot:0,dir:1,fx:.35,t:0,ea:0,eb:0,tw:0,wl:0,wk:0,eye:'open',mouth:'smile',mo:0,arm:0,dirt:0},o);
 // '~' di depan = siluet, untuk yang belum ditemukan atau belum kebuka
+// ukur batas gambar sekali, lalu pasin ke kotak ikon supaya tidak terpotong
+const MUATI=new Map();function pasIk(c,id,f,r=47){let q=MUATI.get(id);if(!q){const v=document.createElement('canvas');v.width=v.height=96;const k=v.getContext('2d',{willReadFrequently:true});k.translate(48,48);k.scale(.6,.6);f(k);const d=k.getImageData(0,0,96,96).data;let a=96,b=0,e=96,h=0;for(let y=0;y<96;y++)for(let x=0;x<96;x++)if(d[(y*96+x)*4+3]>40){if(x<a)a=x;if(x>b)b=x;if(y<e)e=y;if(y>h)h=y}if(b<a){a=e=0;b=h=95}const w=(b-a+1)/.6,t=(h-e+1)/.6;q=[Math.min(1.5,2*r/Math.max(w,t)),((a+b+1)/2-48)/.6,((e+h+1)/2-48)/.6];MUATI.set(id,q)}c.scale(q[0],q[0]);c.translate(-q[1],-q[2])}
 function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');v.width=v.height=160;const q=v.getContext('2d');q.translate(80,80);ikon(q,id.slice(1),140);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#b79aa8';q.fillRect(0,0,160,160);c.drawImage(v,-sz*.571,-sz*.571,sz*1.143,sz*1.143);return}
   const[a,k]=id.split(':');c.save();c.scale(sz/100,sz/100);
-  if(a==='fd')FOOD[k].g(c);else if(a==='tm')TEMUAN[k][2](c);else if(a==='ui')UI[k](c);
+  if(a==='fd')FOOD[k].g(c);else if(a==='tm'){pasIk(c,'tm'+k,TEMUAN[k][2],46);TEMUAN[k][2](c)}else if(a==='ui')UI[k](c);
   else if(a==='it'){const I=ITEM[k],s=92/Math.max(I.w,I.h);c.scale(s,s);if(!I.z)c.translate(0,I.h/2);I.g(c);I.live&&I.live(c,1.2,{})}
   else if(a==='hd'||a==='ak'){const d={...S_.d,[a==='hd'?'h':'a']:k},s=a==='hd'?.86:.6;c.clip(rr(-50,-50,100,100,20));F(c,rr(-50,-50,100,100,20),'#ffeef0');c.scale(s,s);c.translate(0,a==='hd'?106:128);drawPet(c,mini({d},{noSh:1,fx:.15,polos:1}))}
   else if(a==='wr'){const B=BAJU[k];const o={head:[0,1.0,166],face:[0,1.05,106],body:[0,.86,87]}[B.s];c.scale(o[1]*.62,o[1]*.62);c.translate(0,o[2]);if(B.s!=='head'){c.globalAlpha=.9;F(c,BODY,'#ffd3db');c.globalAlpha=1}else{c.save();c.clip(BODY);F(c,el(0,-124,58,50),'#ffd3db');c.restore()}B.g(c,.2)}
+  else if(a==='bd'){const[r,v]=k.split('.'),d={...S_.d,[r]:v},s=r==='m'?.72:r==='t'?.5:r==='e'?.56:.52;c.clip(rr(-50,-50,100,100,20));F(c,rr(-50,-50,100,100,20),'#ffeef0');c.scale(s,s);c.translate(r==='e'?18:0,r==='m'?104:r==='t'?92:r==='e'?62:82);drawPet(c,mini({d},{noSh:1,fx:r==='e'?.9:.2,polos:r==='m'?1:0}))}
   else if(a==='rm'){c.translate(0,42);c.scale(.27,.27);const n=JENDELA.length;(LUAR[k]||LUAR.gubuk)(c);JENDELA.length=n}
   else if(a==='jr')JORAN[k].g(c);else if(a==='um')UMPAN[k].g(c);
-  else if(a==='sr'){c.scale(1.35,1.35);SRG[k][4](c,.3)}
+  else if(a==='sr'){pasIk(c,'sr'+k,c=>SRG[k][4](c,.19));SRG[k][4](c,.19)}
   else if(a==='em'){const E=EMOT[k],o=mini({d:S_.d},{noSh:1,x:0,y:0,bz:0,pitch:1,em:{k,t:0}});const p=par,n=nada,z=A.sfx;A.sfx=false;emDiam=1;try{const e={t:E.i,n:99,s0:1,s1:1};E.f(o,E.i,0,e)}finally{emDiam=0;A.sfx=z}o.z=Math.min(o.z||0,12);o.em={k,t:E.i};o.ex=(o.ex||0)*.3;c.translate(0,44);c.scale(.46,.46);drawPet(c,o)}
   else if(a==='pt'){c.translate(0,48);c.scale(.5,.5);BR&&BR.potret(c,k)}
   else if(a==='ag'){c.translate(0,48);c.scale(.5,.5);CR&&CR.potret(c,k)}

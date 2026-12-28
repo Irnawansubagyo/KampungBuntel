@@ -111,7 +111,7 @@ $('#dadah button').onclick=()=>{$('#dadah').hidden=true;A.c&&A.c.resume();audio(
 let akhir=0,sv=0,kr=0,rata=.016,tq=0;
 // waktu lembar terbuka, dunia di belakangnya cukup 12 bingkai per detik: hemat baterai
 function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;
-  if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt)}
+  if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt);kacaStep()}
 function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T);for(const a of L_)a[1]();musik();
   waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
   if(cam.manual>0)cam.manual=Math.max(0,cam.manual-dt);
@@ -128,7 +128,9 @@ addEventListener('resize',ukur);addEventListener('visibilitychange',()=>{if(docu
 {const b=$('#penuhb'),u=()=>{b.hidden=!SENTUH||!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};document.addEventListener('fullscreenchange',u);u()}
 function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML=`<span>${COBA?'Pilih mini game':'Ketuk untuk mulai'}</span>`;const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;
   if(S_.jadi){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,116,116);c.translate(58,146);c.scale(.76,.76);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))}}
-function pakaiSimpanan(s){S_=rapikan(s);S_.hari=S_.hg;gantiMisi();me.d=S_.d;me.wear=S_.wear}
+function pakaiSimpanan(s){S_=rapikan(s);
+  // pemain lama yang sudah punya baju dapat lemari plastik gratis, karena sekarang ganti baju lewat lemari
+  if(S_.lihat<14&&!S_.lmr0){S_.lmr0=1;if(S_.baju.length&&!LMRI.some(k=>S_.inv[k]>0||S_.items.some(i=>i.k===k)))S_.inv.lemariplastik=1}S_.hari=S_.hg;gantiMisi();me.d=S_.d;me.wear=S_.wear}
 async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.getItem('buntel-suara'));if(q)[A.sfx,A.musik,A.alam=true]=q}catch(e){}
   let s=d;if(!s)try{s=JSON.parse(localStorage.getItem(KUNCI))}catch(e){lokal=false}
   S_=baru();me=new Pet(S_.d,{});if(COBA)mulaiCoba();else if(s&&s.jadi)pakaiSimpanan(s);ukur();pergi('judul');requestAnimationFrame(bingkai);

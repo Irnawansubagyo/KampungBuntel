@@ -45,7 +45,7 @@ const JRS={ekonomi:{n:'Ekonomi Receh',ic:'ui:koin',t:'Upah kerja di koperasi nai
 const sklBaru=()=>({l:0,j:0,k:1,kh:0,m:{},h:{},u:0,jr:''});
 function bersihSkl(s,bl,hg=1){const o=sklBaru();if(!s||typeof s!=='object')return o;o.l=bl(s.l,0,0,4);o.j=bl(s.j,0,0,4);if(o.j&&o.j!==o.l+1)o.j=0;for(const k in MP){const kl=k==='pipa'&&s.m&&s.m.bayang&&!s.m.pipa?'bayang':k,m=s.m&&+s.m[kl],h=s.h&&+s.h[kl];if(m>0)o.m[k]=bl(m,0,0,999);if(h>0)o.h[k]=bl(h,0,0,1e6)}o.u=bl(s.u,0,0,1e6);if(JRS[s.jr])o.jr=s.jr;
   if(o.j){const J=JJG[o.j];if(s.k){o.k=bl(s.k,1,1,J.kl);o.kh=bl(s.kh,0,0,1e6)}else{/* simpanan lama belum punya kelas: bintangnya dibagi ke kelas-kelasnya */const t=Object.values(o.m).reduce((a,b)=>a+b,0),tua=[0,20,42,68,100][o.j];o.k=Math.min(J.kl,1+Math.floor(Math.min(1,t/tua)*J.kl));o.kh=Math.max(0,hg-J.hr);const m={};J.mp.forEach(k=>{if(o.m[k])m[k]=o.k===J.kl&&t>=tua?Math.max(1,Math.ceil(J.bt/J.mp.length)+1):1});o.m=m}}return o}
-const jmlMenang=()=>(S_.best.krupuk||0)+(S_.best.balap||0);
+const jmlMenang=()=>(S_.best.krupuk||0)+(S_.best.balap||0)+(S_.best.gelang||0);
 const bintangS=()=>Object.values(S_.skl.m).reduce((a,b)=>a+b,0);
 const hariKls=()=>Math.max(0,S_.hg-(S_.skl.kh||S_.hg)),klsAkhir=()=>!!JJG[S_.skl.j]&&S_.skl.k>=JJG[S_.skl.j].kl;
 const siapUjian=()=>{const q=S_.skl,J=JJG[q.j];return!!J&&bintangS()>=J.bt&&hariKls()>=J.hr&&J.mp.every(k=>q.m[k]>0)};
@@ -60,7 +60,7 @@ function isiSekolah(){const q=S_.skl,J=JJG[q.j];if(J){const b=bintangS(),sp=siap
    ${sp?`<div class="uj">${ic('ui:ujian')}<span><b>${ak?'Ujian '+J.s:'Ulangan naik kelas'}</b>${ak?'10 soal, boleh salah 2 kali.':'5 soal, boleh salah sekali.'}</span><button class="kue utama" data-a="skl|ujian" ${gg?'disabled':''}>${gg?'Besok lagi':ak?'Ikut ujian':'Ikut ulangan'}</button></div>`:''}
    ${kotakK(J.mp.map(k=>{const ud=q.h[k]===S_.hg;return kartu({g:'ui:'+k,n:MP[k].n,s:ud?'Sudah':'',l:q.m[k]?lbl(`${ic('ui:bintang')}${q.m[k]}`,'ik'):lbl('belum pernah'),b:`<button class="${ud?'lps':'pk'}" data-a="skl|belajar|${k}">${ud?'Latihan':'Belajar'}</button>`})}))}<p class="byk">Tiap pelajaran ${biaya('kelas')}</p>
    <p class="cil">Tiap pelajaran ngasih sampai 3 bintang, sekali sehari. Sekolah buka Senin sampai Sabtu, jam 07.00 sampai 13.00.</p>`}
-  if(q.l>=4)return`${tanggaS()}<div class="hasil">${ic('ui:toga')}<strong>Sarjana ${JRS[q.jr]?JRS[q.jr].n:'Kardus'}</strong><p>Dari kardus bekas mi sampai pakai toga. Semua kerjaan di kampung sekarang kebuka.</p></div><h3 class="bbj">Kangen sekolah?</h3>${kotakK(Object.keys(MP).map(k=>kartu({g:'ui:'+k,n:MP[k].n,b:`<button class="lps" data-a="skl|belajar|${k}">Main lagi</button>`})))}`;
+  if(q.l>=4)return`${tanggaS()}<div class="hasil">${ic('ui:toga')}<strong>Sarjana ${JRS[q.jr]?JRS[q.jr].n:'Kardus'}</strong><p>Dari kardus sampai pakai toga. Semua kerjaan di kampung sekarang kebuka.</p></div><h3 class="bbj">Kangen sekolah?</h3>${kotakK(Object.keys(MP).map(k=>kartu({g:'ui:'+k,n:MP[k].n,b:`<button class="lps" data-a="skl|belajar|${k}">Main lagi</button>`})))}`;
   const n=q.l+1,N=JJG[n],m=jmlMenang(),bea=m>=N.bea;
   return`${tanggaS()}<div class="dft"><h3>Daftar ${N.s==='Kuliah'?'kuliah':N.s}</h3><p>${['','Enam kelas. Masuk SD cuma lewat beasiswa buat yang sering juara. Habis lulus, kamu bisa kerja di toko.','Tiga kelas. Pelajarannya nambah Nusantara dan IPA. Ijazahnya buat kerja di dapur Mbak Sri.','Tiga kelas. Nambah Sambung pipa dan Kimia, dan soalnya makin panjang. Ijazahnya buat jadi kurir.','Empat tahun, ada praktik sesuai jurusan. Pilih jurusan, lalu jadi sarjana pertama yang lahir dari kardus.'][n]}</p>
    ${n===4?`<div class="jrs">${Object.entries(JRS).map(([k,j])=>`<button data-a="skl|jurusan|${k}" class="${JRP===k?'on':''}">${ic(j.ic)}<span><b>${j.n}</b>${j.t}</span></button>`).join('')}</div>`:''}
@@ -70,7 +70,7 @@ const SF={
  lomba(){tutup.f=null;tutup();ADEGAN.desa&&sceneName==='desa'?jalanKe('lapangan'):pergi('desa','lapangan')},
  jurusan(k){JRP=JRS[k]?k:'';lembar.segar()},
  daftar(c){const q=S_.skl,n=q.l+1,N=JJG[n];if(!N||q.j||n===4&&!JRP)return;if(c==='bea'){if(jmlMenang()<N.bea)return}else if(!N.by||!bayar(N.by,{saldo:1}))return;q.j=n;q.k=1;q.kh=S_.hg;q.m={};q.h={};q.u=0;if(n===4)q.jr=JRP;const b=N.wr.filter(w=>!S_.baju.includes(w));X.naik();emit('daftar');simpan();lembar.segar();$('#isi').scrollTop=0;b.forEach((w,i)=>setTimeout(()=>beriK({wr:w}),i*350));toast(`Resmi jadi ${n===4?'mahasiswa':'murid '+N.s}! Seragamnya sudah jadi punyamu.`,1)},
- belajar(k){if(!MP[k])return;if(!cekBuka('sekolah')||!bisa('kelas'))return tutup();tutup.f=null;tutup();const M=mesinP(S_.skl.j,k);M?pergi('karir',{...M,skl:1,mp:k,lvl:((S_.skl.j||4)-1)*1.7+(S_.skl.k||1)*.35}):pergi('kelas',{mp:k})},
+ belajar(k){if(!MP[k])return;if(!cekBuka('sekolah')||!wangi()||!bisa('kelas'))return tutup();tutup.f=null;tutup();const M=mesinP(S_.skl.j,k);M?pergi('karir',{...M,skl:1,mp:k,lvl:((S_.skl.j||4)-1)*1.7+(S_.skl.k||1)*.35}):pergi('kelas',{mp:k})},
  ujian(){if(!siapUjian()||S_.skl.u===S_.hg)return;if(!cekBuka('sekolah')||!bisa('kelas'))return tutup();tutup.f=null;tutup();pergi('kelas',{mp:'ujian'})}};
 AKSI.skl=(f,...a)=>SF[f]&&SF[f](...a);
 // lulus: ijazah masuk gudang (bisa dipajang), jenjang berikutnya kebuka

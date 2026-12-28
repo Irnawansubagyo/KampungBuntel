@@ -21,7 +21,7 @@ for(const k of WARGA)THN.push({id:'ultah'+k,n:'Ulang tahun '+nW(k),ic:'np:'+k,t:
 // hari jadi piaraan: hari ketiga, waktu dia pertama kali bilang makasih. Baru dirayakan mulai tahun kedua
 THN.push({id:'jadi',th0:2,get n(){return'Ulang tahun '+S_.nama},ic:'ui:kue',t:[0,3],a:0,b:2,k:'Hari dia pertama kali bilang makasih. Dia pura-pura nggak ingat.',q:[['makan',3],['elus',3]],h:{koin:120,wr:'ultah'}});
 // ---------- kesukaan makanan ----------
-const suka=(k,f)=>(PRB[k]&&PRB[k].mk[f])||0;
+const suka=(k,f)=>{const a=FOOD[f]&&FOOD[f].asal;return((PRB[k]&&PRB[k].mk[a||f])||0)-(/_g$/.test(f)?2:0)};
 const sudahTau=(k,a)=>(','+(S_.tau[k]||'')).includes(','+a+',');
 function tauSelera(k,a){if(!sudahTau(k,a))S_.tau[k]=(S_.tau[k]||'')+a+','}
 // dipanggil waktu warga selesai makan pemberianmu: mengembalikan kalimatnya, kedekatannya ikut berubah

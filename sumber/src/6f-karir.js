@@ -26,7 +26,7 @@ ADEGAN.karir={w:1000,fokus:()=>500,kk:'kasir',balik:()=>g&&g.skl?pergi('desa','s
  tata(){g.m.tata&&g.m.tata()},
  usai(){if(g.fin)return;const[v,k]=g.m.nilai();g.skl?usaiPel(v,k):usaiKerja(v,k)},
  step(dt){if(!g)return;for(const b of g.TB)b.p=Math.max(0,(b.p||0)-dt);if(!g.fin)cekTata(this);if(!g.skl&&razia(dt,Math.min(1,g.t/g.T),g.m.nilai()[0]*Math.min(1,g.t/g.T),'Untung larinya kencang.'))return;if(g.on)g.t+=dt;g.m.step&&g.m.step(dt);if(g.on&&g.t>=g.T)this.usai()},
- down(x,y){if(raziaTap()||!g||!g.on)return 1;g.m.down(x,y);return 1},move(x,y){if(g&&g.on&&g.m.move)g.m.move(x,y)},up(x,y){if(g&&g.m.up)g.m.up(x,y)},
+ down(x,y){if(raziaTap(x,y)||!g||!g.on)return 1;g.m.down(x,y);return 1},move(x,y){if(g&&g.on&&g.m.move)g.m.move(x,y)},up(x,y){if(g&&g.m.up)g.m.up(x,y)},
  tombol(k){if(!g||raziaTap())return 1;if(g.on&&g.m.tombol)return g.m.tombol(k)},
  draw(c,dt){const L_=LYR(620);if(!g){F(c,rr(cam.x-20,L_.y0-20,VW+40,VH+40),'#fff0c9');return}const W_=LTK[g.th]||LTK.kasir;F(c,rr(cam.x-20,L_.y0-20,VW+40,VH+40),W_[0]);for(let i=Math.floor(cam.x/90);i*90<cam.x+VW+40;i++)F(c,rr(i*90,L_.y0-20,45,VH+40),W_[1]);
   if(g.th==='ngamen')for(let i=0;i<4;i++){const x=L_.cx+(i-1.5)*150,a=sin(T*.9+i)*.18;c.save();c.translate(x,L_.y0);c.rotate(a);c.globalAlpha=.16;F(c,pg(-14,0,14,0,120,VH*.9,-120,VH*.9),['#ff8fa8','#ffd23f','#8fd3ea','#b39ae8'][i]);c.restore()}
@@ -40,7 +40,7 @@ const labelK=(c,t,x,y,k='#ffe08a',z=22)=>{c.font=`400 ${z}px "Cherry Bomb One",s
 // ---------- pelajaran yang memakai mesin ini ----------
 // [ikon, kelompok 0 serangga 1 ikan 2 tumbuhan, hidup 0 darat 1 air tawar 2 laut]
 const IPA_=[['sr:kupuputih',0,0],['sr:lebah',0,0],['sr:belalang',0,0],['sr:kumbangbadak',0,0],['sr:kepik',0,0],['sr:jangkrik',0,0],['fd:lele',1,1],['fd:nila',1,1],['fd:gurame',1,1],['fd:tongkol',1,2],['fd:kerapu',1,2],['fd:kakapmerah',1,2],['fd:bayam',2,0],['fd:jagung',2,0],['fd:cabai',2,0],['fd:singkong',2,0],['fd:semangka',2,0],['fd:pisang',2,0]].filter(a=>a[0].startsWith('sr:')?SRG[a[0].slice(3)]:FOOD[a[0].slice(3)]);
-const mesinP=(j,k)=>k==='ipa'?{g:'pilah',pl:'ipa',th:'kelas'}:k==='kimia'?{g:'takar',th:'kelas'}:k==='praktik'?({ekonomi:{g:'hitung',th:'kantor'},boga:{g:'ingat',th:'dapur'},teknik:{g:'muat',th:'kurir'}})[S_.skl.jr||'teknik']:null;
+const mesinP=(j,k)=>k==='ipa'?{g:'lab',th:'kelas'}:k==='kimia'?{g:'takar',th:'kelas'}:k==='praktik'?({ekonomi:{g:'hitung',th:'kantor'},boga:{g:'ingat',th:'dapur'},teknik:{g:'muat',th:'kurir'}})[S_.skl.jr||'teknik']:null;
 // nilai mesin jadi bintang pelajaran
 function usaiPel(v,ket){g.fin=1;g.on=0;const n=v>=72?3:v>=48?2:v>=24?1:0;(n?X.menang:X.kalah)();me.muka(n?'happy':'open',4,n?{arm:1}:{m:'sad'});hasilPel(g.o.mp,n,`Nilai ${clamp(Math.round(v),0,100)}`,ket)}
 // ---------- 1. PILAH: aturannya ganti-ganti di tengah jalan ----------
