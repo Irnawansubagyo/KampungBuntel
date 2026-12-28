@@ -3,10 +3,11 @@
 Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 **https://irnawansubagyo.github.io/KampungBuntel/**
 
-- **Ceritanya:** malam hujan, kamu nemu makhluk dekil dan kelaparan di kardus bekas mi. Kamu bawa pulang ke gubukmu. Makin dirawat, sifatnya berubah: Lemes, Numpang, Betah, Ngelunjak, sampai Bos rumah.
+- **Ceritanya:** malam hujan, kamu nemu makhluk dekil dan kelaparan di dalam kardus. Kamu bawa pulang ke gubukmu. Makin dirawat, sifatnya berubah: Lemes, Numpang, Betah, Ngelunjak, sampai Bos rumah.
 - **Kebutuhan:** perut, energi, bersih, senang, sosial, buang air, dan suasana rumah. Ketuk lingkarannya di atas buat lihat rinciannya. Dia bisa tidur, minta ini itu (titah), dan bergerak iseng sendiri kalau didiamkan.
+- **Kesehatan:** tenaga habis bikin pingsan dan bangun jam 11 siang; perut atau bersih habis bikin sakit dan butuh obat dari Puskesmas. Tiga hari berturut-turut, dirawat tiga hari dan bayar mahal. Kalau uangnya kurang jadi tagihan yang naik 2% sehari. Kartu Sehat 30 koin seminggu bikin semuanya gratis.
 - **Suasana rumah:** makin bagus rumah, perabot, dinding, dan kebersihannya, makin hilang stresnya. Senangnya lebih awet dan tidurnya nambah tenaga.
-- **Buang air:** tekan WC. Yang belum punya kloset numpang WC umum dulu, lebih lama dan pulangnya agak kucel. Telat sedikit, ada genangan di lantai.
+- **Buang air:** tekan WC. Yang belum punya kloset bayar 2 koin di WC umum, atau gratis di balik pohon tapi badannya jadi pesing dan harus mandi. Telat sedikit, ada genangan di lantai.
 - **Kasih makan:** makanannya digeser sampai ke mulutnya, bukan diketuk.
 - **Cerita warga:** Bu RT, Pak Kumis, Mbak Sri, dan Dek Ucup punya rangkaian cerita sendiri-sendiri soal ulahnya dulu. Bebas mulai dari siapa; warga yang punya cerita ada tanda serunya. Kalau keempatnya sudah maafin, kardusnya boleh dibuka. Babnya kebuka pelan-pelan menurut hari dan kedekatan; di sela-selanya ada titipan harian.
 - **Teman:** sembilan cara bergaul, dan tiap warga beda selera. Ketuk orangnya di jalan, lalu tekan **Sapa** atau **Kasih**. Bertamu ke rumahnya buat bantu beres-beres. Warga punya jadwal: kalau dia lagi pergi, rumahnya kosong dan di pintunya ada papan kecil. Ketuk kartu teman di buku untuk lihat sifat, kesukaan, hadiah pertemanan, dan ulang tahunnya.
@@ -14,7 +15,10 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Kalender:** setahun 4 musim (Durian, Kembang, Layangan, Mangga), semusim 28 hari. Tekan garis hari di atas untuk lihat hari besar, acara kampung, ulang tahun warga, jam buka, dan ramalan cuaca besok.
 - **Waktu itu terbatas:** sehari mulai jam 6 pagi dan habis tengah malam. Tiap kegiatan makan jam dan tenaga, tempat-tempat punya jam buka, warga punya jadwal, dan lewat tengah malam piaraannya ketiduran di mana saja. Tidur mengganti hari dan menampilkan rangkumannya. Jamnya berhenti waktu buka jendela, dan panjang harinya bisa dipilih di Pilihan.
 - **Kebun:** 12 bibit yang beda tiap musim, tumbuh per hari kalau disiram.
-- **Masak:** 15 resep dari hasil kebun dan pancingan. Paling banyak nambah tenaga.
+- **Masak:** 21 resep, dipotong, dibumbui, dan diangkat sendiri. Bahan mentah dijualnya murah sekali, dan makanan yang kelamaan disimpan basi. Kulkas bikin lebih awet.
+- **Lemari:** ganti baju dan rupa cuma lewat lemari. Perabot, dinding, lantai, dan baju bisa dilihat dulu di rumah sendiri sebelum dibeli.
+- **Hobi:** 14 barang hobi punya permainannya sendiri: piano, orgen, gitar, gong, catur, pingpong, trampolin, kolam bola, barbel, dingdong, konsol, laptop, motor, dan globe.
+- **Babeh Jali:** punya cerita tujuh bab soal istrinya yang kerja di Taiwan dan anaknya di pesantren. Kadang titip dibelikan sesuatu di Toko Mang Udin.
 - **Keahlian:** berkebun, memancing, menjelajah, lomba, kerja, bergaul, memasak. Tingkat 1 sampai 10, manfaat besarnya di tingkat 3, 6, dan 9.
 - **Gotong royong:** 12 proyek kampung di Pos Ronda. Dicicil pakai koin, kayu, bata, dan kerja bakti. Hasilnya kelihatan di kampung dan ada manfaatnya.
 - **Rapor tahunan:** Bu RT menilai delapan hal tiap akhir tahun, sampai 40 bintang.
@@ -25,14 +29,17 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Toko perabot:** dibagi sembilan kategori: duduk dan tidur, meja dan rak, kamar mandi, alat rumah, hobi, elektronik, hiasan, lampu, dan luar rumah (segera).
 - **Uang:** tunai di kantong, saldo di Koperasi Kampung. Bisa nabung, gadai barang, pinjam uang dengan jaminan rumah, dan jual rumah. Kalau rumah satu-satunya dijual, pindahnya ke kolong jembatan.
 - **Sekolah:** SD (6 kelas), SMP (3), SMA (3), lalu kuliah (4 tahun), harus urut. Masuk SD cuma bisa pakai beasiswa: menang lomba 3 kali. Jenjang berikutnya pakai beasiswa lagi (lebih banyak menang) atau bayar. Tiap kelas butuh bintang, beberapa hari belajar, dan lulus ulangan; kelas terakhir ditutup ujian. Pelajarannya berhitung, bahasa Inggris, angklung, Nusantara, sambung pipa, IPA, Kimia, dan praktik sesuai jurusan. Soalnya tidak diulang sampai sebagian besar banknya habis dipakai.
-- **Kerja jalanan:** ngamen, jual tisu, dan sol sepatu, tanpa ijazah. Izin dulu ke Babeh Jali yang punya lapak; hasilnya dibagi dua. Mangkal diam-diam boleh dicoba, tapi Babeh suka patroli.
+- **Kerja jalanan:** ngamen, jual tisu, dan sol sepatu, tanpa ijazah. Izin dulu ke Babeh Jali yang punya lapak; hasilnya dibagi dua. Mangkal diam-diam boleh dicoba, tapi Babeh suka patroli. Kaburnya ada tiga macam, dan yang lolos kira-kira satu dari lima.
 - **Kerja pakai ijazah:** kasir (SD), tukang goreng (SMP), kurir (SMA), staf koperasi (kuliah). Tiap kerjaan satu giliran sehari.
 - **Jenjang karir:** ketujuh kerjaan punya empat pangkat, dan tiap pangkat mini gamenya lain: memilah, mengingat, mencari, menakar, mengatur rute, memuat barang, menumpuk, menjaga, menghitung, menawar, meracik warna, sampai goyang bareng. Naik pangkat butuh masa kerja, beberapa giliran bagus, dan permintaan bosnya. Upahnya naik sekitar 12% tiap pangkat.
 - **Peta:** semua tempat di kampung bisa dituju dari tombol Peta.
 - **Mancing:** 114 jenis ikan di empang, sungai, dan laut, semuanya digambar sendiri. Enam joran dan umpan bertingkat dari biasa sampai legenda; umpannya bisa digali, diracik, atau dibeli di Toko Pancing Kang Joran. Ikan yang hampir punah difoto lalu dilepas lagi, tidak bisa dijual.
 - **Buka lahan:** halaman bisa dilebarkan lima kali (kebun, kolam lele, kebun buah, taman bunga, kandang bebek). Bayar, lalu semaknya ditebas sendiri.
-- **Pajak:** semua jual beli kena 11%, sudah termasuk di harganya. Rumah kena pajak tiap awal bulan, mulai 1% dan naik 1% tiap bulan sampai 12%. Iuran RT dan listrik dipotong tiap Senin.
-- **Zoom:** cubit dua jari di HP atau roda mouse di komputer.
+- **Pajak:** semua jual beli dan gaji kena 11%, dan potongannya kelihatan di struk dan slip gaji. Rumah kena pajak tiap awal bulan, mulai 1% dan naik 1% tiap bulan sampai 12%. Iuran RT dan listrik dipotong tiap Senin.
+- **Menggali:** tujuh alat dari injak-injak sampai ekskavator, empat tempat, 105 barang. Yang langka ada di lapisan bawah.
+- **Serangga:** 82 jenis, kebanyakan khas Indonesia, di halaman, jalan kampung, dan dekat empang. Lima tingkat jaring. Yang dilindungi difoto lalu dilepas.
+- **Lomba:** makan kerupuk, balap karung, dan lempar gelang di Lapangan. Hadiahnya selalu di bawah upah sehari.
+- **Zoom:** cubit dua jari di HP atau roda mouse di komputer. Dikecilkan kelihatan atap, isi tanah, dan sawah; dibesarkan gambarnya dibuat ulang supaya tetap tajam (`tajamStep` di `3-mesin.js`, isinya di `6p-luas.js`).
 - **Koleksi:** ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
@@ -69,7 +76,7 @@ Aturan lain:
 
 ## Mencoba semua mini game
 
-Buka alamat gamenya dengan `?coba` di belakangnya. Ke-18 mini game langsung bisa dimainkan, dengan tiga pilihan tingkat susah. Ruang ini cuma membaca nama dan rupa piaraan dari simpanan asli, dan tidak pernah menyimpan apa pun (`7a-coba.js`).
+Buka alamat gamenya dengan `?coba` di belakangnya. Semua mini game langsung bisa dimainkan, dengan tiga pilihan tingkat susah. Ruang ini cuma membaca nama dan rupa piaraan dari simpanan asli, dan tidak pernah menyimpan apa pun (`7a-coba.js`).
 
 ## Aturan plang dan tulisan
 
@@ -103,6 +110,10 @@ Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
 | Skor mini game karir | `nilai` di tiap mesin `GMK`, `6f-karir.js` |
 | Kelas, bintang, dan hari sekolah | `JJG` di `5p-sekolah.js` |
 | Pajak dan iuran | `PPN`, `IURAN`, `malamPbb` di `5n-uang.js` |
+| Alat gali, tempat galian, dan temuan | `ALG`, `TPG` di `6o-gali.js`, `TMN` di `6n-temuan.js` |
+| Serangga dan jaring | `SRG`, `JRG` di `6m-serangga.js` |
+| Pingsan, sakit, dan biaya rawat | `SHT`, `biayaRw` di `5x-sehat.js` |
+| Umur makanan dan mutu masakan | `5z-dapur.js` |
 | Harga dan syarat lahan | `LHN` di `4f-lahan.js` |
 | Susunan tombol di layar HP | `sumber/web-src/12-ringkas.js` |
 | Harga rumah dan proyek | `RMH` di `2d-rumah.js`, `GR` di `5u-gotong.js` |

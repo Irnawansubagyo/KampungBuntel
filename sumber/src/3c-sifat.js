@@ -73,9 +73,9 @@ function pilihTidur(){if(sceneName!=='home'||mode==='rt'||mode==='tidur'||DLG||t
 AKSI.tdr=k=>{tutup.f=null;tutup();tidur(0,k==='malam')};
 async function tidur(auto,mlm){if(sceneName!=='home'||mode==='rt'||mode==='tidur'||DLG||tamu)return;if(mode)Hm.batal();if(!mlm&&S_.hri.nap)return;
  const my=tok;mode='tidur';me.stop();const a=auto?{q:1.3,n:'di lantai'}:alasTidur();TDR={...a,e0:S_.st.energi,t:-9,m:null,mt:mlm?.9:rnd(1.4,2),mlm:mlm?1:0,t0:S_.tod,lm:3.4};if(!mlm)S_.hri.nap=1;trayTidur();
- if(a.it){const i=a.it,I=ITEM[i.k],kd=i.k==='petik';const ok=await me.walk(i.x+(kd?-8:0),i.y+(kd?24:I.z?0:16),300);if(tok!==my||mode!=='tidur'||!ok)return;
+ if(a.it){const i=a.it,I=ITEM[i.k],kd=i.k==='petik';const ok=await me.walk(i.x+(kd?-8:0),i.y+(kd?24:I.z?0:16),300);if(tok!==my||mode!=='tidur'||!ok||!TDR)return;
   if(kd){me.x=i.x;me.y=i.y;me.jump(520);me.bz=13;X.lompat();me.land=()=>{i.gy=.3;X.pop();me.land=null}}else if(I.seat){me.y=i.y+1;me.jump(560);me.bz=I.seat;X.lompat();me.land=()=>{i.gy=.3;X.pop();me.land=null}}}
- if(a.lucu)toast('Kasur dibeliin mahal-mahal, tidurnya tetap di kardus.');else if(auto)me.talk('Bentar… lima menit…',1.4);await jeda(auto?1.2:.9);if(tok!==my||mode!=='tidur')return;TDR.t=0;nada(420*me.pitch,.7,'sine',.14,-230)}
+ if(a.lucu)toast('Kasur dibeliin mahal-mahal, tidurnya tetap di kardus.');else if(auto)me.talk('Bentar… lima menit…',1.4);await jeda(auto?1.2:.9);if(tok!==my||mode!=='tidur'||!TDR)return;TDR.t=0;nada(420*me.pitch,.7,'sine',.14,-230)}
 function tidurStep(dt){if(!TDR||mode!=='tidur'||RKH)return;if(TDR.t<0)return;const d=TDR;d.t+=dt;me.eye='closed';me.et=.3;me.sq=.03+sin(d.t*1.9)*.03;if(!d.it||!ITEM[d.it.k].seat&&d.it.k!=='petik'){me.rot=lerp(me.rot,1.38,1-Math.pow(.02,dt))}
  if(d.mlm){S_.tod=Math.min(23.9,S_.tod+dt*Math.max(1.4,(23.9-d.t0)/2.4));if(d.t>d.lm){mode='tidur';return tutupHari(d.tb||0)}}else{const u=Math.min(dt,NAPT-d.t+dt)/NAPT;S_.tod=Math.min(23.9,S_.tod+JAM.nap*u);kebutuhanJam(JAM.nap*u,1);S_.st.energi=Math.min(sakit()?55:100,S_.st.energi+u*d.q*11)}
  d.mt-=dt;if(d.mt<0){d.m=d.m?null:pick(sifat()?MIMPI:MIMPI0);d.mt=d.m?3:9;if(d.m)nada(rnd(700,900),.3,'sine',.07,160)}

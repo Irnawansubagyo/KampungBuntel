@@ -74,7 +74,7 @@ function ruangMini(o,s,biru,punya){const W=lebarR(o.rl,o.ex),u=ruangRL(o.rl,o.rm
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=.86;c.drawImage(b1,0,0);c.globalAlpha=1;c.scale(s,s);c.translate(0,-A0);for(const i of L_)if(punya.has(i))gb(c,i);b1.width=b2.width=0;return v}
 const DNC=new Map();
 // data-dn = 'bp|nama' atau 'tp|rumah'. Tingginya dari CSS, lebarnya ngikut panjang rumahnya
-function siapDenah(v){v.gbr=()=>{const[j,k]=v.dataset.dn.split('|'),bp=j==='bp',o=bp?rumahBP(k):rumahTP(k),W=lebarR(o.rl,o.ex),t=+v.dataset.t||120,mk=v.dataset.pas?v.parentNode.clientWidth:1e9,h=Math.min(t,mk*848/W),d=Math.min(2,devicePixelRatio||1),pn=new Set();if(bp){const s=new Set(sisaBP(k));for(const i of o.items)if(!s.has(i)&&S_.rm===o.rm)pn.add(i)}
+function siapDenah(v){v.gbr=()=>{const[j,k]=v.dataset.dn.split('|'),bp=j==='bp',o=bp?rumahBP(k):rumahTP(k),W=lebarR(o.rl,o.ex),t=+v.dataset.t||120,mk=v.dataset.pas?v.parentNode.clientWidth:1e9,h=Math.min(t,mk*848/W),d=Math.min(2,devicePixelRatio||1),pn=new Set();if(!(h>4))return;if(bp){const s=new Set(sisaBP(k));for(const i of o.items)if(!s.has(i)&&S_.rm===o.rm)pn.add(i)}
   const id=v.dataset.dn+h+(bp?[...pn].map(i=>o.items.indexOf(i)).join():'');let q=DNC.get(id);if(!q){q=ruangMini(o,h*d/848,bp,pn);if(DNC.size>=16)DNC.delete(DNC.keys().next().value);DNC.set(id,q)}v.width=q.width;v.height=q.height;v.style.width=q.width/d+'px';v.style.height=q.height/d+'px';v.getContext('2d').drawImage(q,0,0)}}
 function lukisDenah(root){root.querySelectorAll('canvas[data-dn]').forEach(v=>{if(v.gbr)return;siapDenah(v);v.getBoundingClientRect().top>innerHeight+60?nantiGbr().observe(v):v.gbr()})}
 
