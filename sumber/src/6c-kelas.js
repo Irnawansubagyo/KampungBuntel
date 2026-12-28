@@ -17,7 +17,7 @@ const kenaT=(L_,x,y,m=6)=>L_.find(b=>!b.off&&x>b.x-m&&x<b.x+b.w+m&&y>b.y-m&&y<b.
 function bilahW(c,v,kn='',k){const L_=LYR(),x=cam.x+(138)/SC,w=cam.x+VW-16/SC-x-(kn?92/SC:0),y=L_.y0+(23+SAT)/SC,h=24/SC;S(c,rr(x-5/SC,y-5/SC,w+10/SC,h+10/SC,17/SC),'#fff8ee',3);F(c,rr(x,y,w,h,12/SC),'#f3dbe0');v=clamp(v,0,1);if(v>.02)F(c,rr(x,y,Math.max(h,w*v),h,12/SC),k||(v<.25?'#e5324b':v<.5?'#ffbf2e':'#4c9a5b'));
   if(kn){S(c,rr(x+w+12/SC,y-9/SC,78/SC,42/SC,14/SC),'#fff8ee',3);tgn(c,kn,x+w+51/SC,y+19/SC,20/SC,'#4b2136',{tb:0})}}
 const nyawaK=(c,n,kr,m=3,ya=0)=>{const L_=LYR(),z=30/SC;for(let i=0;i<m;i++){c.globalAlpha=i<n?1:.3;c.save();c.translate(kr?cam.x+(kr+i*32)/SC:cam.x+VW-(26+i*32)/SC,ya||L_.y0+(80+SAT)/SC);ikon(c,'ui:senang',z);c.restore()}c.globalAlpha=1};
-const petunjukK=(c,T_,y)=>{const x=cam.x+VW/2,z=Math.min(26,21/SC);T_.forEach((t,i)=>tgn(c,t,x,y+i*z*1.3,z,'#fff8ee',{f:800,tb:z*.32}))};
+const petunjukK=(c,T_,y)=>{if(SIAP_||!g||!g.on)return;const x=cam.x+VW/2,z=Math.min(26,21/SC);T_.forEach((t,i)=>tgn(c,t,x,y+i*z*1.3,z,'#fff8ee',{f:800,tb:z*.32}))};
 // ---------- bank soal ----------
 const ac=(a,b)=>a+Math.floor(R()*(b-a+1)),kocok=L_=>{const A_=[...L_];for(let i=A_.length-1;i>0;i--){const j=ac(0,i);[A_[i],A_[j]]=[A_[j],A_[i]]}return A_};
 const pilihJ=(b,L_,n=4)=>{const o=[b];for(const x of L_)if(o.length<n&&!o.some(y=>y===x))o.push(x);const J=kocok(o);return[J,J.indexOf(b)]};

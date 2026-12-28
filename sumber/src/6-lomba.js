@@ -7,7 +7,7 @@ let g=null; // keadaan mini game yang sedang jalan
 const SLA={krupuk:[0,-3],balap:[-2.5,-8]},tkS=k=>S_.sl[k]??SLA[k][0];
 const sulit=(k,mx)=>clamp(tkS(k),SLA[k][1],mx),aturS=(k,j)=>{S_.sl[k]=clamp(tkS(k)+(j===1?.5:j===2?-.7:-1.1),SLA[k][1],12)};
 const besar=(t,k='#ffd23f')=>par({x:cam.x+VW/2,b_:1,y:selaT(cam.x+VW/2,H-VH+VH*(scene&&scene.hty?scene.hty():.36),1),vy:-26,l:.95,k:'teks',x_:t,c:k,vr:0,rot:0});
-async function hitung(){const my=tok;for(const a of['3','2','1']){besar(a,'#fff8ee');nada(440,.14,'square',.12);await jeda(.75);if(tok!==my)return}besar('Mulai!');nada(880,.35,'square',.14);if(g)g.on=1}
+async function hitung(){const my=tok;await null;if(tok!==my||!g)return;const z=pembuka(),habis=()=>{z&&z.tutup()};if(z){await jeda(.4);while(z.br&&!z.ok){if(tok!==my)return habis();await jeda(.06)}if(tok!==my)return habis()}for(const a of['3','2','1']){z?z.angka(a):besar(a,'#fff8ee');nada(440,.14,'square',.12);await jeda(.75);if(tok!==my)return habis()}habis();besar('Mulai!');nada(880,.35,'square',.14);if(g)g.on=1}
 // menang lebih bikin senang daripada kalah
 const SENANGJ=[0,18,12,9,6];
 // lomba resmi cuma sekali sehari per jenis (akhir pekan dua kali), sisanya latihan tanpa hadiah
@@ -66,7 +66,7 @@ ADEGAN.krupuk={w:1000,fokus:()=>500,
   malam(c,1000,.72,[[190,300,260,'#ffb84a'],[810,300,260,'#ffb84a']]);partikel(c,dt);
   // papan kemajuan: tiap baris tiga kerupuk
   {const w=Math.min(300,VW-40),x=cam.x+VW/2-w/2,y=H-VH+(84+SAT)/SC;S(c,rr(x-12,y-12,w+24,104,18),'#fff8ee',4);[g.L[1],g.L[0],g.L[2]].forEach((l,i)=>{const v=y+i*30,q=(w-92)/3;c.fillStyle='#4b2136';c.font='800 17px Fredoka,sans-serif';c.textAlign='left';c.fillText((l.aku?S_.nama:l.p.nama.replace(/^(Dek|Pak) /,'')).slice(0,9),x,v+13);for(let j=0;j<3;j++){const u=l.r>j?1:l.r===j?l.b:0,X_=x+88+j*q;F(c,rr(X_,v,q-6,16,8),'#ffd3db');if(u>.02)F(c,rr(X_,v,Math.max(12,(q-6)*u),16,8),l.aku?'#ffb01f':'#ff8fa8')}});
-   if(!g.on||a.r<1&&a.b<.35){c.textAlign='center';c.font='800 25px Fredoka,sans-serif';c.lineJoin='round';c.lineWidth=8;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';['Geser jarimu ke kiri dan kanan.','Mulutnya ikut, tempelin ke kerupuk.'].forEach((t,i)=>{c.strokeText(t,cam.x+VW/2,y+128+i*32);c.fillText(t,cam.x+VW/2,y+128+i*32)})}}},
+   if(g.on&&a.r<1&&a.b<.35){c.textAlign='center';c.font='800 25px Fredoka,sans-serif';c.lineJoin='round';c.lineWidth=8;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';['Geser jarimu ke kiri dan kanan.','Mulutnya ikut, tempelin ke kerupuk.'].forEach((t,i)=>{c.strokeText(t,cam.x+VW/2,y+128+i*32);c.fillText(t,cam.x+VW/2,y+128+i*32)})}}},
  down(x){if(g){this.ph=1;g.tx=clamp(x,500-SBR-50,500+SBR+50)}return 1},
  move(x){if(g)g.tx=clamp(x,500-SBR-50,500+SBR+50)},up(){}};
 {const tb={},kr=()=>sceneName==='krupuk'&&g,ub=()=>{if(kr()&&(tb.l||tb.r))g.tx=me.x+((tb.r?1:0)-(tb.l?1:0))*46};
@@ -137,6 +137,6 @@ ADEGAN.balap={w:5400,bawah:100,fokus:()=>me.x+VW*.25,
   {const Wx=g.bareng?W-128:W,bw=Math.min(360,Wx-40),x=Wx/2-bw/2,y=innerHeight-58-SAB,u=g.tb>0?g.tb/4.2:(g.sm||0)/14;F(c,rr(x,y+5,bw,34,17),'#ff8fa8');F(c,rr(x,y,bw,34,17),'#fff8ee');F(c,rr(x+6,y+6,bw-12,22,11),'#f3dbe0');if(u>.03)F(c,rr(x+6,y+6,Math.max(22,(bw-12)*u),22,11),g.tb>0?`hsl(${T*300%360|0} 90% 68%)`:'#ffbf2e');c.fillStyle='#4b2136';c.font='400 17px "Cherry Bomb One",sans-serif';c.textAlign='center';c.fillText(g.tb>0?'SEMANGAT!':'Semangat',x+bw/2,y+23);
    if(awas&&g.tb<=0){const q=1+sin(T*13)*.06,X_=Wx/2,Y=y-34;c.save();c.translate(X_,Y);c.scale(q,q);F(c,rr(-86,-22,172,44,16),'#ffbf2e');c.fillStyle='#4b2136';c.font='400 23px "Cherry Bomb One",sans-serif';c.fillText(SENTUH?'Tahan!':'Panah atas!',0,8);c.restore()}}
   dunia();
-  if(g.t<5&&g.on||!g.on){c.font='800 25px Fredoka,sans-serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=8;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';[SENTUH?'Ketuk waktu lingkarannya kuning.':'Tekan spasi waktu lingkarannya kuning.',SENTUH?'Tahan sebentar buat lompat tinggi.':'Panah atas buat lompat tinggi.'].forEach((t,i)=>{c.strokeText(t,cam.x+VW/2,H-VH+130+i*34);c.fillText(t,cam.x+VW/2,H-VH+130+i*34)})}}};
+  if(g.t<4&&g.on){c.font='800 25px Fredoka,sans-serif';c.textAlign='center';c.lineJoin='round';c.lineWidth=8;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';[SENTUH?'Ketuk waktu lingkarannya kuning.':'Tekan spasi waktu lingkarannya kuning.',SENTUH?'Tahan sebentar buat lompat tinggi.':'Panah atas buat lompat tinggi.'].forEach((t,i)=>{c.strokeText(t,cam.x+VW/2,H-VH+130+i*34);c.fillText(t,cam.x+VW/2,H-VH+130+i*34)})}}};
 
 

@@ -117,7 +117,7 @@ function bgDesa(c,W){const WB=window.WEB_BARENG;geserG(c,c=>{rumputBatu(c,W-X0D,
   TIANG.forEach((x,i)=>tiangL(c,x,650,i));kabel(c,[X0D-400,...TIANG,W+400],310,{b:1,l:4});
   pohon(c,XTN+22,634,.96,'#5d9154');pisangP(c,XTN+680,612,.8);semak(c,XTN+346,650,.76);
   // --- seberang jalan: kebun toga warga, jaraknya tidak diatur-atur ---
-  for(let i=0,x=X0D+40;x<W;i++){const z=acakT(17,i);if(lht(x,120)){const y=880+acakT(18,i)*8|0,s=.62+acakT(19,i)*.26;if(i%9===4){for(const u of[-30,30]){tapak(c,x+u,888,14);S(c,rr(x-2+u,856,5,33),'#7d5a42',2)}papan(c,x,860,'Kebun Toga','#dfe6c8',13)}else if(z<.34)serai(c,x,y,s);else if(z<.6)talasT(c,x,y,s);else if(z<.8)potK(c,x,y,z<.7?'cabai':'lidah',i%2?'#d9a544':'#7aa6c9',.74);else{S(c,el(x,y-6,20*s,11*s),'#a89d95',4);S(c,el(x+19*s,y-3,11*s,7*s),'#998e8a',3);liar(c,x-16,y,1)}}x+=70+acakT(20,i)*170}}
+  for(let i=0,x=X0D+40;x<W;i++){const z=acakT(17,i);if(lht(x,120)){const y=880+acakT(18,i)*8|0,s=.62+acakT(19,i)*.26;if(i===13){for(const u of[-30,30]){tapak(c,x+u,888,14);S(c,rr(x-2+u,856,5,33),'#7d5a42',2)}papan(c,x,860,'Kebun Toga','#dfe6c8',13)}else if(z<.34)serai(c,x,y,s);else if(z<.6)talasT(c,x,y,s);else if(z<.8)potK(c,x,y,z<.7?'cabai':'lidah',i%2?'#d9a544':'#7aa6c9',.74);else{S(c,el(x,y-6,20*s,11*s),'#a89d95',4);S(c,el(x+19*s,y-3,11*s,7*s),'#998e8a',3);liar(c,x-16,y,1)}}x+=70+acakT(20,i)*170}}
 // tiap warga punya jadwal: di mana dia sekitar jam segini. null = lagi di dalam rumah atau di sekolah
 // [sampai jam berapa, letaknya, sebutannya]
 const JDWL={kumis:[[7],[10,XEM+250,'di empang'],[12.5],[15,1290,'di depan rumahnya'],[18.5,1650,'di lapangan'],[19.5],[21.5,...(window.WEB_BARENG?[4700,'di pos ronda']:[1290,'di depan rumahnya'])]],

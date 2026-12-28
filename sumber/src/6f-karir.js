@@ -30,7 +30,7 @@ ADEGAN.karir={w:1000,fokus:()=>500,kk:'kasir',balik:()=>g&&g.skl?pergi('desa','s
  tombol(k){if(!g||raziaTap())return 1;if(g.on&&g.m.tombol)return g.m.tombol(k)},
  draw(c,dt){const L_=LYR(620);if(!g){F(c,rr(cam.x-20,L_.y0-20,VW+40,VH+40),'#fff0c9');return}const W_=LTK[g.th]||LTK.kasir;if(LTR[g.th])latarM(c,g.th,LTR[g.th]);else F(c,rr(cam.x-20,L_.y0-20,VW+40,VH+40),W_[0]);
   if(g.th==='ngamen')for(let i=0;i<4;i++){const x=L_.cx+(i-1.5)*150,a=sin(T*.9+i)*.18;c.save();c.translate(x,L_.y0);c.rotate(a);c.globalAlpha=.16;F(c,pg(-14,0,14,0,120,VH*.9,-120,VH*.9),['#ff8fa8','#ffd23f','#8fd3ea','#b39ae8'][i]);c.restore()}
-  g.m.draw(c,dt,L_);partikel(c,dt);bilahW(c,1-g.t/g.T,String(g.m.angka?g.m.angka():g.bn));if(!g.on&&!g.fin){const w=Math.min(L_.w,520),z=27,B_=(g.m.t[g.th]||g.m.t._).flatMap(t=>barisT(c,t,w-44,z)),h=B_.length*z*1.3+34,y=L_.y0+VH*.44;kotK(c,L_.cx-w/2,y,w,h,'#fffdf6',22,7);B_.forEach((t,i)=>tgn(c,t,L_.cx,y+17+z*.95+i*z*1.3,z,'#4b2136',{tb:0}))}raziaG(c)}};
+  g.m.draw(c,dt,L_);partikel(c,dt);bilahW(c,1-g.t/g.T,String(g.m.angka?g.m.angka():g.bn));raziaG(c)}};
 // ---------- bahan soal bersama ----------
 const JSP=['Sandal','Sepatu','Bot'],WSP=['#e2577a','#3f8fd8','#f2b632','#4c9a5b','#7f61c4','#8a5636'];
 function sepatuG(c,o,z=1){c.save();c.scale(z,z);const k=WSP[o.w%6];if(o.j===0){S(c,P('M-44,18Q-50,4 -30,0H26Q48,2 46,18Q44,28 30,28H-32Q-44,28 -44,18Z'),dk(k,.25),5);F(c,P('M-38,12Q-40,4 -26,3H24Q40,4 40,12Z'),'#f3e2c4');L(c,P('M-2,4Q8,-26 30,6M-2,4Q-6,-20 -22,4'),k,9)}

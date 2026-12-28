@@ -46,8 +46,7 @@ ADEGAN.bola={w:1000,fokus:()=>500,
   malam(c,1000,.72,[[a,300,300,'#ffb84a'],[z,300,300,'#ffb84a']]);partikel(c,dt);if(!g)return;
   const y0=H-VH+34+SAT/SC,cx=cam.x+VW/2;c.textAlign='center';c.lineJoin='round';c.strokeStyle='#4b2136';c.lineWidth=11;c.fillStyle='#fff8ee';c.font='400 54px "Cherry Bomb One",sans-serif';c.strokeText(g.skor,cx+40,y0+34);c.fillText(g.skor,cx+40,y0+34);for(let i=0;i<3;i++){c.globalAlpha=i<g.ny?1:.3;c.save();c.translate(cam.x+VW-34-i*40,y0+16);ikon(c,'ui:senang',38);c.restore()}c.globalAlpha=1;
   if(g.kombo>2){c.font='800 24px Fredoka,sans-serif';c.lineWidth=7;c.fillStyle='#ffd23f';c.strokeText('kombo '+g.kombo,cx+40,y0+64);c.fillText('kombo '+g.kombo,cx+40,y0+64)}
-  {const L_=g.lw;if(g.on&&!g.fin)while(L_.length&&g.skor>L_[0].s){const a=L_.shift();if(g.skor>5){besar('Nyalip '+a.n+'!','#8ff0a0');X.naik()}}if(g.kombo<3&&g.t>=5.5){c.font='800 21px Fredoka,sans-serif';c.lineWidth=7;c.fillStyle='#ffe9b0';const t=L_.length?`Kejar ${L_[0].n}: ${L_[0].s}`:'Nomor satu di kampung!';c.strokeText(t,cx+40,y0+64);c.fillText(t,cx+40,y0+64)}}
-  if(g.t<5.5){c.font='800 25px Fredoka,sans-serif';c.lineWidth=8;c.fillStyle='#fff8ee';for(const[t,y]of[['Geser jari buat lari',856],['Ketuk buat lompat',886]]){c.strokeText(t,500,y);c.fillText(t,500,y)}}},
+  {const L_=g.lw;if(g.on&&!g.fin)while(L_.length&&g.skor>L_[0].s){const a=L_.shift();if(g.skor>5){besar('Nyalip '+a.n+'!','#8ff0a0');X.naik()}}if(g.kombo<3&&g.t>=1.5){c.font='800 21px Fredoka,sans-serif';c.lineWidth=7;c.fillStyle='#ffe9b0';const t=L_.length?`Kejar ${L_[0].n}: ${L_[0].s}`:'Nomor satu di kampung!';c.strokeText(t,cx+40,y0+64);c.fillText(t,cx+40,y0+64)}}},
  down(x,y){if(!g)return 1;this.p={x,tx:g.tx,m:0,t:T};return 1},
  move(x,y){if(!g||!this.p)return;const d=x-this.p.x;if(abs(d)>14)this.p.m=1;if(this.p.m)g.tx=clamp(this.p.tx+d*1.35,500-lebarB()/2+40,500+lebarB()/2-40)},
  up(){if(this.p&&!this.p.m&&g)this.lompat();this.p=null}};

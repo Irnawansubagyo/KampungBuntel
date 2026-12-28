@@ -32,7 +32,7 @@ html = kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in skrip).repl
 
 isi = ['./', 'index.html', 'manifest.webmanifest', alamat[2:]] + sorted(
     f'{d}/{f.name}' for d in ('font', 'ikon') for f in (UTAMA / d).iterdir()
-    if f.name not in ('LISENSI.txt', 'sampul.png'))
+    if f.name not in ('LISENSI.txt', 'kampung-buntel.jpg'))
 sw = (SUMBER / 'web-src/sw.js').read_text(encoding='utf-8')
 versi = hashlib.sha1((html + sw + ''.join(isi)).encode()).hexdigest()[:8]
 (UTAMA / 'sw.js').write_text(sw.replace('__VERSI__', versi).replace('__ISI__', json.dumps(isi)), encoding='utf-8', newline='\n')
