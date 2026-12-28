@@ -20,12 +20,12 @@ const TDK={
   draw(c,q){L(c,P('M-138,34H146'),'#6b4a2c',5);if(q.v>0)L(c,P(`M-138,34H${-138+284*q.v|0}`),'#ffe27a',9);L(c,P(`M${-138+284*(q.z-.075)|0},48H${-138+284*(q.z+.075)|0}`),'#4c9a5b',10);c.save();c.translate(-138+284*q.v,22);c.rotate(.5);S(c,rr(-12,-64,24,46,6),'#ffc84a',5);S(c,P('M-8,-18H8L3,0H-3Z'),'#fff8ee',3);c.restore()}}};
 GMK.doksep={n:'Operasi kilat',w:70,t:{_:['Pasiennya banyak! Baca tulisan besarnya,','kerjakan sebelum sumbunya habis.']},
  mulai(){g.no=0;g.Q=[];this.baru()},
- baru(){if(!g.Q.length)g.Q=kocok(Object.keys(TDK));const j=g.Q.pop(),K=TDK[j],q=g.D={j,K,t:0,x:1,u:0,i:ac(0,3),k0:pick(WSP),T:K.T*Math.max(.5,1.08-g.lvl*.025-g.no*.017)};K.mulai(q);g.no++},
+ baru(){if(!g.Q.length)g.Q=kocok(Object.keys(TDK));const j=g.Q.pop(),K=TDK[j],/* Op, gx, sp milik pengatur; nama lain bebas dipakai tiap tindakan */q=g.D={j,Op:K,t:0,gx:1,u:0,sp:ac(0,3),T:K.T*Math.max(.5,1.08-g.lvl*.025-g.no*.017)};K.mulai(q);g.no++},
  U(){const L_=LYR(560),s=Math.min(1.5,(L_.w-20)/330,(L_.yb-L_.yt-150)/330);return{L_,s,cx:L_.cx,cy:L_.yt+130+(L_.yb-L_.yt-130)*.52}},
  pt(x,y){const U=this.U();return[(x-U.cx)/U.s,(y-U.cy)/U.s]},
  hsl(v){const q=g.D;if(!v||q.u)return;q.u=.01;q.ok=v>0;const U=this.U();if(v>0){g.bn++;g.kb++;X.menang();tulis(U.cx,U.cy-150*U.s,g.kb%5===0?g.kb+' beruntun!':pick(['Sembuh!','Beres!','Mantap, Dok!']),'#8ff0a0');bintang(U.cx,U.cy-20,10)}else{g.sl++;g.kb=0;X.kalah();tulis(U.cx,U.cy-150*U.s,'Aduh!','#ff8fa8')}},
- step(dt){const q=g.D;q.x=Math.max(0,q.x-dt*5);q.f=Math.max(0,(q.f||0)-dt);if(q.u){q.u+=dt;if(q.u>.42)this.baru();return}if(!g.on||q.x>.3)return;q.t+=dt;if(q.K.step)this.hsl(q.K.step(q,dt));if(q.t>=q.T)this.hsl(-1)},
- down(x,y){const q=g.D;if(q.u||q.x>.4)return;this.hsl(q.K.down&&q.K.down(q,this.pt(x,y)))},move(x,y){const q=g.D;if(!q.u&&q.K.move)this.hsl(q.K.move(q,this.pt(x,y)))},up(){const q=g&&g.D;if(q&&!q.u&&q.K.up)this.hsl(q.K.up(q))},
+ step(dt){const q=g.D;q.gx=Math.max(0,q.gx-dt*5);q.f=Math.max(0,(q.f||0)-dt);if(q.u){q.u+=dt;if(q.u>.42)this.baru();return}if(!g.on||q.gx>.3)return;q.t+=dt;if(q.Op.step)this.hsl(q.Op.step(q,dt));if(q.t>=q.T)this.hsl(-1)},
+ down(x,y){const q=g.D;if(q.u||q.gx>.4)return;q.pg=1;this.hsl(q.Op.down&&q.Op.down(q,this.pt(x,y)))},move(x,y){const q=g.D;if(!q.u&&q.pg&&q.Op.move)this.hsl(q.Op.move(q,this.pt(x,y)))},up(){const q=g&&g.D;if(q&&!q.u&&q.pg&&g.on){q.pg=0;if(q.Op.up)this.hsl(q.Op.up(q))}},
  nilai:()=>[g.bn/20*100-g.sl*2,`${g.bn} sepatu sembuh.${g.sl?` ${g.sl} harus rawat jalan.`:''}`],
  draw(c,dt,L_){const q=g.D,U=this.U();
   // ruang praktik: lampu operasi, meja, papan
@@ -33,8 +33,8 @@ GMK.doksep={n:'Operasi kilat',w:70,t:{_:['Pasiennya banyak! Baca tulisan besarny
   c.globalAlpha=.35;F(c,pg(U.cx-60,L_.y0,U.cx+60,L_.y0,U.cx+230*U.s,U.cy+66*U.s,U.cx-230*U.s,U.cy+66*U.s),'#fffbe0');c.globalAlpha=1;
   // nampan alat di meja
   {const y=U.cy+60*U.s+96;if(L_.yb-y>60){const w=Math.min(L_.w*.9,430),x=U.cx-w/2;S(c,rr(x,y,w,96,22),'#d6e0e8',7);F(c,rr(x+10,y+9,w-20,74,16),'#bccad4');['ui:pisau','ui:cempal','ui:garam','fd:obatpkm','ui:sol'].forEach((k,i)=>icZ(c,k,x+w*(i+.5)/5,y+44,Math.min(62,w/6.4)))}}
-  c.save();c.translate(U.cx+(q.x>0?q.x*q.x*VW:0)-(q.u>.2?(q.u-.2)*VW*4:0),U.cy);c.scale(U.s,U.s);if(q.u&&!q.ok)c.rotate(sin(q.u*60)*.05);const M=SPT[q.i],z=q.j==='pompa'?1+q.v*.16:1;c.save();c.scale(z,q.j==='pompa'?1+q.v*.1:1);M.g(c,M.k);solG(c);c.restore();q.K.draw(c,q);if(q.u&&q.ok)for(const[x,y]of[[-90,-80],[100,-60],[10,-120]])F(c,bintang5(12,x,y),'#ffd23f');c.restore();
-  const s=1+Math.max(0,.25-q.t)*1.6;c.save();c.translate(L_.cx,L_.yt+62);c.scale(s,s);tgn(c,q.K.n,0,0,58,'#ffd23f');c.restore();tgn(c,q.K.t,L_.cx,L_.yt+98,Math.min(24,L_.w/18),'#fff8ee');
+  c.save();c.translate(U.cx+(q.gx>0?q.gx*q.gx*VW:0)-(q.u>.2?(q.u-.2)*VW*4:0),U.cy);c.scale(U.s,U.s);if(q.u&&!q.ok)c.rotate(sin(q.u*60)*.05);const M=SPT[q.sp],z=q.j==='pompa'?1+q.v*.16:1;c.save();c.scale(z,q.j==='pompa'?1+q.v*.1:1);M.g(c,M.k);solG(c);c.restore();q.Op.draw(c,q);if(q.u&&q.ok)for(const[x,y]of[[-90,-80],[100,-60],[10,-120]])F(c,bintang5(12,x,y),'#ffd23f');c.restore();
+  const s=1+Math.max(0,.25-q.t)*1.6;c.save();c.translate(L_.cx,L_.yt+62);c.scale(s,s);tgn(c,q.Op.n,0,0,58,'#ffd23f');c.restore();tgn(c,q.Op.t,L_.cx,L_.yt+98,Math.min(24,L_.w/18),'#fff8ee');
   // sumbu
   const w=L_.w*.8,u=clamp(1-q.t/q.T,0,1),x=L_.cx-w/2,y=L_.yt+122;L(c,P(`M${x},${y}H${x+w}`),'rgba(75,33,54,.25)',6);if(u>.01){L(c,P(`M${x},${y}H${x+w*u|0}`),'#8a5430',7);c.save();c.translate(x+w*u,y);c.rotate(T*9);F(c,bintang5(13+sin(T*30)*3,0,0),'#ff7a3c');F(c,bintang5(7,0,0),'#ffe27a');c.restore()}}};
 // ---------- IPA: mikroskop dan rantai makanan ----------
