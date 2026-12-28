@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kebijakan Privasi Kampung Buntel</title>
+<meta name="description" content="Kebijakan privasi game Kampung Buntel, versi web dan aplikasi Android.">
+<meta name="theme-color" content="#ff9fb4">
+<link rel="icon" href="ikon/ikon-192.png">
+<style>
+@font-face{font-family:'Cherry Bomb One';font-display:swap;src:url(font/cherry-bomb-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:300 500;font-display:swap;src:url(font/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:501 900;font-display:swap;src:url(font/fredoka-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:only light;--ink:#4b2136;--soft:#7a4f60;--talas:#6a4bb0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#ff9fb4;color:var(--ink);font:500 17px/1.6 Fredoka,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 56px}
+header{display:flex;align-items:center;gap:16px;margin:0 4px 20px}header img{width:76px;height:76px;border-radius:20px;flex:none}
+h1{font:400 34px/1.1 "Cherry Bomb One",sans-serif;margin:0;text-wrap:balance}header p{margin:4px 0 0}
+article{background:#fff8ee;border-radius:26px;padding:24px 22px;margin:0 0 26px;box-shadow:0 5px 0 #ffc7d2,0 10px 0 #f07f98}
+h2{font:400 25px/1.2 "Cherry Bomb One",sans-serif;margin:28px 0 6px}article>h2:first-child,.sing+h2{margin-top:0}
+p,li{overflow-wrap:anywhere}p,ul{margin:0 0 12px}ul{padding-left:22px}li{margin-bottom:5px}a{color:var(--talas)}
+.sing{background:#fff0c2;border-radius:18px;padding:14px 18px;margin:0 0 22px}.sing p:last-child{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 4px 18px}nav a{background:#fff8ee;color:var(--ink);font-weight:600;text-decoration:none;border-radius:14px;padding:10px 16px;min-height:44px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><img src="ikon/ikon-192.png" alt=""><div><h1>Kebijakan Privasi Kampung Buntel</h1><p>Berlaku sejak 28 Desember 2026</p></div></header>
+<nav aria-label="Bahasa"><a href="#id">Bahasa Indonesia</a><a href="#en" lang="en" hreflang="en">English</a><a href="./">Ke game versi web</a></nav>
+
+<article id="id">
+<div class="sing"><p><b>Singkatnya:</b> game ini tidak punya akun, tidak memasang iklan pihak ketiga, dan tidak melacakmu. Kemajuan mainmu disimpan di perangkatmu sendiri.</p></div>
+<h2>Kebijakan ini berlaku untuk apa</h2>
+<p>Kebijakan ini berlaku untuk game Kampung Buntel buatan Irnawansubagyo (“kami”), yang tersedia dalam dua versi:</p>
+<ul><li><b>Aplikasi Android</b>, tanpa fitur main bareng.</li><li><b>Versi web</b> di irnawansubagyo.github.io/KampungBuntel, dengan fitur main bareng yang boleh dipakai atau tidak.</li></ul>
+<h2>Data yang tersimpan di perangkatmu</h2>
+<p>Game menyimpan nama yang kamu berikan ke piaraanmu, tampilannya, isi rumah, koin, kemajuan, dan pilihan suara. Semuanya ada di penyimpanan browser di perangkatmu dan tidak dikirim ke kami. Di aplikasi Android, tempatnya adalah penyimpanan Chrome atau browser lain yang menjalankan aplikasi ini.</p>
+<p>Kode simpanan berisi salinan data tersebut. Siapa pun yang punya kodenya bisa memuat permainanmu, jadi bagikan hanya ke perangkatmu sendiri.</p>
+<h2>Data yang tidak kami minta</h2>
+<p>Kami tidak meminta nama asli, email, nomor telepon, lokasi, kontak, foto, atau data pembayaran. Aplikasi Android tidak memakai mikrofon atau kamera. Kami tidak memasang alat analitik, pelacak, atau iklan pihak ketiga. Tayangan pendek di dalam game hanyalah lelucon tentang warga kampung.</p>
+<h2>Penyedia yang menayangkan game</h2>
+<p>Game dimuat dari GitHub Pages. Seperti situs web pada umumnya, GitHub menerima alamat IP dan data teknis permintaan saat game dimuat, misalnya untuk keamanan. Kami tidak menerima catatan itu. Caranya mengelola data dijelaskan di <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">Pernyataan Privasi GitHub</a>.</p>
+<h2>Main bareng, khusus versi web</h2>
+<p>Fitur ini baru aktif kalau kamu membuat atau masuk kamar atau circle. Saat dipakai:</p>
+<ul>
+<li>Nama dan tampilan piaraanmu, isi rumah, posisi, emot, dan obrolan dikirim ke pemain lain di kamar yang sama.</li>
+<li>Pesan lewat server perantara umum milik EMQX dan HiveMQ. Isinya dienkripsi dengan kunci dari kode kamar. Server tetap bisa melihat alamat IP dan waktu sambungan.</li>
+<li>Mikrofon hanya dipakai kalau kamu menyalakannya dan memberi izin. Suara dikirim langsung ke teman sekamar, atau lewat server perantara tadi kalau sambungan langsungnya gagal. Kami tidak merekamnya. Untuk menyambungkan suara, server Google dan Cloudflare serta teman sekamarmu bisa melihat alamat IP-mu.</li>
+</ul>
+<p>Siapa pun yang punya kode kamar bisa masuk dan membaca obrolannya. Jangan kirim data pribadi di sana.</p>
+<h2>Menghapus data</h2>
+<ul><li><b>Aplikasi Android:</b> buka Pengaturan, Aplikasi, Kampung Buntel, lalu hapus datanya. Kalau simpanannya masih ada, hapus data situs irnawansubagyo.github.io lewat pengaturan situs di Chrome.</li><li><b>Versi web:</b> hapus data situs irnawansubagyo.github.io lewat pengaturan browser.</li></ul>
+<p>Data yang dihapus tidak bisa dikembalikan, kecuali kamu punya kode simpanan.</p>
+<h2>Anak-anak</h2>
+<p>Game ini ditujukan untuk pemain berusia 13 tahun ke atas. Kami tidak sengaja mengumpulkan data pribadi anak-anak.</p>
+<h2>Perubahan</h2>
+<p>Kalau cara game memakai data berubah, misalnya karena ada iklan, pembelian, atau main bareng di aplikasi Android, halaman ini diperbarui lebih dulu dan tanggal di atas diganti.</p>
+<h2>Hubungi kami</h2>
+<p>Ada pertanyaan soal privasi? Tulis lewat <a href="https://github.com/Irnawansubagyo/KampungBuntel/issues">halaman pertanyaan Kampung Buntel di GitHub</a>. Halaman itu bisa dibaca umum, jadi jangan tulis data pribadi di sana.</p>
+</article>
+
+<article id="en" lang="en">
+<div class="sing"><p><b>In short:</b> the game has no accounts, no third-party ads, and no tracking. Your progress is stored on your own device.</p></div>
+<h2>What this policy covers</h2>
+<p>This policy covers the game Kampung Buntel, made by Irnawansubagyo (“we”), in two versions:</p>
+<ul><li><b>The Android app</b>, which has no multiplayer.</li><li><b>The web version</b> at irnawansubagyo.github.io/KampungBuntel, which has optional multiplayer.</li></ul>
+<h2>Data stored on your device</h2>
+<p>The game saves the name you give your pet, its appearance, your house, coins, progress, and sound settings. All of it stays in browser storage on your device and is not sent to us. In the Android app, that is the storage of Chrome or whichever browser runs the app.</p>
+<p>A save code contains a copy of this data. Anyone who has the code can load your game, so use it only on your own devices.</p>
+<h2>Data we do not ask for</h2>
+<p>We do not ask for your real name, email, phone number, location, contacts, photos, or payment details. The Android app does not use the microphone or camera. We include no analytics, trackers, or third-party ads. The short clips inside the game are jokes about the villagers.</p>
+<h2>Hosting provider</h2>
+<p>The game is loaded from GitHub Pages. As with any website, GitHub receives your IP address and technical request data when the game loads, for purposes such as security. We do not receive those logs. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">GitHub Privacy Statement</a>.</p>
+<h2>Multiplayer, web version only</h2>
+<p>Multiplayer is active only when you create or join a room or a circle. While you use it:</p>
+<ul>
+<li>Your pet's name and appearance, your house, position, emotes, and chat are sent to the other players in the room.</li>
+<li>Messages pass through public relay servers run by EMQX and HiveMQ. Their content is encrypted with a key derived from the room code. The servers can still see your IP address and connection times.</li>
+<li>The microphone is used only if you turn it on and grant permission. Voice is sent directly to the players in your room, or through the relay servers above if a direct connection fails. We do not record it. To connect voice, Google and Cloudflare servers and the players in your room can see your IP address.</li>
+</ul>
+<p>Anyone with the room code can join and read the chat. Do not share personal information there.</p>
+<h2>Deleting your data</h2>
+<ul><li><b>Android app:</b> open Settings, Apps, Kampung Buntel, then clear its data. If your save is still there, delete the site data for irnawansubagyo.github.io in Chrome's site settings.</li><li><b>Web version:</b> delete the site data for irnawansubagyo.github.io in your browser settings.</li></ul>
+<p>Deleted data cannot be restored unless you have a save code.</p>
+<h2>Children</h2>
+<p>The game is intended for players aged 13 and over. We do not knowingly collect personal data from children.</p>
+<h2>Changes</h2>
+<p>If the way the game uses data changes, for example because ads, purchases, or multiplayer are added to the Android app, we will update this page first and change the date above.</p>
+<h2>Contact</h2>
+<p>Questions about privacy? Write to us on the <a href="https://github.com/Irnawansubagyo/KampungBuntel/issues">Kampung Buntel GitHub issues page</a>. That page is public, so do not include personal information.</p>
+</article>
+</main></body></html>

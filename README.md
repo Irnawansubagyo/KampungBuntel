@@ -145,3 +145,13 @@ window.BELI_ASLI = {
 ```
 
 Susunan barangnya ada di `TPL` dalam `sumber/src/5o-properti.js`.
+
+## Versi aplikasi Android
+
+Folder `app/` berisi versi untuk Play Store: tanpa main bareng, mikrofon, dan paket yang belum dijual. Aplikasinya membungkus alamat
+`https://irnawansubagyo.github.io/KampungBuntel/app/`, jadi isi game bisa diperbarui dari sini tanpa mengunggah ulang aplikasinya.
+
+- `app/index.html` dan `app/sw.js` dibuat oleh `sumber/rakit.py`. Yang ditulis tangan cuma `app/manifest.webmanifest`.
+- Hal khusus aplikasi, termasuk tombol kembali Android, ada di `sumber/web-src/13-apk.js`.
+- Kebijakan privasi ada di `privasi.html`. Perbarui kalau cara game memakai data berubah.
+- Gambar untuk halaman toko ada di `layar/`.

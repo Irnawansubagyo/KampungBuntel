@@ -19,21 +19,42 @@ kepala = lama[:lama.index('</style>') + len('</style>\n')]
 hal = hal[hal.index('<style>', hal.index('<meta name="viewport"')):]
 for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'right')):
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
-skrip = ['window.WEB_BARENG=1'] + [(SUMBER / 'src' / f).read_text(encoding='utf-8') for f in URUTAN]
-skrip += [(SUMBER / 'web-src' / f).read_text(encoding='utf-8') for f in ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js', '12-ringkas.js')]
-skrip += [(SUMBER / 'src/7a-coba.js').read_text(encoding='utf-8')]
-skrip += [(SUMBER / 'src/7-mulai.js').read_text(encoding='utf-8')]  # terakhir, karena langsung membaca simpanan
+def rakit_skrip(apk):
+    baca = lambda *a: (SUMBER.joinpath(*a)).read_text(encoding='utf-8')
+    web = ('8-web.js', '12-ringkas.js', '13-apk.js') if apk else ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js', '12-ringkas.js')
+    s = ['window.APK=1' if apk else 'window.WEB_BARENG=1'] + [baca('src', f) for f in URUTAN] + [baca('web-src', f) for f in web]
+    return s + [baca('src/7a-coba.js'), baca('src/7-mulai.js')]  # 7-mulai terakhir, karena langsung membaca simpanan
+
+def halaman(kepala, apk):
+    return kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in rakit_skrip(apk)) + '</body></html>\n'
+
+def tulis_sw(tujuan, awalan, html, isi):
+    sw = (SUMBER / 'web-src/sw.js').read_text(encoding='utf-8').replace('buntel-', awalan)
+    if awalan != 'buntel-':  # aplikasi: langsung buka dari simpanan, versi baru menyusul di pembukaan berikutnya
+        i = sw.index("if(r.mode==='navigate')"); j = sw.index('return}', i) + 7
+        sw = sw[:i] + "if(r.mode==='navigate'){e.respondWith(caches.match('index.html').then(a=>a||fetch(r)));return}" + sw[j:]
+    versi = hashlib.sha1((html + sw + ''.join(isi)).encode()).hexdigest()[:8]
+    tujuan.write_text(sw.replace('__VERSI__', versi).replace('__ISI__', json.dumps(isi)), encoding='utf-8', newline='\n')
+    return versi
+
+berkas = sorted(f'{d}/{f.name}' for d in ('font', 'ikon') for f in (UTAMA / d).iterdir()
+                if f.name not in ('LISENSI.txt', 'kampung-buntel.jpg'))
+
+# 1) versi web, lengkap dengan main bareng
 kamar = (SUMBER / 'web-src/sambung.js').read_bytes()
 (UTAMA / 'bareng').mkdir(exist_ok=True)
 (UTAMA / 'bareng/kamar.js').write_bytes(kamar)
 alamat = './bareng/kamar.js?v=' + hashlib.sha1(kamar).hexdigest()[:8]
-html = kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in skrip).replace('__KAMAR__', alamat) + '</body></html>\n'
+html = halaman(kepala, False).replace('__KAMAR__', alamat)
 (UTAMA / 'index.html').write_text(html, encoding='utf-8', newline='\n')
+print('Selesai, versi', tulis_sw(UTAMA / 'sw.js', 'buntel-', html, ['./', 'index.html', 'manifest.webmanifest', alamat[2:]] + berkas))
 
-isi = ['./', 'index.html', 'manifest.webmanifest', alamat[2:]] + sorted(
-    f'{d}/{f.name}' for d in ('font', 'ikon') for f in (UTAMA / d).iterdir()
-    if f.name not in ('LISENSI.txt', 'kampung-buntel.jpg'))
-sw = (SUMBER / 'web-src/sw.js').read_text(encoding='utf-8')
-versi = hashlib.sha1((html + sw + ''.join(isi)).encode()).hexdigest()[:8]
-(UTAMA / 'sw.js').write_text(sw.replace('__VERSI__', versi).replace('__ISI__', json.dumps(isi)), encoding='utf-8', newline='\n')
-print('Selesai, versi', versi)
+# 2) versi aplikasi untuk Play Store, di folder app/: tanpa main bareng dan mikrofon
+APP = UTAMA / 'app'
+APP.mkdir(exist_ok=True)
+kepala_app = kepala.replace('ikon/', '../ikon/').replace('KampungBuntel/../ikon/', 'KampungBuntel/ikon/').replace('url(font/', 'url(../font/').replace(
+    '<link rel="manifest"', '<link rel="canonical" href="https://irnawansubagyo.github.io/KampungBuntel/"><link rel="manifest"', 1)
+html = halaman(kepala_app, True)
+assert '__KAMAR__' not in html
+(APP / 'index.html').write_text(html, encoding='utf-8', newline='\n')
+print('Versi aplikasi', tulis_sw(APP / 'sw.js', 'buntelapp-', html, ['./', 'index.html', 'manifest.webmanifest'] + ['../' + f for f in berkas]))

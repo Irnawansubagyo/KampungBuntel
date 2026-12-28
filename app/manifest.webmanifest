@@ -1,0 +1,27 @@
+{
+ "id": "/KampungBuntel/app/",
+ "name": "Kampung Buntel",
+ "short_name": "Buntel",
+ "description": "Nemu piaraan di kardus, rawat sampai jadi bos di rumah. Hias rumahnya, cari kerja, mancing, dan ikut lomba di kampung.",
+ "lang": "id",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": ["fullscreen", "standalone"],
+ "orientation": "any",
+ "background_color": "#ff9fb4",
+ "theme_color": "#ff9fb4",
+ "categories": ["games", "entertainment"],
+ "prefer_related_applications": false,
+ "icons": [
+  {"src": "../ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "../ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "../ikon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "screenshots": [
+  {"src": "../layar/hp-1.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Piaraan di rumah"},
+  {"src": "../layar/hp-2.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Keliling kampung"},
+  {"src": "../layar/hp-3.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Mini game"}
+ ]
+}
