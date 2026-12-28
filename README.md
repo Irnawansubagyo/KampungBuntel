@@ -108,6 +108,10 @@ Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
 | Jadwal warga | `JDWL` di `5-kampung.js` |
 | Pangkat, syarat, dan permintaan bos | `PKT`, `JNJ`, `KRQ` di `5q-kerja.js` |
 | Skor mini game karir | `nilai` di tiap mesin `GMK`, `6f-karir.js` |
+| Titipan harian Babeh | `TTB` di `6g-babeh.js` |
+| Bola dunia: garis pantai dan 15 negaranya | `PTA`, `PTB`, `TUJ` di `6q-dunia.js` |
+| Latar ruangan tiap mini game | `LTR` di `6r-latar.js` |
+| Batas bintang di kartu hasil | `nBt` di `6s-poles.js` |
 | Kelas, bintang, dan hari sekolah | `JJG` di `5p-sekolah.js` |
 | Pajak dan iuran | `PPN`, `IURAN`, `malamPbb` di `5n-uang.js` |
 | Alat gali, tempat galian, dan temuan | `ALG`, `TPG` di `6o-gali.js`, `TMN` di `6n-temuan.js` |

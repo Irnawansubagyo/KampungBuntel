@@ -19,7 +19,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 document.body.insertAdjacentHTML('beforeend','<div id="dlg" role="dialog" aria-modal="true" hidden><section><canvas class="mk" width="184" height="184"></canvas><h3></h3><p aria-live="polite"></p><div class="bw"></div></section></div><div id="tip" role="status" hidden></div>');
 let DLG=null;
 UI.aku=c=>{c.translate(0,48);c.scale(.5,.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy'}))};
-const kotakKunci=()=>`<div class="kcs">${WARGA.map(k=>`<span>${ic(S_.kunci[k]?'ui:kcp':'~ui:kcp')}${nW(k).split(' ')[1]}</span>`).join('')}</div>`;
+const kotakKunci=()=>`<div class="kcs">${WARGA.map(k=>`<span>${ic((S_.kunci[k]?'':'~')+'np:'+k)}${nW(k).split(' ')[1]}</span>`).join('')}</div>`;
 // o: ic gambar, nm nama, t baris teks, b tombol di baris terakhir [[nilai, tulisan]], p pet yang ngomong,
 // jd judul misi, h hadiah, dapat = hadiahnya sudah di tangan, kc potongan kunci, gl gelar, kp kotak kunci
 // kalau pemain lagi buka toko atau buku, obrolannya nunggu sampai jendelanya ditutup

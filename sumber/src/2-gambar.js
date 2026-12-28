@@ -177,7 +177,7 @@ function drawPet(c,p){
   if(!wg&&(CIRI[d.t]||{}).d){c.save();c.translate(fx*14,5);CIRI[d.t].d(c,k,b,p);c.restore()}
   if(!wg&&!wr.body&&!p.karung&&!p.polos&&d.w!=='lumpur'&&S_&&(S_.jadi||sceneName==='judul'))kalungK(c,fx,d.t);
   if(p.karung){karungG(c,p);hurufB(c,-2,-36,[{t:'BERAS',sz:22,y:9,f:'800 22px Fredoka,sans-serif'}],104,38,'sablon','#8a3b32','#d9b27c',{gy:.04,id:'kr',al:g=>{for(let i=0;i<15;i++)F(g,rr(i*8+2,0,1.4,40),'rgba(217,178,124,.45)')}})}
-  for(const s of[-1,1]){const a=p.arm;c.save();c.translate(s*57+fx*4,-76);c.rotate(s*(-.35-nf*.075-a*2.1+(p.wk?sin(p.wl)*.45*s*p.dir:0)+(a?sin(p.t*16)*.2*a:0)));S(c,P('M-12,-6C-12,-16 12,-16 12,-6C14,12 12,34 0,34C-12,34 -14,12 -12,-6Z'),k,5);if(!wg)L(c,P('M-4,25v6M4,25v6'),dk(k,.36),2.2);c.restore()}
+  for(const s of p.tanpaTgn?[]:[-1,1]){const a=p.arm;c.save();c.translate(s*57+fx*4,-76);c.rotate(s*(-.35-nf*.075-a*2.1+(p.wk?sin(p.wl)*.45*s*p.dir:0)+(a?sin(p.t*16)*.2*a:0)));S(c,P('M-12,-6C-12,-16 12,-16 12,-6C14,12 12,34 0,34C-12,34 -14,12 -12,-6Z'),k,5);if(!wg)L(c,P('M-4,25v6M4,25v6'),dk(k,.36),2.2);c.restore()}
   c.save();c.translate(fx*15,(p.ly||0)*3);wajah(c,p,k,b);if(!wg||d.t==='gajah'||d.t==='kambing')(CIRI[d.t]||CIRI.kucing).m(c,k,b,p);if(wr.face&&BAJU[wr.face]){c.save();BAJU[wr.face].g(c,p.t);c.restore()}c.restore();
   {const x=AKSES[d.a];if(x&&x[1]==='k'&&!wr.head){c.save();c.translate(fx*(d.a==='perban'?9:7),0);x[2](c,k,b,p);c.restore()}}
   if(wr.head&&BAJU[wr.head]){c.save();c.translate(fx*6,0);BAJU[wr.head].g(c,p.t);c.restore()}
@@ -338,6 +338,8 @@ const mini=(n,o)=>Object.assign({d:n.d,wear:n.wear||{},x:0,y:0,z:0,s:1,sq:0,rot:
 // '~' di depan = siluet, untuk yang belum ditemukan atau belum kebuka
 // ukur batas gambar sekali, lalu pasin ke kotak ikon supaya tidak terpotong
 const MUATI=new Map();function pasIk(c,id,f,r=47){let q=MUATI.get(id);if(!q){const v=document.createElement('canvas');v.width=v.height=96;const k=v.getContext('2d',{willReadFrequently:true});k.translate(48,48);k.scale(.6,.6);f(k);const d=k.getImageData(0,0,96,96).data;let a=96,b=0,e=96,h=0;for(let y=0;y<96;y++)for(let x=0;x<96;x++)if(d[(y*96+x)*4+3]>40){if(x<a)a=x;if(x>b)b=x;if(y<e)e=y;if(y>h)h=y}if(b<a){a=e=0;b=h=95}const w=(b-a+1)/.6,t=(h-e+1)/.6;q=[Math.min(1.5,2*r/Math.max(w,t)),((a+b+1)/2-48)/.6,((e+h+1)/2-48)/.6];MUATI.set(id,q)}c.scale(q[0],q[0]);c.translate(-q[1],-q[2])}
+// potret warga: diukur sekali biar kuping, sanggul, dan topinya tidak kepotong
+const UNP={};function ukurNp(k){if(UNP[k])return UNP[k];const v=document.createElement('canvas');v.width=120;v.height=150;const c=v.getContext('2d',{willReadFrequently:true});c.translate(60,148);c.scale(.45,.45);let h=190;try{drawPet(c,mini(NPCD[k],{noSh:1}));const d=c.getImageData(0,0,120,150).data;for(let i=3;i<d.length;i+=4)if(d[i]>40){h=(148-(i>>2)/120)/.45;break}}catch(e){}return UNP[k]=Math.min(.5,95/h)}
 function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');v.width=v.height=160;const q=v.getContext('2d');q.translate(80,80);ikon(q,id.slice(1),140);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#b79aa8';q.fillRect(0,0,160,160);c.drawImage(v,-sz*.571,-sz*.571,sz*1.143,sz*1.143);return}
   const[a,k]=id.split(':');c.save();c.scale(sz/100,sz/100);
   if(a==='fd')FOOD[k].g(c);else if(a==='tm'){pasIk(c,'tm'+k,TEMUAN[k][2],46);TEMUAN[k][2](c)}else if(a==='ui')UI[k](c);
@@ -353,7 +355,7 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
   else if(a==='ag'){c.translate(0,48);c.scale(.5,.5);CR&&CR.potret(c,k)}
   else if(a==='pe'){c.translate(0,48);c.scale(.5,.5);const w={kucing:['kunyit','kucing'],beruang:['kopi','pompom'],kambing:['santan','pompom'],kelinci:['lapis','pompom'],gajah:['talas','kucing']}[k];drawPet(c,mini({d:{w:w[0],t:k,e:w[1],c:'polos',m:'bulat'}},{noSh:1}))}
   else if(a==='ay'){c.save();c.scale(1.15,1.15);c.translate(0,32);drawAyam(c,{x:0,y:0,z:0,dir:1,t:0,s:1});c.restore()}
-  else if(a==='np'){c.translate(0,48);c.scale(.5,.5);drawPet(c,mini(NPCD[k],{noSh:1}))}
+  else if(a==='np'){const z=ukurNp(k);c.translate(0,48);c.scale(z,z);drawPet(c,mini(NPCD[k],{noSh:1}))}
   else if(a==='dn'||a==='lt'){c.beginPath();c.roundRect(-44,-44,88,88,14);c.clip();if(a==='dn'){c.scale(.24,.24);c.translate(-380,-260);DINDING[k].g(c,800)}else{c.scale(.3,.3);c.translate(-800,-745);LANTAI[k].g(c,1600)}}
   c.restore()}
 // gambar yang bentuknya tetap cukup digambar sekali, sesudah itu tinggal disalin. Yang bergantung pada rupa piaraan tidak ikut disimpan
