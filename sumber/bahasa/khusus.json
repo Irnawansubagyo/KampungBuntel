@@ -1,0 +1,397 @@
+[
+ [
+  "3b-waktu.js",
+  "brg:'durian'",
+  "brg:'durians'"
+ ],
+ [
+  "3b-waktu.js",
+  "brg:'kembang'",
+  "brg:'flowers'"
+ ],
+ [
+  "3b-waktu.js",
+  "brg:'layangan'",
+  "brg:'kites'"
+ ],
+ [
+  "3b-waktu.js",
+  "brg:'mangga'",
+  "brg:'mangoes'"
+ ],
+ [
+  "3b-waktu.js",
+  "bs==='hujan'?'hujan':bs==='mendung'?'mendung':'cerah'",
+  "bs==='hujan'?'rain':bs==='mendung'?'cloudy':'sunny'"
+ ],
+ [
+  "3c-sifat.js",
+  "SMP.eek={n:'kenang-kenangan'",
+  "SMP.eek={n:'little surprise'"
+ ],
+ [
+  "3e-butuh.js",
+  "SMP.ompol={n:'genangan'",
+  "SMP.ompol={n:'puddle'"
+ ],
+ [
+  "3d-hari.js",
+  "i===1?'besok':HRL",
+  "i===1?'tomorrow':'on '+HRL"
+ ],
+ [
+  "5-kampung.js",
+  "barisJ(k)[2]||'keluar'",
+  "barisJ(k)[2]||'out'"
+ ],
+ [
+  "5-kampung.js",
+  "jatahL()===1?'sekali':",
+  "jatahL()===1?'once':"
+ ],
+ [
+  "5c-misi.js",
+  "mingguSisa()===1?'besok':",
+  "mingguSisa()===1?'tomorrow':"
+ ],
+ [
+  "6b-bola.js",
+  "mingguSisa()===1?'besok':",
+  "mingguSisa()===1?'tomorrow':"
+ ],
+ [
+  "5g-cerita.js",
+  "h===1?'besok':",
+  "h===1?'tomorrow':"
+ ],
+ [
+  "5h-sosial.js",
+  "kaliH('kd_'+k)?'besok':",
+  "kaliH('kd_'+k)?'tomorrow':"
+ ],
+ [
+  "5k-klaim.js",
+  "?' semua':''",
+  "?' all':''"
+ ],
+ [
+  "5l-teman.js",
+  "s>0?'suka':",
+  "s>0?'likes':"
+ ],
+ [
+  "5l-teman.js",
+  ".replace('Musim ','')",
+  ".replace(' Season','')"
+ ],
+ [
+  "5n-uang.js",
+  "s===1?'besok':",
+  "s===1?'tomorrow':"
+ ],
+ [
+  "5n-uang.js",
+  "?'nunggak':",
+  "?'overdue':"
+ ],
+ [
+  "5p-sekolah.js",
+  "ak?'ujian':'ulangan'",
+  "ak?'final exam':'grade test'"
+ ],
+ [
+  "5p-sekolah.js",
+  "?'kuliah':",
+  "?'college':"
+ ],
+ [
+  "5p-sekolah.js",
+  "?'mahasiswa':",
+  "?'a college student':"
+ ],
+ [
+  "5q-kerja.js",
+  ".replace('Ijazah','ijazah')",
+  ".replace('Diploma','diploma').replace(/^[A-Z]/,a=>a.toLowerCase())"
+ ],
+ [
+  "5w-joran.js",
+  "(HJ>.3?'hujan':'malam')",
+  "(HJ>.3?'raining':'night')"
+ ],
+ [
+  "6c-kelas.js",
+  "klsAkhir()?'ujian':",
+  "klsAkhir()?'final exam':"
+ ],
+ [
+  "6c-kelas.js",
+  "?'kuliah':",
+  "?'college':"
+ ],
+ [
+  "6f-karir.js",
+  "n:'kendi'",
+  "n:'jug'"
+ ],
+ [
+  "6c-bank.js",
+  "/^en/i.test(v.lang)",
+  "/^(id|in)/i.test(v.lang)"
+ ],
+ [
+  "7-mulai.js",
+  "toLocaleString('id-ID'",
+  "toLocaleString('en-GB'"
+ ],
+ [
+  "5h-sosial.js",
+  ".toFixed(1).replace('.',',')",
+  ".toFixed(1)"
+ ],
+ [
+  "5l-teman.js",
+  ".toFixed(1).replace('.',',')",
+  ".toFixed(1)"
+ ],
+ [
+  "9-bareng.js",
+  ".toFixed(1).replace('.',',')",
+  ".toFixed(1)"
+ ],
+ [
+  "5v-rapor.js",
+  ".toFixed(1).replace('.',',')",
+  ".toFixed(1)"
+ ],
+ [
+  "10-circle.js",
+  "ITEM[k].n.split(' ')[0]",
+  "ITEM[k].n.split(' ').pop()"
+ ],
+ [
+  "9-bareng.js",
+  "ITEM[k].n.split(' ')[0]",
+  "ITEM[k].n.split(' ').pop()"
+ ],
+ [
+  "10-circle.js",
+  "'Punya '+esc(oleh?oleh.n:'teman')",
+  "'Belongs to '+esc(oleh?oleh.n:'a friend')"
+ ],
+ [
+  "11-suara.js",
+  "(BR.cr?'circle':'kamar')",
+  "(BR.cr?'circle':'room')"
+ ],
+ [
+  "1-page.html",
+  "<button id=\"keluarg\" class=\"kue\">Keluar</button>",
+  "<button id=\"keluarg\" class=\"kue\">Quit</button>"
+ ],
+ [
+  "1-page.html",
+  "class=\"tutup\" aria-label=\"Tutup\"",
+  "class=\"tutup\" aria-label=\"Close\""
+ ],
+ [
+  "5n-uang.js",
+  "toLocaleString('id-ID')",
+  "toLocaleString('en-GB')"
+ ],
+ [
+  "4-rumah.js",
+  "const TAG={jadul:'jadul',nyaman:'nyaman',tanaman:'tanaman',elektronik:'elektronik',lampu:'lampu',lucu:'lucu',mewah:'mewah'}",
+  "const TAG={jadul:'retro',nyaman:'cozy',tanaman:'plant',elektronik:'electronic',lampu:'light',lucu:'cute',mewah:'fancy'}"
+ ],
+ [
+  "4-rumah.js",
+  "barang ${t} (ada",
+  "barang ${TAG[t]} (ada"
+ ],
+ [
+  "4-rumah.js",
+  "barang ${x[0]} (ada",
+  "barang ${TAG[x[0]]} (ada"
+ ],
+ [
+  "4-rumah.js",
+  "Kebanyakan barang ${g.k.slice(3)}.",
+  "Kebanyakan barang ${TAG[g.k.slice(3)]}."
+ ],
+ [
+  "4-rumah.js",
+  "Barang ${g.k}-nya",
+  "Barang ${TAG[g.k]}-nya"
+ ],
+ [
+  "5m-toko.js",
+  "i.t.map(t=>lbl(t,",
+  "i.t.map(t=>lbl(TAG[t]||t,"
+ ],
+ [
+  "6i-mesin3.js",
+  "['ui:r_'+k,k[0].toUpperCase()+k.slice(1)]",
+  "['ui:r_'+k,{katak:'Frog',ular:'Snake',elang:'Eagle',tikus:'Mouse',ulat:'Caterpillar',udang:'Shrimp'}[k]]"
+ ],
+ [
+  "5e-iklan.js",
+  ":'iklan'",
+  ":'ad'"
+ ],
+ [
+  "5d-koleksi.js",
+  "{pagi:'pagi',siang:'siang',sore:'sore',malam:'malam'}",
+  "{pagi:'morning',siang:'midday',sore:'afternoon',malam:'night'}"
+ ],
+ [
+  "5m-toko.js",
+  "lbl('obat','ok')",
+  "lbl('medicine','ok')"
+ ],
+ [
+  "5w-joran.js",
+  "{h:'hewan kecil',t:'tumbuhan',a:'amis'}",
+  "{h:'small critters',t:'plants',a:'fishy'}"
+ ],
+ [
+  "5p-sekolah.js",
+  "{s:'SMA',",
+  "{s:'High School',"
+ ],
+ [
+  "5w-impian.js",
+  ".join(' dan ')",
+  ".join(' and ')"
+ ],
+ [
+  "5x-sehat.js",
+  "<small>seminggu</small>",
+  "<small>a week</small>"
+ ],
+ [
+  "3d-hari.js",
+  "${m/60|0},5`",
+  "${m/60|0}.5`"
+ ],
+ [
+  "5m-toko.js",
+  "lbl(`${a.t} ${Math.min",
+  "lbl(`${TAG[a.t]||a.t} ${Math.min"
+ ],
+ [
+  "5c-misi.js",
+  "{hr:'harian',mg:'mingguan',ms:'musim',mb:'bareng'}",
+  "{hr:'Daily',mg:'Weekly',ms:'Season',mb:'Co-op play'}"
+ ],
+ [
+  "3d-hari.js",
+  "?' menit':' jam')",
+  "?' min':' h')"
+ ],
+ [
+  "3d-hari.js",
+  "'.'+(j%1?'30':'00')",
+  "':'+(j%1?'30':'00')"
+ ],
+ [
+  "3b-waktu.js",
+  "padStart(2,'0')+'.'+String((S_.tod",
+  "padStart(2,'0')+':'+String((S_.tod"
+ ],
+ [
+  "5w-joran.js",
+  "<dt>Cepat</dt>",
+  "<dt>Speed</dt>"
+ ],
+ [
+  "5p-sekolah.js",
+  ".jjg b{font:400 18px/1.1",
+  ".jjg b{font:400 15px/1.1"
+ ],
+ [
+  "4f-lahan.js",
+  "p,'koin']",
+  "p,'coins']"
+ ],
+ [
+  "4f-lahan.js",
+  "kayu,'kayu']",
+  "kayu,'wood']"
+ ],
+ [
+  "4f-lahan.js",
+  "bata,'bata']",
+  "bata,'bricks']"
+ ],
+ [
+  "5o-properti.js",
+  "p,'koin']",
+  "p,'coins']"
+ ],
+ [
+  "5o-properti.js",
+  "pajak(M.p),'koin']",
+  "pajak(M.p),'coins']"
+ ],
+ [
+  "5o-properti.js",
+  "kayu,'kayu']",
+  "kayu,'wood']"
+ ],
+ [
+  "5o-properti.js",
+  "bata,'bata']",
+  "bata,'bricks']"
+ ],
+ [
+  "5u-gotong.js",
+  "['c','koin'",
+  "['c','coins'"
+ ],
+ [
+  "5u-gotong.js",
+  "['k','kayu'",
+  "['k','wood'"
+ ],
+ [
+  "5u-gotong.js",
+  "['b','bata'",
+  "['b','bricks'"
+ ],
+ [
+  "5u-gotong.js",
+  "['j','kerja bakti'",
+  "['j','help'"
+ ],
+ [
+  "4-rumah.js",
+  "tulis(s.x,s.y-90,'+1 '+k);t='Eh, ada '+k+'",
+  "tulis(s.x,s.y-90,'+1 '+({kayu:'wood',bata:'brick'}[k]||k));t='Eh, ada '+({kayu:'wood',bata:'bricks'}[k]||k)+'"
+ ],
+ [
+  "4f-lahan.js",
+  "'+1 '+k)",
+  "'+1 '+({kayu:'wood',bata:'brick'}[k]||k))"
+ ],
+ [
+  "5-kampung.js",
+  "'+'+n+' '+k)",
+  "'+'+n+' '+({kayu:'wood',bata:n>1?'bricks':'brick'}[k]||k))"
+ ],
+ [
+  "6o-gali.js",
+  "`+${i.n} ${i.k}`",
+  "`+${i.n} ${{kayu:'wood',bata:i.n>1?'bricks':'brick'}[i.k]||i.k}`"
+ ],
+ [
+  "3b-waktu.js",
+  "'+1 '+m.brg",
+  "'+1 '+({durians:'durian',flowers:'flower',kites:'kite',mangoes:'mango'}[m.brg]||m.brg)"
+ ],
+ [
+  "5w-joran.js",
+  "<small>Pancingan</small>",
+  "<small>Rod</small>"
+ ]
+]

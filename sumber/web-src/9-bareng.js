@@ -96,7 +96,7 @@ function lencana(){const n=T_.size;$('#jml').textContent=nyala()?n+1:st==='nyamb
 let shBuka='';const segar=()=>{if(!$('#lapis').hidden&&shBuka==='bareng')lembar.segar()};
 const lembarLama=lembar;lembar=function(...a){shBuka='';return lembarLama(...a)};
 const diMana=t=>T-(t.dengar||0)>6?'Lagi bengong, layarnya mati':t.tempat==='desa'?'Lagi di kampung':t.tempat==='r:'+t.id?'Lagi di rumahnya':t.tempat==='r:'+aku?'Lagi di rumah kamu':t.tempat.startsWith('r:')?'Lagi main ke rumah teman':t.tempat==='yard'?'Lagi di halaman':t.tempat.startsWith('c:')?'Lagi di rumah bareng':t.tempat==='bola'?'Lagi timang bola':t.tempat==='pancing'?'Lagi mancing':t.tempat==='lari'?'Lagi balap bareng':/krupuk|balap/.test(t.tempat)?'Lagi lomba':'Lagi jalan-jalan';
-const tautan=()=>self===top&&/^https?:$/.test(location.protocol)?location.origin+location.pathname+'#kamar-'+kode:'';
+const tautan=()=>self===top&&/^https?:$/.test(location.protocol)?location.origin+ALMT()+'#kamar-'+kode:'';
 const barisT=t=>`<div class="tmn">${ic('pt:'+t.id)}<span><b>${esc(t.nama)}</b>Level ${t.lv}. ${diMana(t)}</span>${SR?SR.tombol(t):''}<button data-a="br|rumah|${t.id}">Ke rumahnya</button></div>`;
 const formKode=`<p style="margin-top:14px">Sudah dikasih kode?</p><form class="masuk" id="fm"><input id="kd" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode kamar atau circle" placeholder="Kode"><button class="kue">Masuk</button></form>`;
 function buka(){lembar('Main bareng',null,()=>{const gl=galat?`<p class="glt">${esc(galat)}</p>`:'',L_=[...T_.values()],C_=S_.circle;

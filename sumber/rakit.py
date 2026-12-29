@@ -1,7 +1,7 @@
 """Rakit ulang index.html dan sw.js dari potongan di folder sumber.
 Jalankan dari folder mana saja:  python sumber/rakit.py
 Ikon, font, dan pustaka main bareng dipakai apa adanya dari folder utama."""
-import re, json, hashlib
+import re, json, hashlib, subprocess, shutil
 from pathlib import Path
 
 SUMBER = Path(__file__).resolve().parent
@@ -15,24 +15,53 @@ URUTAN = ['2-gambar.js', '2a-rupa.js', '2k-pohon.js', '2e-plang.js', '2b-musim.j
 lama = (UTAMA / 'index.html').read_text(encoding='utf-8')
 hal = (SUMBER / 'src/1-page.html').read_text(encoding='utf-8')
 # bagian <head> khusus versi web (judul, ikon, font lokal) diambil dari index.html yang sudah ada
-kepala = lama[:lama.index('</style>') + len('</style>\n')]
+kepala = re.sub(r"<script>try\{if\(localStorage.*?</script>\n", '', lama[:lama.index('</style>') + len('</style>\n')])
 hal = hal[hal.index('<style>', hal.index('<meta name="viewport"')):]
 for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'right')):
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
 def rakit_skrip(apk):
-    baca = lambda *a: (SUMBER.joinpath(*a)).read_text(encoding='utf-8')
+    baca = lambda *a: [a[-1].split('/')[-1], (SUMBER.joinpath(*a)).read_text(encoding='utf-8')]
     web = ('8-web.js', '12-ringkas.js', '13-apk.js') if apk else ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js', '12-ringkas.js')
-    s = ['window.APK=1' if apk else 'window.WEB_BARENG=1'] + [baca('src', f) for f in URUTAN] + [baca('web-src', f) for f in web]
+    s = [['', 'window.APK=1' if apk else 'window.WEB_BARENG=1']] + [baca('src', f) for f in URUTAN] + [baca('web-src', f) for f in web]
     return s + [baca('src/7a-coba.js'), baca('src/7-mulai.js')]  # 7-mulai terakhir, karena langsung membaca simpanan
 
+def gabung(kepala, badan, skrip):
+    return kepala + badan + ''.join(f'<script>\n{k}\n</script>\n' for _, k in skrip) + '</body></html>\n'
+
+# gelar tersimpan sebagai tulisan, jadi waktu ganti bahasa ikut diganti
+GELAR = sorted(set(re.findall(r"gl:'([^']+)'", ''.join(k for _, k in rakit_skrip(False)))) | {'Warga Resmi', 'Sarjana Kardus'})
+KAMUS = json.loads((SUMBER / 'bahasa/en.json').read_text(encoding='utf-8'))
+glr = lambda d: 'window.GLR=' + json.dumps(d, ensure_ascii=False)
+AWAL = "<script>try{if(localStorage.getItem('buntel-bahasa')==='en')location.replace('en/'+location.search+location.hash)}catch(e){}</script>\n"
+
 def halaman(kepala, apk):
-    return kepala + hal + ''.join(f'<script>\n{s}\n</script>\n' for s in rakit_skrip(apk)) + '</body></html>\n'
+    skrip = rakit_skrip(apk)
+    skrip[0][1] += ';' + glr({KAMUS[g]: g for g in GELAR})
+    i = kepala.index('<title>')
+    return gabung(kepala[:i] + AWAL + kepala[i:], hal, skrip)
+
+def halaman_en(kepala, apk):
+    """Halaman Inggris: sumbernya sama, tulisannya diganti lewat kamus di sumber/bahasa/en.json."""
+    if not shutil.which('node'):
+        raise SystemExit('Butuh Node.js untuk membuat versi Inggris.')
+    masuk = json.dumps({'html': hal, 'skrip': rakit_skrip(apk)})
+    r = subprocess.run(['node', str(SUMBER / 'bahasa/pasang.mjs')], input=masuk.encode(), stdout=subprocess.PIPE)
+    if r.returncode:
+        raise SystemExit('Versi Inggris gagal dibuat.')
+    o = json.loads(r.stdout)
+    o['skrip'][0][1] += ";window.BHS='en';try{localStorage.setItem('buntel-bahasa','en')}catch(e){};" + glr({g: KAMUS[g] for g in GELAR})
+    k = kepala.replace('<html lang="id">', '<html lang="en">').replace('"../ikon/', '"../../ikon/').replace('"ikon/', '"../ikon/').replace('url(../font/', 'url(../../font/').replace('url(font/', 'url(../font/').replace('href="manifest', 'href="../manifest').replace(
+        'Nemu piaraan di kardus, rawat sampai jadi bos di rumah. Hias rumahnya, cari kerja, mancing, dan ikut lomba di kampung.', 'Find a tiny pet in a cardboard box and raise it until it runs your house. Decorate, work, fish, and join village contests.')
+    n = len(json.loads((SUMBER / 'bahasa/hasil/kurang.json').read_text(encoding='utf-8')))
+    if n:
+        print(f'Inggris: {n} tulisan belum diterjemahkan:',(SUMBER/'bahasa/hasil/kurang.json').read_text('utf-8'))
+    return gabung(k, o['html'], o['skrip'])
 
 def tulis_sw(tujuan, awalan, html, isi):
     sw = (SUMBER / 'web-src/sw.js').read_text(encoding='utf-8').replace('buntel-', awalan)
     if awalan != 'buntel-':  # aplikasi: langsung buka dari simpanan, versi baru menyusul di pembukaan berikutnya
         i = sw.index("if(r.mode==='navigate')"); j = sw.index('return}', i) + 7
-        sw = sw[:i] + "if(r.mode==='navigate'){e.respondWith(caches.match('index.html').then(a=>a||fetch(r)));return}" + sw[j:]
+        sw = sw[:i] + "if(r.mode==='navigate'){const n=diEN(new URL(r.url).pathname);e.respondWith(caches.match(n?EN:'index.html').then(a=>a||fetch(r).catch(e=>{if(n)return pulang();throw e})));return}" + sw[j:]
     versi = hashlib.sha1((html + sw + ''.join(isi)).encode()).hexdigest()[:8]
     tujuan.write_text(sw.replace('__VERSI__', versi).replace('__ISI__', json.dumps(isi)), encoding='utf-8', newline='\n')
     return versi
@@ -47,7 +76,10 @@ kamar = (SUMBER / 'web-src/sambung.js').read_bytes()
 alamat = './bareng/kamar.js?v=' + hashlib.sha1(kamar).hexdigest()[:8]
 html = halaman(kepala, False).replace('__KAMAR__', alamat)
 (UTAMA / 'index.html').write_text(html, encoding='utf-8', newline='\n')
-print('Selesai, versi', tulis_sw(UTAMA / 'sw.js', 'buntel-', html, ['./', 'index.html', 'manifest.webmanifest', alamat[2:]] + berkas))
+ing = halaman_en(kepala, False).replace('__KAMAR__', '.' + alamat)
+(UTAMA / 'en').mkdir(exist_ok=True)
+(UTAMA / 'en/index.html').write_text(ing, encoding='utf-8', newline='\n')
+print('Selesai, versi', tulis_sw(UTAMA / 'sw.js', 'buntel-', html + ing, ['./', 'index.html', 'manifest.webmanifest', alamat[2:]] + berkas))
 
 # 2) versi aplikasi untuk Play Store, di folder app/: tanpa main bareng dan mikrofon
 APP = UTAMA / 'app'
@@ -57,4 +89,7 @@ kepala_app = kepala.replace('ikon/', '../ikon/').replace('KampungBuntel/../ikon/
 html = halaman(kepala_app, True)
 assert '__KAMAR__' not in html
 (APP / 'index.html').write_text(html, encoding='utf-8', newline='\n')
-print('Versi aplikasi', tulis_sw(APP / 'sw.js', 'buntelapp-', html, ['./', 'index.html', 'manifest.webmanifest'] + ['../' + f for f in berkas]))
+ing = halaman_en(kepala_app, True)
+(APP / 'en').mkdir(exist_ok=True)
+(APP / 'en/index.html').write_text(ing, encoding='utf-8', newline='\n')
+print('Versi aplikasi', tulis_sw(APP / 'sw.js', 'buntelapp-', html + ing, ['./', 'index.html', 'manifest.webmanifest'] + ['../' + f for f in berkas]))

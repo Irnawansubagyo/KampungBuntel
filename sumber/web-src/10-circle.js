@@ -105,7 +105,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:470px){.rmh canvas{width:112px;height:112px}.bhn{grid-template-columns:36px 1fr auto;padding:10px;gap:4px 9px}.bhn canvas{width:36px;height:36px}.bhn button{padding:4px 10px}}
 </style>`);
 const lalu=t=>{const m=(Date.now()-t)/6e4;return m<2?'barusan':m<60?Math.round(m)+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'};
-const tautan=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname+'#circle-'+D().kode:'';
+const tautan=()=>/^https?:$/.test(location.protocol)?location.origin+ALMT()+'#circle-'+D().kode:'';
 function isiC(t){const d=D(),{st,isi,b}=keadaan();
   if(!d.nama[1])return`<p><b>Lagi nyari circle ini…</b></p><p>Kalau lama, cek kodenya, atau minta satu anggota buka gamenya sebentar.</p><p>Kode: <b>${d.kode}</b></p><div class="aksi"><button class="kue" data-a="cr|keluar">Batal</button></div>`;
   if(t==='papan'){const L_=Object.values(d.pap).sort((x,y)=>y[3]-x[3]);return`<form class="fbs" id="fpap"><input id="pap" maxlength="90" autocomplete="off" aria-label="Pesan buat circle" placeholder="Titip pesan buat semua"><button class="kue utama">Tempel</button></form>${L_.map(a=>`<div class="psn"><b>${esc(a[1])}</b><small>${lalu(a[3])}</small><span>${esc(a[2])}</span></div>`).join('')||'<p>Papannya masih kosong. Yang lagi offline bakal baca pas mereka main lagi.</p>'}`}

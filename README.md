@@ -56,9 +56,24 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
 | `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), buka lahan (`4f`), ikan (`2j`, `5d-ikan`), joran dan umpan (`5w-joran`), mancing (`6a`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), suasana rumah dan buang air (`3e`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), denah rumah impian dan etalase paket siap huni (`5w-impian`), sekolah (`5p`, `6c`), kerja dan jenjang karir (`5q`, `6d`, `6e`, `6f`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
 | `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
-| `sumber/rakit.py` | Merakit ulang `index.html`: `python sumber/rakit.py` |
+| `sumber/rakit.py` | Merakit ulang `index.html` dan `en/index.html`: `python sumber/rakit.py`. Butuh Node untuk versi Inggris. |
+| `sumber/bahasa/` | Terjemahan Inggris. Lihat bagian Dua bahasa. |
+| `en/` | Versi Inggris, hasil rakitan. Jangan diedit langsung. |
 | `bareng/` | Penghubung pemain. Memakai server MQTT umum yang gratis; daftarnya ada di `sumber/web-src/sambung.js`. Isi pesan dienkripsi dengan kode kamar atau kode circle. |
 | `tes-sambungan.html` | Halaman cek apakah jaringan pemain bisa menjangkau servernya. |
+
+## Dua bahasa
+
+Game ditulis dalam bahasa Indonesia. Versi Inggris dibuat otomatis dari sumber yang sama waktu dirakit, jadi isi dan aturannya selalu sama persis.
+
+- Gantinya di Pengaturan, bagian Bahasa. Indonesia bertanda Recommended. Pilihannya disimpan di `buntel-bahasa`, dan simpanan permainannya satu untuk dua bahasa.
+- Di perangkat yang bahasanya bukan Indonesia, menu judul menampilkan tombol "Play in English".
+- `sumber/bahasa/en.json`: kamus, dari tulisan Indonesia ke Inggris. `{0}` adalah isian, `{0|day|days}` memilih bentuk tunggal atau jamak dari isian pertama. Tulisan yang sengaja dibiarkan sama ada di `__sama`.
+- `sumber/bahasa/khusus.json`: pengganti untuk potongan yang tidak bisa lewat kamus, isinya nama berkas, potongan lama, potongan baru.
+- **Sesudah menambah atau mengubah tulisan Indonesia**, jalankan `rakit.py`. Yang belum ada Inggrisnya disebut satu per satu; tambahkan ke `en.json`. Yang belum diterjemahkan tetap tampil dalam bahasa Indonesia.
+- Percakapan yang lucunya hilang kalau diterjemahkan diganti lelucon lain yang ramah. Nama tokoh dan nama makanan khas tetap. Pelajaran Bahasa Inggris menjadi belajar kata Indonesia.
+- Halaman Inggris baru diunduh waktu dipilih, supaya unduhan pertama tetap ringan.
+- `acorn.cjs` adalah pembaca JavaScript buatan pihak lain, lisensi MIT.
 
 ## Aturan gambar
 
