@@ -44,9 +44,10 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
 - **Voice chat:** nyalakan mik waktu lagi main bareng.
 
+- **Rasa main:** gerakan jendela, perayaan naik level, kartu misi, reaksi waktu menata rumah, cahaya pagi, dan suara langkah ada di `sumber/src/6u-rasa.js`. Semuanya diam kalau perangkatnya minta gerakan dikurangi.
+
 ## Rencana berikutnya
 
-- Tahap polish.
 - Papan juara bola antar pemain online. Sekarang baru papan juara kampung; versi online dikerjakan di tahap polish.
 
 ## Isi folder

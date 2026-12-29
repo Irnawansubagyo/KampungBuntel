@@ -113,13 +113,17 @@ $('#dadah button').onclick=()=>{$('#dadah').hidden=true;A.c&&A.c.resume();audio(
 // ---------- PUTARAN ----------
 let akhir=0,sv=0,kr=0,rata=.016,tq=0;
 // waktu lembar terbuka, dunia di belakangnya cukup 12 bingkai per detik: hemat baterai
-function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;
+let FT=0;
+function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;FT=asli;
   if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt);kacaStep()}
 function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T);for(const a of L_)a[1]();musik();
   waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
   if(cam.manual>0)cam.manual=Math.max(0,cam.manual-dt);
   me.step(dt);sifatStep(dt);isengStep(dt);tuyulStep(dt);sitaCek();kapStep(dt);BR&&BR.step(dt);scene.step&&scene.step(dt);panduStep(dt);kamera(0,dt);tajamStep(dt);
-  if(tirai){tirai.t+=dt*2.6;if(tirai.t>=1&&!tirai.d){tirai.d=1;tirai.ganti()}if(tirai.t>=2)tirai=null}}
+  if(tirai){tirai.t+=dt*2.6;if(tirai.t>=1&&!tirai.d){tirai.d=1;tirai.n=0;tirai.ganti()}
+    // tirainya baru dibuka sesudah tempat barunya selesai digambar, jadi bukaannya tidak patah-patah
+    if(tirai.d&&!tirai.b){tirai.n++;tirai.t=1;if(tirai.n>2&&(FT<.042||tirai.n>8))tirai.b=1}
+    if(tirai.t>=2)tirai=null}}
 function lukisan(dt){layarnya();C.fillStyle='#ff9fb4';C.fillRect(0,0,innerWidth,innerHeight);dunia();scene.draw(C,dt);
   if(pegang&&pegang.x){C.save();C.translate(pegang.x,pegang.y);C.rotate(sin(T*8)*.06);if(pegang.k.startsWith('it:')){const I=ITEM[pegang.k.slice(3)];if(!I.z)C.translate(0,I.h/2);I.g(C);I.live&&I.live(C,T,{})}else ikon(C,pegang.k,92);C.restore()}
   if(mode==='mandi'&&ptr&&ptr.h&&alat){const[x,y]=[ptr.lx||0,ptr.ly||0];if(x){C.save();C.translate(x,y);if(alat==='gayung')C.rotate(-.7);ikon(C,'ui:'+alat,92);C.restore()}}

@@ -111,7 +111,7 @@ class Pet{
  talk(t,d){this.say={x:t,t:0,d:d||1.5+t.length*.05};suara(this.pitch,clamp(t.length/7|0,2,6))}
  muka(e,s=1.4,o={}){this.eye=e;this.et=s;this.mo=o.mo||0;this.arm=o.arm||0;this.mouth=o.m||'smile'}
  step(dt){this.t+=dt;const p=this.path;let v=0;
-  if(p){const dx=p.x-this.x,dy=p.y-this.y,q=Math.hypot(dx,dy),s=p.spd*dt;if(q<=s){this.x=p.x;this.y=p.y;this.path=null;p.r(true)}else{this.x+=dx/q*s;this.y+=dy/q*s;if(abs(dx)>6)this.dir=dx>0?1:-1;this.wl+=dt*p.spd*.052;v=dx/q*p.spd}}
+  if(p){const dx=p.x-this.x,dy=p.y-this.y,q=Math.hypot(dx,dy),s=p.spd*dt;if(q<=s){this.x=p.x;this.y=p.y;this.path=null;p.r(true)}else{this.x+=dx/q*s;this.y+=dy/q*s;if(abs(dx)>6)this.dir=dx>0?1:-1;const l0=this.wl/PI|0;this.wl+=dt*p.spd*.052;if(this===me&&(this.wl/PI|0)!==l0)tapakS();v=dx/q*p.spd}}
   this.wk=lerp(this.wk,this.path?1:0,1-Math.pow(.0001,dt));this.hop=abs(sin(this.wl))*11*this.wk;
   if(this.vz||this.z>this.bz){this.vz-=1700*dt;this.z+=this.vz*dt;if(this.z<=this.bz){this.z=this.bz;if(this.vz<-150){this.sv+=clamp(-this.vz*.007,1.5,5);this.land&&this.land()}this.vz=0}}else this.z=this.bz;
   this.sv+=(-240*this.sq-13*this.sv)*dt;this.sq=clamp(this.sq+this.sv*dt,-.35,.35);this.br=this.wk*sin(this.wl*2+1)*.025;
