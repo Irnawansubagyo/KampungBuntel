@@ -28,7 +28,7 @@ function bayar(n,o={}){const ada=o.tunai?S_.koin:uangL();
 const pilihB=()=>S_.kop?`<div class="byr" role="group" aria-label="Bayar pakai">${[['tunai','ui:koin','Tunai',S_.koin],['saldo','ui:bank','Saldo',S_.bank]].map(([k,i,n,v])=>`<button data-a="byr|${k}" class="${S_.byr===k?'on':''}" aria-pressed="${S_.byr===k}">${ic(i)}<span>${n}<b>${rb(v)}</b></span></button>`).join('')}</div>`:'';
 AKSI.byr=k=>{S_.byr=k;simpan();lembar.segar()};
 // ---------- hari berganti ----------
-function hariBaru(n=1){const hg0=S_.hg;S_.hg+=n;malamKebun(hg0);malamBasi();malamGotong();malamRapor(hg0);malamIuran();malamPbb(hg0);malamLahan();malamSehat();malamPajak(hg0);const b=Math.min(ATUR.shuMaks,Math.floor(S_.bank*ATUR.shu));if(b>0)S_.shu=Math.min(100,S_.shu+b*Math.min(n,7));
+function hariBaru(n=1){const hg0=S_.hg;S_.hg+=n;malamKebun(hg0);malamBasi();malamGotong();malamRapor(hg0);malamIuran();malamPbb(hg0);malamLahan();malamSehat();malamPajak(hg0);malamKisah();const b=Math.min(ATUR.shuMaks,Math.floor(S_.bank*ATUR.shu));if(b>0)S_.shu=Math.min(100,S_.shu+b*Math.min(n,7));
   for(const g of[...S_.gad]){const s=g.tmp-S_.hg;if(s<0){S_.gad=S_.gad.filter(a=>a!==g);toast(ITEM[g.k].n+' lewat tempo. Sekarang punya koperasi.')}else if(s===1)toast(`Besok terakhir nebus ${ITEM[g.k].n.toLowerCase()} di koperasi.`,1)}
   const u=S_.utang;if(!u||u.sita)return;const s=u.tmp-S_.hg;if(s===3||s===1)toast(`Pinjaman ${rb(u.sisa)} koin jatuh tempo ${s===1?'besok':'3 hari lagi'}.`,1);
   if(s<0){if(u.tl)u.sita=1;else{const d=Math.ceil(u.sisa*ATUR.denda);u.tl=1;u.sisa+=d;u.tmp=S_.hg+ATUR.tambah;toast(`Pinjamanmu telat. Kena denda ${d} koin, dikasih waktu ${ATUR.tambah} hari lagi.`,1);X.kalah()}}}

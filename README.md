@@ -112,7 +112,21 @@ Tujuan utamanya satu: minta maaf ke 4 warga. Tiap warga punya dua cerita utama (
 
 Tiap cerita punya `id` tetap yang dicatat di `S_.crt[warga].ok` kalau selesai. Urutan cerita boleh diubah, tapi `id` yang sudah tayang jangan diganti, supaya simpanan pemain tidak rusak. Simpanan dari sebelum 29 Desember 2026 masih memakai nomor urut, dan dipindahkan sendiri oleh `bersihCrt`.
 
-Sesudah keempatnya memaafkan, kardus di rumah bisa dibuka. Sejak itu pajak, gadai, dan pinjaman mulai muncul. Harga barang sebelum dan sesudahnya sama, bedanya cuma potongannya ditampilkan dan pajak rumah bulanan mulai ditagih.
+### Cerita bergambar
+
+Ada lima, semuanya di `6v-kisah.js` kecuali yang pertama (`5j-temu.js`):
+
+| Nomor | Judul | Kapan |
+|---|---|---|
+| 1 | Malam itu | Awal game |
+| 2 | Kenapa aku di kardus | Malam hari, sesudah 1 warga memaafkan |
+| 3 | Kenapa aku nakal | Malam hari, sesudah 2 warga memaafkan |
+| 4 | Jadi warga | Kapan saja, sesudah semua warga memaafkan |
+| 5 | Klepon terakhir | Malam hari hujan pertama sesudah cerita 4 |
+
+Ceritanya tidak pernah mulai sendiri. Buntel duduk di kardusnya dengan tanda "Mau cerita", dan pemain yang mengetuknya. Paling banyak satu per hari game, selalu ada tombol Lewati, dan yang sudah ditonton bisa diputar lagi dari buku catatan. Di musim kering, hujan untuk cerita terakhir dipastikan turun dua hari sesudah cerita 4 (`hujanPasti`). Untuk melihat semuanya tanpa main dari awal, buka alamat game dengan `?coba` di belakangnya.
+
+Sejak cerita 4, pajak, gadai, dan pinjaman mulai muncul. Harga barang sebelum dan sesudahnya sama, bedanya cuma potongannya ditampilkan dan pajak rumah bulanan mulai ditagih.
 
 ## Menyetel keseimbangan
 

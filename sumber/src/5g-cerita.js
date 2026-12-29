@@ -118,19 +118,18 @@ async function selesaiCerita(k,p){const a=S_.crt[k],d=crtDef(k),tp=a.tp;await di
 const SKD=.9; // kardusnya cukup besar buat ditiduri
 ITEM.petik={n:'Kardus',p:0,lv:1,ms:1,t:[],w:226,h:118,use:'petik',g:c=>{kardusB(c,0,0,SKD);kardusD(c,0,0,SKD)},
  // sesudah dibuka, isinya kelihatan menyembul
- live(c,t){if(S_.peti){c.save();c.scale(SKD/.7,SKD/.7);c.save();c.translate(-34,-72);c.rotate(-.3);ikon(c,'tm:sandal',44);c.restore();c.save();c.translate(18,-73);c.rotate(.2);ikon(c,'fd:pisang',42);c.restore();c.restore();kardusD(c,0,0,SKD)}}};
+ live(c,t){if(S_.peti){c.save();c.scale(SKD/.7,SKD/.7);c.save();c.translate(-34,-72);c.rotate(-.3);ikon(c,'fd:klepon',42);c.restore();c.save();c.translate(18,-73);c.rotate(.2);ikon(c,'fd:pisang',42);c.restore();c.restore();kardusD(c,0,0,SKD)}}};
 UI.surat=c=>{c.rotate(-.08);S(c,rr(-34,-26,68,52,5),'#fff3d6',5);L(c,P('M-32,-22L0,6L32,-22'),'#d8a866',5);S(c,el(0,8,9),'#e5324b',3)};
 UI.kcp=c=>{c.rotate(-.14);S(c,el(0,0,38),'#fff3ea',5);L(c,el(0,0,31),'#e5324b',5);F(c,P('M0,20C-24,4 -26,-16 -12,-18C-5,-19 0,-13 0,-10C0,-13 5,-19 12,-18C26,-16 24,4 0,20Z'),'#e5324b')};
 UI.bantu=c=>{S(c,P('M0,-38C-24,-38 -32,-14 -20,2C-13,10 -13,14 -12,20H12C13,14 13,10 20,2C32,-14 24,-38 0,-38Z'),'#ffd84d',6);S(c,rr(-11,22,22,12,4),'#b7a9b5',4);c.fillStyle='#4b2136';c.font='800 34px Fredoka,sans-serif';c.textAlign='center';c.fillText('?',0,2)};
 const petiAda=s=>{if(!s.items.some(i=>i.k==='petik'))s.items.push({k:'petik',x:petikX(s.rl,s.rm),y:664})};
-async function petikKakek(it){const n=kunciPeti(),N=S_.nama;it.gy=.5;X.klik();
- if(S_.peti){me.talk(pick(['Itu punyaku. Semuanya.','Jangan dihitung. Lengkap kok.','Boleh lihat. Nggak boleh pegang.']),2.4);return}
- if(n<4){me.muka(sifat()>2?'marah':'wow',2);me.talk(sifat()<2?'Itu… jangan dibuka, ya. Malu.':pick(['HEH. Jangan dibuka.','Rahasia negara.','Tangannya!']),2.4);return void dialog({ic:'it:petik',nm:'Kardus',kp:1,t:[n?`${N} masih nggak mau dibuka. Baru ${n} dari 4 warga yang maafin ulahnya dulu. Tinggal ${WARGA.filter(k=>!S_.kunci[k]).map(nW).join(', ')}.`:`Kardus tempat kamu nemuin ${N}. Ada isinya, tapi tiap mau dibuka dia dudukin. Kayaknya ada hubungannya sama kelakuannya dulu di kampung ini.`],b:[['ok','Oke, oke']]})}
- const my=tok;me.muka('closed',2);me.talk('…Ya udah. Buka aja.',2);await jeda(1.6);if(tok!==my)return;for(let i=0;i<3;i++){X.gosok();it.gy=.3;debu(it.x,it.y-70,5,'#c9a27a');await jeda(.35)}if(tok!==my)return;X.naik();bintang(it.x,it.y-80,20);
- await dialog({ic:'it:petik',nm:'Isi kardus',t:perKal(['Sandal kiri Pak Kumis. Tutup panci Mbak Sri. Pentil sepeda Dek Ucup. Stempel Bu RT.','Paling bawah, dibungkus rapi pakai koran: bungkus klepon. Yang kamu kasih malam itu. Masih disimpan.']),b:[['','…']]});if(tok!==my)return;
- me.dir=-1;me.muka('open',3,{m:'flat'});await dialog({ic:'ui:aku',nm:N,p:me,t:perKal(['Jangan mikir macam-macam. Itu cuma lupa dibuang.','…Makasih, ya. Yang waktu itu.','Udah. Mana makan malamku?']),jd:'Semua sudah maafin',dapat:1,h:{koin:180,wr:'mahkota'},gl:'Warga Resmi',b:[['ok','Sini, elus dulu']]});
- if(S_.peti)return;S_.peti=1;beriK({koin:300,wr:'mahkota'});if(!S_.gelar.includes('Warga Resmi'))S_.gelar.push('Warga Resmi');xp(120);betah(60);bintang(me.x,me.y-140,34);hati(me.x,me.y-160,10);me.muka('happy',2.4);simpan();hud();
- jeda(3).then(()=>{if(tok===my)dialog({ic:'np:rt',nm:'Bu RT',t:perKal([`Kartu warganya ${N} sudah jadi. Sah, dia warga sini.`,'Mulai sekarang kalian bayar pajak, kayak warga lain.','Kalau butuh uang, koperasi juga sudah mau minjemin.','Terus, warga kecil wajib sekolah. Yang repot kamu, bukan dia.']),b:[['ok','Sekolah?!']]})})}
+async function petikKakek(it){const n=kunciPeti(),N=S_.nama,i=kisahSiap();it.gy=.5;X.klik();
+ if(i&&i<5)return mulaiKisah(i);
+ if(S_.peti){if(S_.kis.b||!S_.kis.s[4])return void me.talk(pick(['Itu punyaku. Semuanya.','Jangan dihitung. Lengkap kok.','Boleh lihat. Nggak boleh pegang.']),2.4);S_.kis.b=1;simpan();
+  // sesudah barang warga dikembalikan, tinggal satu yang tidak dia kasih ke siapa-siapa
+  const my=tok;await dialog({ic:'it:petik',nm:'Isi kardus',t:perKal('Paling bawah, dibungkus rapi pakai koran: bungkus klepon. Yang kamu kasih malam itu. Masih disimpan.'),b:[['','…']]});if(tok!==my)return;me.muka('open',3,{m:'flat'});await dialog({ic:'ui:aku',nm:N,p:me,t:perKal(['Jangan mikir macam-macam. Itu cuma lupa dibuang.','…Makasih, ya. Yang waktu itu.']),b:[['ok','Sini, elus dulu']]});if(tok===my){me.muka('happy',2);hati(me.x,me.y-160,8)}return}
+ if(kisahB()){me.muka('happy',1.4);return void me.talk(S_.kis.h===S_.hg?'Besok aku ceritain lagi.':'Nanti malam aku ceritain.',2.4)}
+ me.muka(sifat()>2?'marah':'wow',2);me.talk(sifat()<2?'Itu… jangan dibuka, ya. Malu.':pick(['HEH. Jangan dibuka.','Rahasia negara.','Tangannya!']),2.4);dialog({ic:'it:petik',nm:'Kardus',kp:1,t:[n?`${N} masih nggak mau dibuka. Baru ${n} dari 4 warga yang maafin ulahnya dulu. Tinggal ${WARGA.filter(k=>!S_.kunci[k]).map(nW).join(', ')}.`:`Kardus tempat kamu nemuin ${N}. Ada isinya, tapi tiap mau dibuka dia dudukin. Kayaknya ada hubungannya sama kelakuannya dulu di kampung ini.`],b:[['ok','Oke, oke']]})}
 
 // ---------- tanda di atas kepala ----------
 function tandaWarga(c,p){if(!S_.crt||!S_.crt[p.id]||p.say||DLG)return;const t=crtTanda(p.id);if(!t)return;const y=p.y-p.z-(p.d.t==='kelinci'?270:p.wear.head?252:232)*p.s-abs(sin(T*3.4))*10;c.save();c.translate(p.x,y);

@@ -32,7 +32,7 @@ function cekBuka(n){if(lagiBuka(n))return true;X.kalah();toast(tutupT(n),1);retu
 const jamBukaH=()=>`<p style="margin-bottom:8px"><b>Jam buka hari ini</b></p><div class="jbk">${Object.keys(TMP).map(n=>{const j=jamBuka(n),b=lagiBuka(n);return`<div class="${b?'ok':''}"><span>${TMP[n][0]}</span><b>${j?jamS(j[0])+' sampai '+jamS(j[1]):'Libur'}</b></div>`}).join('')}</div>`;
 // ---------- waktu berjalan ----------
 let RKH=null;
-const berhenti=()=>!!(RKH||tirai||DLG||TUT||!$('#lapis').hidden||$('#iklan:not([hidden])')||['judul','lomba','maker','temu','tidur','rt','hias','mandi','wc'].includes(mode));
+const berhenti=()=>!!(RKH||tirai||DLG||TUT||!$('#lapis').hidden||$('#iklan:not([hidden])')||['judul','lomba','maker','temu','kisah','tidur','rt','hias','mandi','wc'].includes(mode));
 function kebutuhanJam(j,td=0){const s=S_.st,h=S_.hri;for(const k in TRN)if(!(td&&k==='energi'))s[k]=Math.max(0,s[k]-TRN[k]*j*(td?.45:1)*awetS(k));suasanaJam(j);h.sm+=(s.perut+s.bersih+s.senang+s.sosial)/4*j;h.n+=j}
 function hariStep(dt){if(berhenti())return;const j=dt/LAJUD[S_.pj];S_.tod=Math.min(ATH.habis,S_.tod+j);kebutuhanJam(j);const h=S_.hri;
   if(S_.tod>=jamNgt()&&h.ng<1){h.ng=1;me.talk('Hoaaam…');X.ting();toast(`Sudah jam ${jamNgt()-12} malam. Lewat tengah malam dia bisa ketiduran di mana saja.`,1)}

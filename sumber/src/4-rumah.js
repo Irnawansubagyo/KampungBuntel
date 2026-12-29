@@ -50,7 +50,7 @@ function gambarRuang(c,o,dt){const W=o.W,n=gelap(S_.tod),km=Math.max(0,o.km||0),
 }
 
 // tidur di kardus: badannya masuk ke dalam, bibir depan kardusnya nutupin kakinya
-const diKardus=()=>TDR&&TDR.it&&TDR.it.k==='petik'&&me.bz>0?TDR.it:null;
+const diKardus=()=>me.bz>0?TDR?TDR.it&&TDR.it.k==='petik'?TDR.it:null:KSD&&me.x===KSD.x&&me.y===KSD.y?KSD:null:null;
 const buntelKd=(c,i)=>{const p=Object.create(me);p.s=me.s*.88;p.noSh=1;p.x=0;p.y=0;c.save();c.translate(i.x,i.y);if(i.f)c.scale(-1,1);bayangG(c,0,0,ITEM.petik.w);isiKd(c,0,0,SKD,()=>gambarBuntel(c,p),0,1);c.restore()};
 const Hm={get rl(){return S_?S_.rl:2},get ex(){return S_?S_.ex||0:0},get W(){return lebarR(this.rl,this.ex)},get w(){return this.W},/* tempat kumpul tamu: tengah rumah, tapi tidak terlalu jauh dari pintu depan */get tgh(){return Math.max(this.W/2,this.W-1000)},get jd(){return ruangRL(this.rl,S_&&S_.rm,this.ex).jd},get pt(){return ruangRL(this.rl,0,this.ex).pt},get km(){return Math.max(0,2-this.rl)},kunci:'home'};
 let mode=null,alat=null,ayam=null,pilih=null,pegang=null,tamu=null,ayamT=45,aiT=3,usap=0,tunjuk=null;

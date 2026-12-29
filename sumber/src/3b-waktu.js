@@ -21,8 +21,8 @@ const mingguSisa=()=>7-tgl().hr;
 const lama=ms=>{const m=Math.max(1,Math.round(ms/6e4));return m<60?m+' menit':Math.floor(m/60)+' jam'+(m<600&&m%60?' '+m%60+' menit':'')};
 // cuaca ditentukan per hari supaya bisa diramal. Hari hujan ada jedanya, di situ pelangi muncul
 const bijiC=()=>S_&&S_.id||'x';
-const cuacaHari=(h=lokalHari())=>{const p=MUSIM[musimK(h)].hj*1.05,r=acakTetap('cuaca'+bijiC()+h);return h<2?'cerah':r<p?'hujan':r<p+.18?'mendung':'cerah'};
-const cuacaDi=(h=lokalHari(),j=S_?S_.tod:8)=>{const c=cuacaHari(h);if(c!=='hujan')return c;const b=j/2.5|0;return b<2||acakTetap('blok'+bijiC()+h+'.'+b)<.7?'hujan':acakTetap('jeda'+bijiC()+h+'.'+b)<.6?'cerah':'mendung'};
+const cuacaHari=(h=lokalHari())=>{const p=MUSIM[musimK(h)].hj*1.05,r=acakTetap('cuaca'+bijiC()+h);return h<2?'cerah':hujanPasti(h)||r<p?'hujan':r<p+.18?'mendung':'cerah'};
+const cuacaDi=(h=lokalHari(),j=S_?S_.tod:8)=>{const c=cuacaHari(h);if(c!=='hujan'||hujanMalam(h,j))return c;const b=j/2.5|0;return b<2||acakTetap('blok'+bijiC()+h+'.'+b)<.7?'hujan':acakTetap('jeda'+bijiC()+h+'.'+b)<.6?'cerah':'mendung'};
 const cuaca=()=>window.PAKSA_CUACA||cuacaDi();
 const pelangi=()=>{if(!S_||cuaca()!=='cerah'||S_.tod<6||S_.tod>17.5)return false;const b=S_.tod/2.5|0;return cuacaHari()==='hujan'&&S_.tod-b*2.5<1.7&&cuacaDi(lokalHari(),b*2.5-.1)==='hujan'};
 let MD=0,HJ=0; // seberapa mendung & seberapa deras, pelan-pelan berubah
@@ -35,7 +35,7 @@ const ikanDeras=()=>S_&&(cuaca()==='hujan'||malamH());
 let waktuT=0;
 function waktuStep(dt){const c=cuaca();MD=lerp(MD,c==='cerah'?0:c==='mendung'?.6:1,1-Math.pow(.55,dt));HJ=lerp(HJ,c==='hujan'?1:0,1-Math.pow(.5,dt));if(HJ<.004)HJ=0;
   if(S_.jadi&&mode!=='judul')hariStep(dt);else S_.tod=8;
-  alam(dt);waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;gantiMisi();hudWaktu();
+  alam(dt);waktuT-=dt;if(waktuT>0||!S_.jadi)return;waktuT=1;gantiMisi();hudWaktu();kisahToast();
   if(c==='hujan')S_.plot.forEach(p=>{if(p&&!p.w&&umur(p)<1){p.w=1;emit('siram')}})}
 // ---------- gambar cuaca (dipanggil di akhir tiap tempat terbuka) ----------
 function gambarCuaca(c){gambarKA(c);const x0=cam.x,y0=H-VH,m=musimK();

@@ -89,13 +89,17 @@ const LAGU={
  malam:{t:58,g:'lf',a:['CM7','Am7','FM7','G6','Em7','Am7','Dm7','G7'],b:['FM7','Em7','Dm7','CM7','FM7','Em7','Dm7','CM7'],
   A:'e5 . . . g5 . . . c5 . . . . . b4 . a4 . . . c5 . e5 . d5 . . . . . _ _ g5 . . . e5 . . . c5 . . . a4 . . . f5 . . . d5 . . . b4 . . . . . _ _',
   B:'a5 . . . g5 . f5 . g5 . . . e5 . . . f5 . . . e5 . d5 . e5 . . . . . _ _ c5 . . . a4 . c5 . b4 . . . g4 . . . a4 . . . d5 . . . c5 . . . . . _ _',in:['kalimba','suling','kalimba','petik']},
+ // cerita Buntel: tema yang sama dari malam pertama sampai tamat
+ kisah:{t:63,g:'lf',a:['CM7','Am7','FM7','G6','Em7','Am7','Dm7','C'],b:['FM7','Em7','Am7','G6','FM7','CM7','Dm7','G7'],
+  A:'g4 . . c5 e5 . d5 . c5 . . . g4 . . . a4 . . c5 f5 . e5 . d5 . . . . . _ _ e5 . . g5 b5 . g5 . e5 . . . c5 . . . d5 . . e5 f5 . d5 . c5 . . . . . _ _',
+  B:'a5 . . g5 f5 . e5 . g5 . . . . . _ _ e5 . . d5 c5 . e5 . d5 . . . . . _ _ a4 . . c5 f5 . a5 . g5 . . . e5 . . . f5 . . e5 d5 . f5 . d5 . . . . . _ _',in:['kalimba','suling','kalimba','petik']},
  // lomba tujuhbelasan
  lomba:{t:118,g:'lb',a:['D','D','G','A','D','Bm','G A','D'],b:['G','D','Em','A','G','D','A7','D'],
   A:'d5 _ f#5 _ a5 _ f#5 _ d5 _ f#5 a5 _ f#5 d5 _ g5 _ b5 _ a5 g5 e5 _ e5 _ c#5 _ a4 _ _ _ d5 _ f#5 _ a5 _ f#5 _ b5 _ a5 _ f#5 _ d5 _ g5 _ b5 _ a5 _ c#5 _ d5 _ d5 _ d5 . _ _',
   B:'b4 _ d5 _ g5 _ d5 _ a4 _ d5 _ f#5 _ d5 _ e5 _ g5 _ b5 _ g5 _ a5 . . . e5 _ _ _ b5 _ g5 b5 _ g5 d5 _ a5 _ f#5 a5 _ f#5 d5 _ c#5 _ e5 _ g5 _ e5 _ d5 _ f#5 _ d5 . _ _',in:['marimba','marimba','suling','marimba']}};
 for(const k in LAGU){const l=LAGU[k];l.A=barisM(l.A);l.B=barisM(l.B);for(const s of['a','b'])l[s]=l[s].map(b=>b.split(' ').map(akorM));if(l.K)for(const q in l.K)l.K[q]=l.K[q].split(' ').map(nadaM)}
 const LMBS=['krupuk','balap','lari','bola','timang'];
-const laguCocok=()=>{if(LMBS.includes(sceneName))return'lomba';if(sceneName==='judul'||!S_||!S_.jadi)return sceneName==='temu'?'malam':'pagi';const h=S_.tod;return h>=18.5||h<5.5?'malam':typeof cuaca==='function'&&cuaca()==='hujan'?'malam':h<10.5?'pagi':h<15.5?'siang':'sore'};
+const laguCocok=()=>{if(LMBS.includes(sceneName))return'lomba';if(sceneName==='kisah'||sceneName==='temu')return'kisah';if(sceneName==='judul'||!S_||!S_.jadi)return sceneName==='temu'?'malam':'pagi';const h=S_.tod;return h>=18.5||h<5.5?'malam':typeof cuaca==='function'&&cuaca()==='hujan'?'malam':h<10.5?'pagi':h<15.5?'siang':'sore'};
 // susunan satu lagu: pembuka, A, B, A, B, A, penutup. Sesudahnya hening dulu supaya suara kampungnya kedengaran
 const SUSUN=[['a',4,0],['a',8,1,0],['b',8,1,1],['a',8,1,2],['b',8,1,3],['a',8,1,0],['a',2,0]],PJG=SUSUN.reduce((a,s)=>a+s[1]*8,0);
 function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.m;let i=A.i,j=0;while(i>=SUSUN[j][1]*8){i-=SUSUN[j][1]*8;j++}const[S,n,me_,al]=SUSUN[j],br=i>>3,s=i&7,K_=l[S][br%8],k=K_[K_.length>1&&s>3?1:0],akh=j===SUSUN.length-1,hm=()=>(R()-.5)*.014+.007,v=.82+R()*.3,M=me_&&(S==='a'?l.A:l.B).get(i%64);
@@ -113,7 +117,7 @@ function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.m;let i=A.i,j=0;while
    const C_=susunA(k,64,79);if(!M&&R()<(me_?.34:.6))kalimba(hzN(C_[(s*2+br)%C_.length]),t+hm(),.055*v,O,-.35+R()*.3,1.4);if(s===0||s===3)petik(hzN(susunA(k,52,60)[s?1:0]),t+hm(),.1*v,O,.25)}
   return q}
 function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();if(A.next<now-.6)A.next=now+.1;
-  if(!A.lg||(mau==='lomba')!==(A.lg==='lomba')){A.lg=mau;A.i=mau==='lomba'?32:0;A.next=Math.max(A.next<now+.6?A.next:0,now+.25)}
+  if(!A.lg||['lomba','kisah'].some(k=>(mau===k)!==(A.lg===k))){A.lg=mau;A.i=mau==='lomba'||mau==='kisah'?32:0;A.next=Math.max(A.next<now+.6?A.next:0,now+.25)}
   while(A.next<now+.28){const q=langkahLagu(Math.max(0,A.next-now));A.next+=q;if(++A.i>=PJG){A.i=0;A.lg=laguCocok();A.next+=A.lg==='lomba'?1:rnd(10,22)}}}
 // ---------- suara alam ----------
 let hujanS=null,anginS=null,jangkS=null,alT=2,ktkJ=-1;const DLM=['home','tamu','rumahteman','circle','kelas','kantor'];

@@ -12,10 +12,10 @@ function cahayaUsap(c,o,m){const p=o.us?0:1,x=p?m.x+sin(T*2.6)*62:o.ux,y=p?m.y-1
 let RUPA=null;const rupaAcak=()=>{const d={};for(const k in TABS)d[k]=pick(Object.keys(TABS[k][1]));if(R()<.55)d.a='polos';return d};
 const KRD=1010; // letak kardusnya di kampung, di depan warung yang sudah tutup
 ADEGAN.temu={w:WD,get zum(){return innerWidth>innerHeight&&innerHeight<520?.98:1.38},get bawah(){return innerWidth>innerHeight?0:176},fokus:()=>KRD+(ADEGAN.temu.gs||0),
- masuk(){mode='temu';tampil(0,0,0);$('#title').hidden=true;$('#maker').hidden=true;RUPA=rupaAcak();Object.assign(me,{d:{w:'lumpur',t:RUPA.t,e:RUPA.e,c:'polos',m:'ngantuk'},wear:{},x:KRD,y:706,z:0,bz:0,dir:-1,s:.74,gd:.84,rot:0,hold:null,foam:[],dirt:.85,eye:'closed',et:0,say:null,path:null,karung:0,noSh:1});this.gs=0;this.f=0;this.ty=330;this.px=0;this.py=0;this.mk=0;this.el=0;this.o=[];
+ masuk(o){this.ul=o==='ulang'?S_.tod:0;mode='temu';tampil(0,0,0);$('#title').hidden=true;$('#maker').hidden=true;RUPA=this.ul?{...S_.d}:rupaAcak();Object.assign(me,{d:{w:'lumpur',t:RUPA.t,e:RUPA.e,c:'polos',m:'ngantuk'},wear:{},x:KRD,y:706,z:0,bz:0,dir:-1,s:.74,gd:.84,rot:0,hold:null,foam:[],dirt:.85,eye:'closed',et:0,say:null,path:null,karung:0,noSh:1});this.gs=0;this.f=0;this.ty=330;this.px=0;this.py=0;this.mk=0;this.el=0;this.o=[];
   const b=tombolLewati(()=>this.selesai());b.hidden=false;const my=tok;jeda(.9).then(()=>tok===my&&this.cerita(my))},
- keluar(){tombolLewati().hidden=true;$('#tip').hidden=true;DLG&&DLG.tutup('');me.s=1;me.noSh=0;me.hold=null;mode=null},
- selesai(){if(tirai)return;DLG&&DLG.tutup('');pergi('maker','baru')},
+ keluar(){tombolLewati().hidden=true;$('#tip').hidden=true;DLG&&DLG.tutup('');me.s=1;me.noSh=0;me.hold=null;mode=null;if(this.ul){S_.tod=this.ul;RUPA=null;Object.assign(me,{d:S_.d,wear:S_.wear,dirt:0,gd:1,ex:0,eb:0,eye:'open',makan:null})}},
+ selesai(){if(tirai)return;DLG&&DLG.tutup('');this.ul?pergi('home'):pergi('maker','baru')},
  petunjuk(t){const w=$('#tip');w.innerHTML=`${ic(this.f===1?'fd:klepon':'ui:elus')}<span>${t}</span>`;w.style.top='calc(76px + var(--sat))';w.hidden=!t;t&&lukis(w)},
  async cerita(my){const N_=(t,b)=>dialog({ic:'ui:hujan',nm:'Malam itu',t,b,jln:1}),sah=()=>tok===my;
   await N_(['Hujan deras. Kamu baru pulang kerja, uang di dompet tinggal cukup untuk besok.','Di depan warung Mang Udin yang sudah tutup, ada kardus. Kardusnya bergerak-gerak.']);if(!sah())return;this.gy=1;X.gosok();await jeda(1);if(!sah())return;
