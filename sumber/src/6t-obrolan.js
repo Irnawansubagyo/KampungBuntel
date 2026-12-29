@@ -24,7 +24,7 @@ const OBW={
   [[0,'Bu, aku mau jadi ketua RT juga.'],[1,'Bagus. Tugas pertama: nyatat iuran.'],[0,'Ada tugas yang lari-lari, nggak?'],[1,'Ada. Nagih iurannya.','ketawa']]],
  'kumis-babeh':[
   [[0,'Beh, caturnya lanjut, nggak?'],[1,'Lanjut. Kemarin sampai mana?'],[0,'Sampai kita ketiduran.','ketawa'],[1,'Berarti sekarang giliran lu bangun duluan.']],
-  [[1,'Kumis lu makin tebel aje.'],[0,'Rahasianya sabar, Beh.'],[1,'Kumis gua juga sabar. Sabar nungguin rambut.','mikir'],['n','Kumisnya bisa dipinjam, nggak?']]],
+  [[1,'Kumis lu makin tebel aje.'],[0,'Rahasianya sabar, Beh.'],[1,'Jenggot gua juga sabar. Sabar nungguin rambut.','mikir'],['n','Kumisnya bisa dipinjam, nggak?']]],
  'sri-babeh':[
   [[0,'Beh, utang kopinya sudah tiga gelas, ya.'],[1,'Catat dulu. Lapak lagi sepi.'],[0,'Dari tahun lalu sepinya, Beh.','ketawa'],[1,'Konsisten, namanya.']]],
  'ucup-babeh':[

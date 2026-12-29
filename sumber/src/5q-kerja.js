@@ -6,7 +6,17 @@
 //           tj ijazah yang lagi dititip ke Babeh (0 = tidak ada), p pangkat 0-3, t hari mulai di pangkat itu, g giliran bagus di pangkat itu}
 // ===================================================================
 NPCD.udin={n:'Mang Udin',d:{w:'talas',t:'bebek',e:'pompom',c:'polos',m:'bulat',wg:1,bd:[1.08,1]},wear:{head:'caping',face:'kumis',body:'sarung'},s:1,pitch:.75};
-NPCD.babeh={n:'Babeh Jali',d:{w:'kunyit',t:'beruang',e:'kucing',c:'polos',m:'ngantuk',wg:1,bd:[1.18,.95]},wear:{head:'kopiah',face:'kumis',body:'sarung'},s:1.02,pitch:.6};
+// Babeh: kucing tua kurus berjenggot putih, berpeci merah, baju sadariah dan cukin di bahu. Sengaja jauh dari Pak Kumis yang beruang gempal berkumis.
+// Bajunya tidak ikut didaftar, jadi tidak muncul di toko atau lemari
+{const bj=(k,v)=>Object.defineProperty(BAJU,k,{value:v,enumerable:false});
+bj('jenggot',{n:'Jenggot putih',s:'face',g:c=>{for(const s of[-1,1])S(c,P(`M${s*13},-133Q${s*25},-144 ${s*41},-133Q${s*43},-127 ${s*37},-127Q${s*25},-134 ${s*15},-126Q${s*10},-128 ${s*13},-133Z`),'#fffaf2',3);
+ S(c,P('M-17,-79Q-8,-75 0,-77Q8,-75 17,-79Q19,-62 9,-52Q5,-44 -2,-37Q-3,-46 -9,-51Q-19,-62 -17,-79Z'),'#fffaf2',4);L(c,P('M-7,-68Q-6,-58 -3,-52M6,-68Q6,-60 3,-54'),'#dccfc6',2.4)}});
+bj('pecimerah',{n:'Peci merah',s:'head',g:c=>{S(c,P('M-45,-153Q-47,-187 -37,-198Q0,-210 37,-198Q47,-187 45,-153Q0,-141 -45,-153Z'),'#c8323f',7,c=>F(c,P('M-60,-150Q0,-138 60,-150V-164Q0,-152 -60,-164Z'),'#8f1f31'));L(c,P('M-33,-196Q0,-188 33,-196'),'#e8616a',3);L(c,P('M-44,-160Q0,-148 44,-160'),'#ffd04a',3)}});
+bj('sadariah',{n:'Baju sadariah',s:'body',g:c=>{c.save();c.clip(BODY);S(c,P('M-90,-86Q0,-62 90,-86V10H-90Z'),'#fffaf0',8,c=>{F(c,P('M-90,-22Q0,-8 90,-22V12H-90Z'),'#3d3340');for(const s of[-1,1])L(c,P(`M${s*48},-66Q${s*44},-40 ${s*50},-20`),'rgba(120,90,80,.22)',3)});
+ L(c,P('M0,-66V-18'),'#d8c4b4',4);for(const y of[-54,-41,-28])F(c,el(0,y,3.4),'#a8783c');
+ // cukin: kain kotak-kotak yang disampirkan di satu bahu
+ S(c,P('M22,-90L58,-96L68,-20Q56,-13 42,-17Z'),'#c23c48',5,c=>{for(let y=-92;y<0;y+=15)F(c,rr(10,y,70,5),'rgba(255,240,214,.75)');for(let x=20;x<80;x+=15)F(c,rr(x,-100,4,100),'rgba(60,16,40,.38)')});c.restore()}})}
+NPCD.babeh={n:'Babeh Jali',d:{w:'klepon',t:'kucing',e:'kucing',c:'belang',m:'ngantuk',wg:1,bd:[.93,1.09]},wear:{head:'pecimerah',face:'jenggot',body:'sadariah'},s:1,pitch:.6};
 Object.assign(UI,{
  kerja:c=>{L(c,P('M-14,-20V-31Q-14,-38 -7,-38H7Q14,-38 14,-31V-20'),'#7a4a2c',7);S(c,rr(-38,-21,76,54,9),'#c58a3f',7);F(c,rr(-38,0,76,7),'#8a5430');S(c,rr(-9,-5,18,17,4),'#ffc84a',3)},
  kentrung:c=>{c.rotate(.6);S(c,rr(-5,-46,10,52,3),'#8a5430',3);S(c,rr(-9,-54,18,13,4),'#6a3f2a',3);S(c,P('M0,-10C16,-10 18,4 12,10C24,16 20,40 0,40C-20,40 -24,16 -12,10C-18,4 -16,-10 0,-10Z'),'#e0a35a',6);F(c,el(0,15,7),'#5a3524');for(const x of[-2.5,0,2.5])L(c,P(`M${x},-44V32`),'#fff3dc',1.5)},

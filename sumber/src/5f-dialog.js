@@ -59,7 +59,7 @@ async function tutUsai(lewat){TUT=null;tutTampil();PD=null;$('#panah').hidden=tr
  if(S_.crt.rt.s===0&&S_.crt.rt.i===0)await tawarCerita('rt',p,crtDef('rt'),1);if(tok!==my||tamu!==p)return;
  p.talk('Warga lain juga banyak yang kenal dia. Siap-siap, ya.',3.2);await jeda(2.6);if(tok!==my||tamu!==p)return;await p.walk(Hm.W-130,645);if(tamu===p)tamu=null}
 const mauSambut=ms=>S_.tut||setTimeout(()=>{if(sceneName==='home'&&!tamu&&!mode&&!DLG&&!S_.tut)sambutan()},ms);
-// malam pertama di rumah. Bisa diulang dari Pilihan
+// malam pertama di rumah. Bisa diulang dari Pengaturan
 async function sambutan(){const my=tok;ayamT=90;me.stop();aiT=14;const ul=S_.tut,sm=(()=>{try{return sessionStorage.getItem('buntel-semalam')==='1'}catch(e){return false}})();
  const v=await dialog({ic:'ui:rumah',nm:ul?'Belajar lagi':'Sampai di rumah',t:ul?['Nggak ada yang ingat semuanya sekali dengar. Kita ulangi pelan-pelan.']:['Ini gubukmu. Bocor di mana-mana, tapi sekarang ada yang nemenin.',sm?`Semalam aja, katamu. ${S_.nama} sudah milih pojokan.`:`${S_.nama} langsung milih pojokan yang nggak kena tetesan.`,'Dia masih lemes. Rawat pelan-pelan, ya. Mau diajari caranya?'],b:[['ya','Ajari, dong'],['','Aku bisa sendiri']]});
  if(tok!==my)return;if(v){TUT={i:0};tutTampil()}else tutUsai(1)}

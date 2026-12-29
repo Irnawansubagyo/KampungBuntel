@@ -15,7 +15,7 @@ const OBB=['Duduk, duduk. Kopinya tinggal ampas, tapi masih ada rasanya.','Hari 
 const CRB=[['Mpok Nur, istri Babeh, kerja di Taiwan. Jagain nenek-nenek. Sudah lima tahun.','Babeh mah nggak kangen. Cuma tiap malam ngelihatin bulan. Katanya di sana bulannya sama.'],
  ['Anak Babeh, si Ridho, mondok di pesantren. Sudah hafal tiga juz. Babeh hafalnya hipdut.'],
  ['Tiap Minggu malam Mpok Nur nelepon. Waktu terbaik Babeh itu.'],
- ['Kemarin Babeh jenguk Ridho. Sekarang lebih tinggi dari Babeh.','Babeh cuma bilang: kok kurusan. Padahal mau bilang bangga. Nyangkut di kumis.'],
+ ['Kemarin Babeh jenguk Ridho. Sekarang lebih tinggi dari Babeh.','Babeh cuma bilang: kok kurusan. Padahal mau bilang bangga. Nyangkut di jenggot.'],
  ['Mpok Nur kalau nelepon nangisnya ditahan. Babeh pura-pura sinyalnya jelek.'],
  ['Kata Ridho makanan di pondok enak. Tapi suaranya kayak orang kangen masakan rumah.'],
  ['Mpok Nur kirim surat: "Bang, uangnya buat sekolah Ridho dulu, sisanya buat genteng. Jangan mancing terus."','Babeh nurut.'],

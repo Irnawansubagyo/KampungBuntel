@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* layar lebar: menu berdiri di kanan, judul di kiri, piaraannya tetap kelihatan */
 @media(orientation:landscape){#title #menu:not([hidden]){position:absolute;right:max(20px,4vw);top:50%;transform:translateY(-50%);animation:none;width:min(40vw,330px);gap:clamp(8px,2vh,15px)}#menu .kue{min-height:clamp(42px,12vh,56px)}#mulai{padding-left:40vw}#title #logo{margin:0 auto 0 0}#title h1{align-self:flex-start;padding-left:max(6px,3vw)}}
 </style>
-<div id="title"><h1 aria-label="Kampung Buntel"><canvas id="logo" aria-hidden="true"></canvas></h1><button id="mulai" disabled><span>Menyiapkan…</span></button><nav id="menu" aria-label="Menu utama" hidden><button id="lanjut" class="kue"><canvas width="116" height="116"></canvas><span>Lanjutkan<small></small></span></button><button id="baru_" class="kue">Game baru</button><div class="dua"><button id="pilihan" class="kue">Pilihan</button><button id="keluarg" class="kue">Keluar</button></div><button id="penuhb" hidden>Layar penuh</button></nav></div>
+<div id="title"><h1 aria-label="Kampung Buntel"><canvas id="logo" aria-hidden="true"></canvas></h1><button id="mulai" disabled><span>Menyiapkan…</span></button><nav id="menu" aria-label="Menu utama" hidden><button id="lanjut" class="kue"><canvas width="116" height="116"></canvas><span>Lanjutkan<small></small></span></button><button id="baru_" class="kue">Game baru</button><div class="dua"><button id="pilihan" class="kue">Pengaturan</button><button id="keluarg" class="kue">Keluar</button></div><button id="penuhb" hidden>Layar penuh</button></nav></div>
 <div id="dadah" hidden><canvas width="440" height="440"></canvas><h2>Dadah!</h2><p></p><button class="kue utama">Main lagi</button></div>
 
 <style>
@@ -2708,7 +2708,18 @@ AKSI.baju=k=>{const b=BAJU[k];if(!S_.baju.includes(k)){if(!bayar(pajak(b.p)))ret
 // profil jadi kepala bukunya: foto, nama, level, baru deretan tab
 const kepalaP=()=>`${ic('ui:aku')}<div><h2>${esc(S_.nama)}</h2><span class="lv">Level ${S_.lv}, ${esc(S_.gelar.length?S_.gelar[S_.gelar.length-1]:SIFAT[sifat()].n)}</span><span class="xpp"><u style="width:${S_.xp/butuh(S_.lv)*100}%"></u></span></div><button data-a="nama" aria-label="Ganti nama">${ic('ui:pensil')}<span>Ganti nama</span></button>`;
 function bukaProfil(tab,tm){TMK=tm||null;lembar('Buku '+S_.nama,[['diri','Keadaan'],['ahli','Jago'],['teman','Teman'],['kol','Koleksi']],t=>{if(t!=='teman')TMK=null;queueMicrotask(tandaTab);return({diri:isiKeadaan,ahli:isiAhli,teman:isiTeman,kol:isiKoleksi})[t]()},tab||(siapKol()?'kol':'diri'),kepalaP)}
-function setelan(){const main_=S_.jadi&&sceneName!=='judul',lm=bacaLokal(KLAMA);lembar('Pilihan',null,()=>`<div class="set"><button data-a="set|musik">Musik <b>${A.musik?'Nyala':'Mati'}</b></button><button data-a="set|sfx">Efek suara <b>${A.sfx?'Nyala':'Mati'}</b></button><button data-a="set|alam">Suara alam <b>${A.alam?'Nyala':'Mati'}</b></button>${S_.jadi?tbJam():''}${!window.APK&&document.fullscreenEnabled&&!matchMedia('(display-mode:standalone)').matches?`<button data-a="penuh">Layar penuh <b>${document.fullscreenElement?'Nyala':'Mati'}</b></button>`:''}${S_.jadi?`<button data-a="nama">Ganti nama <b>${esc(S_.nama)}</b></button>`:''}${main_?'<button data-a="tutorial">Ajari lagi caranya <b>Tutorial</b></button>':''}<button data-a="kode">Pindah ke perangkat lain <b>Kode simpanan</b></button>${lm?`<button data-a="lama">Balikin Buntel lama <b>${esc(String(lm.nama).slice(0,12))}</b></button>`:''}${window.WEB?window.WEB.tombol():''}${main_&&S_.rl?'<button data-a="gubuk">Ulang dari gubuk <b>Koleksi tetap ikut</b></button>':''}<button data-a="privasi">Kebijakan privasi <b>Baca</b></button>${main_?'<button data-a="kemenu">Ke menu utama <b>Otomatis tersimpan</b></button>':''}${S_.jadi?`<p style="margin:4px 0">Simpanan otomatis di ${simpanDi}${!lokal&&!db?', tapi browser ini menolak menyimpan':''}. Hari ke-${S_.hg} di kampung.</p>`:''}</div>`)}
+function setelan(){const main_=S_.jadi&&sceneName!=='judul',lm=bacaLokal(KLAMA);lembar('Pengaturan',null,()=>{
+  const sk=(a,t,on)=>`<button data-a="${a}" role="switch" aria-checked="${!!on}">${t}<i class="skl${on?' on':''}"></i></button>`,br=(a,t,v,m='')=>`<button data-a="${a}" class="${m}">${t}<b>${v}</b></button>`,kl=(t,L_,k='')=>{const q=L_.filter(Boolean).join('');return q||k?`<h3 class="sth">${t}</h3>${q?`<div class="set">${q}</div>`:''}${k?`<p class="stk">${k}</p>`:''}`:''};
+  return kl('Suara',[sk('set|musik','Musik',A.musik),sk('set|sfx','Efek suara',A.sfx),sk('set|alam','Suara alam',A.alam)])
+  +kl('Permainan',[S_.jadi&&tbJam(),!window.APK&&document.fullscreenEnabled&&!matchMedia('(display-mode:standalone)').matches&&sk('penuh','Layar penuh',document.fullscreenElement),main_&&br('tutorial','Ajari lagi caranya','Tutorial')])
+  +kl('Buntelmu',[S_.jadi&&br('nama','Ganti nama',esc(S_.nama)),lm&&br('lama','Balikin Buntel lama',esc(String(lm.nama).slice(0,12))),main_&&S_.rl&&br('gubuk','Ulang dari gubuk','Koleksi tetap ikut')])
+  +kl('Simpanan',[br('kode','Pindah ke perangkat lain','Kode simpanan')],S_.jadi?`Tersimpan otomatis di ${simpanDi}${!lokal&&!db?', tapi browser ini menolak menyimpan':''}. Hari ke-${S_.hg} di kampung.`:'')
+  +kl('Lainnya',[window.WEB&&window.WEB.tombol(),br('privasi','Kebijakan privasi','Baca'),main_&&br('kemenu','Ke menu utama','Otomatis tersimpan')])})}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.sth{font:400 19px/1.2 "Cherry Bomb One",sans-serif;margin:18px 4px 8px;color:var(--ink)}.sth:first-child{margin-top:2px}.stk{font-size:14px;color:var(--soft);margin:8px 4px 0}
+#isi .set:not(:has(.kue)){gap:0;border-radius:18px;overflow:hidden;background:#ffe6ea}#isi .sth+.set button{border-radius:0;background:none;width:100%;min-height:52px}#isi .sth+.set>*+*{border-top:2px solid #fff8ee}#isi .sth+.set p{padding:10px 18px}
+.skl{flex:none;width:52px;height:30px;border-radius:15px;background:#d9c3c9;position:relative;transition:background .15s}.skl::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fffdf7;box-shadow:0 2px 0 rgba(75,33,54,.22);transition:translate .15s}.skl.on{background:var(--talas)}.skl.on::after{translate:22px 0}
+</style>`);
 AKSI.privasi=()=>lembar('Kebijakan privasi',null,()=>`<p><b>Simpanan game ada di perangkatmu.</b> Nama Buntel, rumah, dan koinnya tidak kami kumpulkan. Tidak ada akun, iklan pihak ketiga, atau pelacak.</p>${window.APK?'':'<p><b>Main bareng itu pilihan.</b> Kalau dipakai, nama, obrolan, dan suara dikirim ke teman sekamar lewat server perantara umum. Jangan kirim data pribadi di sana.</p>'}<p>Halaman lengkapnya butuh internet.</p><div class="aksi"><a class="kue utama" style="display:inline-grid;place-items:center;text-decoration:none;color:inherit" href="${window.APK?'../':''}privasi.html" target="_blank" rel="noopener">Baca lengkapnya</a></div>`);
 AKSI.nama=()=>{lembar('Ganti nama',null,()=>`<div class="hasil">${ic('ui:aku')}</div><input id="ganti-nama" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Nama baru" value="${esc(S_.nama)}"><div class="aksi"><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="namaya">Simpan nama</button></div>`);const i=$('#ganti-nama');i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();AKSI.namaya()}};if(!SENTUH){i.focus();i.select()}};
 AKSI.namaya=()=>{const n=$('#ganti-nama').value.replace(/\s+/g,' ').trim().slice(0,12);if(!n){X.kalah();return toast('Namanya jangan kosong, ya.')}const beda=n!==S_.nama;S_.nama=n;simpan();hud();siapJudul();tutup.f=null;tutup();X.menang();if(beda&&sceneName!=='judul'){me.muka('happy',1.6,{arm:1});me.talk(`Sekarang aku ${n}!`,3)}else toast('Namanya '+n+'.')};
@@ -3378,7 +3389,7 @@ async function tutUsai(lewat){TUT=null;tutTampil();PD=null;$('#panah').hidden=tr
  if(S_.crt.rt.s===0&&S_.crt.rt.i===0)await tawarCerita('rt',p,crtDef('rt'),1);if(tok!==my||tamu!==p)return;
  p.talk('Warga lain juga banyak yang kenal dia. Siap-siap, ya.',3.2);await jeda(2.6);if(tok!==my||tamu!==p)return;await p.walk(Hm.W-130,645);if(tamu===p)tamu=null}
 const mauSambut=ms=>S_.tut||setTimeout(()=>{if(sceneName==='home'&&!tamu&&!mode&&!DLG&&!S_.tut)sambutan()},ms);
-// malam pertama di rumah. Bisa diulang dari Pilihan
+// malam pertama di rumah. Bisa diulang dari Pengaturan
 async function sambutan(){const my=tok;ayamT=90;me.stop();aiT=14;const ul=S_.tut,sm=(()=>{try{return sessionStorage.getItem('buntel-semalam')==='1'}catch(e){return false}})();
  const v=await dialog({ic:'ui:rumah',nm:ul?'Belajar lagi':'Sampai di rumah',t:ul?['Nggak ada yang ingat semuanya sekali dengar. Kita ulangi pelan-pelan.']:['Ini gubukmu. Bocor di mana-mana, tapi sekarang ada yang nemenin.',sm?`Semalam aja, katamu. ${S_.nama} sudah milih pojokan.`:`${S_.nama} langsung milih pojokan yang nggak kena tetesan.`,'Dia masih lemes. Rawat pelan-pelan, ya. Mau diajari caranya?'],b:[['ya','Ajari, dong'],['','Aku bisa sendiri']]});
  if(tok!==my)return;if(v){TUT={i:0};tutTampil()}else tutUsai(1)}
@@ -4598,7 +4609,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 //           tj ijazah yang lagi dititip ke Babeh (0 = tidak ada), p pangkat 0-3, t hari mulai di pangkat itu, g giliran bagus di pangkat itu}
 // ===================================================================
 NPCD.udin={n:'Mang Udin',d:{w:'talas',t:'bebek',e:'pompom',c:'polos',m:'bulat',wg:1,bd:[1.08,1]},wear:{head:'caping',face:'kumis',body:'sarung'},s:1,pitch:.75};
-NPCD.babeh={n:'Babeh Jali',d:{w:'kunyit',t:'beruang',e:'kucing',c:'polos',m:'ngantuk',wg:1,bd:[1.18,.95]},wear:{head:'kopiah',face:'kumis',body:'sarung'},s:1.02,pitch:.6};
+// Babeh: kucing tua kurus berjenggot putih, berpeci merah, baju sadariah dan cukin di bahu. Sengaja jauh dari Pak Kumis yang beruang gempal berkumis.
+// Bajunya tidak ikut didaftar, jadi tidak muncul di toko atau lemari
+{const bj=(k,v)=>Object.defineProperty(BAJU,k,{value:v,enumerable:false});
+bj('jenggot',{n:'Jenggot putih',s:'face',g:c=>{for(const s of[-1,1])S(c,P(`M${s*13},-133Q${s*25},-144 ${s*41},-133Q${s*43},-127 ${s*37},-127Q${s*25},-134 ${s*15},-126Q${s*10},-128 ${s*13},-133Z`),'#fffaf2',3);
+ S(c,P('M-17,-79Q-8,-75 0,-77Q8,-75 17,-79Q19,-62 9,-52Q5,-44 -2,-37Q-3,-46 -9,-51Q-19,-62 -17,-79Z'),'#fffaf2',4);L(c,P('M-7,-68Q-6,-58 -3,-52M6,-68Q6,-60 3,-54'),'#dccfc6',2.4)}});
+bj('pecimerah',{n:'Peci merah',s:'head',g:c=>{S(c,P('M-45,-153Q-47,-187 -37,-198Q0,-210 37,-198Q47,-187 45,-153Q0,-141 -45,-153Z'),'#c8323f',7,c=>F(c,P('M-60,-150Q0,-138 60,-150V-164Q0,-152 -60,-164Z'),'#8f1f31'));L(c,P('M-33,-196Q0,-188 33,-196'),'#e8616a',3);L(c,P('M-44,-160Q0,-148 44,-160'),'#ffd04a',3)}});
+bj('sadariah',{n:'Baju sadariah',s:'body',g:c=>{c.save();c.clip(BODY);S(c,P('M-90,-86Q0,-62 90,-86V10H-90Z'),'#fffaf0',8,c=>{F(c,P('M-90,-22Q0,-8 90,-22V12H-90Z'),'#3d3340');for(const s of[-1,1])L(c,P(`M${s*48},-66Q${s*44},-40 ${s*50},-20`),'rgba(120,90,80,.22)',3)});
+ L(c,P('M0,-66V-18'),'#d8c4b4',4);for(const y of[-54,-41,-28])F(c,el(0,y,3.4),'#a8783c');
+ // cukin: kain kotak-kotak yang disampirkan di satu bahu
+ S(c,P('M22,-90L58,-96L68,-20Q56,-13 42,-17Z'),'#c23c48',5,c=>{for(let y=-92;y<0;y+=15)F(c,rr(10,y,70,5),'rgba(255,240,214,.75)');for(let x=20;x<80;x+=15)F(c,rr(x,-100,4,100),'rgba(60,16,40,.38)')});c.restore()}})}
+NPCD.babeh={n:'Babeh Jali',d:{w:'klepon',t:'kucing',e:'kucing',c:'belang',m:'ngantuk',wg:1,bd:[.93,1.09]},wear:{head:'pecimerah',face:'jenggot',body:'sadariah'},s:1,pitch:.6};
 Object.assign(UI,{
  kerja:c=>{L(c,P('M-14,-20V-31Q-14,-38 -7,-38H7Q14,-38 14,-31V-20'),'#7a4a2c',7);S(c,rr(-38,-21,76,54,9),'#c58a3f',7);F(c,rr(-38,0,76,7),'#8a5430');S(c,rr(-9,-5,18,17,4),'#ffc84a',3)},
  kentrung:c=>{c.rotate(.6);S(c,rr(-5,-46,10,52,3),'#8a5430',3);S(c,rr(-9,-54,18,13,4),'#6a3f2a',3);S(c,P('M0,-10C16,-10 18,4 12,10C24,16 20,40 0,40C-20,40 -24,16 -12,10C-18,4 -16,-10 0,-10Z'),'#e0a35a',6);F(c,el(0,15,7),'#5a3524');for(const x of[-2.5,0,2.5])L(c,P(`M${x},-44V32`),'#fff3dc',1.5)},
@@ -6349,7 +6370,7 @@ const OBB=['Duduk, duduk. Kopinya tinggal ampas, tapi masih ada rasanya.','Hari 
 const CRB=[['Mpok Nur, istri Babeh, kerja di Taiwan. Jagain nenek-nenek. Sudah lima tahun.','Babeh mah nggak kangen. Cuma tiap malam ngelihatin bulan. Katanya di sana bulannya sama.'],
  ['Anak Babeh, si Ridho, mondok di pesantren. Sudah hafal tiga juz. Babeh hafalnya hipdut.'],
  ['Tiap Minggu malam Mpok Nur nelepon. Waktu terbaik Babeh itu.'],
- ['Kemarin Babeh jenguk Ridho. Sekarang lebih tinggi dari Babeh.','Babeh cuma bilang: kok kurusan. Padahal mau bilang bangga. Nyangkut di kumis.'],
+ ['Kemarin Babeh jenguk Ridho. Sekarang lebih tinggi dari Babeh.','Babeh cuma bilang: kok kurusan. Padahal mau bilang bangga. Nyangkut di jenggot.'],
  ['Mpok Nur kalau nelepon nangisnya ditahan. Babeh pura-pura sinyalnya jelek.'],
  ['Kata Ridho makanan di pondok enak. Tapi suaranya kayak orang kangen masakan rumah.'],
  ['Mpok Nur kirim surat: "Bang, uangnya buat sekolah Ridho dulu, sisanya buat genteng. Jangan mancing terus."','Babeh nurut.'],
@@ -7567,7 +7588,7 @@ const OBW={
   [[0,'Bu, aku mau jadi ketua RT juga.'],[1,'Bagus. Tugas pertama: nyatat iuran.'],[0,'Ada tugas yang lari-lari, nggak?'],[1,'Ada. Nagih iurannya.','ketawa']]],
  'kumis-babeh':[
   [[0,'Beh, caturnya lanjut, nggak?'],[1,'Lanjut. Kemarin sampai mana?'],[0,'Sampai kita ketiduran.','ketawa'],[1,'Berarti sekarang giliran lu bangun duluan.']],
-  [[1,'Kumis lu makin tebel aje.'],[0,'Rahasianya sabar, Beh.'],[1,'Kumis gua juga sabar. Sabar nungguin rambut.','mikir'],['n','Kumisnya bisa dipinjam, nggak?']]],
+  [[1,'Kumis lu makin tebel aje.'],[0,'Rahasianya sabar, Beh.'],[1,'Jenggot gua juga sabar. Sabar nungguin rambut.','mikir'],['n','Kumisnya bisa dipinjam, nggak?']]],
  'sri-babeh':[
   [[0,'Beh, utang kopinya sudah tiga gelas, ya.'],[1,'Catat dulu. Lapak lagi sepi.'],[0,'Dari tahun lalu sepinya, Beh.','ketawa'],[1,'Konsisten, namanya.']]],
  'ucup-babeh':[
@@ -7645,7 +7666,7 @@ body #toast{top:calc(186px + var(--sat))}#tip{top:calc(194px + var(--sat))}#jamk
 $('#kanan').insertAdjacentHTML('beforeend',`<button id="lain" class="kue" aria-label="Menu" aria-expanded="false">${ic('ui:menu')}</button>`);
 $('#hud').insertAdjacentHTML('afterend','<div id="menuhp" class="kue" role="menu" hidden></div>');
 // [tombol aslinya, ikon, nama, keterangan]
-const MNH=()=>[['tobrol','ui:emot',BR&&BR.status==='nyala'&&BR.teman.size?'Emot dan ngobrol':'Emot',''],...(BR?[['tbareng','ui:bareng','Main bareng',$('#jml').textContent?$('#jml').textContent+' orang':'']]:[]),['set','ui:setel','Pilihan',''],['!denah','ui:denah','Rumah impian',S_.imp?(m=>m.c+'/'+m.n)(majuBP(S_.imp)):''],...(window.APK&&!window.BELI_ASLI?[]:[['!siap','ui:kunci','Paket siap huni',window.BELI_ASLI?'':'Terkunci']])];
+const MNH=()=>[['tobrol','ui:emot',BR&&BR.status==='nyala'&&BR.teman.size?'Emot dan ngobrol':'Emot',''],...(BR?[['tbareng','ui:bareng','Main bareng',$('#jml').textContent?$('#jml').textContent+' orang':'']]:[]),['set','ui:setel','Pengaturan',''],['!denah','ui:denah','Rumah impian',S_.imp?(m=>m.c+'/'+m.n)(majuBP(S_.imp)):''],...(window.APK&&!window.BELI_ASLI?[]:[['!siap','ui:kunci','Paket siap huni',window.BELI_ASLI?'':'Terkunci']])];
 function menuHp(b){const m=$('#menuhp');m.hidden=!b;$('#lain').classList.toggle('on',!!b);$('#lain').setAttribute('aria-expanded',!!b);if(b){m.innerHTML=MNH().map(([k,i,n,s])=>`<button role="menuitem" data-k="${k}">${ic(i)}<span>${n}</span><small>${s}</small></button>`).join('');lukis(m)}}
 $('#lain').onclick=()=>{audio();X.klik();if(mode!=='rt')menuHp($('#menuhp').hidden)};
 $('#menuhp').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;menuHp();const k=b.dataset.k;if(k[0]==='!'){audio();X.klik();AKSI[k.slice(1)]()}else $('#'+k).click()};
@@ -7781,7 +7802,7 @@ $('#nama').addEventListener('input',()=>{tombolNama();me.sv+=1.2});
 if(window.visualViewport){const f=()=>{const v=visualViewport;document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
 $('#maker form').onsubmit=e=>{e.preventDefault();if(sceneName!=='maker'||tirai)return;if($('#namai').hidden)return $('#lnama').onclick();audio();const n=namaJadi();if(!n){X.kalah();me.talk('Kasih nama dulu, dong.');me.muka('open',1.4,{m:'sad'});return}
   cadangkan();S_.nama=n;S_.jadi=1;S_.lihat=BARU_V;S_.smp=sampahAwal();petiAda(S_);S_.hg=1;S_.hari=1;S_.tod=ATH.bangun+1;S_.hri=hriBaru();gantiMisi();X.menang();$('#nama').blur();me.d=S_.d;me.wear=S_.wear;potret();simpan();siapJudul();pergi('home');mauSambut(1500)};
-// Buntel yang diganti tidak langsung hilang: disimpan satu, bisa dikembalikan dari Pilihan
+// Buntel yang diganti tidak langsung hilang: disimpan satu, bisa dikembalikan dari Pengaturan
 const KLAMA=KUNCI+'-lama';
 const bacaLokal=k=>{try{const s=JSON.parse(localStorage.getItem(k));return s&&s.jadi?s:null}catch(e){return null}};
 function cadangkan(){const s=bacaLokal(KUNCI);if(s&&s.id!==S_.id)try{localStorage.setItem(KLAMA,JSON.stringify(s))}catch(e){}}
@@ -7811,7 +7832,7 @@ $('#mulai').onclick=()=>{audio();X.menang();bukaMenu()};
 function bukaMenu(){if(COBA)return bukaCoba();$('#mulai').hidden=true;$('#menu').hidden=false;$('#title').classList.add('mn');siapJudul();gambarLogo();ukurBawah()}
 $('#lanjut').onclick=()=>{audio();if(tirai)return;if(!S_.jadi){X.klik();return bukaKode()}X.menang();masukRumah()};
 $('#baru_').onclick=()=>{audio();X.klik();if(tirai)return;if(!S_.jadi)return bukaMaker();
-  lembar('Game baru?',null,()=>`<div class="crt">${ic('ui:aku')}<p><b>${esc(S_.nama)}, level ${S_.lv}</b>Kalau mulai baru, dia digantikan Buntel yang baru.</p></div><p>${esc(S_.nama)} disimpan dulu di perangkat ini dan bisa dibalikin lewat Pilihan. Cuma muat satu, jadi kalau mau aman, salin juga kodenya.</p><div class="aksi"><button class="kue" data-a="kode">Salin kode simpanan</button><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="barulagi">Mulai baru</button></div>`)};
+  lembar('Game baru?',null,()=>`<div class="crt">${ic('ui:aku')}<p><b>${esc(S_.nama)}, level ${S_.lv}</b>Kalau mulai baru, dia digantikan Buntel yang baru.</p></div><p>${esc(S_.nama)} disimpan dulu di perangkat ini dan bisa dibalikin lewat Pengaturan. Cuma muat satu, jadi kalau mau aman, salin juga kodenya.</p><div class="aksi"><button class="kue" data-a="kode">Salin kode simpanan</button><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="barulagi">Mulai baru</button></div>`)};
 AKSI.barulagi=()=>{tutup.f=null;tutup();simpan();if(BR&&BR.status!=='mati')BR.keluar(1);S_=baru();$('#nama').value='';bukaMaker()};
 AKSI.lama=()=>{const s=bacaLokal(KLAMA);if(!s)return;lembar('Balikin '+String(s.nama).slice(0,12)+'?',null,()=>`<p><b>${esc(String(s.nama).slice(0,12))}</b>, level ${+s.lv||1}, bakal dimainkan lagi.${S_.jadi?` ${esc(S_.nama)} gantian yang disimpan, jadi nggak ada yang hilang.`:''}</p><div class="aksi"><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="lamaya">Balikin</button></div>`)};
 AKSI.lamaya=()=>{const s=bacaLokal(KLAMA);if(!s)return;tutup.f=null;tutup();if(S_.jadi)simpan();const kini=bacaLokal(KUNCI);if(BR&&BR.status!=='mati')BR.keluar(1);pakaiSimpanan(s);try{kini?localStorage.setItem(KLAMA,JSON.stringify(kini)):localStorage.removeItem(KLAMA)}catch(e){}X.menang();masukRumah()};
