@@ -114,12 +114,26 @@ AKSI.glt=(f,...a)=>GLT[f]&&GLT[f](...a);
 function bukaAlat(tab){lembar('Toko Alat Mang Udin',[['gali','Alat gali'],['jaring','Jaring']],t=>{const br=(v,m)=>`<i><u style="width:${v/m*100}%"></u></i>`;
  if(t==='jaring')return pilihB()+JRG.map((J,i)=>{const pn=(S_.jrg||0)>=i,pk=(S_.jrg||0)===i,kc=!pn&&S_.lv<J.lv;return`<div class="jrn ${kc?'kci':''} ${pk?'pk':''}">${ic('ui:jrg'+i)}<div><b>${J.n}</b><p>${J.t}</p><dl><dt>Jangkauan</dt><dd>${br(J.r+16,66)}</dd></dl><small>${J.bo[3]?J.bo[3]>1?'Serangga legenda sering mampir':'Serangga legenda kadang mampir':'Sampai serangga langka'}</small></div>${pk?'<button disabled>Dipakai</button>':pn?'<button disabled>Sudah punya</button>':i>(S_.jrg||0)+1?`<button disabled>${ic('ui:kunci')}Beli yang sebelumnya dulu</button>`:harga(pajak(J.p),J.lv,'glt|beliJ|'+i)}</div>`}).join('');
  return pilihB()+Object.entries(ALG).map(([k,A_])=>{const ad=S_.glt.pn.includes(k),pk=S_.glt.a===k,kc=!ad&&S_.lv<A_.lv;return`<div class="jrn ${kc?'kci':''} ${pk?'pk':''}">${ic('ui:alg_'+k)}<div><b>${A_.n}</b><span class="lbl">${lblR(A_.l)}${lbl([...A_.tp].map(x=>TPG[x].n).join(', '))}</span><p>${A_.t}</p><dl><dt>Kuat</dt><dd>${br(A_.kk+A_.lb.length*.6,7.8)}</dd><dt>Ayunan</dt><dd>${br(A_.ay,16)}</dd></dl><small>Sampai temuan ${LANGKA[A_.mx][0].toLowerCase()}</small></div>${pk?'<button disabled>Dipakai</button>':ad?`<button class="pk_" data-a="glt|pakai|${k}">Pakai</button>`:harga(pajak(A_.p),A_.lv,'glt|beli|'+k)}</div>`}).join('')},tab||'gali')}
-// ketuk rumput di halaman: jalan ke sana, lalu langsung menggali
-galiDi=async function(x,y){if(!sisaG()){me.talk('Tanahnya udah aku acak-acak semua. Besok lagi.');return}if(gali)return;const my=tok;gali=1;const ok=await me.walk(x-30,y,340);gali=0;if(!ok||tok!==my||mode)return;GLT.pergi('h')};
+// ketuk rumput di halaman: jalan ke sana, lalu muncul balon kecil. Menggali baru mulai kalau balonnya diketuk;
+// didiamkan atau ketuk tempat lain, balonnya hilang sendiri
+let GKF=null;const gkfXY=()=>{const w=104,x=clamp(GKF.x+142,cam.x+w+8,Math.max(cam.x+w+8,cam.x+VW-w-8));return[x,GKF.y-96+sin(T*3)*3,w,35]};
+function gkfG(c){if(!GKF)return;if(T-GKF.t>7||mode||sceneName!=='yard'||me.path&&T-GKF.t>.3){GKF=null;return}
+ const u=Math.min(1,(T-GKF.t)*6),[x,y,w,h]=gkfXY();c.save();c.globalAlpha=Math.min(u,(7-T+GKF.t)*2);
+ c.setLineDash([9,8]);L(c,el(GKF.x+14,GKF.y+4,40,13),'#fff8ee',4);c.setLineDash([]);
+ c.translate(x,y);c.scale(.7+.3*u,.7+.3*u);S(c,P(`M${-w+22},${h-6}L${-w+4},${h+24}L${-w+52},${h-6}Z`),'#fffdf7',5);S(c,rr(-w,-h,w*2,h*2,24),'#fffdf7',5);F(c,P(`M${-w+25},${h-8}L${-w+11},${h+14}L${-w+48},${h-8}Z`),'#fffdf7');
+ c.save();c.translate(-w+38,0);ikon(c,'ui:alg_'+S_.glt.a,52);c.restore();
+ c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#4b2136';c.font='400 25px "Cherry Bomb One",sans-serif';c.fillText('Gali di sini',-w+70,1);c.fillStyle='#8a5f72';c.font='600 17px Fredoka,sans-serif';c.fillText(`Sisa ${sisaG()} kali`,-w+70,22);c.restore()}
+{const Y=ADEGAN.yard,d=Y.down,g_=Y.draw,m=Y.masuk;
+Y.masuk=function(...a){GKF=null;return m.apply(this,a)};
+Y.draw=function(c,dt){g_.call(this,c,dt);gkfG(c)};
+Y.down=function(x,y,...a){if(GKF&&!mode){const[X_,Y_,w,h]=gkfXY();const kn=abs(x-X_)<w+8&&abs(y-Y_)<h+10;GKF=null;if(kn){X.klik();GLT.pergi('h');return 1}}return d.call(this,x,y,...a)}}
+galiDi=async function(x,y){if(!sisaG()){me.talk('Tanahnya udah aku acak-acak semua. Besok lagi.');return}if(gali)return;const my=tok;gali=1;const ok=await me.walk(x-30,y,340);gali=0;if(!ok||tok!==my||mode)return;me.dir=1;GKF={x,y,t:T};aiT=8;X.pop()};
 {const d=ADEGAN.yard.dock;ADEGAN.yard.dock=()=>{const L_=d();L_.splice(3,0,['ui:alg_sekop','Gali',bukaGali]);return L_}}
 Object.assign(EV,{alatg:['Beli alat gali atau jaring','ui:alg_sekop'],fotosrg:['Foto serangga yang dilindungi','sr:brooke']});
-Object.assign(HINT.gali,{s:'Di Halaman, tekan Gali',t:()=>'Di Halaman, tekan Gali atau ketuk rumputnya. Ketuk tanah selapis demi selapis. Bintang besar di lubang artinya ada barang persis di sebelahnya. Sehari bisa 4 kali.'});
+Object.assign(HINT.gali,{s:'Di Halaman, tekan Gali',t:()=>'Di Halaman, tekan Gali, atau ketuk rumputnya lalu ketuk balon Gali di sini. Ketuk tanah selapis demi selapis. Bintang besar di lubang artinya ada barang persis di sebelahnya. Sehari bisa 4 kali.'});
 Object.assign(HINT.album,{s:'Gali halaman atau tempat lain',t:()=>'Tekan Gali di Halaman, lalu pilih tempatnya. Tiap tempat isinya beda. Barang langka ada di lapisan bawah, jadi butuh alat yang lebih kuat. Ikan mas koki dan ban bekas adanya di Empang.'});
 Object.assign(HINT.serangga,{s:'Ketuk yang terbang atau merayap',t:()=>'Serangga muncul di Halaman, di jalan kampung, dan di dekat empang. Jenisnya beda tiap jam, cuaca, dan musim. Ketuk pas di badannya. Jaring bikin lebih gampang, belinya lewat tombol Gali di Halaman.'});
 Object.assign(HINT,{alatg:{s:'Tombol Gali di Halaman',t:()=>'Di Halaman, tekan Gali, lalu tekan gambar alat atau jaringnya. Di situ bisa beli yang lebih bagus.',arah(){const b=diLembar('[data-a^="glt|beli"]:not(:disabled)')||diLembar('[data-a="glt|toko"]');if(b)return{el:b};return ke('yard')?null:{el:tDock('Gali')}}}});
 document.head.insertAdjacentHTML('beforeend','<style>.alt.stu{grid-template-columns:1fr}.kl .asl{display:block;margin-top:3px;color:var(--talas);font-size:13px;font-family:inherit}</style>');
+
+{const a=HINT.gali.arah;HINT.gali.arah=()=>{if(sceneName==='yard'&&GKF){const[x,y,,h]=gkfXY();return{x,y:y-h}}return a()}}
