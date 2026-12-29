@@ -106,6 +106,14 @@ Tulisan di dunia game tidak boleh ditempel di atas gambar. Semua lewat `2e-plang
 
 Semua di `3a-suara.js`, tanpa berkas rekaman. Lagu ditulis per baris not di `LAGU` (satu titik = seperdelapan), ada pagi, siang, sore, malam, dan lomba. Habis satu lagu ada hening 10 sampai 22 detik supaya suara alamnya kedengaran. Volume tiap jalur: `VMUS` (musik), `VSFX` (efek), `VALM` (alam).
 
+## Cerita
+
+Tujuan utamanya satu: minta maaf ke 4 warga. Tiap warga punya dua cerita utama (`u:1`), dan cerita kedua (`kc:1`) membuat dia memaafkan. Cerita utama tidak punya syarat level, kedekatan, atau hari. Sesudah seorang warga memaafkan, titipan harian dan cerita sampingannya baru muncul, dan semuanya boleh dilewati.
+
+Tiap cerita punya `id` tetap yang dicatat di `S_.crt[warga].ok` kalau selesai. Urutan cerita boleh diubah, tapi `id` yang sudah tayang jangan diganti, supaya simpanan pemain tidak rusak. Simpanan dari sebelum 29 Desember 2026 masih memakai nomor urut, dan dipindahkan sendiri oleh `bersihCrt`.
+
+Sesudah keempatnya memaafkan, kardus di rumah bisa dibuka. Sejak itu pajak, gadai, dan pinjaman mulai muncul. Harga barang sebelum dan sesudahnya sama, bedanya cuma potongannya ditampilkan dan pajak rumah bulanan mulai ditagih.
+
 ## Menyetel keseimbangan
 
 Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
@@ -139,7 +147,8 @@ Angka yang paling berpengaruh dikumpulkan di beberapa tempat:
 | Harga rumah dan proyek | `RMH` di `2d-rumah.js`, `GR` di `5u-gotong.js` |
 | Pengalaman untuk naik level | `butuh` di `3-mesin.js` |
 | Hadiah misi | `HADIAH`, `kotakHr`, `kotakMg` di `5c-misi.js` |
-| Jeda antarbab cerita | `JDB`, `DKB` di `5g-cerita.js` |
+| Cerita warga: isi, hadiah, dan syarat cerita sampingan (`lv` level, `dk` kedekatan, `jd` jeda hari) | `CRT` di `5g-cerita.js`, sambungannya di `5r-peta.js` |
+| Kapan pajak, gadai, dan pinjaman muncul | `kenaPj` di `5n-uang.js` |
 
 Lomba menyesuaikan diri: menang menaikkan tingkat susahnya sedikit, kalah menurunkannya lebih banyak (`aturS` di `6-lomba.js`), jadi pemain rata-rata menang kira-kira dua dari tiga kali.
 

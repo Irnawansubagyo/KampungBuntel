@@ -41,7 +41,7 @@ function tokoRuang(){if(S_.rm==='kolong')return`<div class="hasil">${ic('rm:kolo
   return`${pilihB()}${n>1?`<p class="kcl_">Mau ganti yang mana?</p><div class="sub">${[-1,...Array(n).keys()].map(i=>`<button data-a="znp|${i}" class="${i===ZNP?'on':''}">${i<0?'Semua ruangan':'Ruangan '+(i+1)}</button>`).join('')}</div>`:''}${kartuX()}`+[['dn',DINDING,'Dinding'],['lt',LANTAI,'Lantai']].map(([g,D,j])=>{const pk=bahanZ(g,ZNP);return judulK(j,Object.values(D).filter(d=>d.p).length+' pilihan')+kotakK(Object.entries(D).filter(([k,d])=>d.p||S_[g].includes(k)).map(([k,d])=>{const on=pk===k&&!rata;return kartu({g:g+':'+k,n:d.n,s:on?'Dipakai':S_[g].includes(k)?'Punya':'',b:on?'<button disabled>Lagi dipakai</button>':S_[g].includes(k)?`<button class="pk" data-a="ruang|${g}|${k}">Pasang</button>`:hargaL(pajak(d.p),1,g,k)})}))}).join('')}
 // harga makanan: siang lebih murah, jamu setengah harga kalau taman toga sudah jadi
 const hargaM=k=>{const f=FOOD[k];return pajak(k==='jamu'?Math.ceil(f.p*(gr('toga')?.5:1)):hargaMkn(f.p))};
-const ketPj=()=>'<p class="cil">Semua harga sudah termasuk pajak 11%.</p>';
+const ketPj=()=>kenaPj()?'<p class="cil">Semua harga sudah termasuk pajak 11%.</p>':'';
 // dari baki Hias: langsung ke ruangan yang lagi dilihat, tanpa lewat toko
 function bukaRuang(){ZNP=sceneName==='home'&&S_.ex+S_.rl>0?zonaR(S_.rl,S_.ex).findIndex(([a,b])=>cam.x+VW/2>=a&&cam.x+VW/2<b):-1;lembar('Dinding dan lantai',null,tokoRuang)}
 function bukaToko(tab,kt){if(!cekBuka('toko'))return;TKF=kt||'';TKB=0;lembar('Toko Mang Udin',[['perabot','Perabot'],['ruang','Ruangan'],['makan','Makanan'],['baju','Baju'],['jual','Jual']],t=>{

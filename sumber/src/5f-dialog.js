@@ -11,7 +11,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #dlg .tb{display:flex;gap:12px;flex-wrap:wrap}#dlg .tb button{flex:1 1 auto;min-height:48px;padding:6px 16px}
 #dlg .lj{justify-self:end;font-size:14px;font-weight:800;color:var(--soft)}
 #lewati{position:fixed;right:calc(14px + var(--sar));top:calc(14px + var(--sat));z-index:9;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800}
-.kcs{display:flex;gap:8px;justify-content:center}.kcs span{display:grid;justify-items:center;font-size:13px;font-weight:800;gap:2px;flex:1;max-width:96px;background:rgba(255,255,255,.6);border-radius:14px;padding:6px 2px}.kcs canvas{width:44px;height:44px}
+.kcs{display:flex;gap:8px;justify-content:center}.kcs span{display:grid;justify-items:center;font-size:13px;font-weight:800;gap:2px;flex:1;max-width:96px;background:rgba(255,255,255,.6);border-radius:14px;padding:6px 2px}.kcs canvas{width:44px;height:44px}.kcs span{position:relative}.kcs .maaf{background:#dff0d8}.kcs .maaf::after{content:"";position:absolute;right:9px;top:6px;width:7px;height:13px;border:solid #2f7d43;border-width:0 4px 4px 0;transform:rotate(42deg)}
 #tip{position:fixed;left:50%;transform:translateX(-50%);top:calc(188px + var(--sat));z-index:4;width:min(94%,440px);background:var(--kunyit);border-radius:20px;box-shadow:0 4px 0 #d99a10,0 12px 18px rgba(75,33,54,.3);padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:800;line-height:1.3;pointer-events:none}
 @keyframes nongolH{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{transform:none}}
 body.tut:not(.tut-st) #stats,body.tut:not(.tut-jm) #jamku,body.tut:not(.tut-ms) #misi{visibility:hidden}body.tut-st #stats,body.tut-jm #jamku,body.tut-ms #misi{animation:nongolH .38s ease-out}body.tut .hsa,body.tut .hsg{display:none}
@@ -22,7 +22,7 @@ body.tut:not(.tut-st) #stats,body.tut:not(.tut-jm) #jamku,body.tut:not(.tut-ms) 
 document.body.insertAdjacentHTML('beforeend','<div id="dlg" role="dialog" aria-modal="true" hidden><section><canvas class="mk" width="184" height="184"></canvas><h3></h3><p aria-live="polite"></p><div class="bw"></div></section></div><div id="tip" role="status" hidden></div>');
 let DLG=null;
 UI.aku=c=>{c.translate(0,48);c.scale(.5,.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy'}))};
-const kotakKunci=()=>`<div class="kcs">${WARGA.map(k=>`<span>${ic((S_.kunci[k]?'':'~')+'np:'+k)}${nW(k).split(' ')[1]}</span>`).join('')}</div>`;
+const kotakKunci=()=>`<div class="kcs">${WARGA.map(k=>`<span class="${S_.kunci[k]?'maaf':''}">${ic((S_.kunci[k]?'':'~')+'np:'+k)}${nW(k).split(' ')[1]}</span>`).join('')}</div>`;
 // o: ic gambar, nm nama, t baris teks, b tombol di baris terakhir [[nilai, tulisan]], p pet yang ngomong,
 // jd judul misi, h hadiah, dapat = hadiahnya sudah di tangan, kc potongan kunci, gl gelar, kp kotak kunci
 // kalau pemain lagi buka toko atau buku, obrolannya nunggu sampai jendelanya ditutup
@@ -63,7 +63,7 @@ async function tutUsai(lewat){TUT=null;tutTampil();PD=null;$('#panah').hidden=tr
  // tetangga pertama yang nongol: Bu RT, yang ternyata sudah kenal
  const p=tamu=npc('rt',{x:Hm.W-150,y:660,spd:250});tamu.tl=1;X.tepuk();p.talk('Permisi! Rame amat di sini.',2);p.walk(Hm.tgh+105,752).then(()=>{p.dir=-1});me.walk(Hm.tgh-95,762).then(()=>{me.dir=1});await jeda(2.2);if(tok!==my||tamu!==p)return;
  if(S_.crt.rt.s===0&&S_.crt.rt.i===0)await tawarCerita('rt',p,crtDef('rt'),1);if(tok!==my||tamu!==p)return;
- p.talk('Warga lain juga banyak yang kenal dia. Siap-siap, ya.',3.2);await jeda(2.6);if(tok!==my||tamu!==p)return;await p.walk(Hm.W-130,645);if(tamu===p)tamu=null}
+ p.talk('Warga lain juga kesal sama dia. Nanti minta maaf satu-satu, ya.',3.6);await jeda(3);toast('Tujuan kalian: minta maaf ke 4 warga.',1);if(tok!==my||tamu!==p)return;await p.walk(Hm.W-130,645);if(tamu===p)tamu=null}
 const mauSambut=ms=>S_.tut||setTimeout(()=>{if(sceneName==='home'&&!tamu&&!mode&&!DLG&&!S_.tut)sambutan()},ms);
 // malam pertama di rumah. Bisa diulang dari Pengaturan
 async function sambutan(){const my=tok;ayamT=90;me.stop();aiT=14;const ul=S_.tut,sm=(()=>{try{return sessionStorage.getItem('buntel-semalam')==='1'}catch(e){return false}})();

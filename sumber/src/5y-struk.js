@@ -6,10 +6,10 @@ UI.pajak=c=>{S(c,P('M-26,-38H26V34l-9,-7l-9,7l-8,-7l-8,7l-9,-7l-9,7Z'),'#fffdf8'
 document.body.insertAdjacentHTML('beforeend','<div id="struk" role="status" hidden></div>');
 let STR=null;
 // a = harga sebelum pajak, p = pajak, t = yang benar-benar dibayar atau diterima, m = 1 kalau uang masuk
-function struk(a,p,t,m,nm){if(!(p>0)||!S_.jadi)return;const e=$('#struk');if(STR&&STR.m===m&&!e.hidden&&T-STR.t<2.2)a+=STR.a,p+=STR.p,t+=STR.n;STR={a,p,n:t,m,t:T};e.innerHTML=`<canvas width="64" height="64"></canvas><span><small>${nm||(m?'Hasil jual':'Harga')}</small><b>${rb(a)}</b></span><i>${m?'−':'+'}</i><span class="pj"><small>Pajak 11%</small><b>${rb(p)}</b></span><i>=</i><span><small>${m?'Diterima':'Total'}</small><b>${rb(t)}</b></span>`;const c=e.firstChild.getContext('2d');c.translate(32,32);ikon(c,'ui:pajak',60);
+function struk(a,p,t,m,nm){if(!(p>0)||!S_.jadi||!kenaPj())return;const e=$('#struk');if(STR&&STR.m===m&&!e.hidden&&T-STR.t<2.2)a+=STR.a,p+=STR.p,t+=STR.n;STR={a,p,n:t,m,t:T};e.innerHTML=`<canvas width="64" height="64"></canvas><span><small>${nm||(m?'Hasil jual':'Harga')}</small><b>${rb(a)}</b></span><i>${m?'−':'+'}</i><span class="pj"><small>Pajak 11%</small><b>${rb(p)}</b></span><i>=</i><span><small>${m?'Diterima':'Total'}</small><b>${rb(t)}</b></span>`;const c=e.firstChild.getContext('2d');c.translate(32,32);ikon(c,'ui:pajak',60);
  e.hidden=false;e.classList.remove('msk');void e.offsetWidth;e.classList.add('msk');clearTimeout(struk.t);struk.t=setTimeout(()=>e.hidden=true,3000)}
 // potong pajak dari uang masuk, dan catat. Balikannya uang bersih
-function potongPj(n,nm){const p=n>1?Math.max(1,Math.round(n*PPN)):0;S_.pjk=(S_.pjk||0)+p;S_.pjb=(S_.pjb||0)+p;if(nm)struk(n,p,n-p,1,nm);return n-p}
+function potongPj(n,nm){const p=n>1?Math.max(1,Math.round(n*PPN)):0;if(!kenaPj())return n-p;S_.pjk=(S_.pjk||0)+p;S_.pjb=(S_.pjb||0)+p;if(nm)struk(n,p,n-p,1,nm);return n-p}
 const setaraPj=()=>{const n=S_.pjk||0;return n<60?'Setara satu paku jembatan.':n<300?`Setara ${Math.ceil(n/60)} ember aspal. Aspalnya belum datang.`:n<1500?`Setara ${Math.ceil(n/150)} tiang lampu jalan. Yang nyala separuh.`:n<8000?`Setara ${Math.ceil(n/600)} meter trotoar. Sudah dipakai jualan.`:`Setara ${Math.ceil(n/4000)} jembatan kecil. Namamu nggak ditulis di situ.`};
 // tiap tanggal 1 ada surat dari kelurahan
 function malamPajak(h0){const a=tgl(h0),b=tgl();if(a.ms===b.ms&&a.th===b.th)return;const n=S_.pjb||0;S_.pjb=0;if(n)KBM.push(['ui:pajak',`Surat kelurahan: bulan lalu kamu bayar pajak ${rb(n)} koin. Terima kasih, warga baik.`])}
