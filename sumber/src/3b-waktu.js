@@ -67,7 +67,7 @@ function pungut(j){if(kaliH('jth')>=batasJ()){JTH=JTH.filter(k=>k!==j);return}me
 // ---------- kunang-kunang malam ----------
 let KNG=[];
 function kunangStep(dt){if(sceneName!=='yard'||!malamH()||HJ>.4){KNG=[];return}while(KNG.length<3)KNG.push({x:rnd(300,1500),y:rnd(420,640),a:R()*6,t:0});for(const k of KNG){k.t+=dt;k.a+=rnd(-3,3)*dt;k.x=clamp(k.x+cos(k.a)*46*dt,280,1540);k.y=clamp(k.y+sin(k.a)*30*dt,400,650)}}
-function gambarKunang(c){for(const k of KNG){/* di belakang piaraan: cahayanya padam waktu lewat di baliknya */const n=Math.min(1,k.t)*(.5+.5*sin(T*3+k.x*.1)),bl=k.y<me.y+6&&k.y>me.y-250?clamp((abs(k.x-me.x)-92)/34,0,1):1;if(!bl)continue;c.save();c.globalCompositeOperation='screen';const G_=c.createRadialGradient(k.x,k.y,0,k.x,k.y,34);G_.addColorStop(0,'#e8ff8a');G_.addColorStop(1,'#000000');c.globalAlpha=n*.8*bl;c.fillStyle=G_;c.fillRect(k.x-34,k.y-34,68,68);c.restore();c.globalAlpha=(.5+n*.5)*bl;F(c,el(k.x,k.y,4),'#fbffc9');c.globalAlpha=1}}
+function gambarKunang(c){for(const k of KNG){const n=Math.min(1,k.t)*(.5+.5*sin(T*3+k.x*.1));c.save();c.globalCompositeOperation='screen';const G_=c.createRadialGradient(k.x,k.y,0,k.x,k.y,34);G_.addColorStop(0,'#e8ff8a');G_.addColorStop(1,'#000000');c.globalAlpha=n*.8;c.fillStyle=G_;c.fillRect(k.x-34,k.y-34,68,68);c.restore();c.globalAlpha=.5+n*.5;F(c,el(k.x,k.y,4),'#fbffc9');c.globalAlpha=1}}
 const kenaKunang=(x,y)=>KNG.find(k=>k.t>.5&&Math.hypot(k.x-x,k.y-y)<54+JARI);
 function tangkapKunang(k){KNG=KNG.filter(q=>q!==k);nada(1200,.18,'sine',.2,500);bintang(k.x,k.y,8);koin(1,k.x,k.y);naik('senang',2);emit('kunang');emit('serangga');ahliX('jelajah',2);const b=!S_.srg.kunang;S_.srg.kunang=(S_.srg.kunang||0)+1;if(b)koleksiBaru('srg','Kunang-kunang')}
 

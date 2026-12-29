@@ -54,7 +54,7 @@ const buntelKd=(c,i)=>{const p=Object.create(me);p.s=me.s*.88;p.noSh=1;p.x=0;p.y
 const Hm={get rl(){return S_?S_.rl:2},get ex(){return S_?S_.ex||0:0},get W(){return lebarR(this.rl,this.ex)},get w(){return this.W},/* tempat kumpul tamu: tengah rumah, tapi tidak terlalu jauh dari pintu depan */get tgh(){return Math.max(this.W/2,this.W-1000)},get jd(){return ruangRL(this.rl,S_&&S_.rm,this.ex).jd},get pt(){return ruangRL(this.rl,0,this.ex).pt},get km(){return Math.max(0,2-this.rl)},kunci:'home'};
 let mode=null,alat=null,ayam=null,pilih=null,pegang=null,tamu=null,ayamT=45,aiT=3,usap=0,tunjuk=null;
 const lalat=(c,p)=>{for(let i=0;i<3;i++){const a=T*(4+i)+i*2,x=p.x+cos(a)*(50+i*14),y=p.y-p.z-130+sin(a*1.4)*46;F(c,el(x,y,4),INK);F(c,el(x-4,y-4,4,2.4,.6+sin(T*60)),'rgba(255,255,255,.85)');F(c,el(x+4,y-4,4,2.4,-.6+sin(T*60)),'rgba(255,255,255,.85)')}};
-const gambarBuntel=(c,p)=>{if(p===me&&(S_.st.bersih<25||S_.sht.bau))lalat(c,p);drawPet(c,p)};
+const gambarBuntel=(c,p)=>{drawPet(c,p);if(p===me&&(S_.st.bersih<25||S_.sht.bau))lalat(c,p)};
 const bak=(c,x,y,d)=>{c.save();c.translate(x,y);if(!d){bayangG(c,0,2,250);S(c,el(0,-62,132,30),'#3b7fc4',5);F(c,el(0,-58,118,23),AIR)}else{const q=P('M-132,-62C-126,-36 -70,-30 0,-30C70,-30 126,-36 132,-62L112,-2Q0,18 -112,-2Z');S(c,q,'#4f9fe4',8);L(c,P('M-131,-62C-122,-36 -70,-31 0,-31C70,-31 122,-36 131,-62'),'#8cc8f5',8)}c.restore()};
 
 

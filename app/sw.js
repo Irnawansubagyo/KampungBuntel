@@ -1,5 +1,5 @@
 // Simpan seluruh game di perangkat supaya bisa dimainkan tanpa internet.
-const V='buntelapp-2df09a8c',ISI=["./", "index.html", "manifest.webmanifest", "../font/cherry-bomb-one-latin-400-normal.woff2", "../font/fredoka-latin-500-normal.woff2", "../font/fredoka-latin-600-normal.woff2", "../ikon/apple-180.png", "../ikon/ikon-192.png", "../ikon/ikon-512.png", "../ikon/maskable-512.png"];
+const V='buntelapp-2cb2b1bc',ISI=["./", "index.html", "manifest.webmanifest", "../font/cherry-bomb-one-latin-400-normal.woff2", "../font/fredoka-latin-500-normal.woff2", "../font/fredoka-latin-600-normal.woff2", "../ikon/apple-180.png", "../ikon/ikon-192.png", "../ikon/ikon-512.png", "../ikon/maskable-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ISI)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('buntelapp-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
