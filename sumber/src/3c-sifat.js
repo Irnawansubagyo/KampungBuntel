@@ -21,7 +21,7 @@ let naikSf=0;
 const BTMAKS=6;
 function betah(n,mlm){const a=sifat();if(!mlm){n=Math.min(n,Math.max(0,BTMAKS-S_.hri.bt));S_.hri.bt+=n}S_.bt=(S_.bt||0)+n;if(sifat()>a)naikSf=sifat()}
 const gemuk=()=>{const k=sifat(),a=SIFAT[k],b=SIFAT[k+1];return b?lerp(a.gd,b.gd,(S_.bt-a.b)/(b.b-a.b)):a.gd};
-const PK=(a,o)=>pick(a[Math.min(o,a.length-1)]);
+const PK=(a,o)=>{const x=a[Math.min(o,a.length-1)];return Array.isArray(x)?pick(x):x};// isinya boleh satu kalimat atau beberapa pilihan
 const KS={
  biasa:[['…','(ngintip dikit)','Di sini anget.','Maaf, aku berat, ya?'],['Aku di pojok aja, nggak apa-apa.','Rumahnya bagus, sampai air aja masuk ke Rumah','Aku boleh lihat-lihat?','Yang tadi… makasih yaa..'],['Tadi aku mimpi jadi kapal laut.','Rumah kita wangi klepon.','Kaki kiri aku kesemutan.','Pak Kumis itu kumisnya asli nggak sih?','Soo.. Baksoo.. ada tukang bakso di luar.','Geser dikit dong.'],['Aku nggak gendut, aku buntel.','nggak bisa bahasa inggris.','Tadi aku mimpi kamu jadi pembantuku. Enak.','Bangun. Aku gabut.','Kamu berdirinya ngalangin.','Itu bantalku. Yang ini juga.'],['Laporan hari ini mana?','Rumah ini berdiri karena aku.','Kamu hari ini lumayan.','Jangan pulang malem-malem. Bukan kangen, ya.','Potong gaji, nih.','Kalau gede, aku mau jadi kapal laut.','Aku lagi mikirin nasibmu.']],
  perut:[['…ada makanan?','(perutnya bunyi pelan)'],['Anu… kalau ada sisa, aku mau.','Perutku bunyi. Maaf.'],['Laper… perutku bunyi.','Ada klepon nggak?','Lapaaar.. lama-lama aku makan juga nih sandalnya.'],['Jam segini belum ada makanan?','Laper. Ini darurat.','Menunya itu lagi?'],['Jangan lupa, aku perlu makan.','Mana makananku..']],

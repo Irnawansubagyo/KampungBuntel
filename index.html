@@ -1672,7 +1672,10 @@ function partikel(c,dt){PA=PA.filter(p=>(p.t+=dt)<p.l);for(const p of PA){p.vy+=
   else if(p.k==='bulu')F(c,el(0,0,p.r,p.r*.35),'#fff3e0');else if(p.k==='cincin'){L(c,el(0,0,p.r*(1+u*2),p.r*.4*(1+u*2)),p.c||'#fff',4)}
   else if(p.k==='teks'){c.globalAlpha=1;c.font='400 32px "Cherry Bomb One",sans-serif';/* muncul membal, hilang mengecil, dan tidak pernah kepotong tepi layar */const w=c.measureText(p.x_).width/2+9,z=p.t<.22?1+2.7*Math.pow(p.t/.22-1,3)+1.7*Math.pow(p.t/.22-1,2):Math.min(1,(p.l-p.t)/.16);if(w*2<VW)c.translate(clamp(p.x,cam.x+w,cam.x+VW-w)-p.x,0);c.scale(Math.max(.01,z),Math.max(.01,z));c.textAlign='center';c.lineJoin='round';c.lineWidth=9;c.strokeStyle='#4b2136';c.strokeText(p.x_,0,0);c.fillStyle=p.c;c.fillText(p.x_,0,0)}
   else ikon(c,p.k,p.r);c.restore()}}
-function balon(c,p){if(p===me)gambarTitah(c);const s=p.say;if(!s||DLG)return;const u=Math.min(1,s.t*7)*Math.min(1,(s.d-s.t)*7);c.save();c.font='800 21px Fredoka,sans-serif';if(!s.ln){s.ln=[];let l='';for(const w of s.x.split(' ')){if(l&&c.measureText(l+' '+w).width>240){s.ln.push(l);l=w}else l=l?l+' '+w:w}s.ln.push(l);s.w=Math.max(...s.ln.map(l=>c.measureText(l).width))+36;s.h=s.ln.length*27+22}
+function balon(c,p){if(p===me)gambarTitah(c);const s=p.say;if(!s||DLG)return;const u=Math.min(1,s.t*7)*Math.min(1,(s.d-s.t)*7);
+  if(s.x==='...'){// cuma titik tiga: balon pil kecil, titiknya naik turun bergantian
+    c.save();c.translate(clamp(p.x,cam.x+48,cam.x+VW-48),p.y-p.z-(p.d.t==='kelinci'?262:p.wear&&p.wear.head?246:226)*p.s);c.scale(u,u);S(c,P('M-9,14L0,34L11,14Z'),'#fffdf7',4);S(c,rr(-39,-20,78,40,20),'#fffdf7',4);F(c,P('M-8,12L0,29L10,12Z'),'#fffdf7');for(let i=0;i<3;i++)F(c,el((i-1)*18,-Math.max(0,sin(s.t*7-i*.9))*5,5.2),'#7f61c4');c.restore();return}
+  c.save();c.font='800 21px Fredoka,sans-serif';if(!s.ln){s.ln=[];let l='';for(const w of s.x.split(' ')){if(l&&c.measureText(l+' '+w).width>240){s.ln.push(l);l=w}else l=l?l+' '+w:w}s.ln.push(l);s.w=Math.max(...s.ln.map(l=>c.measureText(l).width))+36;s.h=s.ln.length*27+22}
   const hy=p.y-p.z-(p.d.t==='kelinci'?256:p.wear.head?236:216)*p.s,x=clamp(p.x,cam.x+s.w/2+10,cam.x+VW-s.w/2-10),y=Math.max(hy,H-VH+s.h+130);c.translate(p.x,y);c.scale(u,u);c.translate(x-p.x,0);const q=rr(-s.w/2,-s.h-14,s.w,s.h,20),e=clamp(p.x-x,-s.w/2+24,s.w/2-24);q.addPath(pg(e-12,-16,e+12,-16,e,4));c.globalAlpha=.22;c.save();c.translate(0,6);F(c,q,'#4b2136');c.restore();c.globalAlpha=1;F(c,q,'#fffdf6');c.fillStyle='#4b2136';c.textAlign='center';s.ln.forEach((l,i)=>c.fillText(l,0,-s.h-14+32+i*27));c.restore()}
 
 // ---------------- WAKTU, LANGIT ----------------
@@ -3420,7 +3423,7 @@ let naikSf=0;
 const BTMAKS=6;
 function betah(n,mlm){const a=sifat();if(!mlm){n=Math.min(n,Math.max(0,BTMAKS-S_.hri.bt));S_.hri.bt+=n}S_.bt=(S_.bt||0)+n;if(sifat()>a)naikSf=sifat()}
 const gemuk=()=>{const k=sifat(),a=SIFAT[k],b=SIFAT[k+1];return b?lerp(a.gd,b.gd,(S_.bt-a.b)/(b.b-a.b)):a.gd};
-const PK=(a,o)=>pick(a[Math.min(o,a.length-1)]);
+const PK=(a,o)=>{const x=a[Math.min(o,a.length-1)];return Array.isArray(x)?pick(x):x};// isinya boleh satu kalimat atau beberapa pilihan
 const KS={
  biasa:[['…','(ngintip dikit)','Di sini anget.','Maaf, aku berat, ya?'],['Aku di pojok aja, nggak apa-apa.','Rumahnya bagus, sampai air aja masuk ke Rumah','Aku boleh lihat-lihat?','Yang tadi… makasih yaa..'],['Tadi aku mimpi jadi kapal laut.','Rumah kita wangi klepon.','Kaki kiri aku kesemutan.','Pak Kumis itu kumisnya asli nggak sih?','Soo.. Baksoo.. ada tukang bakso di luar.','Geser dikit dong.'],['Aku nggak gendut, aku buntel.','nggak bisa bahasa inggris.','Tadi aku mimpi kamu jadi pembantuku. Enak.','Bangun. Aku gabut.','Kamu berdirinya ngalangin.','Itu bantalku. Yang ini juga.'],['Laporan hari ini mana?','Rumah ini berdiri karena aku.','Kamu hari ini lumayan.','Jangan pulang malem-malem. Bukan kangen, ya.','Potong gaji, nih.','Kalau gede, aku mau jadi kapal laut.','Aku lagi mikirin nasibmu.']],
  perut:[['…ada makanan?','(perutnya bunyi pelan)'],['Anu… kalau ada sisa, aku mau.','Perutku bunyi. Maaf.'],['Laper… perutku bunyi.','Ada klepon nggak?','Lapaaar.. lama-lama aku makan juga nih sandalnya.'],['Jam segini belum ada makanan?','Laper. Ini darurat.','Menunya itu lagi?'],['Jangan lupa, aku perlu makan.','Mana makananku..']],
@@ -3690,7 +3693,7 @@ function tutupSosial(){SOSP&&(SOSP.w8=2);SOSP=null;SOSL='';if(mode==='sosial')mo
 const DKHR=1; // kedekatan paling banyak dari ngobrol, per orang per hari
 async function lakukan(p,a){if(!jago('gaul',3)&&!kuat(1))return tutupSosial();const q=SOS[a],k=p.id,my=tok,n=sosHari(),ke_=n[k+a]=(n[k+a]||0)+1,s=q.s[k],B=BLS[k];sibukS();me.dir=p.x>me.x?1:-1;p.dir=-me.dir;
  const pl=.6+s*.17+(S_.dk[k]||0)*.0022+(S_.st.senang-50)*.002-(ke_-1)*.24+(sifat()===0?.12:0),ya=ke_<4&&R()<pl;
- me.talk(PK(q.b,sifat()),2.2);if(a==='joget'){emot(me,pick(['joget','samba']))}if(a==='jahil'){me.sv+=3;me.jump(300)}if(a==='curhat')me.muka('open',2,{m:'sad'});if(!jago('gaul',3))tenaga(1);lewat(JAM.sosial);
+ me.talk('...',2.2);if(a==='joget'){emot(me,pick(['joget','samba']))}if(a==='jahil'){me.sv+=3;me.jump(300)}if(a==='curhat')me.muka('open',2,{m:'sad'});if(!jago('gaul',3))tenaga(1);lewat(JAM.sosial);
  await jeda(a==='joget'?1.2:1.9);if(tok!==my||SOSP!==p)return;let d;
  if(ya){d=Math.max(0,Math.min((1+s*.5)/(ke_>1?1.8:1),DKHR-kaliH('dk_'+k)/10));tambahH('dk_'+k,Math.round(d*10));p.say=null;if(a==='joget')emot(p,pick(['joget','samba','goyang']));else if(a==='peluk'){me.walk(p.x-me.dir*78,p.y+1,200);await jeda(.5);if(tok!==my)return;emot(p,'hati');me.muka('closed',2,{arm:1})}else if(s>1||R()<.4)emot(p,a==='puji'?'malu':'ketawa');else p.muka('happy',2,{arm:R()<.5?1:0});
   p.talk(B[a]&&s>0?B[a]:a==='jahil'?B.jahil:pick(B.ya),2.8);hati((me.x+p.x)/2,p.y-150,4+s*2);X.pop();naik('sosial',15);naik('senang',4);betah(1);emit('akrab');if(kaliH('akrab')<8)xp(2);tambahH('akrab');if(d>0)ahliX('gaul',3);

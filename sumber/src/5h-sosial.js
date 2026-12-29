@@ -51,7 +51,7 @@ function tutupSosial(){SOSP&&(SOSP.w8=2);SOSP=null;SOSL='';if(mode==='sosial')mo
 const DKHR=1; // kedekatan paling banyak dari ngobrol, per orang per hari
 async function lakukan(p,a){if(!jago('gaul',3)&&!kuat(1))return tutupSosial();const q=SOS[a],k=p.id,my=tok,n=sosHari(),ke_=n[k+a]=(n[k+a]||0)+1,s=q.s[k],B=BLS[k];sibukS();me.dir=p.x>me.x?1:-1;p.dir=-me.dir;
  const pl=.6+s*.17+(S_.dk[k]||0)*.0022+(S_.st.senang-50)*.002-(ke_-1)*.24+(sifat()===0?.12:0),ya=ke_<4&&R()<pl;
- me.talk(PK(q.b,sifat()),2.2);if(a==='joget'){emot(me,pick(['joget','samba']))}if(a==='jahil'){me.sv+=3;me.jump(300)}if(a==='curhat')me.muka('open',2,{m:'sad'});if(!jago('gaul',3))tenaga(1);lewat(JAM.sosial);
+ me.talk('...',2.2);if(a==='joget'){emot(me,pick(['joget','samba']))}if(a==='jahil'){me.sv+=3;me.jump(300)}if(a==='curhat')me.muka('open',2,{m:'sad'});if(!jago('gaul',3))tenaga(1);lewat(JAM.sosial);
  await jeda(a==='joget'?1.2:1.9);if(tok!==my||SOSP!==p)return;let d;
  if(ya){d=Math.max(0,Math.min((1+s*.5)/(ke_>1?1.8:1),DKHR-kaliH('dk_'+k)/10));tambahH('dk_'+k,Math.round(d*10));p.say=null;if(a==='joget')emot(p,pick(['joget','samba','goyang']));else if(a==='peluk'){me.walk(p.x-me.dir*78,p.y+1,200);await jeda(.5);if(tok!==my)return;emot(p,'hati');me.muka('closed',2,{arm:1})}else if(s>1||R()<.4)emot(p,a==='puji'?'malu':'ketawa');else p.muka('happy',2,{arm:R()<.5?1:0});
   p.talk(B[a]&&s>0?B[a]:a==='jahil'?B.jahil:pick(B.ya),2.8);hati((me.x+p.x)/2,p.y-150,4+s*2);X.pop();naik('sosial',15);naik('senang',4);betah(1);emit('akrab');if(kaliH('akrab')<8)xp(2);tambahH('akrab');if(d>0)ahliX('gaul',3);
