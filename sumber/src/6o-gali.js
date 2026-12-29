@@ -120,7 +120,7 @@ let GKF=null;const gkfXY=()=>{const w=104,x=clamp(GKF.x+142,cam.x+w+8,Math.max(c
 function gkfG(c){if(!GKF)return;if(T-GKF.t>7||mode||sceneName!=='yard'||me.path&&T-GKF.t>.3){GKF=null;return}
  const u=Math.min(1,(T-GKF.t)*6),[x,y,w,h]=gkfXY();c.save();c.globalAlpha=Math.min(u,(7-T+GKF.t)*2);
  c.setLineDash([9,8]);L(c,el(GKF.x+14,GKF.y+4,40,13),'#fff8ee',4);c.setLineDash([]);
- c.translate(x,y);c.scale(.7+.3*u,.7+.3*u);S(c,P(`M${-w+22},${h-6}L${-w+4},${h+24}L${-w+52},${h-6}Z`),'#fffdf7',5);S(c,rr(-w,-h,w*2,h*2,24),'#fffdf7',5);F(c,P(`M${-w+25},${h-8}L${-w+11},${h+14}L${-w+48},${h-8}Z`),'#fffdf7');
+ const K=warnaB(null);if(!GKF.q)GKF.q=bentukB(w*2,h*2,-w+34);c.translate(x,y);c.scale(.7+.3*u,.7+.3*u);c.save();c.translate(0,h+17);kertasB(c,GKF.q,K);c.restore();
  c.save();c.translate(-w+38,0);ikon(c,'ui:alg_'+S_.glt.a,52);c.restore();
  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#4b2136';c.font='400 25px "Cherry Bomb One",sans-serif';c.fillText('Gali di sini',-w+70,1);c.fillStyle='#8a5f72';c.font='600 17px Fredoka,sans-serif';c.fillText(`Sisa ${sisaG()} kali`,-w+70,22);c.restore()}
 {const Y=ADEGAN.yard,d=Y.down,g_=Y.draw,m=Y.masuk;

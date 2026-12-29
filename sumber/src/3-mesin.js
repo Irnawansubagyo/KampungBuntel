@@ -144,11 +144,25 @@ function partikel(c,dt){PA=PA.filter(p=>(p.t+=dt)<p.l);for(const p of PA){p.vy+=
   else if(p.k==='bulu')F(c,el(0,0,p.r,p.r*.35),'#fff3e0');else if(p.k==='cincin'){L(c,el(0,0,p.r*(1+u*2),p.r*.4*(1+u*2)),p.c||'#fff',4)}
   else if(p.k==='teks'){c.globalAlpha=1;c.font='400 32px "Cherry Bomb One",sans-serif';/* muncul membal, hilang mengecil, dan tidak pernah kepotong tepi layar */const w=c.measureText(p.x_).width/2+9,z=p.t<.22?1+2.7*Math.pow(p.t/.22-1,3)+1.7*Math.pow(p.t/.22-1,2):Math.min(1,(p.l-p.t)/.16);if(w*2<VW)c.translate(clamp(p.x,cam.x+w,cam.x+VW-w)-p.x,0);c.scale(Math.max(.01,z),Math.max(.01,z));c.textAlign='center';c.lineJoin='round';c.lineWidth=9;c.strokeStyle='#4b2136';c.strokeText(p.x_,0,0);c.fillStyle=p.c;c.fillText(p.x_,0,0)}
   else ikon(c,p.k,p.r);c.restore()}}
-function balon(c,p){if(p===me)gambarTitah(c);const s=p.say;if(!s||DLG)return;const u=Math.min(1,s.t*7)*Math.min(1,(s.d-s.t)*7);
-  if(s.x==='...'){// cuma titik tiga: balon pil kecil, titiknya naik turun bergantian
-    c.save();c.translate(clamp(p.x,cam.x+48,cam.x+VW-48),p.y-p.z-(p.d.t==='kelinci'?262:p.wear&&p.wear.head?246:226)*p.s);c.scale(u,u);S(c,P('M-9,14L0,34L11,14Z'),'#fffdf7',4);S(c,rr(-39,-20,78,40,20),'#fffdf7',4);F(c,P('M-8,12L0,29L10,12Z'),'#fffdf7');for(let i=0;i<3;i++)F(c,el((i-1)*18,-Math.max(0,sin(s.t*7-i*.9))*5,5.2),'#7f61c4');c.restore();return}
-  c.save();c.font='800 21px Fredoka,sans-serif';if(!s.ln){s.ln=[];let l='';for(const w of s.x.split(' ')){if(l&&c.measureText(l+' '+w).width>240){s.ln.push(l);l=w}else l=l?l+' '+w:w}s.ln.push(l);s.w=Math.max(...s.ln.map(l=>c.measureText(l).width))+36;s.h=s.ln.length*27+22}
-  const hy=p.y-p.z-(p.d.t==='kelinci'?256:p.wear.head?236:216)*p.s,x=clamp(p.x,cam.x+s.w/2+10,cam.x+VW-s.w/2-10),y=Math.max(hy,H-VH+s.h+130);c.translate(p.x,y);c.scale(u,u);c.translate(x-p.x,0);const q=rr(-s.w/2,-s.h-14,s.w,s.h,20),e=clamp(p.x-x,-s.w/2+24,s.w/2-24);q.addPath(pg(e-12,-16,e+12,-16,e,4));c.globalAlpha=.22;c.save();c.translate(0,6);F(c,q,'#4b2136');c.restore();c.globalAlpha=1;F(c,q,'#fffdf6');c.fillStyle='#4b2136';c.textAlign='center';s.ln.forEach((l,i)=>c.fillText(l,0,-s.h-14+32+i*27));c.restore()}
+// BALON UCAPAN: digambar seperti benda di dunianya, bukan seperti tombol. Bentuknya lembut, ada bayangan tepi,
+// kertasnya ketularan warna badan yang bicara, dan ikut cahaya sore serta malam. Titik (0,0) = ujung ekor di atas kepala.
+const warnaB=p=>{const d=p&&p.d,W=d?(d.wg?warnaW(d.w):WARNA[d.w]||WARNA.lapis)[0]:'#e9a23b',o=['desa','yard','tamu'].includes(sceneName)?1:.6,h=S_?S_.tod:12,n=Math.round(gelap(h)*20)/20*o,r=h>16&&h<19.5?Math.round(sin((h-16)/3.5*PI)*10)/10*o:0;
+  return[mix(mix(mix('#fff7e8',W,.13),'#ffb48a',r*.24),'#a394dd',n*.36),mix('#43182f',W,.1),W]};
+function bentukB(w,h,e){const a=w/2,b=h/2,r=Math.min(26,b),y0=-h-17,y1=-17,m=y0+b,t=e>0?1:-1;
+  return new Path2D(`M${-a},${m}Q${-a},${y0+2} ${-a+r},${y0+2}Q0,${y0-5} ${a-r},${y0}Q${a},${y0} ${a+2},${m}Q${a},${y1} ${a-r},${y1}Q${(a-r+e)/2+7},${y1+3} ${e+13},${y1+1}Q${e+6*t+3},${y1+9} ${e+t*2},0Q${e-7},${y1+10} ${e-12},${y1+2}Q${(-a+r+e)/2-6},${y1+3} ${-a+r},${y1-1}Q${-a-2},${y1-1} ${-a},${m}Z`)}
+function kertasB(c,q,K){c.save();c.translate(0,5);c.globalAlpha*=.16;F(c,q,'#43182f');c.restore();S(c,q,K[0],5)}
+let KTB=[],ktbT=-1;// tempat balon yang sudah digambar di bingkai ini, supaya balon berikutnya tidak menimpa
+function balon(c,p){if(p===me)gambarTitah(c);const s=p.say;if(!s||DLG)return;
+  const t3=s.x==='...',v=s.t*5.5,u=(v<1?1-Math.pow(1-v,3)*(1-v*1.4):1)*clamp((s.d-s.t)*7,0,1);if(u<=.01)return;c.save();c.font='700 21px Fredoka,sans-serif';
+  if(!s.ln){s.ln=[];let l='';for(const w of s.x.split(' ')){if(l&&c.measureText(l+' '+w).width>240){s.ln.push(l);l=w}else l=l?l+' '+w:w}s.ln.push(l);s.w=t3?84:Math.max(...s.ln.map(l=>c.measureText(l).width))+40;s.h=t3?42:s.ln.length*26+22}
+  const hy=p.y-p.z-(p.d.t==='kelinci'?250:p.wear.head?232:212)*p.s,x=clamp(p.x,cam.x+s.w/2+10,cam.x+VW-s.w/2-10),y=Math.max(hy,H-VH+s.h+134),e=Math.round(clamp(p.x-x,-s.w/2+30,s.w/2-30)/3)*3,K=warnaB(p);
+  if(ktbT!==T){ktbT=T;KTB=[]}let nk=0;for(let i=0;i<KTB.length;i++)for(const b of KTB)if(abs(b.x-x)<(b.w+s.w)/2+4&&y-nk>b.a-4&&y-nk-s.h-22<b.b)nk=y-b.a+2;if(y-nk<H-VH+s.h+134)nk=0;
+  s.nk=s.nk===undefined?nk:lerp(s.nk,nk,.16);KTB.push({x,w:s.w,a:y-nk-s.h-22,b:y-nk});
+  if(s.qe!==e){s.qe=e;s.q=bentukB(s.w,s.h,e)}
+  // muncul dan bergoyang dari ujung ekornya, jadi terasa menempel ke yang bicara
+  c.translate(x+e,y-s.nk);c.rotate(sin(s.t*2.1)*.014);c.scale(u,u*(1+sin(s.t*3.3)*.008));c.translate(-e,0);kertasB(c,s.q,K);
+  if(t3)for(let i=0;i<3;i++)F(c,el((i-1)*19,-38-Math.max(0,sin(s.t*7-i*.9))*6,5.6),mix(K[2],'#43182f',.5));
+  else{c.fillStyle=K[1];c.textAlign='center';s.ln.forEach((l,i)=>c.fillText(l,0,-s.h-17+31+i*26))}c.restore()}
 
 // ---------------- WAKTU, LANGIT ----------------
 const LG=[[0,'#1d2456','#48448c'],[4.6,'#1d2456','#48448c'],[6,'#f0967f','#ffd9a0'],[8,'#5fbdea','#d5f3ff'],[15.5,'#5fbdea','#d5f3ff'],[17.4,'#e66b86','#ffc67c'],[19,'#33307a','#8a5a9c'],[21,'#1d2456','#48448c'],[24,'#1d2456','#48448c']];
