@@ -91,7 +91,7 @@ function isiDenahD(k){const b=BP[k],M=RMH[b.rm],m=majuBP(k),l=langkahBP(k),on=S_
  return`<button class="blk" data-a="dnh|semua">‹ Semua denah</button><div class="dnb"><canvas data-dn="bp|${k}" data-t="${Math.min(230,innerHeight*.3|0)}"></canvas></div>
  <div class="dnj"><h3>${b.n}</h3><span class="lbl">${lbl(b.gy,'ok')}${lbl(M.n)}${lbl(Z.length+' ruangan')}</span><p>${b.t}</p></div>
  <div class="dna"><div>${ic('ui:suasana')}<b>${ss}</b><small>Suasana kalau jadi${ss>kini?`, sekarang ${kini}`:''}</small></div><div>${ic('ui:koin')}<b>${rb(m.uang)}</b><small>Koin yang masih dibutuhkan</small></div></div>
- ${m.c||on?`<div class="dnm"><b>${m.c} dari ${m.n} langkah</b>${barMj(m)}</div>`:''}
+ ${m.c||on?`<div class="dnm"><b>${m.c} dari ${m.n} langkah</b>${barMj(m)}${on?`<span class="tbm">${tbGantung('bp',0)}<button data-a="dnh|misi" style="background:#fff">Buka misi</button></span>`:''}</div>`:''}
  <div class="dns${l.jadi?' jd':''}">${ic(l.ic)}<span><small>${l.jadi?'Selesai':'Langkah berikutnya'}</small><b>${l.t}</b>${l.s?`<small>${l.s}</small>`:''}</span>${l.a?`<button data-a="${l.a}" ${l.k&&!tk?'disabled':''}>${l.k?ic('ui:koin'):''}${l.k&&!tk?'Toko tutup':l.b}</button>`:''}</div>
  <div class="aksi dua"><button class="kue" data-a="dnh|dalam|${k}">Lihat jadinya</button>${on?`<button class="kue" data-a="dnh|lepas">Batal, ganti denah</button>`:`<button class="kue utama" data-a="dnh|pilih|${k}">Jadikan impian</button>`}</div>
  ${m.di?'':`<h3 class="bbj">Rumahnya</h3><ul class="syr">${m.pn?`<li class="ok">${ic('rm:'+b.rm)}<b>Punya</b><small>tinggal ditempati</small></li>`:syaratR(b.rm).map(([i,t,o,n])=>`<li class="${o?'ok':''}">${ic(i)}<b>${t}</b><small>${n}</small></li>`).join('')}</ul>`}
@@ -101,6 +101,7 @@ function isiDenahD(k){const b=BP[k],M=RMH[b.rm],m=majuBP(k),l=langkahBP(k),on=S_
 const DN_={
  lihat(k){BPK=k;lembar.segar();$('#isi').scrollTop=0},semua(){BPK=null;lembar.segar();$('#isi').scrollTop=0},
  pilih(k){S_.imp=k;gantung('bp:0',1);X.naik();toast(`${BP[k].n} jadi rumah impianmu! Langkahnya dipin di kiri atas.`,1)},
+ misi(){tutup.f=null;tutup();bukaPin()},
  lepas(){S_.imp='';if(S_.pin==='bp:0')S_.pin='';simpan();hud();DN_.semua()},
  beli(k){if(!lagiBuka('toko'))return void toast(tutupT('toko'));AKSI.beli(k)},
  rumah(k){bukaRumah(jenisR(BP[k].rm),BP[k].rm)},

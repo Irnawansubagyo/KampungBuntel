@@ -79,7 +79,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 const tbGantung=(j,i)=>`<button class="gt${S_.pin===j+':'+i?' on':''}" data-a="gantung|${j}|${i}">${S_.pin===j+':'+i?'Lepas pin':'Pin misi'}</button>`;
 const kartuM=(q,j,i,h)=>{const d=isiT(q),s=q.c>=q.n,sp=j!=='ac'&&beresQ(q);return`<div class="tg${sp?' siap':s?' sls':''}">${ic(s?'ui:cek':d[4])}<span><b>${esc(d[0])} ${q.c}/${q.n}</b><i><u style="width:${q.c/q.n*100}%"></u></i>${s?'':`${bantuan()?`<p>${esc(hintOf(q).t())}</p>`:''}<span class="tbm">${bantuan()?`<button class="tj" data-a="tunjuk|${j}|${i}">Tunjukkan</button>`:''}${tbGantung(j,i)}</span>`}</span>${sp?tbAmbil(j+'|'+i,...HADIAH[j]):s&&j!=='ac'?'<em class="sdh">Sudah diambil</em>':`<em>${h}</em>`}</div>`};
 const upah=(k,p)=>`<span style="display:grid;gap:4px"><span style="display:flex;gap:4px;align-items:center">${ic('ui:koin')}${k}</span>${p?`<span style="display:flex;gap:4px;align-items:center">${ic('ui:bintang')}${p}</span>`:''}</span>`;
-function isiMisi(t){gantiMisi();return barKlaim()+(t==='hr'?kartuN():'')+isiMisi0(t)}
+function isiMisi(t){gantiMisi();return barKlaim()+(S_.pin==='bp:0'&&S_.imp?`<div class="tg">${ic('ui:denah')}<span><b>Rumah impian: ${BP[S_.imp].n}</b><span class="tbm"><button data-a="denah" style="background:#fff">Lihat</button>${tbGantung('bp',0)}</span></span></div>`:'')+(t==='hr'?kartuN():'')+isiMisi0(t)}
 // kotak dan peti: belum beres, siap dibuka, sudah diambil
 const kotakT=(m,id,p,a,b,c)=>{const sp=m.ok&&!m.a;return`<div class="kotak${sp?' siap':''}">${ic(m.ok&&m.a?'ui:cek':'ui:peti')}<span><b>${sp?b[0]:m.ok?c[0]:a[0]}</b>${sp?b[1]:m.ok?c[1]:a[1]}</span>${sp?tbAmbil(id,0,p,'Buka'):''}</div>`};
 function isiMisi0(t){
@@ -95,7 +95,8 @@ const MTAB=[['ut','Cerita'],['hr','Harian'],['mg','Mingguan'],['ms','Musim'],['r
 function bukaMisi(t){lembar('Buku catatan',MTAB,isiMisi,t||'ut');const g=()=>{const e=$('.tgg button')||$('.tgg div:not(.dah)');e&&$('.tgg')&&($('.tgg').scrollLeft=Math.max(0,(e.closest('.tgg>div')).offsetLeft-$('.tgg').offsetLeft-60))};if(t==='ms')g();else $('#sheet .tab').addEventListener('click',()=>setTimeout(g,0),{once:false,signal:(bukaMisi.b&&bukaMisi.b.abort(),bukaMisi.b=new AbortController()).signal})}
 const misiSiapRT=()=>{const p=terpin();return p&&p.q&&p.q.e==='rt'&&!kurangRT()?'rt':S_.pin&&!S_.pin.startsWith('c')?S_.pin.slice(0,2).replace('mb','mg'):undefined};
 // tombol misi: yang digantung dari kalender dibuka di kalendernya
-const bukaPin=()=>{if(S_.pin==='bp:0'&&S_.imp)return bukaDenah(S_.imp);const kb=klaimBuku()[0],t=terpin()?misiSiapRT():kb&&kb.tab;t==='bl'?bukaKabar('bln'):t==='ac'?bukaKabar('kal'):bukaMisi(t||undefined);const e=$('#isi .gt.on');e&&e.scrollIntoView({block:'center'})};
+// dari kartu pin (hudnya = 1) denah yang dipin langsung dibuka; dari tombol Misi selalu ke buku catatan, supaya misi lain tetap bisa dipin
+const bukaPin=hudnya=>{const bp=S_.pin==='bp:0'&&S_.imp;if(bp&&hudnya)return bukaDenah(S_.imp);const kb=klaimBuku()[0],t=terpin()&&!bp?misiSiapRT():kb&&kb.tab;t==='bl'?bukaKabar('bln'):t==='ac'?bukaKabar('kal'):bukaMisi(t||undefined);const e=$('#isi .gt.on');e&&e.scrollIntoView({block:'center'})};
 const barisBantu=()=>bantuan()?`<div class="btu on">${ic('ui:bantu')}<span><b>Petunjuk nyala</b>Sisa ${bantuSisa()} menit.</span></div>`:'';
 AKSI.bantu=()=>{iklan().then(ok=>{if(!ok)return;S_.bantu=Date.now()+36e5;simpan();hud();X.naik();toast('Petunjuk nyala satu jam!',1);if(!$('#lapis').hidden)lembar.segar()})};
 // ---------- tab cerita ----------
