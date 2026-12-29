@@ -5568,6 +5568,19 @@
 "Tulis namanya": "Type a name",
 ". Rekor baru!": ". New record!",
 "Butuh internet sekali untuk mengambil bahasa Inggris.": "You need internet once to get English.",
+"Naik level!": "Level up!",
+"Bonusnya nunggu di buku catatan.": "Your bonus is waiting in the notebook.",
+"Lingkaran di atas itu keadaannya. Kalau isinya menyusut, berarti minta diurus.": "The circles up top show how your Buntel is doing. When one shrinks, it needs some care.",
+"Boleh juga seleramu.": "Not bad, your taste.",
+"Taruh situ. Pas.": "Leave it there. Perfect.",
+"Ini buat aku. Semua.": "This is mine. All of it.",
+"Wah, baru!": "Ooh, new!",
+"Aku duluan yang nyoba.": "I get to try it first.",
+"Ini buat aku, kan?": "This is for me, right?",
+"…buat aku?": "…for me?",
+"…boleh dipegang?": "…can I touch it?",
+"Bagus.": "Nice.",
+"{0}Buang basi": "{0}Toss spoiled",
 "__sama": [
 "!denah",
 "!siap",
@@ -5800,6 +5813,8 @@
 "translate(0,0) rotate(0)",
 "translate({0}px,{1}px) rotate({2}deg)",
 "translate({0}px,{1}px) scale({2}) rotate({3}deg)",
+"translateX({0}px)",
+"translateY(0) scale(1.06,.92)",
 "tv tvlebar radio telepon pengeras jam",
 "{0}sw.js"
 ]

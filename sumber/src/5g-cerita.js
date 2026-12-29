@@ -83,7 +83,7 @@ function crtTerima(k){const a=S_.crt[k],d=crtDef(k);if(!d||a.s)return;a.g=d.g.ma
 function crtMulaiLangkah(k){const a=S_.crt[k],d=crtDef(k),q=d.g[a.g[a.l][2]];if(q&&q[3]&&q[3].beri){beri(q[3].beri);const h=q[3].beri;toast(h.it?ITEM[h.it].n+' masuk gudang.':h.fd?`Dapat ${h.fn||2} ${FOOD[h.fd].n}.`:'+'+h.koin+' koin.',1)}simpan();hud()}
 function crtEmit(ev,n){let ada=0;for(const k of WARGA){const a=S_.crt[k];if(a.s!==1)continue;const q=a.g[a.l];if(!q||q[0]!==ev)continue;ada=1;a.c=Math.min(q[1],a.c+n);if(a.c<q[1])continue;S_.koin+=3;S_.hri.m+=3;xp(5);X.menang();const t=catatan(k,a.l);a.l++;a.c=0;
   if(a.l>=a.g.length){a.s=2;jeda(.9).then(()=>toast(`Beres! Balik ke ${nW(k)}, ya.`,1))}
-  else{const x=catatan(k,a.l);jeda(.9).then(()=>toast('Lanjut: '+x,1));crtMulaiLangkah(k)}}
+  else{const x=catatan(k,a.l);terpin()&&S_.pin==='c:'+k||jeda(.9).then(()=>toast('Lanjut: '+x,1));crtMulaiLangkah(k)}}
  return ada}
 const kunciPeti=()=>WARGA.filter(k=>S_.kunci[k]).length;
 
