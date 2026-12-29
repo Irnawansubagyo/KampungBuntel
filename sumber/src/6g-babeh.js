@@ -11,36 +11,36 @@ ITEM.kursibabeh={n:'Kursi Mpok Nur',p:0,lv:1,ms:'bbh',t:['nyaman','jadul'],w:118
 const bbhBaru=()=>({i:0,h:0,r:0,b:'',pm:0,st:0});
 const bersihBbh=(s,bl)=>{const o=bbhBaru();if(!s||typeof s!=='object')return o;o.i=bl(s.i,0,0,1e6);o.h=bl(s.h,0,0,1e6);o.r=bl(s.r,0,0,1e6);o.b=s.b==='rokok'?'permen':typeof s.b==='string'&&Object.prototype.hasOwnProperty.call(TTB,s.b)?s.b:'';o.pm=bl(s.pm,0,0,99);o.st=s.st?1:0;return o};
 // ---------- obrolan: cerita Mpok Nur dan Ridho nyelip di antara obrolan biasa, digilir satu-satu ----------
-const OBB=['Duduk, duduk. Kopinya tinggal ampas, tapi masih ada rasanya.','Hari ini rame. Yang lewat rame, yang beli kagak.','Radio Babeh cuma nangkep satu siaran. Untung lagunya enak.','Tadi ada ayam numpang neduh. Babeh suruh bayar, dia kabur.','Pinggang Babeh bunyi. Bukan tanda hujan, itu tanda umur.','Kemarin Babeh main catur lawan Pak Kumis. Seri. Dua-duanya ketiduran.','Kursi ini umurnya lebih tua dari kamu. Lebih sopan juga.','Sandal Babeh hilang sebelah. Yang nyolong pasti kakinya satu.'];
+const OBB=['Duduk, duduk. Kopinya tinggal ampas, tapi masih ada rasanya.','Hari ini rame. Yang lewat rame, yang beli kagak.','Radio Babeh cuma nangkep satu siaran. Untung lagunya enak.','Tadi ada ayam numpang neduh. Babeh suruh bayar, dia kabur.','Pinggang Babeh bunyi. Bukan tanda hujan, itu tanda umur.','Kemarin Babeh main catur lawan Pak Kumis. Seri. Dua-duanya ketiduran.','Kursi ini umurnya lebih tua dari kamu. Lebih sopan juga.','Sandal Babeh hilang sebelah.'];
 const CRB=[['Mpok Nur, istri Babeh, kerja di Taiwan. Jagain nenek-nenek. Sudah lima tahun.','Babeh mah nggak kangen. Cuma tiap malam ngelihatin bulan. Katanya di sana bulannya sama.'],
- ['Anak Babeh, si Ridho, mondok di pesantren. Sudah hafal tiga juz. Babeh hafalnya jadwal dangdut.'],
- ['Tiap Minggu malam Mpok Nur nelepon. Babeh mandi dulu. Padahal cuma suara.'],
+ ['Anak Babeh, si Ridho, mondok di pesantren. Sudah hafal tiga juz. Babeh hafalnya hipdut.'],
+ ['Tiap Minggu malam Mpok Nur nelepon. Waktu terbaik Babeh itu.'],
  ['Kemarin Babeh jenguk Ridho. Sekarang lebih tinggi dari Babeh.','Babeh cuma bilang: kok kurusan. Padahal mau bilang bangga. Nyangkut di kumis.'],
  ['Mpok Nur kalau nelepon nangisnya ditahan. Babeh pura-pura sinyalnya jelek.'],
- ['Kata Ridho makanan di pondok enak. Tapi suaranya kayak orang kangen masakan rumah. Babeh bisanya masak air.'],
- ['Mpok Nur kirim surat: "Bang, uangnya buat sekolah Ridho dulu, sisanya buat genteng. Jangan beli burung terus."','Babeh nurut. Burungnya cuma empat. …Lima.'],
+ ['Kata Ridho makanan di pondok enak. Tapi suaranya kayak orang kangen masakan rumah.'],
+ ['Mpok Nur kirim surat: "Bang, uangnya buat sekolah Ridho dulu, sisanya buat genteng. Jangan mancing terus."','Babeh nurut.'],
  ['Ridho kalau pulang, ngaji Subuh, satu gang bangun. Nggak ada yang protes. Suaranya adem.'],
  ['Di Taiwan lebih cepat sejam. Jadi Mpok Nur sudah kangen duluan. Babeh nyusul.'],
- ['Tadi pagi sandal Babeh sudah dibalikin arahnya, biar gampang dipakai. Ridho lagi pulang. Itu Babeh yang ngajarin.'],
- ['Pagar rumah sudah Babeh cat dua kali. Biar pas Mpok Nur pulang, dia kira rumah baru.'],
+ ['...'],
+ ['Pagar rumah sudah Babeh cat dua kali. Biar pas Mpok Nur pulang, dia kira rumah baru. xixi'],
  ['Mpok Nur bilang, nanti kalau pulang, kita buka warung berdua. Ridho yang bikin papan namanya.','Babeh bagian nyicip.']];
 const JWB=['Iya, Beh','Sehat-sehat, Beh','Semangat, Beh','Salam buat mereka, Beh'];
 const ceritaB=()=>CRB[S_.bbh.i++%CRB.length];
 // selipan sesudah izin: kadang nyeletuk soal ijazah, kadang cerita keluarganya
-const selaB=()=>{const r=R();return!S_.skl.l&&r<.3?['Ijazah aja belum punya, apa yang mau dititip? Sekolah dulu sana, kalau sempat.']:r>.65?ceritaB():[]};
+const selaB=()=>{const r=R();return!S_.skl.l&&r<.3?[`jangan keasyikan kerja, sampai kamu lupa pendidikan yaa ${S_.nama}. penting itu!`]:r>.65?ceritaB():[]};
 AKSI.babeh=()=>{const q=S_.bbh;tutup.f=null;tutup();const my=tok,br=q.h!==S_.hg,t=[pick(OBB),...ceritaB()];if(br){q.h=S_.hg;naik('sosial',6);xp(3)}simpan();hud();dialog({ic:'np:babeh',nm:'Babeh Jali',t,b:[['',pick(JWB)]]}).then(()=>{if(tok===my)bukaKerja('jalan')})};
 const kartuBbh=()=>`<button class="bbk" data-a="babeh">${ic('ui:kopisas')}<span><b>Ngobrol sama Babeh</b>Duduk sebentar, ngopi dulu.</span></button>`;
 // ---------- titipan ----------
 // tiap hari beda: k -> [nama, harga, kata Babeh waktu nitip, kata Babeh waktu terima]
 const TTB={permen:{n:'permen jahe',p:5,m:'Boleh. Tapi beliin Babeh permen jahe dulu di warung Mang Udin. Tenggorokan kering, habis marahin orang.',z:['Nah. Angetnya sampai ke niat baik.','Kecut. Kayak muka Babeh. Tapi enak.']},
- kopisas:{n:'kopi saset',p:6,m:'Izin sih gampang. Kopi Babeh habis, nih. Tolong ke warung Mang Udin sebentar. Yang ada gambarnya cangkir.',z:['Mantap. Sekarang Babeh bisa melek sampai Zuhur.','Satu saset buat tiga gelas. Rahasia, ya.']},
- minyakangin:{n:'minyak angin',p:8,m:'Boleh. Beliin Babeh minyak angin dulu. Kemarin duduk dekat kipas. Badan sudah nggak kayak dulu.',z:['Wah, segar. Satu lapak jadi bau kakek-kakek.','Dioles dikit di pelipis. Eh, kena mata. Aduh.']},
+ kopisas:{n:'kopi saset',p:6,m:'Izin sih gampang. Kopi Babeh habis, nih. Tolong ke warung Mang Udin sebentar, beliin kopi saset yg satset yaa...',z:['Mantap. Sekarang Babeh bisa melek sampai Zuhur.','Cakep nih, makasih yaa {n}.']},
+ minyakangin:{n:'minyak angin',p:8,m:'Boleh. Beliin Babeh minyak angin dulu. Kemarin duduk dekat kipas. Badan sudah nggak kayak dulu.',z:['Wah, segar. Satu lapak jadi bau kakek-kakek.','Dioles dikit di pelipis. Eh, kena mata. Aduh. Aduh.']},
  koran:{n:'koran pagi',p:4,m:'Boleh, tapi beliin koran dulu di Mang Udin. Babeh mau lihat jadwal kereta. Sama gambarnya.',z:['Ini koran kemarin. Nggak apa-apa. Beritanya sama aja.','Kacamata Babeh mana, ya? Ya sudah, dilihat gambarnya aja.']}};
 const TTBK=Object.keys(TTB),ttbHari=()=>TTBK[acakTetap('ttb'+S_.hg+S_.id)*TTBK.length|0],titipan=()=>S_.bbh.r===S_.hg;
 AKSI.ttb=k=>{if(!titipan()||S_.bbh.b||k!==ttbHari()||!bayar(pajak(TTB[k].p)))return;S_.bbh.b=k;X.koin();toast(pick(['Mang Udin: "Buat Babeh, ya? Kapan bayar utangnya, coba tanyain."','Mang Udin: "Bilangin Babeh, kembaliannya permen."']));simpan();lembar.segar()};
 const pitaTtb=()=>{if(!titipan())return'';const b=S_.bbh.b,k=ttbHari();return`<div class="ttb">${ic('np:babeh')}<span><b>Titipan Babeh</b>${b?'Sudah dibeli. Bawa ke lapaknya.':`Babeh titip ${TTB[k].n}.`}</span>${b?'':`<button data-a="ttb|${k}">${ic('ui:'+k)}<em>${ic('ui:koin')}${pajak(TTB[k].p)}</em></button>`}</div>`};
 // dipanggil dari minta izin. Balikannya kalimat sesudah titipannya diterima
-function terimaTtb(){const q=S_.bbh,k=q.b;q.b='';q.r=0;q.pm++;naik('sosial',6);if(!q.st&&q.pm>=6){q.st=1;catatH('np:babeh','Babeh nraktir balik.');xp(30);X.naik();beriK({koin:20});return['Enam kali kamu Babeh suruh-suruh, nggak sekali pun ngeluh. Ngeluhnya di belakang, ya?','Nih, dua puluh. Bukan upah. Babeh lagi pengin aja.','Kata Mpok Nur, orang yang mau disuruh ke warung itu harus dijaga.']}return[pick(TTB[k].z)]}
+function terimaTtb(){const q=S_.bbh,k=q.b;q.b='';q.r=0;q.pm++;naik('sosial',6);if(!q.st&&q.pm>=6){q.st=1;catatH('np:babeh','Babeh nraktir balik.');xp(30);X.naik();beriK({koin:20});return['Enam kali kamu Babeh suruh-suruh, nggak sekali pun ngeluh. Ngeluhnya di belakang, ya?','Nih, dua puluh. Bukan upah. Babeh lagi pengin aja.','Cakep.']}return[pick(TTB[k].z).replace('{n}',S_.nama)]}
 // ---------- KABUR: tiga macam, diacak tiap ketahuan. Peluang lolosnya kira-kira satu dari lima ----------
 const benda=[c=>{S(c,P('M-20,-34H20L15,0H-15Z'),'#3f8fd8',5);L(c,P('M-20,-34q20,-20 40,0'),'#d6dde8',3)},c=>{for(const x of[-22,22])S(c,rr(x-4,-26,8,26,2),'#8a5430',3);S(c,rr(-34,-36,68,12,3),'#c98d52',5)},c=>{S(c,el(0,-20,24,20),'#d2693f',6);S(c,rr(-20,-46,40,10,4),'#b5532c',4);F(c,el(0,-52,16,10),'#5fae4c')},c=>{c.scale(.62,.62);drawAyam(c,{x:0,y:0,z:0,dir:-1,t:T,s:1,run:1})}];
 const KBR={

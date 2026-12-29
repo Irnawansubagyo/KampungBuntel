@@ -47,7 +47,7 @@ let JML=50,PNJ=null,JMN=null,JRM=null;
 const kepalaK=()=>`${ic('np:jamin')}<div><h2>Koperasi</h2><span class="lv">Bang Jamin, dijamin jujur</span></div>`;
 const duaUang=()=>`<div class="dmt">${[['ui:koin','Tunai',S_.koin],['ui:bank','Saldo',S_.bank]].map(([i,n,v])=>`<div>${ic(i)}<span>${n}<b>${rb(v)}</b></span></div>`).join('')}</div>`;
 const bariK=(i,b,t,a='')=>`<div class="brk">${ic(i)}<span><b>${b}</b>${t}</span>${a}</div>`;
-function bukaKop(tab){if(DLG)return;if(!cekBuka('koperasi'))return;if(!S_.kop){S_.kop=1;simpan();dialog({ic:'np:jamin',nm:'Bang Jamin',t:['Selamat datang di Koperasi Kampung! Saya Bang Jamin. Dijamin.','Di sini bisa nabung, gadai barang, pinjam uang, sampai jual rumah.','Uang yang ditabung aman dari tuyul. Tuyulnya takut sama saya.'],b:[['','Oke, Bang']]}).then(()=>bukaKop(tab));return}
+function bukaKop(tab){if(DLG)return;if(!cekBuka('koperasi'))return;if(!S_.kop){S_.kop=1;simpan();dialog({ic:'np:jamin',nm:'Bang Jamin',t:['Selamat datang di Koperasi Kampung! Saya Bang Jamin.','Di sini bisa nabung, gadai barang, pinjam uang, sampai jual rumah.','Uang yang ditabung aman dari tuyul. Tuyulnya takut sama saya.'],b:[['','Oke, Bang']]}).then(()=>bukaKop(tab));return}
   PNJ=JRM=null;lembar('Koperasi',[['tab','Tabungan'],['gad','Gadai'],['pin','Pinjam'],['rum','Jual rumah']],t=>{if(t!=='pin')PNJ=null;if(t!=='rum')JRM=null;return{tab:isiTabung,gad:isiGadai,pin:isiPinjam,rum:isiJual}[t]()},tab,kepalaK)}
 function isiTabung(){const ju=JML==='semua',st=ju?S_.koin:JML,tr=ju?S_.bank:JML;return`${duaUang()}
   <div class="sub jml">${[20,50,200,'semua'].map(n=>`<button data-a="kop|jml|${n}" class="${n===JML?'on':''}">${n==='semua'?'Semua':n}</button>`).join('')}</div>

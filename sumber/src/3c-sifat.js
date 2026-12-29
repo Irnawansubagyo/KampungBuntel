@@ -60,7 +60,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>.nbb{display:grid;grid-temp
 // ---------- tidur ----------
 let TDR=null;
 const MIMPI=[['Mimpi: jadi presiden klepon.','fd:klepon'],['Mimpi: dikejar ayam. Ayamnya naik motor.','ui:halaman'],['Mimpi: menang lomba tidur. Juara dua.','ui:krupuk'],['Mimpi: hujan bakso.','fd:bakso'],['Mimpi: kamu jadi kecil, dia yang gede.','ui:aku'],['Mimpi: Mbah Lele minta maaf.','ui:pancing'],['Mimpi: punya kursi lebih tinggi dari Bu RT.','it:kursi'],['Mimpi: bisa terbang, tapi males.','em:terbang'],['Mimpi: ada pisang goreng yang nggak habis-habis.','fd:pisang'],['Mimpi: rapat sama nyamuk.','ui:ngobrol']];
-const MIMPI0=[['Mimpi: hujan. Terus ada payung.','ui:hujan'],['Mimpi: pisang goreng.','fd:pisang'],['Dia ngigau: “…jangan pergi.”','ui:senang']];
+const MIMPI0=[['Mimpi: hujan. Terus ada payung.','ui:hujan'],['Mimpi: klepon.','fd:klepon'],['Dia ngigau: “…jangan pergi.”','ui:senang']];
 function alasTidur(){const a=alasT();if(S_.rm==='kolong')a.q*=.7;return a}
 function alasT(){const k=sifat(),L_=S_.items,kd=L_.find(i=>i.k==='petik'),ks=L_.find(i=>ITEM[i.k].use==='tidur'),sf=L_.find(i=>/sofa|balebale/.test(i.k)),tk=L_.find(i=>i.k==='tikar'||i.k==='karpet');
  if(kd&&(k<2||!ks&&!sf&&!tk))return{it:kd,q:1.5,n:'di kardusnya'};if(kd&&ks&&R()<.34)return{it:kd,q:2.3,n:'di kardus',lucu:1};
