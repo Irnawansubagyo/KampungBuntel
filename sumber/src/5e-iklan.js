@@ -1,5 +1,5 @@
 // ===================================================================
-// IKLAN 5 DETIK sebelum petunjuk kebuka.
+// IKLAN 5 DETIK sebelum petunjuk kebuka atau upah digandakan.
 // Isinya iklan bohongan warga kampung. Kalau nanti punya akun iklan sungguhan,
 // isi window.IKLAN_ASLI dengan fungsi yang mengembalikan Promise (true = ditonton sampai habis).
 // ===================================================================
@@ -25,11 +25,12 @@ const KTSIAR=window.APK?'siaran warga':'iklan';
 document.body.insertAdjacentHTML('beforeend','<div id="iklan" role="dialog" aria-modal="true" aria-label="'+KTSIAR+'" hidden><section><canvas width="860" height="600"></canvas><div class="bar"><i></i></div><h2></h2><p></p><small></small><footer><span>'+(window.APK?'Siaran':'Iklan')+' warga<br>Kampung Buntel</span><button class="kue utama" disabled></button></footer></section></div>');
 UI.putar=c=>{S(c,rr(-40,-30,80,60,12),'#7f61c4',5);F(c,P('M-13,-17L20,0L-13,17Z'),'#fff8ee')};
 let iklT=-1;
-function iklan(){if(window.IKLAN_ASLI)return Promise.resolve(window.IKLAN_ASLI()).catch(()=>true);const w=$('#iklan');if(!w.hidden)return Promise.resolve(false);let i;do i=R()*IKLAN.length|0;while(i===iklT);iklT=i;const[n,s,k,wr,gb,or]=IKLAN[i],b=w.querySelector('button'),c=w.querySelector('canvas').getContext('2d'),t0=performance.now(),dur=(window.IKLAN_CEPAT||5)*1000;
+// t = tulisan tombol sesudah iklannya selesai
+function iklan(t_='Buka petunjuk'){if(window.IKLAN_ASLI)return Promise.resolve(window.IKLAN_ASLI()).catch(()=>true);const w=$('#iklan');if(!w.hidden)return Promise.resolve(false);let i;do i=R()*IKLAN.length|0;while(i===iklT);iklT=i;const[n,s,k,wr,gb,or]=IKLAN[i],b=w.querySelector('button'),c=w.querySelector('canvas').getContext('2d'),t0=performance.now(),dur=(window.IKLAN_CEPAT||5)*1000;
   w.querySelector('h2').textContent=n;w.querySelector('p').textContent=s;w.querySelector('small').textContent=k;w.hidden=false;b.disabled=true;[523,659,784,659,1047].forEach((f,j)=>nada(f,.2,'triangle',.2,0,j*.16));
   return new Promise(res=>{let hd=0,lalu=t0;const jln=t=>{if(w.hidden)return;requestAnimationFrame(jln);if(document.hidden)return;if(t-lalu>1000)hd+=t-lalu;lalu=t;const u=(t-t0-hd)/1000,sisa=dur/1000-u;
     c.setTransform(1,0,0,1,0,0);F(c,rr(0,0,860,600),wr);c.save();c.translate(430,330);c.rotate(u*.25);for(let j=0;j<14;j+=2){const a=j*TAU/14,q=(j+1)*TAU/14;F(c,pg(0,0,cos(a)*700,sin(a)*700,cos(q)*700,sin(q)*700),lt(wr,.16))}c.restore();
     c.save();c.translate(or?330:430,300+sin(u*3)*14);c.rotate(sin(u*2.2)*.09);const z=Math.min(1,u*3);c.globalAlpha=.25;F(c,el(0,0,190*z),'#fff');c.globalAlpha=1;ikon(c,gb,300*z);c.restore();
     if(or){c.save();c.translate(660,560-abs(sin(u*5))*44);const N=NPCD[or];c.scale(1.9*N.s,1.9*N.s);drawPet(c,mini(N,{noSh:1,eye:'happy',arm:1,t:u,tw:u*9,dir:-1,fx:-.4,mo:abs(sin(u*9))*.6}));c.restore()}
-    w.querySelector('.bar i').style.width=clamp(u/(dur/1000)*100,0,100)+'%';if(sisa>0)b.textContent='Tunggu '+Math.ceil(sisa);else if(b.disabled){b.disabled=false;b.textContent='Buka petunjuk';X.ting()}};
+    w.querySelector('.bar i').style.width=clamp(u/(dur/1000)*100,0,100)+'%';if(sisa>0)b.textContent='Tunggu '+Math.ceil(sisa);else if(b.disabled){b.disabled=false;b.textContent=t_;X.ting()}};
    requestAnimationFrame(jln);b.onclick=()=>{if(b.disabled)return;w.hidden=true;X.klik();res(true)}})}
