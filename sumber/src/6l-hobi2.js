@@ -90,9 +90,8 @@ HBG.globe={n:'Putar dunia',w:46,bg:'#3a3560',t:['Dunianya berputar.','Ketuk wakt
 // ---------- sambungkan ke barangnya ----------
 for(const k in HBG){const I=ITEM[k],b=I.use&&PAKE[I.use];I.use0=I.use;I.use='hobi'}
 PAKE.hobi=async(it,I,my)=>{if(!await deketin(it,I,my))return;X.pop();pilihHobi(it,I.use0?()=>pakai(it,I.use0):null)};
-Object.assign(EV,{hobi:['Main permainan hobi','it:gitar'],babeh:['Dengar cerita Babeh','np:babeh'],istimewa:['Masak hidangan istimewa','ui:wajan'],kartus:['Punya Kartu Sehat','ui:kartus']});
+Object.assign(EV,{hobi:['Main permainan hobi','it:gitar'],istimewa:['Masak hidangan istimewa','ui:wajan'],kartus:['Punya Kartu Sehat','ui:kartus']});
 Object.assign(HINT,{
  hobi:{s:'Ketuk barang hobi di rumah',t:()=>'Di rumah, ketuk barang hobi seperti gitar, piano, barbel, atau catur, lalu tekan Main. Belum punya? Beli di Toko, kategori hobi.',arah(){const b=diLembar('[data-a^="hobi|"]');if(b)return{el:b};if(sceneName==='hobi'||ke('home')||mode||me.path)return;const i=S_.items.find(i=>ITEM[i.k].use==='hobi');return i?pt(i.x,i.y-ITEM[i.k].h-10):{el:tDock('Hias')}}},
  istimewa:{s:'Masak sampai bintangnya penuh',t:()=>'Tekan Makan, lalu Masak. Potong di garisnya, bumbui sampai garis hijau, dan angkat waktu warnanya pas. Kalau semuanya bagus, jadinya istimewa.',arah(){if(sceneName==='dapurku'||ke('home'))return;return mode==='makan'?null:{el:tDock('Makan')}}},
- babeh:{s:'Papan kerja, ngobrol sama Babeh',t:()=>'Di Kampung, buka Peta, lalu Kerja. Di papan kerja tekan Ngobrol sama Babeh. Ceritanya nambah pelan-pelan, sesudah kamu bantu titipannya.',arah(){return ke('desa')?null:{el:tDock('Kerja')}}},
  kartus:{s:'Daftar di Puskesmas',t:()=>'Di Kampung, buka Peta, lalu Puskesmas. Kartu Sehat 30 koin seminggu, dan perawatannya jadi gratis.',arah(){return ke('desa')?null:{el:tDock('Peta')}}}});

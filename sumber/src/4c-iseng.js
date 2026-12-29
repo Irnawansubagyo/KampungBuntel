@@ -34,7 +34,7 @@ Object.assign(EMOT,{
  // kupu-kupu hinggap di hidung, geli, kabur kena bersin
  i_kupu:{is:1,d:5.6,f(p,t,dt,e){const D=p.dir;p.vr=0;if(t<2){p.eye='open';p.lx=D*(1-t/2);p.ly=-1+t*.75;p.mo=0;p.rot=0}else if(t<3.2){p.eye='wow';p.lx=0;p.ly=.6;p.mo=0;p.sq=-.02}else if(t<3.75){const u=(t-3.2)/.55;p.eye='closed';p.mo=u;p.rot=-D*u*.2;p.sq=-u*.1}else{const u=t-3.75;p.eye=u<.4?'kencang':'open';p.mo=u<.3?1:0;p.rot=D*.4*Math.max(0,1-u/.6)**2;p.lx=D;p.ly=-.8;p.mouth=u>.5?'sad':'smile';p.arm=u>.7&&u<1.6?.8:0}
    sekali(e,2,0,()=>kalimba(1319,0,.09));sekali(e,3.75,1,()=>{p.sv+=6;desis(.26,.5,1900);nada(430*p.pitch,.18,'triangle',.2,-230);tulis(p.x+D*108,p.y-128*p.s,'haciih!','#ffe27a')})},g(c,p,t){const D=p.dir,n=[p.fx*15,-112];let x,y,z=t*1.6;if(t<2){const u=t/2,v=u*u*(3-2*u);x=lerp(D*170,n[0],v)+sin(t*5)*16*(1-u);y=lerp(-250,n[1],v)+cos(t*7)*14*(1-u)}else if(t<3.75){x=n[0];y=n[1];z=t*.45}else{const u=t-3.75;x=n[0]+D*u*(150+u*90);y=n[1]-u*130+sin(t*13)*12;z=t*3;if(u>1.5)return}
-   c.save();c.translate(x,y);c.rotate(D*.2);c.scale(.7,.7);KUPU_(c,z);c.restore()}},
+   c.save();c.translate(x,y);c.rotate(D*.2);c.scale(.5,.5);KUPU_(c,z);c.restore()}},
  i_perut:{is:1,d:3.6,f(p,t,dt,e){p.vr=0;p.lx=0;p.ly=t>.5&&t<2.7?1:0;p.eye=t<.5?'open':t<1.5?'wow':t<2.7?'open':'happy';p.arm=t>1.5&&t<2.7?.12+.1*abs(sin(t*8)):0;p.sq=t<1.5?sin(clamp((t-.45)/1,0,1)*PI*3)*.035:0;p.mo=0;sekali(e,.45,0,()=>{for(let i=0;i<4;i++)nada(96+R()*34,.2,'triangle',.34,i%2?26:-22,i*.2);tulis(p.x+p.dir*40,p.y-150*p.s,'kruuuk','#ffe0a0')})}}});
 const KUPU_=kupuG('#ffb84a','#ff8a5c','#fff3ea');
 // pilihan iseng menurut sifat: [gerakan, sifat minimal, sifat maksimal, bobot]
