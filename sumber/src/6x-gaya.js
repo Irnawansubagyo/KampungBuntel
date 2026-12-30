@@ -1,8 +1,8 @@
 // ===================================================================
 // GAYA: baju tambahan (termasuk punggung), kostum, dan emot yang dibeli.
 // Pemain baru cuma punya 6 emot. Sisanya dibeli dengan koin di toko Mang Udin, tab Gaya.
-// Barang khusus (kostum dan emot heboh) bisa dibeli dengan koin ATAU uang asli.
-// Tombol uang asli baru muncul kalau window.BAYAR_ASLI ada, jadi selama belum dipasang tidak ada pembelian apa pun.
+// Semua baju, kostum, dan emot juga bisa didapat dengan nonton iklan 1x, tanpa syarat level.
+// Tidak ada yang dijual pakai uang asli selain hapus iklan.
 // Baju dan emot cuma gaya: tidak bikin lebih kuat, lebih cepat, atau lebih kaya.
 // ===================================================================
 // ---------- harga emot: [koin, level] ----------
@@ -70,14 +70,20 @@ const SETEL={
  peri:{n:'Peri Kunang-kunang',p:7500,lv:10,k:['perikepala','peribadan','peripunggung'],s:'Nyala sendiri. Hemat listrik.'}};
 const punyaSt=k=>SETEL[k].k.every(b=>S_.baju.includes(b));
 
-// ---------- uang asli ----------
-// BAYAR_ASLI = {harga(daftar sku) -> {sku:'Rp5.000'}, beli(sku) -> true kalau lunas, punya() -> daftar sku yang sudah dibeli}
-// Semuanya boleh Promise. Yang tidak dapat harga dari toko, tombolnya tidak muncul.
-const SKU=[...EHEBOH.map(k=>'emot_'+k),'paket_emot',...Object.keys(SETEL).map(k=>'set_'+k)],BYR={h:{},sb:0,sp:0};
-function kasihB(s,diam){const[j,k]=s.split('_');let n='',baru_=0;const e_=k=>{if(!S_.emt.includes(k)){S_.emt.push(k);baru_=1}};if(j==='emot'&&EMOT[k]&&EMOT[k].hb){e_(k);n=EMOT[k].n}else if(s==='paket_emot'){EHEBOH.forEach(e_);n='Paket emot heboh'}else if(j==='set'&&SETEL[k]){for(const b of SETEL[k].k)if(!S_.baju.includes(b)){S_.baju.push(b);baru_=1}n='Kostum '+SETEL[k].n}else return;if(!baru_)return;if(!diam){if(j==='set')pakaiSt(k);X.menang();toast(`${n} sekarang punyamu. Makasih, ya!`,1)}simpan()}
-async function siapBayar(){const B=window.BAYAR_ASLI;if(!B||BYR.sp)return;BYR.sp=1;try{const h=await B.harga(SKU)||{};for(const s of SKU)if(typeof h[s]==='string'&&h[s])BYR.h[s]=h[s].slice(0,18);for(const s of await B.punya()||[])kasihB(String(s),1)}catch(e){BYR.sp=0}}
-const rpT=(s,n)=>BYR.h[s]?`<button class="kue rpb" data-a="rpb|${s}">${n||''}${esc(BYR.h[s])}</button>`:'';
-AKSI.rpb=async s=>{if(BYR.sb||!BYR.h[s])return;BYR.sb=1;let ok=false;try{ok=await window.BAYAR_ASLI.beli(s)}catch(e){}BYR.sb=0;if(ok!==true)return void toast('Belum jadi dibeli. Uangmu nggak kepotong.');kasihB(s);if($('#lapis').hidden)return;if(PRV)tutup();else if(lembar.segar)lembar.segar()};
+// ---------- nonton iklan 1x, atau hapus iklan ----------
+// Satu-satunya barang uang asli: hapus_iklan. Sesudah itu semua hadiah iklan langsung dapat tanpa nonton (S_.ni).
+// BAYAR_ASLI = {harga(daftar sku) -> {sku:'Rp29.000'}, beli(sku) -> true kalau lunas, punya() -> daftar sku yang sudah dibeli}
+// Semuanya boleh Promise. Selama BAYAR_ASLI belum ada, tombol hapus iklan tidak muncul.
+const SKU=['hapus_iklan'],BYR={h:{},sb:0,sp:0,ik:0};
+async function siapBayar(){const B=window.BAYAR_ASLI;if(!B||BYR.sp)return;BYR.sp=1;try{const h=await B.harga(SKU)||{};for(const s of SKU)if(typeof h[s]==='string'&&h[s])BYR.h[s]=h[s].slice(0,18);if((await B.punya()||[]).includes('hapus_iklan')&&!S_.ni){S_.ni=1;simpan()}}catch(e){BYR.sp=0}}
+const segarG=()=>{if(!$('#lapis').hidden&&lembar.segar)lembar.segar()};
+AKSI.hpi=async()=>{if(BYR.sb||S_.ni||!BYR.h.hapus_iklan)return;BYR.sb=1;let ok=false;try{ok=await window.BAYAR_ASLI.beli('hapus_iklan')}catch(e){}BYR.sb=0;if(ok!==true)return void toast('Belum jadi dibeli. Uangmu nggak kepotong.');S_.ni=1;X.menang();toast('Iklannya sudah hilang. Makasih, ya!',1);simpan();segarG()};
+const spandukI=()=>BYR.h.hapus_iklan&&!S_.ni?`<div class="pktb"><span><b>Hapus iklan</b><small>Bayar sekali. Semua hadiah iklan langsung dapat tanpa nonton.</small></span><button class="kue rpb" data-a="hpi">${esc(BYR.h.hapus_iklan)}</button></div>`:'';
+const punyaG=(j,k)=>j==='set'?punyaSt(k):j==='emot'?S_.emt.includes(k):S_.baju.includes(k);
+const jualG=(j,k)=>{const N={baju:BAJU,emot:EMOT,set:SETEL}[j];return!!(N&&N[k]&&N[k].p)};
+function dapatG(j,k){if(j==='emot'){S_.emt.push(k);toast(`Emot ${EMOT[k].n} sudah masuk daftar emotmu.`,1)}else if(j==='set'){for(const b of SETEL[k].k)if(!S_.baju.includes(b))S_.baju.push(b);pakaiSt(k);toast(`Kostum ${SETEL[k].n} langsung dipakai.`,1)}else{const b=BAJU[k];S_.baju.push(k);S_.wear[b.s]=k;me.wear=S_.wear;potret();me.muka('happy',1.4);toast(`${b.n} langsung dipakai.`,1)}X.menang();xp(5);simpan()}
+AKSI.ikg=async(j,k)=>{if(BYR.ik||!jualG(j,k)||punyaG(j,k))return;BYR.ik=1;let ok=false;try{ok=await iklan('Ambil hadiahnya')}finally{BYR.ik=0}if(ok!==true||punyaG(j,k))return;dapatG(j,k);if($('#lapis').hidden)return;if(PRV)tutup();else segarG()};
+const tmbI=(j,k)=>`<button class="kue rpb" data-a="ikg|${j}|${k}">${S_.ni?'Ambil gratis':ic('ui:putar')+`Nonton ${KTSIAR} 1x, langsung punya`}</button>`;
 
 // ---------- beli dan pakai ----------
 const pakaiSt=k=>{for(const b of SETEL[k].k)S_.wear[BAJU[b].s]=b;me.wear=S_.wear;potret();me.muka('happy',1.4)};
@@ -87,19 +93,19 @@ AKSI.setpk=k=>{if(!SETEL[k]||!punyaSt(k))return;pakaiSt(k);X.pop();emit('gantiba
 AKSI.ketemot=()=>{tray();bukaToko('baju');GYA='emot';lembar.segar()};
 // ---------- isi toko: tab Gaya ----------
 let GYA='baju';AKSI.gya=k=>{GYA=k;lembar.segar();$('#isi').scrollTop=0};
-const bisaRp=(j,k)=>j==='set'?BYR.h['set_'+k]:j==='emot'&&EMOT[k].hb?BYR.h['emot_'+k]:'';
-const tmbG=(j,k,p,lv)=>S_.lv<lv&&!bisaRp(j,k)?`<button disabled>${ic('ui:kunci')}Level ${lv}</button>`:`<button data-a="lihat|${j}|${k}" class="hrg${uangL()<pajak(p)?' krg':''}">${ic('ui:koin')}${rb(pajak(p))}</button>`;
-const labelRp=(j,k)=>{const h=bisaRp(j,k);return h?lbl('atau '+esc(h),'ok'):''};
-function tokoSetel(){return`${pita('ui:baju','<b>Kostum khusus.</b> Sekali beli dapat kepala, badan, dan punggung. Cuma buat gaya, nggak bikin lebih kuat.')}${kotakK(Object.entries(SETEL).map(([k,s])=>{const ad=punyaSt(k),pk=ad&&s.k.every(b=>S_.wear[BAJU[b].s]===b);return kartu({g:'st:'+k,n:s.n,s:pk?'Dipakai':ad?'Punya':'',l:`<small>${s.s}</small>`+(ad?'':labelRp('set',k)),b:pk?'<button disabled>Lagi dipakai</button>':ad?`<button class="pk" data-a="setpk|${k}">Pakai</button>`:tmbG('set',k,s.p,s.lv),c:'stl'+(!ad&&S_.lv<s.lv&&!bisaRp('set',k)?' kci':'')})}))}`}
-function tokoEmot(){const L_=Object.entries(EMOT).filter(([,E])=>E.p),n=L_.filter(([k])=>S_.emt.includes(k)).length,k_=([k,E])=>{const ad=S_.emt.includes(k);return kartu({g:'em:'+k,n:E.n,s:ad?'Punya':'',l:ad?'':labelRp('emot',k),b:ad?'<button disabled>Sudah punya</button>':tmbG('emot',k,E.p,E.lv),c:!ad&&S_.lv<E.lv&&!bisaRp('emot',k)?'kci':''})},u=(a,b)=>a[1].lv-b[1].lv||a[1].p-b[1].p,H_=L_.filter(([,E])=>E.hb).sort(u),B_=L_.filter(([,E])=>!E.hb).sort(u),pk=BYR.h.paket_emot&&H_.some(([k])=>!S_.emt.includes(k));
- return`${pita('ui:emot','Ketuk harganya buat lihat gerakannya dulu. Yang sudah dibeli muncul di tombol <b>Emot</b>.')}${judulK('Emot',n+' dari '+L_.length+' punya')}${kotakK(B_.map(k_))}${judulK('Emot heboh')}${pk?`<div class="pktb"><span><b>Paket emot heboh</b><small>${H_.map(([,E])=>E.n).join(', ')}</small></span>${rpT('paket_emot')}</div>`:''}${kotakK(H_.map(k_))}`}
+// level belum cukup: koin belum bisa, tapi nonton iklan tetap bisa
+const tmbG=(j,k,p,lv)=>S_.lv<lv?`<button data-a="lihat|${j}|${k}" class="hrg">${ic('ui:putar')}Lihat</button>`:`<button data-a="lihat|${j}|${k}" class="hrg${uangL()<pajak(p)?' krg':''}">${ic('ui:koin')}${rb(pajak(p))}</button>`;
+const labelI=()=>lbl(S_.ni?'Gratis buatmu':`atau 1x ${KTSIAR}`,'ok');
+function tokoSetel(){return`${pita('ui:baju','<b>Kostum khusus.</b> Sekali beli dapat kepala, badan, dan punggung. Cuma buat gaya, nggak bikin lebih kuat.')}${kotakK(Object.entries(SETEL).map(([k,s])=>{const ad=punyaSt(k),pk=ad&&s.k.every(b=>S_.wear[BAJU[b].s]===b);return kartu({g:'st:'+k,n:s.n,s:pk?'Dipakai':ad?'Punya':'',l:`<small>${s.s}</small>`+(ad?'':labelI()),b:pk?'<button disabled>Lagi dipakai</button>':ad?`<button class="pk" data-a="setpk|${k}">Pakai</button>`:tmbG('set',k,s.p,s.lv),c:'stl'})}))}`}
+function tokoEmot(){const L_=Object.entries(EMOT).filter(([,E])=>E.p),n=L_.filter(([k])=>S_.emt.includes(k)).length,k_=([k,E])=>{const ad=S_.emt.includes(k);return kartu({g:'em:'+k,n:E.n,s:ad?'Punya':'',l:ad?'':labelI(),b:ad?'<button disabled>Sudah punya</button>':tmbG('emot',k,E.p,E.lv)})},u=(a,b)=>a[1].lv-b[1].lv||a[1].p-b[1].p,H_=L_.filter(([,E])=>E.hb).sort(u),B_=L_.filter(([,E])=>!E.hb).sort(u);
+ return`${pita('ui:emot','Ketuk harganya buat lihat gerakannya dulu. Yang sudah punya muncul di tombol <b>Emot</b>.')}${judulK('Emot',n+' dari '+L_.length+' punya')}${kotakK(B_.map(k_))}${judulK('Emot heboh')}${kotakK(H_.map(k_))}`}
 const subGaya=()=>`<div class="sub kc">${[['baju','Baju'],['set','Kostum'],['emot','Emot']].map(([k,n])=>`<button data-a="gya|${k}" class="${k===GYA?'on':''}">${n}</button>`).join('')}</div>`;
 document.head.insertAdjacentHTML('beforeend',`<style>
 #lapis .kart.stl .gbr{height:132px}#lapis .kart.stl .gbr canvas{width:118px;height:118px}#lapis .kart.stl .lbl small{font-size:13px;line-height:1.3;color:var(--soft);font-weight:600;text-align:center}
 .pktb{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#f0e8fd;border-radius:18px;padding:11px 14px;margin-bottom:12px}.pktb b{display:block;font-size:17px}.pktb small{font-size:13px;line-height:1.3;color:var(--soft);font-weight:600}.pktb .kue{flex:none;min-width:104px;min-height:44px;padding:0 14px}
-#isi .aksi.tiga{grid-template-columns:1fr 1fr}#isi .aksi.tiga .rpb{grid-column:1/-1}#isi .aksi.tiga .utama{display:flex;align-items:center;justify-content:center;gap:7px}#isi .aksi.tiga .utama canvas{width:24px;height:24px;flex:none}.kue.rpb{background:#2f7d43;color:#fff}
+#isi .aksi.tiga{grid-template-columns:1fr 1fr}#isi .aksi.tiga .rpb{grid-column:1/-1}.kue.rpb{display:flex;align-items:center;justify-content:center;gap:8px}.kue.rpb canvas{width:28px;height:28px;flex:none}#isi .aksi.tiga .utama{display:flex;align-items:center;justify-content:center;gap:7px}#isi .aksi.tiga .utama canvas{width:24px;height:24px;flex:none}.kue.rpb{background:#2f7d43;color:#fff}
 .ub.tbh{background:#f0e8fd}
 </style>`);
 {const m=ADEGAN.home.masuk;ADEGAN.home.masuk=function(...a){const r=m&&m.apply(this,a);if(S_&&S_.jadi)siapBayar();return r}}
-// ruang coba (?coba): harga dan pembayaran bohongan, supaya tokonya bisa dicek tanpa uang
-if(COBA)window.BAYAR_ASLI={harga:async L_=>Object.fromEntries(L_.map(s=>[s,s[0]==='e'?'Rp5.000':s[0]==='p'?'Rp15.000':'Rp19.000'])),beli:async()=>{toast('Mode coba, uangnya pura-pura.');return true},punya:async()=>[]};
+// ruang coba (?coba): pembayaran bohongan, supaya hapus iklan bisa dicek tanpa uang
+if(COBA)window.BAYAR_ASLI={harga:async()=>({hapus_iklan:'Rp29.000'}),beli:async()=>{toast('Mode coba, uangnya pura-pura.');return true},punya:async()=>[]};
