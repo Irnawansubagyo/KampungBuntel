@@ -1,5 +1,5 @@
 // ===================================================================
-// SUARA: semuanya dibuat dari hitungan, tidak ada berkas rekaman.
+// SUARA: efek dan suara alam dibuat dari hitungan. Lagu rekamannya diurus 3c-lagu.js, lagu hitungan di sini jadi cadangan.
 // Aturan rasa: serangan lembut, tidak ada gelombang kotak atau gergaji, nada tinggi diredam, ada gema ruang tipis.
 // Alat musiknya: petikan senar nilon (ukulele, kacapi), kalimba, marimba kayu, suling bambu, bas, bantalan, kendang pelan.
 // Jalurnya: efek (A.g), musik (A.m), alam (A.a) -> gema dan peredam puncak -> pengeras suara
@@ -131,7 +131,7 @@ const hentiLagu=()=>{const t=A.c.currentTime;SUG++;SUP=null;for(const g of SUM){
 function rangkaiP(p,ms){const c=A.c,m=A.ml,t=performance.now();A.c=p.o;A.ml=p.g;try{while(p.j<p.n&&(performance.now()-t<ms||!p.j)){p.at+=langkahLagu(p.at);A.i++;p.j++}}finally{A.c=c;A.ml=m}}
 function putarP(p,b){if(p.gn!==SUG||!A.c||A.c!==p.c)return;SUP=null;const c=A.c,s=c.createBufferSource(),g=c.createGain(),now=c.currentTime,t=Math.max(A.next||0,now+.06);s.buffer=b;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{g.disconnect();SUM=SUM.filter(x=>x!==g)};SUM.push(g);A.next=t+p.at-.02;
   if(p.ak){A.i=0;A.pl=1;A.next+=A.lg==='lomba'?1:rnd(10,22)}}
-function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();
+function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();if(rekamL(mau,now))return;
   const ganti=!A.lg||['lomba','kisah'].some(k=>(mau===k)!==(A.lg===k));
   if(!OFL||A.ol<0){if(A.next<now-.6)A.next=now+.1;if(ganti||A.pl){A.pl=0;A.lg=mau;A.i=mau==='lomba'||mau==='kisah'?32:0;A.next=Math.max(A.next<now+.6?A.next:0,now+.25)}
    while(A.next<now+.28){const q=langkahLagu(Math.max(0,A.next-now));A.next+=q;if(++A.i>=PJG){A.i=0;A.lg=laguCocok();A.next+=A.lg==='lomba'?1:rnd(10,22)}}return}

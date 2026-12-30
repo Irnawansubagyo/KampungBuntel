@@ -6,7 +6,7 @@ from pathlib import Path
 
 SUMBER = Path(__file__).resolve().parent
 UTAMA = SUMBER.parent
-URUTAN = ['2-gambar.js', '2a-rupa.js', '2k-pohon.js', '2e-plang.js', '2b-musim.js', '2c-gubuk.js', '2d-rumah.js', '2f-perabot.js', '2g-perabot2.js', '2h-dinding.js', '2i-empang.js', '2j-ikan.js', '3-mesin.js', '3a-suara.js', '3b-waktu.js', '3d-hari.js', '4-rumah.js',
+URUTAN = ['2-gambar.js', '2a-rupa.js', '2k-pohon.js', '2e-plang.js', '2b-musim.js', '2c-gubuk.js', '2d-rumah.js', '2f-perabot.js', '2g-perabot2.js', '2h-dinding.js', '2i-empang.js', '2j-ikan.js', '3-mesin.js', '3a-suara.js', '3c-lagu.js', '3b-waktu.js', '3d-hari.js', '4-rumah.js',
           '4b-emot.js', '4d-kebun.js', '4f-lahan.js', '5-kampung.js', '5d-ikan.js', '5d-koleksi.js', '5e-iklan.js',
           '5b-petunjuk.js', '5c-misi.js', '5g-cerita.js', '5f-dialog.js',
           '3c-sifat.js', '3e-butuh.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '5n-uang.js', '5o-properti.js', '5w-impian.js',
