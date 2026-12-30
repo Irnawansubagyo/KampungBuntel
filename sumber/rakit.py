@@ -10,7 +10,7 @@ URUTAN = ['2-gambar.js', '2a-rupa.js', '2k-pohon.js', '2e-plang.js', '2b-musim.j
           '4b-emot.js', '4d-kebun.js', '4f-lahan.js', '5-kampung.js', '5d-ikan.js', '5d-koleksi.js', '5e-iklan.js',
           '5b-petunjuk.js', '5c-misi.js', '5g-cerita.js', '5f-dialog.js',
           '3c-sifat.js', '3e-butuh.js', '4c-iseng.js', '5h-sosial.js', '5i-kalender.js', '5j-temu.js', '5k-klaim.js', '5l-teman.js', '5m-toko.js', '5n-uang.js', '5o-properti.js', '5w-impian.js',
-          '5p-sekolah.js', '5q-kerja.js', '5r-peta.js', '5s-ahli.js', '5t-masak.js', '5u-gotong.js', '5v-rapor.js', '5w-joran.js', '5x-sehat.js', '5y-struk.js', '5z-dapur.js', '5l-lemari.js', '6-lomba.js', '6a-pancing.js', '6b-bola.js', '6c-kelas.js', '6c-bank.js', '6d-jalanan.js', '6e-kantor.js', '6f-karir.js', '6g-babeh.js', '6h-mesin2.js', '6i-mesin3.js', '6j-gelang.js', '6k-hobi.js', '6l-hobi2.js', '6m-serangga.js', '6n-temuan.js', '6o-gali.js', '6p-luas.js', '6q-dunia.js', '6r-latar.js','6s-poles.js', '6t-obrolan.js', '6u-rasa.js','6v-kisah.js', '6w-ikon.js']
+          '5p-sekolah.js', '5q-kerja.js', '5r-peta.js', '5s-ahli.js', '5t-masak.js', '5u-gotong.js', '5v-rapor.js', '5w-joran.js', '5x-sehat.js', '5y-struk.js', '5z-dapur.js', '5l-lemari.js', '6-lomba.js', '6a-pancing.js', '6b-bola.js', '6c-kelas.js', '6c-bank.js', '6d-jalanan.js', '6e-kantor.js', '6f-karir.js', '6g-babeh.js', '6h-mesin2.js', '6i-mesin3.js', '6j-gelang.js', '6k-hobi.js', '6l-hobi2.js', '6m-serangga.js', '6n-temuan.js', '6o-gali.js', '6p-luas.js', '6q-dunia.js', '6r-latar.js','6s-poles.js', '6t-obrolan.js', '6u-rasa.js','6v-kisah.js', '6w-ikon.js', '6x-gaya.js']
 
 lama = (UTAMA / 'index.html').read_text(encoding='utf-8')
 hal = (SUMBER / 'src/1-page.html').read_text(encoding='utf-8')

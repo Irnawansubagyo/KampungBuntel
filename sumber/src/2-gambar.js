@@ -165,6 +165,7 @@ function drawPet(c,p){
   c.translate(0,-p.z-(p.hop||0));{const zm=p.s*(p.zm||1);const bd=d.bd||[1,1];c.scale(zm*bd[0]*(p.gd||1)*(p.sx===undefined?1:abs(p.sx)<.06?.06:p.sx),zm*bd[1])}
   if(p.rot){c.translate(0,-80);c.rotate(p.rot);c.translate(0,80)}
   const q=p.sq+(p.br||0),nf=(p.nf||0)*(1-(p.wk||0));c.scale((1+q*.75)*(1+nf*.014),(1-q)*(1+nf*.024));
+  if(wr.back&&BAJU[wr.back]){c.save();c.translate(-fx*7,0);BAJU[wr.back].g(c,p.t);c.restore()}
   if(!p.tbn){c.save();c.translate(-fx*46-p.dir*14,-40);c.scale(-p.dir,1);c.rotate(sin(p.tw)*.2);(TAIL[d.e]||TAIL.kucing)[1](c,k,b);c.restore()}
   for(const s of[-1,1]){const o=s>0?p.wl:p.wl+PI,ux=cos(o)*14*p.wk*p.dir,uy=Math.max(0,sin(o))*15*p.wk;{const u=s*31+fx*5+ux|0,v=-7-uy|0,kk=dk(k,.12);S(c,el(u,v,24,12),kk,4);if(!wg)L(c,P(`M${u-7+(fx*4|0)},${v+4}q1,5 0,7M${u+7+(fx*4|0)},${v+4}q-1,5 0,7`),dk(k,.4),2.6)}}
   {const[kx,ky,kg]=PKL[d.t]||PKL.kucing,ea=clamp(p.ea,-.34,.34)*kg,eb=clamp(p.eb,-.4,.42)*kg;for(const s of[-1,1]){c.save();c.translate(s*kx+fx*7,ky);c.rotate(ea+s*(.24+eb+nf*.045));c.scale(s*(1-s*fx*.15),1);(EAR[d.t]||EAR.kucing)[1](c,k,b);if(s>0&&d.a==='anting'){const[u,v]=ANT_[d.t]||ANT_.kucing;L(c,el(u+3,v+7,7.5,8.5),'#b9791c',4.6);L(c,el(u+3,v+7,7.5,8.5),'#ffd04a',3);F(c,el(u,v-1,3),'#ffe9a6')}c.restore()}}
@@ -173,6 +174,7 @@ function drawPet(c,p){
   if(p.dirt>.02){c.globalAlpha=Math.min(.6,p.dirt);for(const[x,y,r]of[[-44,-60,17],[34,-28,20],[-14,-22,12],[48,-88,11],[-38,-140,12]])F(c,P(`M${x-r},${y}q${r*.4},${-r} ${r},${-r*.7}q${r},${r*.1} ${r},${r*.8}q${-r*.2},${r*.8} ${-r},${r*.6}q${-r},${r*.2} ${-r},${-r*.7}Z`),'#6e4726');c.globalAlpha=1}
   c.restore();
   if(wr.body&&BAJU[wr.body]){c.save();BAJU[wr.body].g(c,p.t);c.restore()}
+  if(wr.back&&BAJU[wr.back]&&BAJU[wr.back].gd){c.save();c.translate(fx*3,0);BAJU[wr.back].gd(c,p.t);c.restore()}
   // corak dada digambar sebelum kalung, supaya loncengnya selalu di depan
   if(!wg&&(CIRI[d.t]||{}).d){c.save();c.translate(fx*14,5);CIRI[d.t].d(c,k,b,p);c.restore()}
   if(!wg&&!wr.body&&!p.karung&&!p.polos&&d.w!=='lumpur'&&S_&&(S_.jadi||sceneName==='judul'))kalungK(c,fx,d.t);
@@ -345,12 +347,14 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
   if(a==='fd')FOOD[k].g(c);else if(a==='tm'){pasIk(c,'tm'+k,TEMUAN[k][2],46);TEMUAN[k][2](c)}else if(a==='ui')UI[k](c);
   else if(a==='it'){const I=ITEM[k],s=92/Math.max(I.w,I.h);c.scale(s,s);if(!I.z)c.translate(0,I.h/2);I.g(c);I.live&&I.live(c,1.2,{})}
   else if(a==='hd'||a==='ak'){const d={...S_.d,[a==='hd'?'h':'a']:k},s=a==='hd'?.86:.6;c.clip(rr(-50,-50,100,100,20));F(c,rr(-50,-50,100,100,20),'#ffeef0');c.scale(s,s);c.translate(0,a==='hd'?106:128);drawPet(c,mini({d},{noSh:1,fx:.15,polos:1}))}
+  else if(a==='wr'&&(BAJU[k].s==='back'||BAJU[k].st)){const B=BAJU[k],h=B.s==='head',f=c=>{c.save();c.scale(.36,.36);c.translate(0,h?150:96);if(h){c.save();c.clip(BODY);F(c,el(0,-124,58,50),'#ffd3db');c.restore()}else if(B.s==='body')F(c,BODY,'#ffd3db');B.g(c,.2);if(B.s==='back'){F(c,BODY,'#ffd3db');B.gd&&B.gd(c,.2)}c.restore()};pasIk(c,'wr'+k,f,48);f(c)}
   else if(a==='wr'){const B=BAJU[k];const o={head:[0,1.0,166],face:[0,1.05,106],body:[0,.86,87]}[B.s];c.scale(o[1]*.62,o[1]*.62);c.translate(0,o[2]);if(B.s!=='head'){c.globalAlpha=.9;F(c,BODY,'#ffd3db');c.globalAlpha=1}else{c.save();c.clip(BODY);F(c,el(0,-124,58,50),'#ffd3db');c.restore()}B.g(c,.2)}
   else if(a==='bd'){const[r,v]=k.split('.'),d={...S_.d,[r]:v},s=r==='m'?.72:r==='t'?.5:r==='e'?.56:.52;c.clip(rr(-50,-50,100,100,20));F(c,rr(-50,-50,100,100,20),'#ffeef0');c.scale(s,s);c.translate(r==='e'?18:0,r==='m'?104:r==='t'?92:r==='e'?62:82);drawPet(c,mini({d},{noSh:1,fx:r==='e'?.9:.2,polos:r==='m'?1:0}))}
+  else if(a==='st'){const w={};for(const b of SETEL[k].k)w[BAJU[b].s]=b;const f=c=>{c.save();c.translate(0,40);c.scale(.36,.36);drawPet(c,mini({d:S_.d,wear:w},{noSh:1,eye:'happy',fx:.2,t:.4}));c.restore()};pasIk(c,'st'+k,f,49);f(c)}
   else if(a==='rm'){c.translate(0,42);c.scale(.27,.27);const n=JENDELA.length;(LUAR[k]||LUAR.gubuk)(c);JENDELA.length=n}
   else if(a==='jr')JORAN[k].g(c);else if(a==='um')UMPAN[k].g(c);
   else if(a==='sr'){pasIk(c,'sr'+k,c=>SRG[k][4](c,.19));SRG[k][4](c,.19)}
-  else if(a==='em'){const E=EMOT[k],o=mini({d:S_.d},{noSh:1,x:0,y:0,bz:0,pitch:1,em:{k,t:0}});const p=par,n=nada,z=A.sfx;A.sfx=false;emDiam=1;try{const e={t:E.i,n:99,s0:1,s1:1};E.f(o,E.i,0,e)}finally{emDiam=0;A.sfx=z}o.z=Math.min(o.z||0,12);o.em={k,t:E.i};o.ex=(o.ex||0)*.3;c.translate(0,44);c.scale(.46,.46);drawPet(c,o)}
+  else if(a==='em'){const E=EMOT[k],o=mini({d:S_.d},{noSh:1,x:0,y:0,bz:0,pitch:1,em:{k,t:0}});const p=par,n=nada,z=A.sfx;A.sfx=false;emDiam=1;try{const e={t:E.i,n:99,s0:1,s1:1};E.f(o,E.i,0,e)}finally{emDiam=0;A.sfx=z}o.z=Math.min(o.z||0,12);o.em={k,t:E.i};o.ex=(o.ex||0)*.3;if(E.pas){o.zm=1;const f=c=>{c.save();c.translate(0,40);c.scale(.36,.36);drawPet(c,o);c.restore()};pasIk(c,'em'+k,f,48);f(c)}else{c.translate(0,44);c.scale(.46,.46);drawPet(c,o)}}
   else if(a==='pt'){c.translate(0,48);c.scale(.5,.5);BR&&BR.potret(c,k)}
   else if(a==='ag'){c.translate(0,48);c.scale(.5,.5);CR&&CR.potret(c,k)}
   else if(a==='pe'){c.translate(0,48);c.scale(.5,.5);const w={kucing:['kunyit','kucing'],beruang:['kopi','pompom'],kambing:['santan','pompom'],kelinci:['lapis','pompom'],gajah:['talas','kucing']}[k];drawPet(c,mini({d:{w:w[0],t:k,e:w[1],c:'polos',m:'bulat'}},{noSh:1}))}
@@ -361,7 +365,7 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
 // IKON JADI GAMBAR LATAR, bukan kanvas hidup. Tiap kanvas yang punya konteks jadi satu lapisan sendiri di kartu gambar HP,
 // dan satu jendela bisa berisi 20 lebih. Sebagai gambar latar semuanya menyatu dengan jendelanya, dan ikon yang sama tinggal dipakai lagi.
 // Yang bergantung pada rupa piaraan ikut menyimpan rupanya di kuncinya. pt dan ag (teman mabar) tetap digambar langsung.
-const IKJ=new Map(),HIDUP=/^~?(pt|ag):|^it:petik$/,RUPAI=/^~?(hd|ak|bd|em):|^ui:aku$/,rupaI=()=>S_?JSON.stringify([S_.d,S_.wear]):'';
+const IKJ=new Map(),HIDUP=/^~?(pt|ag):|^it:petik$/,RUPAI=/^~?(hd|ak|bd|em|st):|^ui:aku$/,rupaI=()=>S_?JSON.stringify([S_.d,S_.wear]):'';
 function urlIc(id,w){const k=id+'|'+w+(RUPAI.test(id)?rupaI():'');let q=IKJ.get(k);if(q){IKJ.delete(k);IKJ.set(k,q);return q}
   const v=document.createElement('canvas');v.width=v.height=w;const c=v.getContext('2d',{willReadFrequently:true});c.translate(w/2,w/2);ikon(c,id,w);q=`url(${v.toDataURL()})`;v.width=0;if(IKJ.size>=360)IKJ.delete(IKJ.keys().next().value);IKJ.set(k,q);return q}
 function lukisSatu(v,w){const id=v.dataset.ic,k=id+w+(RUPAI.test(id)?rupaI():'');if(v._k===k)return;v._k=k;if(v.width!==w)v.width=v.height=w;

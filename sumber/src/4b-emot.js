@@ -1,7 +1,7 @@
 // ===================================================================
 // EMOT: gaya lucu si Buntel. Bisa dipakai sendirian, teman di tempat yang sama ikut lihat.
 // d = lama (detik), f = gerakan tiap bingkai, g = gambar tambahan di atas badan, i = detik untuk ikon
-// lv / set = syarat kebuka (level, atau 25% koleksi)
+// p + lv = dijual di toko (harga dan level, diisi di 6x-gaya), set = hadiah 25% koleksi, sisanya punya semua orang
 // ===================================================================
 const hatiK=(c,x,y,s,k='#f2486b')=>{c.save();c.translate(x,y);c.scale(s,s);F(c,P('M0,36C-40,8 -44,-28 -20,-32C-8,-33 0,-24 0,-18C0,-24 8,-33 20,-32C44,-28 40,8 0,36Z'),k);c.restore()};
 const awanK=(c,x,y,r,k)=>{for(const[a,b,s]of[[-.7,.1,.7],[0,-.3,.9],[.7,.1,.75],[0,.3,.8]])F(c,el(x+a*r,y+b*r,r*s),k)};
@@ -37,13 +37,15 @@ const EMOT={
  keren:{n:'Keren',d:2.6,i:1.2,set:'tmu',f(p,t,dt,e){p.eye='open';p.mouth='flat';p.rot=t>.7?-.06:0;p.arm=t>.7?.25:0;sekali(e,.7,0,()=>{X.tepuk();p.sv+=2})},g(c,p,t){c.save();c.translate(p.fx*15,-150*(1-Math.min(1,t/.7)));BAJU.hitam.g(c,0);c.restore();if(t>.9){const u=(t-.9)*2%1.6;if(u<1)L(c,P(`M${-40+u*80},-130l14,24`),'rgba(255,255,255,.9)',5)}}}};
 const akhirEmot=p=>{p.em=null;p.rot=0;p.ex=0;p.sx=1;p.zm=1;p.ey=0;p.wk=0;p.ly=0;p.eye='open';p.mouth='smile';p.mo=0;p.arm=0;p.eb=0;p.lx=0};
 function emStep(p,dt){const e=p.em,E=EMOT[e.k];e.t+=dt;if(!E||e.t>=E.d){akhirEmot(p);return}E.f(p,e.t,dt,e)}
-const emotBuka=k=>{const E=EMOT[k];return E.lv?S_.lv>=E.lv:E.set?persenSet(E.set)>=.25:true};
+const emotBuka=k=>{const E=EMOT[k];return E.p?S_.emt.includes(k):E.set?persenSet(E.set)>=.25:true};
+// emot yang dulu gratis atau kebuka lewat level, dengan level lamanya
+const ELAMA={kaget:1,malu:1,ngantuk:1,muter:1,cium:1,kentut:1,bersin:1,samba:1,mikir:2,guling:3,passinho:3,meleleh:4,goyang:5,ginga:5,pamer:6,terbang:7};
 function emot(p,k){if(typeof k!=='string'||!Object.prototype.hasOwnProperty.call(EMOT,k))return;if(p.em)akhirEmot(p);p.say=null;p.et=0;p.em={k,t:0}}
 let emoT=-9;
 function gayaKu(k){if(!EMOT[k]||EMOT[k].is||!emotBuka(k))return;me.stop();emot(me,k);if(BR)BR.acara('emot',k);if(T-emoT>12){emoT=T;naik('senang',2);emit('emot')}
   // warga di dekat situ kadang ikut-ikutan
   const o=(scene.o||[]).concat(tamu||[]).filter(n=>n!==me&&abs(n.x-me.x)<330&&!n.path&&!n.em);for(const n of o)if(R()<.55)jeda(rnd(.5,1.1)).then(()=>{n.dir=me.x>n.x?1:-1;emot(n,pick([k,k,'ketawa','dadah','hati']))})}
-function trayEmot(){mode=mode==='makan'?'makan':mode;const sama=BR&&BR.status==='nyala'&&BR.teman.size;tray(`<div class="jdl"><b>Emot</b>${sama?'Teman di tempat yang sama bisa lihat.':'Ketuk salah satu.'}</div><div class="emt">${sama?BR.formKata():''}<div class="baris duo">${Object.entries(EMOT).filter(a=>!a[1].is).sort((a,b)=>emotBuka(b[0])-emotBuka(a[0])).map(([k,E])=>{const b=emotBuka(k);return`<button class="ub" ${b?`data-em="${k}"`:'disabled'}>${ic((b?'em:':'~em:')+k)}${b?E.n:E.lv?'Level '+E.lv:'Koleksi '+SET[E.set].n.toLowerCase()}</button>`}).join('')}</div></div>`)}
+function trayEmot(){mode=mode==='makan'?'makan':mode;const sama=BR&&BR.status==='nyala'&&BR.teman.size;tray(`<div class="jdl"><b>Emot</b>${sama?'Teman di tempat yang sama bisa lihat.':'Ketuk salah satu.'}</div><div class="emt">${sama?BR.formKata():''}<div class="baris duo">${Object.entries(EMOT).filter(([k,E])=>!E.is&&(!E.p||emotBuka(k))).sort((a,b)=>emotBuka(b[0])-emotBuka(a[0])).map(([k,E])=>{const b=emotBuka(k);return`<button class="ub" ${b?`data-em="${k}"`:'disabled'}>${ic((b?'em:':'~em:')+k)}${b?E.n:'Koleksi '+SET[E.set].n.toLowerCase()}</button>`}).join('')}<button class="ub tbh" data-a="ketemot">${ic('ui:toko')}Emot lain</button></div></div>`)}
 $('#tray').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(b){audio();gayaKu(b.dataset.em)}});
 document.head.insertAdjacentHTML('beforeend',`<style>.emt{flex:1;display:grid;gap:8px;min-width:0}.baris.duo{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:78px;gap:7px}.baris.duo .ub{width:78px}@media(max-width:560px){.emt{grid-column:1/-1;grid-row:2}}@media(max-height:480px) and (orientation:landscape){.baris.duo{grid-template-rows:auto}}</style>`);
 UI.emot=c=>{S(c,el(0,0,38),'#ffc84a',7);L(c,P('M-22,-6Q-14,-16 -6,-6M6,-6Q14,-16 22,-6'),INK,6);S(c,P('M-20,8H20Q16,28 0,28Q-16,28 -20,8Z'),'#7a2136',2);F(c,el(0,24,10,5),'#ff7f95')};
