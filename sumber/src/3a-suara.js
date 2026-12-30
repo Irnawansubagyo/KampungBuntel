@@ -4,7 +4,7 @@
 // Alat musiknya: petikan senar nilon (ukulele, kacapi), kalimba, marimba kayu, suling bambu, bas, bantalan, kendang pelan.
 // Jalurnya: efek (A.g), musik (A.m), alam (A.a) -> gema dan peredam puncak -> pengeras suara
 // ===================================================================
-const A={c:null,sfx:true,musik:true,alam:true,g:null,m:null,a:null,r:null,o:null,next:0,i:0,lg:null};
+const A={c:null,sfx:true,musik:true,alam:true,g:null,m:null,a:null,a2:null,r:null,o:null,next:0,i:0,lg:null,ol:0};
 const VMUS=.4,VSFX=.62,VALM=.6;
 function rangkaiA(c){A.c=c;const jl=(v,f)=>{const g=c.createGain(),l=c.createBiquadFilter();g.gain.value=v;l.type='lowpass';l.frequency.value=f;l.Q.value=.3;g.connect(l);return[g,l]};
   const o=A.o=c.createDynamicsCompressor();o.threshold.value=-15;o.knee.value=14;o.ratio.value=3.2;o.attack.value=.006;o.release.value=.24;o.connect(c.destination);
@@ -12,10 +12,13 @@ function rangkaiA(c){A.c=c;const jl=(v,f)=>{const g=c.createGain(),l=c.createBiq
   const sr=c.sampleRate,n=sr*1.2|0,b=c.createBuffer(2,n,sr);for(let k=0;k<2;k++){const q=b.getChannelData(k);let l=0;for(let i=0;i<n;i++){const t=i/n,z=.55-.45*t;l+=((R()*2-1)-l)*z;q[i]=l*Math.pow(1-t,3.2)*(i<sr*.012?i/(sr*.012):1)}}
   const v=c.createConvolver();v.buffer=b;const w=c.createGain();w.gain.value=.5;v.connect(w);w.connect(o);A.r=v;
   let l;[A.g,l]=jl(VSFX,6200);l.connect(o);const k1=c.createGain();k1.gain.value=.3;l.connect(k1);k1.connect(v);
-  [A.m,l]=jl(A.musik?VMUS:0,5200);l.connect(o);const k2=c.createGain();k2.gain.value=.5;l.connect(k2);k2.connect(v);
+  A.m=c.createGain();A.m.gain.value=A.musik?VMUS:0;A.m.connect(o);{/* jalur cadangan: lagu dibunyikan langsung kalau perangkatnya tidak bisa menyiapkan lagu lebih dulu */const[a,q]=jl(1,5200),k2=c.createGain();q.connect(A.m);k2.gain.value=.5;q.connect(k2);k2.connect(v);A.ml=a}
+ 
   [A.a,l]=jl(A.alam?VALM:0,7000);A.af=l;l.connect(o);const k3=c.createGain();k3.gain.value=.34;l.connect(k3);k3.connect(v);
-  PTK.clear();hujanS=anginS=jangkS=null;A.next=c.currentTime+.15;A.i=0;A.lg=null}
-function audio(){if(A.c)return A.c.resume();try{rangkaiA(new(window.AudioContext||window.webkitAudioContext)())}catch(e){A.c=null}}
+  // suara yang berputar terus (angin, hujan, jangkrik) tidak lewat gema, supaya gemanya bisa istirahat
+  [A.a2,l]=jl(A.alam?VALM:0,7000);A.af2=l;l.connect(o);
+  PTK.clear();hujanS=anginS=jangkS=null;A.next=c.currentTime+.15;A.i=0;A.lg=null;A.pl=0;SUP=null;SUG++;SUM=[]}
+function audio(){if(A.c)return A.c.resume();/* di HP, cadangan suaranya sedikit lebih panjang (0,06 detik) supaya tidak putus waktu HP-nya sibuk */try{const K=window.AudioContext||window.webkitAudioContext;let c;try{c=new K(SENTUH?{latencyHint:.06}:{})}catch(e){c=new K()}rangkaiA(c)}catch(e){A.c=null}}
 const geserS=(g,p,out)=>{if(p&&A.c.createStereoPanner){const s=A.c.createStereoPanner();s.pan.value=p;g.connect(s);s.connect(out)}else g.connect(out)};
 const boleh=out=>A.c&&(out||A.sfx);
 // ---------- dasar ----------
@@ -28,9 +31,9 @@ function desis(d=.15,v=.2,f=2000,at=0,out,Q=.8){if(!boleh(out))return;const c=A.
 // ---------- alat musik ----------
 // senar nilon: getarannya dihitung (Karplus-Strong), lalu disimpan per nada
 const PTK=new Map();
-function senarB(f){const k=Math.round(f*2);let b=PTK.get(k);if(b)return b;const sr=A.c.sampleRate,N=Math.max(8,Math.floor(sr/f-.5)),n=sr*clamp(1.9-f/700,.7,1.7)|0,q=new Float32Array(n);let l=0,m=0;for(let i=0;i<N;i++){l+=((R()*2-1)-l)*.34;q[i]=l;m+=l}m/=N;for(let i=0;i<N;i++)q[i]-=m;for(let i=N-1,p=N*.22|0;i>=p;i--)q[i]-=q[i-p]*.6;
+function senarB(f){const k=Math.round(f*2);let b=PTK.get(k);if(b){PTK.delete(k);PTK.set(k,b);return b}const sr=A.c.sampleRate,N=Math.max(8,Math.floor(sr/f-.5)),n=sr*clamp(1.9-f/700,.7,1.7)|0,q=new Float32Array(n);let l=0,m=0;for(let i=0;i<N;i++){l+=((R()*2-1)-l)*.34;q[i]=l;m+=l}m/=N;for(let i=0;i<N;i++)q[i]-=m;for(let i=N-1,p=N*.22|0;i>=p;i--)q[i]-=q[i-p]*.6;
   const g=Math.pow(.001,1/(f*clamp(2.3-f/520,.7,1.9)));for(let i=N;i<n;i++)q[i]=g*.5*(q[i-N]+(i>N?q[i-N-1]:q[N-1]));let z=0;for(let i=0;i<n;i++)z=Math.max(z,abs(q[i]));for(let i=0;i<n;i++)q[i]*=.9/z*Math.min(1,i/60)*Math.min(1,(n-i)/(sr*.12));
-  b=A.c.createBuffer(1,n,sr);b.copyToChannel(q,0);b._r=f*(N+.5)/sr;if(PTK.size>70)PTK.clear();PTK.set(k,b);return b}
+  b=A.c.createBuffer(1,n,sr);b.copyToChannel(q,0);b._r=f*(N+.5)/sr;if(PTK.size>=100)PTK.delete(PTK.keys().next().value);PTK.set(k,b);return b}
 function petik(f,at=0,v=.3,out,p=0,d=0){if(!boleh(out))return;const c=A.c,t=c.currentTime+at,b=senarB(f),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=b._r;g.gain.setValueAtTime(v,t);if(d){g.gain.setValueAtTime(v,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.09)}s.connect(g);geserS(g,p,out||A.g);s.start(t);if(d)s.stop(t+d+.12)}
 // kalimba: nada dasar yang panjang ditambah denting pendek di atasnya
 function kalimba(f,at=0,v=.25,out,p=0,d=1.15){if(!boleh(out))return;const c=A.c,t=c.currentTime+at,g=c.createGain();g.gain.value=v;for(const[r,a,e]of[[1,1,d],[2.01,.16,d*.5],[5.42,.07,.09]]){if(f*r>9000)continue;const o=c.createOscillator(),h=c.createGain();o.frequency.value=f*r;h.gain.setValueAtTime(0,t);h.gain.linearRampToValueAtTime(a,t+.007);h.gain.exponentialRampToValueAtTime(.0008,t+e);o.connect(h);h.connect(g);o.start(t);o.stop(t+e+.02)}geserS(g,p,out||A.g)}
@@ -102,7 +105,7 @@ const LMBS=['krupuk','balap','lari','bola','timang'];
 const laguCocok=()=>{if(LMBS.includes(sceneName))return'lomba';if(sceneName==='kisah'||sceneName==='temu')return'kisah';if(sceneName==='judul'||!S_||!S_.jadi)return sceneName==='temu'?'malam':'pagi';const h=S_.tod;return h>=18.5||h<5.5?'malam':typeof cuaca==='function'&&cuaca()==='hujan'?'malam':h<10.5?'pagi':h<15.5?'siang':'sore'};
 // susunan satu lagu: pembuka, A, B, A, B, A, penutup. Sesudahnya hening dulu supaya suara kampungnya kedengaran
 const SUSUN=[['a',4,0],['a',8,1,0],['b',8,1,1],['a',8,1,2],['b',8,1,3],['a',8,1,0],['a',2,0]],PJG=SUSUN.reduce((a,s)=>a+s[1]*8,0);
-function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.m;let i=A.i,j=0;while(i>=SUSUN[j][1]*8){i-=SUSUN[j][1]*8;j++}const[S,n,me_,al]=SUSUN[j],br=i>>3,s=i&7,K_=l[S][br%8],k=K_[K_.length>1&&s>3?1:0],akh=j===SUSUN.length-1,hm=()=>(R()-.5)*.014+.007,v=.82+R()*.3,M=me_&&(S==='a'?l.A:l.B).get(i%64);
+function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.ml;let i=A.i,j=0;while(i>=SUSUN[j][1]*8){i-=SUSUN[j][1]*8;j++}const[S,n,me_,al]=SUSUN[j],br=i>>3,s=i&7,K_=l[S][br%8],k=K_[K_.length>1&&s>3?1:0],akh=j===SUSUN.length-1,hm=()=>(R()-.5)*.014+.007,v=.82+R()*.3,M=me_&&(S==='a'?l.A:l.B).get(i%64);
   const ayun=s%2&&l.g!=='dg'?q*.1:0,t=at+ayun;
   if(akh){if(i===0){susunA(k,50,69).forEach((m,z)=>petik(hzN(m),t+z*.045,.22,O,-.2+z*.08));bas(hzN(36+k.r%12),t,.3,O,1.6);kalimba(hzN(72+k.t[1]%12),t+.3,.1,O,.2,1.8)}return q}
   const mn=(m,d,w)=>{const f=hzN(m),u=t+hm();w==='suling'?suling(f,u,d*q*.92,.1*v,O,.12):w==='kalimba'?kalimba(f*(m<72?2:1),u,.17*v,O,.2,1.3):w==='marimba'?marimba(f,u,.24*v,O,.15):petik(f,u,.3*v,O,.2)};
@@ -116,12 +119,29 @@ function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.m;let i=A.i,j=0;while
   else{if(s===0){bantal(susunA(k,55,67).slice(0,4).map(hzN),t,q*8,.028,O);bas(hzN(k.r%12+(k.r%12>7?24:36)),t,.18,O,q*3.2)}if(s===5&&R()<.6)bas(hzN(k.t[2]%12+36),t,.1,O,q*2);
    const C_=susunA(k,64,79);if(!M&&R()<(me_?.34:.6))kalimba(hzN(C_[(s*2+br)%C_.length]),t+hm(),.055*v,O,-.35+R()*.3,1.4);if(s===0||s===3)petik(hzN(susunA(k,52,60)[s?1:0]),t+hm(),.1*v,O,.25)}
   return q}
-function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();if(A.next<now-.6)A.next=now+.1;
-  if(!A.lg||['lomba','kisah'].some(k=>(mau===k)!==(A.lg===k))){A.lg=mau;A.i=mau==='lomba'||mau==='kisah'?32:0;A.next=Math.max(A.next<now+.6?A.next:0,now+.25)}
-  while(A.next<now+.28){const q=langkahLagu(Math.max(0,A.next-now));A.next+=q;if(++A.i>=PJG){A.i=0;A.lg=laguCocok();A.next+=A.lg==='lomba'?1:rnd(10,22)}}}
+// LAGU DISIAPKAN DULUAN. Dua birama dirangkai sedikit-sedikit, dijadikan satu rekaman pendek di jalur terpisah (OfflineAudioContext),
+// baru diputar. Jadi waktu HP sibuk membuka jendela, lagunya tetap jalan karena beberapa detik ke depan sudah jadi.
+// SUP = potongan yang lagi dirangkai, SUG = nomor urut supaya potongan lagu lama tidak ikut terputar, SUM = potongan yang sudah dijadwalkan.
+const OFL=window.OfflineAudioContext||window.webkitOfflineAudioContext,EKOR=2.6;let SUP=null,SUG=0,SUM=[];
+function potongan(){if(A.pl){A.pl=0;A.lg=laguCocok()}const c=A.c,q=60/LAGU[A.lg].t/2,n=Math.min(16,PJG-A.i),o=new OFL(2,Math.ceil((n*q+EKOR+.1)*c.sampleRate),c.sampleRate),g=o.createGain(),l=o.createBiquadFilter(),k=o.createGain(),v=o.createConvolver(),w=o.createGain(),z=o.createGain(),ak=n*q+EKOR;
+  l.type='lowpass';l.frequency.value=5200;l.Q.value=.3;k.gain.value=.5;w.gain.value=.5;v.buffer=A.r.buffer;g.connect(l);l.connect(z);l.connect(k);k.connect(v);v.connect(w);w.connect(z);z.gain.setValueAtTime(1,ak-.5);z.gain.linearRampToValueAtTime(0,ak);z.connect(o.destination);
+  return{o,g,n,q,j:0,at:.02,gn:SUG,ak:A.i+n>=PJG}}
+const hentiLagu=()=>{const t=A.c.currentTime;SUG++;SUP=null;for(const g of SUM){g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.5)}SUM=[];A.next=t+.1};
+// fungsi alat musiknya sama dengan yang langsung; cukup dipinjami panggung lain sebentar
+function rangkaiP(p,ms){const c=A.c,m=A.ml,t=performance.now();A.c=p.o;A.ml=p.g;try{while(p.j<p.n&&(performance.now()-t<ms||!p.j)){p.at+=langkahLagu(p.at);A.i++;p.j++}}finally{A.c=c;A.ml=m}}
+function putarP(p,b){if(p.gn!==SUG||!A.c||A.c!==p.c)return;SUP=null;const c=A.c,s=c.createBufferSource(),g=c.createGain(),now=c.currentTime,t=Math.max(A.next||0,now+.06);s.buffer=b;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{g.disconnect();SUM=SUM.filter(x=>x!==g)};SUM.push(g);A.next=t+p.at-.02;
+  if(p.ak){A.i=0;A.pl=1;A.next+=A.lg==='lomba'?1:rnd(10,22)}}
+function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();
+  const ganti=!A.lg||['lomba','kisah'].some(k=>(mau===k)!==(A.lg===k));
+  if(!OFL||A.ol<0){if(A.next<now-.6)A.next=now+.1;if(ganti||A.pl){A.pl=0;A.lg=mau;A.i=mau==='lomba'||mau==='kisah'?32:0;A.next=Math.max(A.next<now+.6?A.next:0,now+.25)}
+   while(A.next<now+.28){const q=langkahLagu(Math.max(0,A.next-now));A.next+=q;if(++A.i>=PJG){A.i=0;A.lg=laguCocok();A.next+=A.lg==='lomba'?1:rnd(10,22)}}return}
+  if(ganti){hentiLagu();A.pl=0;A.lg=mau;A.i=mau==='lomba'||mau==='kisah'?32:0;A.next=now+.1}
+  if(!SUP){if(A.next>now+5)return;try{SUP=potongan();SUP.c=A.c}catch(e){SUP=null;A.ol=-1;return}}
+  const p=SUP;if(p.jln)return;rangkaiP(p,A.next<now+1?9:3);if(p.j<p.n)return;p.jln=1;
+  try{const gagal=()=>{if(p.gn===SUG){A.ol=-1;SUP=null}};p.o.oncomplete=e=>putarP(p,e.renderedBuffer);const r=p.o.startRendering();r&&r.catch&&r.catch(gagal)}catch(e){A.ol=-1;SUP=null}}
 // ---------- suara alam ----------
 let hujanS=null,anginS=null,jangkS=null,alT=2,ktkJ=-1;const DLM=['home','tamu','rumahteman','circle','kelas','kantor'];
-const ulangB=(d,f)=>{const c=A.c,n=c.sampleRate*d|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++)f(b.getChannelData(k),n,c.sampleRate,k);const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(A.a);s.start();return g};
+const ulangB=(d,f)=>{const c=A.c,n=c.sampleRate*d|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++)f(b.getChannelData(k),n,c.sampleRate,k);const s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(A.a2);s.start();return g};
 // sambungan putarannya dilebur supaya tidak ada 'tik' tiap kali berulang
 const leburB=(q,n,m)=>{for(let i=0;i<m;i++){const u=i/m;q[i]=q[i]*u+q[n-m+i]*(1-u)}};
 function alamB(){const c=A.c;
@@ -136,7 +156,7 @@ const perkutut=(v,p)=>[[620,.13,0],[700,.07,.24],[690,.07,.34],[650,.36,.46]].fo
 const kokok=(v,p)=>[[520,.13,0,60],[640,.12,.17,40],[700,.16,.32,60],[760,.62,.52,-260]].forEach(([f,d,a,s])=>{burung(f,d,a,v,s,p);burung(f*2,d,a,v*.3,s*2,p)});
 const kodok=(v,p)=>{for(let i=0;i<3+(R()*3|0);i++){burung(i%2?210:180,.12,i*.24,v,-20,p);burung(i%2?420:360,.1,i*.24,v*.4,-30,p)}};
 function alam(dt){if(!A.c||A.c.state!=='running'||!A.alam&&!anginS)return;if(!anginS)alamB();const h=S_&&S_.jadi?S_.tod:8,dl=DLM.includes(sceneName)&&!(sceneName==='home'&&S_.rm==='kolong'),lm=mode==='lomba'||LMBS.includes(sceneName),ml=h>=18.2||h<5.2?1:h>17.4?(h-17.4)/.8:0,tn=lm?.35:1;
-  const ke=(g,v)=>{const x=g.gain;x.value=lerp(x.value,v,1-Math.pow(.25,dt))};ke(anginS,(.05+.03*sin(T*.23))*tn);ke(jangkS,ml*(1-HJ)*.05*tn);ke(hujanS,HJ*(dl?.34:.17)*tn);A.af.frequency.value=lerp(A.af.frequency.value,dl?1150:7000,1-Math.pow(.05,dt));
+  const ke=(g,v)=>{const x=g.gain;x.value=lerp(x.value,v,1-Math.pow(.25,dt))};ke(anginS,(.05+.03*sin(T*.23))*tn);ke(jangkS,ml*(1-HJ)*.05*tn);ke(hujanS,HJ*(dl?.34:.17)*tn);A.a2.gain.value=A.a.gain.value;A.af2.frequency.value=A.af.frequency.value=lerp(A.af.frequency.value,dl?1150:7000,1-Math.pow(.05,dt));
   alT-=dt;if(alT>0||!A.alam||lm)return;alT=rnd(3.5,9);const p=rnd(-.8,.8),z=R();
   if(HJ>.3){if(dl)for(let i=0;i<4;i++)kayuS(500+R()*500,R()*2,.05,A.a);else if(z<.5)kodok(.035,p);return}
   if(ml>.5){if(z<.3)kodok(.028,p);if(h>=22&&ktkJ!==S_.hg){ktkJ=S_.hg;for(let i=0;i<4;i++)kayuS(430,1+i*.42,.12,A.a)}return}

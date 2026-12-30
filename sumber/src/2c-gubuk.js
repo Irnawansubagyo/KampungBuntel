@@ -27,7 +27,7 @@ const SMP={
  genteng:{n:'pecahan genteng',g:c=>{S(c,P('M-34,0Q-26,-24 -4,-20L-8,0Z'),'#c65a3c',4);S(c,P('M6,0L12,-18Q32,-20 36,-2Z'),'#b04a32',4)}}};
 const SMPK=Object.keys(SMP);
 const sampahAwal=()=>[['kardus',250,770],['daun',620,705],['debu',455,796],['koran',600,792],['kaleng',735,760],['genteng',205,690],['debu',165,748]].map(([k,x,y])=>({k,x,y}));
-const gambarSampah=(c,s)=>{c.save();c.translate(s.x,s.y);bayangG(c,0,0,66);if(s.k==='debu')c.translate(0,-abs(sin(T*2+s.x))*3);SMP[s.k].g(c);c.restore()};
+const gambarSampah=(c,s)=>{c.save();c.translate(s.x,s.y);bayangG(c,0,0,66);if(s.k==='debu')c.translate(0,-abs(sin(T*2+s.x))*3);tempel(c,'smp'+s.k,[-66,-78,132,104],SMP[s.k].g);c.restore()};
 // ---------- tampak luar ----------
 function gubukLuar(c,x,y){
   jatuhB(c,x,y,244,250);tapak(c,x,y,250,.24);S(c,rr(x-118,y-140,236,140,3),'#b39a74',8,c=>{for(let j=0;j<7;j++)for(let i=0;i<8;i++)F(c,rr(x-118+i*34-(j%2)*17,y-138+j*21,24,15,2),j%2?'#a58b66':'#c0a77f')});

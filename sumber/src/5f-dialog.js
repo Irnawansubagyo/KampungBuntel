@@ -27,7 +27,7 @@ const kotakKunci=()=>`<div class="kcs">${WARGA.map(k=>`<span class="${S_.kunci[k
 // jd judul misi, h hadiah, dapat = hadiahnya sudah di tangan, kc potongan kunci, gl gelar, kp kotak kunci
 // kalau pemain lagi buka toko atau buku, obrolannya nunggu sampai jendelanya ditutup
 async function antreD(){const my=tok;while(!$('#lapis').hidden||DLG||tirai){await new Promise(r=>setTimeout(r,250));if(tok!==my)return false}return true}
-function dialog(o){if(!$('#lapis').hidden)return antreD().then(ok=>ok?dialog(o):'');return new Promise(r=>{if(DLG)DLG.tutup('');const w=$('#dlg'),T_=Array.isArray(o.t)?o.t:[o.t],q=w.querySelector('p'),bw=w.querySelector('.bw');let i=-1,n=0,t0=0;
+function dialog(o){if(!$('#lapis').hidden)return antreD().then(ok=>ok?dialog(o):'');return new Promise(r=>{if(DLG)DLG.tutup('');tahan(70);const w=$('#dlg'),T_=Array.isArray(o.t)?o.t:[o.t],q=w.querySelector('p'),bw=w.querySelector('.bw');let i=-1,n=0,t0=0;
   w.querySelector('h3').textContent=o.nm;const m=w.querySelector('.mk').getContext('2d');m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,184,184);m.translate(92,92);ikon(m,o.ic,170);
   const D=DLG={o,tutup(v){if(DLG!==D)return;DLG=null;pamitJ(w,140);w.hidden=true;document.body.classList.remove('dlg');ukurBawah();if(o.p)o.p.mo=0;r(v)},
    lanjut(){if(n<T_[i].length){n=T_[i].length;q.textContent=T_[i];akhir_();return}if(i<T_.length-1)baris();else if(!o.b)D.tutup('ok')},

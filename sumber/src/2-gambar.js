@@ -358,12 +358,18 @@ function ikon(c,id,sz){if(id[0]==='~'){const v=document.createElement('canvas');
   else if(a==='np'){const z=ukurNp(k);c.translate(0,48);c.scale(z,z);drawPet(c,mini(NPCD[k],{noSh:1}))}
   else if(a==='dn'||a==='lt'){c.beginPath();c.roundRect(-44,-44,88,88,14);c.clip();if(a==='dn'){c.scale(.24,.24);c.translate(-380,-260);DINDING[k].g(c,800)}else{c.scale(.3,.3);c.translate(-800,-745);LANTAI[k].g(c,1600)}}
   c.restore()}
-// gambar yang bentuknya tetap cukup digambar sekali, sesudah itu tinggal disalin. Yang bergantung pada rupa piaraan tidak ikut disimpan
-const IKJ=new Map(),TETAP=/^(it|fd|wr|dn|lt|rm|tm|sr):/;
-function lukisSatu(v,w){const id=v.dataset.ic;if(v._k===id+w)return;v._k=id+w;v.width=v.height=w;const c=v.getContext('2d'),g=c=>{c.translate(w/2,w/2);ikon(c,id,w)};if(!TETAP.test(id)||id==='it:petik')return g(c);
-  let q=IKJ.get(id+w);if(!q){q=document.createElement('canvas');q.width=q.height=w;g(q.getContext('2d'));if(IKJ.size>=170)IKJ.delete(IKJ.keys().next().value);IKJ.set(id+w,q)}c.drawImage(q,0,0)}
+// IKON JADI GAMBAR LATAR, bukan kanvas hidup. Tiap kanvas yang punya konteks jadi satu lapisan sendiri di kartu gambar HP,
+// dan satu jendela bisa berisi 20 lebih. Sebagai gambar latar semuanya menyatu dengan jendelanya, dan ikon yang sama tinggal dipakai lagi.
+// Yang bergantung pada rupa piaraan ikut menyimpan rupanya di kuncinya. pt dan ag (teman mabar) tetap digambar langsung.
+const IKJ=new Map(),HIDUP=/^~?(pt|ag):|^it:petik$/,RUPAI=/^~?(hd|ak|bd|em):|^ui:aku$/,rupaI=()=>S_?JSON.stringify([S_.d,S_.wear]):'';
+function urlIc(id,w){const k=id+'|'+w+(RUPAI.test(id)?rupaI():'');let q=IKJ.get(k);if(q){IKJ.delete(k);IKJ.set(k,q);return q}
+  const v=document.createElement('canvas');v.width=v.height=w;const c=v.getContext('2d',{willReadFrequently:true});c.translate(w/2,w/2);ikon(c,id,w);q=`url(${v.toDataURL()})`;v.width=0;if(IKJ.size>=360)IKJ.delete(IKJ.keys().next().value);IKJ.set(k,q);return q}
+function lukisSatu(v,w){const id=v.dataset.ic,k=id+w+(RUPAI.test(id)?rupaI():'');if(v._k===k)return;v._k=k;if(v.width!==w)v.width=v.height=w;
+  if(HIDUP.test(id)){v.style.backgroundImage='';const c=v.getContext('2d');v._c=1;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,w);c.translate(w/2,w/2);return ikon(c,id,w)}
+  if(v._c)v.getContext('2d').clearRect(0,0,w,w);v.style.backgroundImage=urlIc(id,w)}
+document.head.insertAdjacentHTML('beforeend','<style>canvas.ic{background-size:100% 100%!important;background-repeat:no-repeat!important;background-origin:content-box!important}</style>');
 let NTI=null; // di dalam jendela, gambar di bawah lipatan menunggu sampai digulir mendekat
 const nantiGbr=()=>NTI||(NTI=new IntersectionObserver(L_=>{const A_=L_.filter(e=>e.isIntersecting).map(e=>[e.target,ukurIc(e.target)]);for(const[v,w]of A_){NTI.unobserve(v);v.gbr?v.gbr():lukisSatu(v,w)}},{root:document.querySelector('#isi'),rootMargin:'320px 160px'}));
-const ukurIc=v=>(v.clientWidth||48)*Math.min(2,devicePixelRatio||1);
+const ukurIc=v=>Math.round((v.clientWidth||48)*Math.min(2,devicePixelRatio||1));
 function lukis(root){const y=innerHeight+60,A_=[];root.querySelectorAll('canvas[data-ic]').forEach(v=>{const isi=v.closest('#isi');A_.push([v,ukurIc(v),isi&&v.getBoundingClientRect().top>y])});for(const[v,w,nt]of A_)nt?v._k||nantiGbr().observe(v):lukisSatu(v,w);if(typeof lukisDenah==='function')lukisDenah(root)}
 const ic=(k,s='')=>`<canvas class="ic" data-ic="${k}"${s?` style="${s}"`:''}></canvas>`;

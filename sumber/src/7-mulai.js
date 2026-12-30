@@ -111,11 +111,18 @@ $('#keluarg').onclick=()=>{audio();X.kalah();simpan();kirim();if(BR&&BR.status!=
 $('#dadah button').onclick=()=>{$('#dadah').hidden=true;A.c&&A.c.resume();audio();X.klik()};
 
 // ---------- PUTARAN ----------
-let akhir=0,sv=0,kr=0,rata=.016,tq=0;
-// waktu lembar terbuka, dunia di belakangnya cukup 12 bingkai per detik: hemat baterai
-let FT=0;
-function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])');if(santai&&ts-akhir<80)return;const asli=(ts-akhir)/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;FT=asli;
-  if(asli<.25&&!santai){rata=lerp(rata,asli,.03);tq+=asli;if(rata>.027&&tq>3&&DPR>1){MUTU=Math.max(1,DPR-.35);tq=0;rata=.016;ukur()}}langkah(dt);lukisan(dt);kacaStep()}
+let akhir=0,sv=0,kr=0,rata=0,tq=-1.5,bukaS=0,FT=0;
+// Waktu jendela terbuka, hitungan dunianya cukup 12 kali per detik. Gambarnya berhenti dulu selama jendelanya muncul,
+// dan di HP yang sudah turun ke 30 bingkai gambarnya diam terus sampai jendelanya ditutup (toh ketutup).
+// Di layar 120 Hz tetap 60 bingkai: mata tidak melihat bedanya di game ini, tapi HP kerja setengahnya.
+function bingkai(ts){requestAnimationFrame(bingkai);const santai=!$('#lapis').hidden||!!$('#iklan:not([hidden])'),lam=TKG[TK][1]===30,jr=ts-akhir;if(jr<(santai?80:lam?27:9.5))return;const asli=jr/1000||.016,dt=Math.min(santai?.1:.05,asli);akhir=ts;FR++;FT=asli;
+  if(!santai)bukaS=0;else if(!bukaS)bukaS=ts;
+  // ukur lajunya cuma waktu main biasa: tidak waktu tirai, jendela, atau sedetik sesudah pindah tempat
+  if(santai||tirai){rata=0;tq=-1.2}else if(asli<.25){tq+=asli;if(tq>0){rata=rata?lerp(rata,asli,.04):asli;if(tq>2.4&&rata>(lam?.041:.0215)){tq=-1.2;rata=0;turunTk()}}}
+  langkah(dt);const w=performance.now();if(gbrU||tirai||!(santai&&(lam||ts-bukaS<380))&&w>=tahG){gbrU=0;lukisan(dt)}kacaStep();
+  if(!santai&&!tirai&&!me.path&&mode!=='lomba'&&FR%(lam?3:5)===0&&performance.now()-w<9)siapIkon()}
+// IKON disiapkan sedikit-sedikit waktu HP menganggur, supaya jendela yang baru pertama dibuka tidak menggambar 20 ikon sekaligus
+let IKA=null;function siapIkon(){if(!IKA)IKA=typeof IKAWAL==='string'?IKAWAL.split(';').map(s=>s.split('|')):[];const q=IKA.shift();if(!q)return;const w=Math.round(+q[1]*Math.min(2,devicePixelRatio||1));if(!IKJ.has(q[0]+'|'+w))try{urlIc(q[0],w)}catch(e){}}
 function langkah(dt){T+=dt;const L_=TM.filter(a=>a[0]<=T);TM=TM.filter(a=>a[0]>T);for(const a of L_)a[1]();musik();
   waktuStep(dt);kabarBaru();DLG&&DLG.step(dt);if(S_.jadi&&mode!=='judul'){sv+=dt;kr+=dt;if(sv>5){sv=0;hud();simpan()}if(kr>20){kr=0;kirim()}}
   if(cam.manual>0)cam.manual=Math.max(0,cam.manual-dt);
