@@ -5845,7 +5845,7 @@ ADEGAN.bola={w:1000,fokus:()=>500,
   if(g){for(const j of g.J){const u=Math.min(1,j.t*5)*(j.t>7?8-j.t:1);c.save();c.translate(j.x,j.y+sin(T*3+j.x)*8);c.scale(u,u);c.globalAlpha=.35;F(c,el(0,0,48),'#fff6cf');c.globalAlpha=1;ikon(c,j.n==='hati'?'ui:senang':'fd:'+j.n,72);c.restore()}
    for(const b of g.B){const u=clamp((me.y-b.y)/700,0,1);c.globalAlpha=.22*(1-u*.6);F(c,el(b.x,me.y+4,38-u*18,8-u*3),INK);c.globalAlpha=1}}
   // jalur sandal yang bakal lewat, melebar dari sisi datangnya
-  if(g)for(const s of g.S)if(s.w>0){const u=1-clamp(s.w/1.3,0,1);c.save();c.globalAlpha=.34+.2*sin(T*18);F(c,rr(s.d>0?a:lerp(z,a,u),me.y-46,(z-a)*u,40,20),'#ff5a6b');c.restore()}
+  if(g)for(const s of g.S)if(s.w>0){const u=1-clamp(s.w/1.3,0,1);c.save();c.globalAlpha=.68+.2*sin(T*18);F(c,rr(s.d>0?a:lerp(z,a,u),me.y-46,(z-a)*u,40,20),'#ff7a8a');c.restore()}
   drawPet(c,me);
   if(g){for(const s of g.S){if(s.w>0){const x=s.d>0?a+40:z-40;const k=1+.16*sin(T*20);c.save();c.translate(x,s.y-14);c.scale(k,k);S(c,P('M0,-40l34,60h-68Z'),'#ffbf2e',5);tgn(c,'!',0,14,38,'#4b2136',{tb:0});c.restore();continue}c.save();c.translate(s.x,s.y);c.rotate(s.r);ikon(c,'tm:sandal',62);c.restore()}
    for(const b of g.B){if(b.j>0&&sin(T*22)<0)continue;c.save();c.translate(b.x,b.y);c.rotate(b.r);if(b.k)c.globalAlpha=.85;UI.bola(c);c.restore()}}
