@@ -33,7 +33,7 @@ ADEGAN.gali={w:1000,fokus:()=>500,balik:()=>pergi('yard'),
   for(let r=0;r<B;r++)for(let k=0;k<K;k++){const h=HPL[Math.min(7,Math.round(r/(B-1)*7))];g.C.push({r,k,mx:h,hp:h,t:0,i:null,o:0,s:R(),g:0})}
   const kosong=(a,b)=>g.C.filter(c=>!c.i&&!c.t&&c.r>=a&&c.r<=b),tr=(a,b,i)=>{const L_=kosong(Math.round(a*(B-1)),Math.round(b*(B-1)));if(L_.length)pick(L_).i=i};
   const nT=A_.l+1+(R()<.4?1:0),pk=new Set();for(let i=0;i<nT;i++){let k=undiT(TGL),u=0;while(pk.has(k)&&u++<6)k=undiT(TGL);pk.add(k);const l=TML[k],m=A_.l<2?.45:1;tr([0,.14,.28,.55,.72][l]*m,[0,.5,.75,.95,1][l]*m,{j:'tm',k})}
-  const kn=A_.l;for(let i=0;i<3;i++)tr(0,.9,{j:'koin',n:ac(1,3)+kn+(i===2?kn*2:0)});for(let i=0;i<2;i++)tr(0,.6,{j:'um',k:'cacing',n:ac(2,3)});if(WEBB())tr(.2,.9,{j:'bh',k:pick(['kayu','bata']),n:ac(1,2)+(kn>>1)});if(R()<.35)tr(0,.7,{j:'fd',k:pick(['tomat','cilok','singkong'].filter(k=>FOOD[k]))});
+  const kn=A_.l;for(let i=0;i<3;i++)tr(0,.9,{j:'koin',n:ac(1,3)+kn+(i===2?kn*2:0)});for(let i=0;i<2;i++)tr(0,.6,{j:'um',k:'cacing',n:ac(2,3)});tr(.2,.9,{j:'bh',k:pick(['kayu','bata']),n:ac(1,2)+(kn>>1)});if(R()<.35)tr(0,.7,{j:'fd',k:pick(['tomat','cilok','singkong'].filter(k=>FOOD[k]))});
   for(let i=0;i<K*B/9;i++){const L_=kosong(1,B-1);if(L_.length){const c=pick(L_);c.t=1;c.mx=c.hp=c.mx+3}}
   if(R()<.6){const L_=kosong(2,B-1);if(L_.length)pick(L_).t=2}
   g.on=1;if(S_.glt.n<3)g.tj=7},

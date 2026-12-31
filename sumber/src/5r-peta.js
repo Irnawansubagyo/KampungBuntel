@@ -26,7 +26,7 @@ Object.assign(HINT,{
  sumbang:hGry('Datang ke Pos Ronda',()=>'Di Kampung, buka Peta lalu Pos Ronda. Pilih satu proyek, terus kasih koin, kayu, atau bata. Boleh dicicil.','[data-a^="gry|sumbang"]'),
  kerjabakti:hGry('Datang ke Pos Ronda',()=>'Di Kampung, buka Peta lalu Pos Ronda. Pilih proyeknya, terus tekan Kerja bakti. Bisanya jam 06.00 sampai 18.00.','[data-a^="gry|kerja"]'),
  masak:{s:'Tekan Makan, lalu Masak',t:()=>'Di rumah, tekan Makan, lalu Masak. Bahannya dari kebun, empang, dan telur ayam. Kalau bahannya kurang, tanam dulu di Halaman.',arah(){const b=diLembar('[data-a^="masak|"]:not(:disabled)');if(b)return{el:b};if(ke('home')||!$('#lapis').hidden)return;const m=diTray('[data-msk]');return m?{el:m}:{el:tDock('Makan')}}},
- jual:{s:'Jual di Toko, tab Jual',t:()=>'Di Toko Mang Udin, buka tab Jual. Dia nerima hasil kebun, ikan, telur, dan masakan.',arah(){const b=diLembar('[data-a^="jual|"]')||tDock('Toko');if(b)return{el:b};ke('desa','toko');return null}},
+ jual:{s:'Jual di Toko, tab Jual',t:()=>'Di Toko Mang Udin, buka tab Jual. Dia nerima hasil kebun, ikan, telur, dan masakan.',arah(){const b=diLembar('[data-a^="jual|"]')||diLembar('#sheet .tab [data-t="jual"]');if(b)return{el:b};if(ke('desa','toko'))return;const t=TEMPAT.find(t=>t.n==='toko');return t&&!me.path?pt(t.x,520):null}},
  ahli:{s:'Lakukan terus, nanti jago',t:()=>'Keahlian naik sendiri kalau sering dilakukan. Lihat kemajuannya di buku profil, tab Jago.',arah(){return null}}});HINT.proyek=HINT.sumbang;
 // misi yang baru boleh keluar kalau pemainnya memang bisa mengerjakannya
 Object.assign(BISAE,{belajar:()=>S_.skl.j>0||S_.skl.l>=4});

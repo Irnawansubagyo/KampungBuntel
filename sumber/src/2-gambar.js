@@ -285,8 +285,9 @@ const DINDING={
  daun:{n:'Daun pisang',p:90,g:(c,W)=>{F(c,rr(0,0,W,600),'#2f8c7c');for(let y=20,j=0;y<640;y+=92,j++)for(let x=(j%2)*62;x<W+60;x+=124){c.save();c.translate(x,y);c.rotate(j%2?.7:-.6);S(c,P('M0,46C-26,20 -24,-24 0,-48C24,-24 26,20 0,46Z'),j%2?'#46ab8d':'#3f9f88',4);L(c,P('M0,40V-40'),'#7fd0a8',2.5);c.restore()}}},
  langit:{n:'Awan sore',p:90,g:(c,W)=>{F(c,rr(0,0,W,600),G(c,0,0,0,600,'#8fcdf0','#ffd9d0'));for(let i=0;i<16;i++){const x=(i*211)%W,y=50+(i*97)%420;for(const[a,b,r]of[[-34,6,20],[0,-6,30],[34,6,22],[0,12,36]])F(c,el(x+a,y+b,r,r*.7),'#ffffff')}}},
  malam:{n:'Malam berbintang',p:120,g:(c,W)=>{F(c,rr(0,0,W,600),'#4a3c8c');for(let i=0;i<90;i++){const x=(i*137)%W,y=(i*83)%590,s=3+i%5;F(c,P(`M${x},${y-s*2}Q${x},${y} ${x+s*2},${y}Q${x},${y} ${x},${y+s*2}Q${x},${y} ${x-s*2},${y}Q${x},${y} ${x},${y-s*2}Z`),i%3?'#ffe08a':'#ffb3c6')}}}};
-const px=(u,z,W)=>W/2+u/z,py=z=>300+600/z;
-const ubin=(c,W,f)=>{const U=170;for(let j=0;j<6;j++){const a=1+j/6,b=1+(j+1)/6;for(let i=-11;i<11;i++){const q=(u,v)=>{const z=a+(b-a)*v;return[px((i+u)*U,z,W),py(z)]};f(c,q,i,j)}}};
+// LTZ = seberapa kuat garis lantainya menuju satu titik. 1 = ruangan biasa, makin kecil kalau rumahnya panjang, supaya ubin di ujung tidak terlalu miring
+let LTZ=1;const px=(u,z,W)=>W/2+u/(1+(z-1)*LTZ),py=z=>300+600/z;
+const ubin=(c,W,f)=>{const U=170,n=Math.ceil(W/2*(1+LTZ)/U)+1;for(let j=0;j<6;j++){const a=1+j/6,b=1+(j+1)/6;for(let i=-n;i<n;i++){const q=(u,v)=>{const z=a+(b-a)*v;return[px((i+u)*U,z,W),py(z)]};f(c,q,i,j)}}};
 const poly=(c,q,k,...uv)=>{const a=[];for(let i=0;i<uv.length;i+=2)a.push(...q(uv[i],uv[i+1]));F(c,pg(...a),k)};
 const LANTAI={
  tegel:{n:'Tegel kunci',p:0,g:(c,W)=>ubin(c,W,(c,q,i,j)=>{poly(c,q,'#f8e6c2',0,0,1,0,1,1,0,1);poly(c,q,'#3f9c9a',.5,.1,.9,.5,.5,.9,.1,.5);poly(c,q,'#f8e6c2',.5,.26,.74,.5,.5,.74,.26,.5);poly(c,q,'#e2577a',.5,.38,.62,.5,.5,.62,.38,.5);for(const[x,y]of[[0,0],[1,0],[0,1],[1,1]]){const s=x?-1:1,t=y?-1:1;poly(c,q,'#ffc84a',x,y,x+s*.24,y,x,y+t*.24)}const[a,b]=q(0,0),[d,e]=q(1,0),[g,h]=q(0,1);L(c,P(`M${g},${h}L${a},${b}L${d},${e}`),'rgba(110,60,60,.25)',2)})},

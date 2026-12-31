@@ -19,7 +19,7 @@ const CRT={
   {id:'lapor',u:1,n:'Lapor satu kali 24 jam',t:()=>['Lho, ini kan yang suka ngorek tong sampah pos ronda!','Ya sudah. Rumahmu dibersihin dulu, terus dia dimandiin.'],
    g:[['sampah',()=>Math.min(5,S_.smp.length),'Bersihin sampah di rumah satu-satu.',{bila:()=>S_.smp.length>0}],['mandi',1,()=>`Habis bersih-bersih, mandiin ${S_.nama}. Siap-siap kecipratan.`]],h:{koin:15,fd:'nasi'},z:'Nah, gitu dong. Kan jadi cakep sekarang.'},
   {id:'stempel',u:1,kc:1,n:'Stempel yang hilang',t:()=>['Stempel saya dulu hilang. Kayaknya dia yang ambil.','Saya maafin, asal dia nggak tidur kebocoran lagi.','Cari rumah yang nggak bocor, ya.'],
-   g:[['renov',1,'Pindah ke rumah yang nggak bocor. Tekan Hias, lalu Rumah.',{sdh:()=>S_.rl>0}]],h:{koin:50},z:'Nggak bocor lagi! Ya sudah, soal stempel saya maafin.'},
+   g:[['renov',1,'Pindah ke rumah yang nggak bocor. Buka menu Rumah, lalu Beli rumah.',{sdh:()=>S_.rl>0}]],h:{koin:50},z:'Nggak bocor lagi! Ya sudah, soal stempel saya maafin.'},
   {id:'tidur',lv:1,jd:1,n:'Dia tidur di mana?',t:()=>['Dia tidurnya di mana? Di kardus? Aduh, kasihan.','Beliin satu perabot, pajang, terus suruh dia nyobain. Yang murah aja, nanti juga digaruk.'],
    g:[['beli',1,'Beli satu perabot di Toko.'],['pasang',1,'Pajang perabotnya lewat Hias.'],['pakai',1,()=>`Ketuk perabotnya, biar dicobain ${S_.nama}.`]],h:{koin:20,it:'foto'},z:'Lihat mukanya, langsung merasa punya rumah. Nih bingkai foto, siapa tahu nanti kalian foto berdua.'},
   {id:'inspeksi',lv:2,dk:10,jd:2,n:'Inspeksi pertama',t:()=>['Kampung kita mau ikut lomba Kampung Teladan. Rumahmu saya nilai juga, ya.',`Tolong ${S_.nama} jangan gigit map saya. Yang bulan lalu saja belum saya ganti.`],

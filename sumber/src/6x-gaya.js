@@ -78,7 +78,8 @@ const SKU=['hapus_iklan'],BYR={h:{},sb:0,sp:0,ik:0};
 async function siapBayar(){const B=window.BAYAR_ASLI;if(!B||BYR.sp)return;BYR.sp=1;try{const h=await B.harga(SKU)||{};for(const s of SKU)if(typeof h[s]==='string'&&h[s])BYR.h[s]=h[s].slice(0,18);if((await B.punya()||[]).includes('hapus_iklan')&&!S_.ni){S_.ni=1;simpan()}}catch(e){BYR.sp=0}}
 const segarG=()=>{if(!$('#lapis').hidden&&lembar.segar)lembar.segar()};
 AKSI.hpi=async()=>{if(BYR.sb||S_.ni||!BYR.h.hapus_iklan)return;BYR.sb=1;let ok=false;try{ok=await window.BAYAR_ASLI.beli('hapus_iklan')}catch(e){}BYR.sb=0;if(ok!==true)return void toast('Belum jadi dibeli. Uangmu nggak kepotong.');S_.ni=1;X.menang();toast('Iklannya sudah hilang. Makasih, ya!',1);simpan();segarG()};
-const spandukI=()=>BYR.h.hapus_iklan&&!S_.ni?`<div class="pktb"><span><b>Hapus iklan</b><small>Bayar sekali. Semua hadiah iklan langsung dapat tanpa nonton.</small></span><button class="kue rpb" data-a="hpi">${esc(BYR.h.hapus_iklan)}</button></div>`:'';
+// tawaran hapus iklan: di Pengaturan, dan kecil di bawah tombol nonton iklan. Bukan di dalam toko
+const hapusI=()=>BYR.h.hapus_iklan&&!S_.ni?`<button class="hpk" data-a="hpi">Hapus ${KTSIAR} selamanya, ${esc(BYR.h.hapus_iklan)}</button>`:'';
 const punyaG=(j,k)=>j==='set'?punyaSt(k):j==='emot'?S_.emt.includes(k):S_.baju.includes(k);
 const jualG=(j,k)=>{const N={baju:BAJU,emot:EMOT,set:SETEL}[j];return!!(N&&N[k]&&N[k].p)};
 function dapatG(j,k){if(j==='emot'){S_.emt.push(k);toast(`Emot ${EMOT[k].n} sudah masuk daftar emotmu.`,1)}else if(j==='set'){for(const b of SETEL[k].k)if(!S_.baju.includes(b))S_.baju.push(b);pakaiSt(k);toast(`Kostum ${SETEL[k].n} langsung dipakai.`,1)}else{const b=BAJU[k];S_.baju.push(k);S_.wear[b.s]=k;me.wear=S_.wear;potret();me.muka('happy',1.4);toast(`${b.n} langsung dipakai.`,1)}X.menang();xp(5);simpan()}
