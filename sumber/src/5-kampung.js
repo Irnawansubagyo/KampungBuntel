@@ -231,9 +231,9 @@ function setelan(){const main_=S_.jadi&&sceneName!=='judul',lm=bacaLokal(KLAMA);
   return kl(BHS_==='en'?'Language / Bahasa':'Bahasa / Language',[bh('id','Indonesia','<em>Recommended</em>'),bh('en','English')])
   +kl('Suara',[sk('set|musik','Musik',A.musik),sk('set|sfx','Efek suara',A.sfx),sk('set|alam','Suara alam',A.alam)])
   +kl('Permainan',[S_.jadi&&tbJam(),!window.APK&&document.fullscreenEnabled&&!matchMedia('(display-mode:standalone)').matches&&sk('penuh','Layar penuh',document.fullscreenElement),main_&&br('tutorial','Ajari lagi caranya','Tutorial')])
-  +kl('Buntelmu',[S_.jadi&&br('nama','Ganti nama',esc(S_.nama)),lm&&br('lama','Balikin Buntel lama',esc(String(lm.nama).slice(0,12))),main_&&S_.rl&&br('gubuk','Ulang dari gubuk','Koleksi tetap ikut')])
-  +kl('Simpanan',[br('kode','Pindah ke perangkat lain','Kode simpanan')],S_.jadi?`Tersimpan otomatis di ${simpanDi}${!lokal&&!db?', tapi browser ini menolak menyimpan':''}. Hari ke-${S_.hg} di kampung.`:'')
-  +kl('Lainnya',[window.WEB&&window.WEB.tombol(),br('privasi','Kebijakan privasi','Baca'),main_&&br('kemenu','Ke menu utama','Otomatis tersimpan')])})}
+  +kl('Buntelmu',[S_.jadi&&br('nama','Ganti nama',esc(S_.nama)),lm&&!COBA&&br('lama','Balikin Buntel lama',esc(String(lm.nama).slice(0,12))),main_&&S_.rl&&br('gubuk','Ulang dari gubuk','Koleksi tetap ikut')])
+  +(COBA?'':kl('Simpanan',[br('kode','Pindah ke perangkat lain','Kode simpanan')],S_.jadi?`Tersimpan otomatis di ${simpanDi}${!lokal&&!db?', tapi browser ini menolak menyimpan':''}. Hari ke-${S_.hg} di kampung.`:''))
+  +kl('Lainnya',[window.WEB&&window.WEB.tombol(),br('privasi','Kebijakan privasi','Baca'),main_&&br('kemenu','Ke menu utama',COBA?'':'Otomatis tersimpan')])})}
 document.head.insertAdjacentHTML('beforeend',`<style>
 .sth{font:400 19px/1.2 "Cherry Bomb One",sans-serif;margin:18px 4px 8px;color:var(--ink)}.sth:first-child{margin-top:2px}.stk{font-size:14px;color:var(--soft);margin:8px 4px 0}
 #isi .set:not(:has(.kue)){gap:0;border-radius:18px;overflow:hidden;background:#ffe6ea}#isi .sth+.set button{border-radius:0;background:none;width:100%;min-height:52px}#isi .sth+.set>*+*{border-top:2px solid #fff8ee}#isi .sth+.set p{padding:10px 18px}
