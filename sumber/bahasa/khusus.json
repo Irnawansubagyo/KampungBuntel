@@ -393,5 +393,10 @@
   "5w-joran.js",
   "<small>Pancingan</small>",
   "<small>Rod</small>"
+ ],
+ [
+  "6q-dunia.js",
+  "const GBHS=0",
+  "const GBHS=1"
  ]
 ]

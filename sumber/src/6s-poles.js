@@ -30,8 +30,8 @@ button:active:not(:disabled){scale:.96}button{transition:scale .09s}.kue{transit
 // pertama kali main, kartunya menunggu tombol Siap. Sesudah itu langsung hitung mundur
 const PTJ={krupuk:()=>['Makan kerupuk','ui:krupuk',['Geser jarimu ke kiri dan kanan.','Mulutnya ikut, tempelin ke kerupuk.']],
  balap:()=>['Balap karung','ui:balap',SENTUH?['Ketuk waktu lingkarannya kuning.','Tahan sebentar buat lompat tinggi.']:['Tekan spasi waktu lingkarannya kuning.','Panah atas buat lompat tinggi.']],
- gelang:()=>['Lempar gelang','ui:gelang',['Tarik ke bawah, lalu lepas.','Lepas waktu lingkarannya pas di botol.']],
- bola:()=>['Timang bola','ui:bola',SENTUH?['Geser jari buat lari, ketuk buat lompat.','Jangan sampai bolanya jatuh!']:['Geser buat lari, klik buat lompat.','Jangan sampai bolanya jatuh!']],
+ gelang:()=>['Lempar gelang','ui:gelang',['Tarik ke bawah, lepas waktu lingkarannya pas.','Satu sasaran cukup satu gelang!']],
+ bola:()=>['Timang bola','ui:bola',SENTUH?['Geser jari buat lari. Ketuk atau sentil ke atas buat lompat.','Lompati sandal yang lewat di bawah!']:['Geser buat lari, klik buat lompat.','Lompati sandal yang lewat di bawah!']],
  ngamen:()=>['Ngamen',KRJ.ngamen.ic,['Ketuk jalurnya waktu notnya sampai di lingkaran.']],
  tisu:()=>['Jual tisu',KRJ.tisu.ic,['Ketuk mobil yang mau tisu.','Balik ke trotoar sebelum lampunya hijau!']],
  sol:()=>['Sol sepatu',KRJ.sol.ic,['Kerjakan satu-satu sesuai tulisannya.','Lepas atau ketuk waktu pas di hijau.']],

@@ -6,7 +6,7 @@ const sama=new Set(KM.__sama||[]);delete KM.__sama;
 const PHr=/\uE000(.)/g,esc=s=>s.replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${');
 // nama game di logo tidak diterjemahkan
 const TETAP={'7-mulai.js':['Kampung']};
-function cari(t,f,ln){const v=tampil(t);if((TETAP[f]||[]).includes(v))return null;if(Object.prototype.hasOwnProperty.call(KM,v)){pakai.add(v);return KM[v]}if(!sama.has(v)&&!kurang.has(v)&&f!=='7a-coba.js'&&layak(v))kurang.set(v,f+':'+ln);return null}
+function cari(t,f,ln){const v=tampil(t);if((TETAP[f]||[]).includes(v))return null;if(Object.prototype.hasOwnProperty.call(KM,v)){pakai.add(v);return KM[v]}if(!sama.has(v)&&!kurang.has(v)&&!['7a-coba.js','6q-peta.js'].includes(f)&&layak(v))kurang.set(v,f+':'+ln);return null}
 function js(f,kode){
   for(const[g,a,b]of KH)if(g===f){const n=kode.split(a).length-1;if(!n){console.error('KHUSUS tidak ketemu',f,a);process.exitCode=1}kode=kode.split(a).join(b)}
   const G=[];tulisan(kode,o=>G.push(o));G.sort((a,b)=>a.n.start-b.n.start||b.n.end-a.n.end);
