@@ -9,7 +9,7 @@ const JAJAN=[['klepon',5],['pisang',5],['cilok',7],['bakso',10]];
 // Kemampuanmu = skor minggu lalu, atau 82% dari rekor kalau minggu lalu lebih rendah. Jadi juara satu harus lebih baik dari biasanya.
 // Yang disalip tidak diam saja: Dek Ucup membalas hari Kamis dan Bu RT hari Sabtu. pb.r = skormu waktu mereka mulai latihan.
 // Papan pemain online menyusul di tahap polish
-const LWB=[['ucup','Dek Ucup','np:ucup',480,1.14],['rt','Bu RT','np:rt',360,1],['bakso','Mang Bakso','fd:bakso',260,.84],['sri','Mbak Sri','np:sri',180,.66],['udin','Mang Udin','ui:toko',110,.47],['kumis','Pak Kumis','np:kumis',60,.3]];
+const LWB=[['ucup','Dek Ucup','np:ucup',480,1.14],['rt','Bu RT','np:rt',360,1],['bakso','Mang Bakso','fd:bakso',260,.84],['sri','Mbak Sri','np:sri',180,.66],['udin','Mang Udin','ui:toko',110,.47],['kumis','Wak Kosim','np:kumis',60,.3]];
 const HDB=[60,35,20],hdbN=r=>Math.min(HDB[r],batasL(r+1)*2),BLSB=[['ucup',3,1.07],['rt',5,1.04]];
 const skorW=(k,f,m,P_,d)=>{const w=P_.k;let n=Math.max(f,P_.b*m)*(.94+.12*acakTetap('bl'+w+k))*(.84+.16*Math.min(1,(d+acakTetap('hr'+w+k))/6));BLSB.forEach(([q,h,x],i)=>{if(q===k&&d>=h&&P_.r&&P_.r[i])n=Math.max(n,P_.r[i]*x+2)});return Math.round(n)};
 function papanBola(P_=S_.pb,d=tgl().hr){const L_=LWB.map(([k,n,i,f,m])=>({n,i,s:skorW(k,f,m,P_,d)}));if(P_.n>0)L_.push({n:S_.nama,i:'ui:aku',s:P_.n,aku:1});return L_.sort((a,b)=>b.s-a.s||(a.aku?-1:1))}

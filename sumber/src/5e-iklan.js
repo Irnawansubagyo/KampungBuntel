@@ -9,10 +9,10 @@ const IKLAN=[
  ['Sandal Kiri Official','Kanannya dijual terpisah.','Tersedia ukuran kiri, kiri banget, dan agak kiri.','#3f8fd8','tm:sandal','ucup'],
  ['Bakso Mang Bakso','Ting ting ting.','Itu aja iklannya.','#e5533b','fd:bakso',null],
  ['Kursus Balap Karung','Bareng Dek Ucup. Lulus dijamin jatuh.','Karung bawa sendiri.','#f0a23a','ui:balap','ucup'],
- ['Sabun Kinclong','Lalat pun minta maaf.','Sudah diuji ke Pak Kumis. Kumisnya wangi.','#e2577a','ui:sabun','kumis'],
- ['Orkes Goyang Kumis','Siap panggil: hajatan, sunatan, dan tanpa alasan.','Bonus ayam nyasar.','#5b2f86','it:orgen','kumis'],
+ ['Sabun Kinclong','Lalat pun minta maaf.','Sudah diuji ke Wak Kosim. Ayamnya ikut wangi.','#e2577a','ui:sabun','kumis'],
+ ['Orkes Satu Lagu','Siap panggil: hajatan, sunatan, dan tanpa alasan.','Bonus ayam nyasar.','#5b2f86','it:orgen','kumis'],
  ['Durian Tanpa Duri','Tinggal pegang, langsung kecewa.','Ternyata nangka.','#7fa03a','fd:durian','rt'],
- ['Empang Pak Kumis','Ikannya senyum. Kamu juga harus.','Dilarang mancing keributan.','#2f8f83','ui:pancing','kumis'],
+ ['Empang Wak Kosim','Ikannya senyum. Kamu juga harus.','Dilarang mancing keributan.','#2f8f83','ui:pancing','kumis'],
  ['Genteng Bu RT','Bocor? Itu fitur, bukan cacat.','Konsultasi gratis, dimarahin juga gratis.','#b5533c','ui:rumah','rt']];
 document.head.insertAdjacentHTML('beforeend',`<style>
 #iklan{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(75,33,54,.72)}

@@ -65,7 +65,7 @@ ADEGAN.krupuk={w:1000,fokus:()=>500,
   gt(a);
   malam(c,1000,.72,[[190,300,260,'#ffb84a'],[810,300,260,'#ffb84a']]);partikel(c,dt);
   // papan kemajuan: tiap baris tiga kerupuk
-  {const w=Math.min(300,VW-40),x=cam.x+VW/2-w/2,y=H-VH+(84+SAT)/SC;S(c,rr(x-12,y-12,w+24,104,18),'#fff8ee',4);[g.L[1],g.L[0],g.L[2]].forEach((l,i)=>{const v=y+i*30,q=(w-92)/3;c.fillStyle='#4b2136';c.font='800 17px Fredoka,sans-serif';c.textAlign='left';c.fillText((l.aku?S_.nama:l.p.nama.replace(/^(Dek|Pak) /,'')).slice(0,9),x,v+13);for(let j=0;j<3;j++){const u=l.r>j?1:l.r===j?l.b:0,X_=x+88+j*q;F(c,rr(X_,v,q-6,16,8),'#ffd3db');if(u>.02)F(c,rr(X_,v,Math.max(12,(q-6)*u),16,8),l.aku?'#ffb01f':'#ff8fa8')}});
+  {const w=Math.min(300,VW-40),x=cam.x+VW/2-w/2,y=H-VH+(84+SAT)/SC;S(c,rr(x-12,y-12,w+24,104,18),'#fff8ee',4);[g.L[1],g.L[0],g.L[2]].forEach((l,i)=>{const v=y+i*30,q=(w-92)/3;c.fillStyle='#4b2136';c.font='800 17px Fredoka,sans-serif';c.textAlign='left';c.fillText((l.aku?S_.nama:l.p.nama.replace(/^(Dek|Pak|Wak) /,'')).slice(0,9),x,v+13);for(let j=0;j<3;j++){const u=l.r>j?1:l.r===j?l.b:0,X_=x+88+j*q;F(c,rr(X_,v,q-6,16,8),'#ffd3db');if(u>.02)F(c,rr(X_,v,Math.max(12,(q-6)*u),16,8),l.aku?'#ffb01f':'#ff8fa8')}});
    if(g.on&&a.r<1&&a.b<.35){c.textAlign='center';c.font='800 25px Fredoka,sans-serif';c.lineJoin='round';c.lineWidth=8;c.strokeStyle='#4b2136';c.fillStyle='#fff8ee';['Geser jarimu ke kiri dan kanan.','Mulutnya ikut, tempelin ke kerupuk.'].forEach((t,i)=>{c.strokeText(t,cam.x+VW/2,y+128+i*32);c.fillText(t,cam.x+VW/2,y+128+i*32)})}}},
  down(x){if(g){this.ph=1;g.tx=clamp(x,500-SBR-50,500+SBR+50)}return 1},
  move(x){if(g)g.tx=clamp(x,500-SBR-50,500+SBR+50)},up(){}};

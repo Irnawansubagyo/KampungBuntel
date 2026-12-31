@@ -7,7 +7,7 @@ const GR={
  kandang:{n:'Kandang ayam',ic:'fd:telur',l:1,c:160,k:16,b:0,j:1,f:'Tiap pagi ada 2 telur.',t:'Di pojok halamanmu. Ayamnya sudah nggak nyasar lagi. Katanya.'},
  lampu:{n:'Lampu gang',ic:'ui:malam',l:3,c:380,k:12,b:0,j:2,f:'Boleh begadang sampai jam 11 tanpa bikin tenaga besok berkurang.',t:'Lampu gantung sepanjang jalan. Dek Ucup nggak takut lagi pulang ngaji.'},
  toga:{n:'Taman toga',ic:'fd:bayam',l:4,c:560,k:22,b:12,j:3,f:'Tiap pagi dapat satu hasil kebun warga.',t:'Tanaman obat dan bumbu buat semua orang. Boleh petik, asal bilang.'},
- ronda:{n:'Pos ronda baru',ic:'ui:kentongan',l:5,c:800,k:26,b:14,j:3,f:'Tuyul nggak berani mampir, dan koinmu aman kalau ketiduran di luar.',t:'Dikasih lampu, TV, dan jadwal jaga. Yang jaga tetap Pak Kumis.'},
+ ronda:{n:'Pos ronda baru',ic:'ui:kentongan',l:5,c:800,k:26,b:14,j:3,f:'Tuyul nggak berani mampir, dan koinmu aman kalau ketiduran di luar.',t:'Dikasih lampu, TV, dan jadwal jaga. Yang jaga tetap Wak Kosim.'},
  kebun:{n:'Kebun warga',ic:'ui:siram',l:6,c:1200,k:46,b:0,j:4,f:'Halamanmu dapat enam petak lagi.',t:'Lahan kosong di sebelah pagar, akhirnya dibersihin bareng.'},
  dermaga:{n:'Dermaga empang',ic:'ui:pancing',l:7,c:1600,k:58,b:10,j:4,f:'Lemparan nambah satu, ikan langka lebih sering mampir.',t:'Papannya baru, ada perahu kecilnya. Jangan lari-lari.'},
  pustaka:{n:'Taman baca',ic:'it:rak',l:8,c:2200,k:60,b:40,j:5,f:'Belajar di sekolah lebih cepat setengah jam.',t:'Bukunya sumbangan. Paling laku: komik, sama buku resep Mbak Sri.'},

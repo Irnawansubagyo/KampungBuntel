@@ -6,7 +6,7 @@
 //           tj ijazah yang lagi dititip ke Babeh (0 = tidak ada), p pangkat 0-3, t hari mulai di pangkat itu, g giliran bagus di pangkat itu}
 // ===================================================================
 NPCD.udin={n:'Mang Udin',d:{w:'talas',t:'bebek',e:'pompom',c:'polos',m:'bulat',wg:1,bd:[1.08,1]},wear:{head:'caping',face:'kumis',body:'sarung'},s:1,pitch:.75};
-// Babeh: kucing tua kurus berjenggot putih, berpeci merah, baju sadariah dan cukin di bahu. Sengaja jauh dari Pak Kumis yang beruang gempal berkumis.
+// Babeh: kucing tua kurus berjenggot putih, berpeci merah, baju sadariah dan cukin di bahu. Sengaja jauh dari Wak Kosim yang beruang gempal berkumis.
 // Bajunya tidak ikut didaftar, jadi tidak muncul di toko atau lemari
 {const bj=(k,v)=>Object.defineProperty(BAJU,k,{value:v,enumerable:false});
 bj('jenggot',{n:'Jenggot putih',s:'face',g:c=>{for(const s of[-1,1])S(c,P(`M${s*13},-133Q${s*25},-144 ${s*41},-133Q${s*43},-127 ${s*37},-127Q${s*25},-134 ${s*15},-126Q${s*10},-128 ${s*13},-133Z`),'#fffaf2',3);
@@ -35,7 +35,7 @@ const KRJ={
  sol:{n:'Sol sepatu',ic:'ui:sol',u:[8,46],lv:3,t:'Lem, jahit, semir. Sepatunya numpuk, waktunya mepet.'},
  kasir:{n:'Kasir toko',ic:'ui:kasir',u:[10,34],ij:1,bos:'Mang Udin',t:'Ambilkan pesanannya, lalu kasih kembalian yang pas.'},
  dapur:{n:'Tukang goreng',ic:'ui:wajan',u:[14,46],ij:2,bos:'Mbak Sri',t:'Goreng sampai matang, jangan sampai gosong. Pelanggannya nggak sabaran.'},
- kurir:{n:'Kurir paket',ic:'ui:kurir',u:[18,60],ij:3,bos:'Pak Kumis',t:'Ambil paket, hindari ayam, antar ke rumah yang benar.'},
+ kurir:{n:'Kurir paket',ic:'ui:kurir',u:[18,60],ij:3,bos:'Wak Kosim',t:'Ambil paket, hindari ayam, antar ke rumah yang benar.'},
  kantor:{n:'Staf koperasi',ic:'ui:stempel',u:[26,82],ij:4,bos:'Bang Jamin',t:'Baca aturannya, lalu terima atau tolak pengajuannya.'}};
 // ---------- jenjang karir ----------
 // u = pengali upah (naiknya cuma sekitar 12% tiap jenjang), hr = masa kerja minimal, gl = giliran bagus, nl = nilai yang dihitung bagus

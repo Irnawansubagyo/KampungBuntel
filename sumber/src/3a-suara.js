@@ -151,7 +151,7 @@ function alamB(){const c=A.c;
   jangkS=ulangB(7,(q,n,sr,k)=>{for(const[f,P_,m,v,z]of[[3150,.62,3,.5,0],[2780,.94,4,.36,1],[3420,1.43,2,.26,.5]]){for(let t0=R()*.4;t0<n/sr-.5;t0+=P_*(.94+R()*.12))for(let e=0;e<m;e++){const a=(t0+e*.052)*sr|0,w=(k?z:1-z)*.8+.2;for(let i=0;i<sr*.034;i++){const u=i/(sr*.034);if(a+i<n)q[a+i]+=sin(TAU*f*i/sr)*sin(PI*u)*v*w}}}})}
 const kicau=(j,p,v)=>{const O=A.a,b=2100+R()*1100;if(j===0){const n=2+(R()*3|0);for(let i=0;i<n;i++)burung(b*(1+.12*(i%2)),.075+R()*.03,i*.13,v,b*.3,p)}else if(j===1){for(let i=0;i<5+(R()*4|0);i++)burung(b*.92,.045,i*.075,v*.7,-b*.16,p)}else{burung(b*.8,.22,0,v,b*.2,p);burung(b*1.02,.28,.3,v,-b*.24,p)}};
 function burung(f,d,at,v,sl,p){const c=A.c,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f+sl,t+d*.55);o.frequency.linearRampToValueAtTime(f+sl*.4,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);geserS(g,p,A.a);o.start(t);o.stop(t+d+.02)}
-// perkutut Pak Kumis: kuk kuru kuuk
+// perkutut Wak Kosim: kuk kuru kuuk
 const perkutut=(v,p)=>[[620,.13,0],[700,.07,.24],[690,.07,.34],[650,.36,.46]].forEach(([f,d,a])=>burung(f,d,a,v,-26,p));
 const kokok=(v,p)=>[[520,.13,0,60],[640,.12,.17,40],[700,.16,.32,60],[760,.62,.52,-260]].forEach(([f,d,a,s])=>{burung(f,d,a,v,s,p);burung(f*2,d,a,v*.3,s*2,p)});
 const kodok=(v,p)=>{for(let i=0;i<3+(R()*3|0);i++){burung(i%2?210:180,.12,i*.24,v,-20,p);burung(i%2?420:360,.1,i*.24,v*.4,-30,p)}};

@@ -19,7 +19,7 @@ function gambarLogo(){const v=$('#logo');if(!v||$('#title').hidden)return;const 
   const l=HR[HR.length-1];c.save();c.translate(l.x+l.w*.42,l.y+2);c.scale(1.9,1.9);F(c,el(1,2,13,12),'rgba(58,26,51,.35)');kSepatu(c,0,0,11);c.restore()}
 addEventListener('resize',()=>gambarLogo());
 // Layar judul: bukan foto berjejer. Piaraanmu duduk di kardusnya seperti bos, paling besar dan paling jenuh warnanya.
-// Warga lebih jauh dan lebih kecil, sibuk sendiri: Mbak Sri menyapu, Pak Kumis nongkrong di bangku warung sambil ngobrol sama Bu RT, Dek Ucup mengejar ayam.
+// Warga lebih jauh dan lebih kecil, sibuk sendiri: Mbak Sri menyapu, Wak Kosim nongkrong di bangku warung sambil ngobrol sama Bu RT, Dek Ucup mengejar ayam.
 ADEGAN.judul={w:3400,lb:()=>innerWidth>innerHeight,fokus:()=>innerWidth>innerHeight?862:662,get bawah(){const m=$('#menu');return m.hidden||innerWidth>innerHeight?0:m.offsetHeight+60},
  masuk(o){tampil(0,0,0);$('#title').hidden=false;$('#maker').hidden=true;mode='judul';$('#title').classList.toggle('mn',!$('#menu').hidden);gambarLogo();if(o==='menu')bukaMenu();if(o==='coba')bukaCoba();
   Object.assign(me,{d:S_.d,wear:S_.wear,x:600,y:752,s:1.32,z:0,bz:0,dir:1,hold:null,foam:[],dirt:0,karung:0,ox:0,mt:'ngantuk',noSh:1,path:null,eye:'open',et:0,arm:0});

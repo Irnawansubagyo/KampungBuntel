@@ -10,7 +10,7 @@ const IKAN={
  mujair:['Mujair',1,12,24,3,null,gI({w:35,h:21,k:'#8fa0a8',d:'duri',c:[['belang','rgba(70,84,96,.4)',{lb:.09,n:5}]],ml:'bete'}),'Tetangganya nila. Suka protes.','e','t'],
  nila:['Ikan nila',1,14,32,4,null,gI({w:36,h:23,k:'#f0a095',k2:'#dc7f78',pt:'#ffdcd2',d:'duri',c:[['sisik','rgba(190,90,90,.3)']],ml:'senyum',e:['bulat',14,17]}),'Langganan warung Mbak Sri.','e','t'],
  sepat:['Sepat',1,7,14,3,null,gI({b:'tinggi',w:34,h:23,k:'#a9c3a0',c:[['belang','rgba(80,120,90,.4)',{lb:.08,n:6}]],a:0,tb:(c,w,h)=>L(c,P(`M-10,16C-8,30 6,34 20,38`),'#8aa884',2.4)}),'Badannya tipis, gosipnya tebal.','e','t'],
- lele:['Lele',1,18,40,5,null,gI({b:'panjang',w:42,h:15,k:'#5f5a6e',pt:'#cfc8d6',d:'panjang',dt:.36,km:2,e:['bulat',12,11],my:.4}),'Kumisnya bikin Pak Kumis iri.','e','h',{p:'y'}],
+ lele:['Lele',1,18,40,5,null,gI({b:'panjang',w:42,h:15,k:'#5f5a6e',pt:'#cfc8d6',d:'panjang',dt:.36,km:2,e:['bulat',12,11],my:.4}),'Wak Kosim hafal jumlahnya. Jangan coba-coba.','e','h',{p:'y'}],
  sapusapu:['Sapu-sapu',1,16,38,1,null,gI({b:'panjang',w:40,h:16,k:'#7a6552',c:[['totol','rgba(50,34,30,.5)',{n:20}]],d:'layar',dt:.8,ml:0,my:.5,tb:(c,w,h)=>S(c,el(-w+7,h*.7,6,4),'#4a3a34',2)}),'Petugas kebersihan empang.','e','t'],
  tawes:['Tawes',1,12,28,4,null,gI({w:36,h:19,k:'#d5dce0',k2:'#e0a05a',c:[['sisik','rgba(110,130,146,.4)']]}),'Sisiknya berisik kalau digoreng.','e','t'],
  nilem:['Nilem',1,10,24,3,{jam:pg_},gI({b:'torpedo',w:35,h:15,k:'#9fae7a',k2:'#d97a5a',pt:'#eef0d8'}),'Telurnya dicari, ikannya dilupakan.','e','t'],

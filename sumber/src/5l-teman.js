@@ -3,9 +3,9 @@
 // u = [musim, tanggal] di kalender game, mk = makanan yang disuka / nggak disuka (cuma untuk yang rumahnya bisa didatangi)
 // ===================================================================
 const PRB={
- kumis:{u:[0,24],w:'#cfe3d2',q:'“Yang galak itu cuma kumisnya.”',um:'52, ngakunya 40',kj:'Ngurus ayam dan jaga empang',hb:'Main orgen, nyisir kumis',sf:['Gengsian','Gampang terharu','Nggak tegaan'],
-  mk:{nila:2,lele:2,gurame:2,pecellele:2,ikanbakar:2,bakso:1,singkonggoreng:1,klepon:-1,doger:-1,stroberi:-1},km:{y:'Wah, ini baru rezeki kumis!',t:'Hmm. Nempel di kumis.'},
-  ul:'Hari ini saya ulang tahun. Nggak usah repot-repot. …Kadonya mana?',rh:'Dulu kumisnya pernah palsu sebulan penuh. Nggak ada yang sadar.'},
+ kumis:{u:[0,24],w:'#cfe3d2',q:'“Ambil satu ikan, saya tahu.”',um:'52, ngakunya 40',kj:'Ngurus ayam dan jaga empang',hb:'Main orgen, lagunya satu',sf:['Perhitungan','Gampang terharu','Nggak tegaan'],
+  mk:{nila:2,lele:2,gurame:2,pecellele:2,ikanbakar:2,bakso:1,singkonggoreng:1,klepon:-1,doger:-1,stroberi:-1},km:{y:'Wah, yang ini nggak saya bagi-bagi!',t:'Hmm. Ini buat Susi aja, ya. Ayam saya.'},
+  ul:'Hari ini saya ulang tahun. Nggak usah repot-repot. …Kadonya mana?',rh:'Tiap ayamnya punya nama. Yang paling sering kabur namanya Susi.'},
  sri:{u:[2,3],w:'#ffd7e2',q:'“Kalau sedih, makan dulu. Sedihnya nanti.”',um:'Rahasia dapur',kj:'Jualan klepon',hb:'Ngobrol sama tanaman, nyimpen gosip',sf:['Perhatian','Cerewet','Nggak bisa simpan rahasia'],
   mk:{tomat:2,jagung:2,semangka:2,pecel:2,labu:2,bening:1,doger:1,lele:-1,cilok:-1,ikanbakar:-1},km:{y:'Segar banget! Langsung saya masak, ya.',t:'Aduh. Saya simpan dulu, ya. Jauh-jauh.'},
   ul:'Saya ulang tahun hari ini! Kuenya klepon ditumpuk.',rh:'Resep klepon rahasianya ada di belakang bungkus tepung.'},

@@ -1,7 +1,7 @@
 // ===================================================================
 // LEMPAR GELANG: tarik ke belakang seperti ketapel, lepas waktu bayangannya pas di botol.
 // Sasarannya tiga baris. Makin jauh makin mahal, dan satu sasaran cuma dihitung penuh sekali, jadi semuanya harus diincar.
-// Ayam Pak Kumis lewat dua kali saja: lari, berhenti matuk sebentar, lari lagi. Sekali kena, dia kapok dan tidak balik.
+// Ayam Wak Kosim lewat dua kali saja: lari, berhenti matuk sebentar, lari lagi. Sekali kena, dia kapok dan tidak balik.
 // ===================================================================
 UI.gelang=c=>{S(c,rr(-7,-34,14,44,6),'#4c9a5b',4);S(c,rr(-11,8,22,26,5),'#5fae4c',4);F(c,rr(-9,14,18,12),'#fff3cf');L(c,el(0,-2,28,10),'#a3203a',10);L(c,el(0,-2,28,10),'#ff5a6b',6)};
 const SGL=[// [baris, geser, nilai, gambar]
@@ -9,7 +9,7 @@ const SGL=[// [baris, geser, nilai, gambar]
 const botolG=[c=>{S(c,P('M-7,-74H7V-54Q18,-46 18,-34V0H-18V-34Q-18,-46 -7,-54Z'),'#c23a4a',5);F(c,rr(-18,-30,36,18),'#fff3cf');S(c,rr(-9,-82,18,11,3),'#ffc84a',3)},c=>{S(c,P('M-7,-74H7V-54Q18,-46 18,-34V0H-18V-34Q-18,-46 -7,-54Z'),'#4c9a5b',5);F(c,rr(-18,-30,36,18),'#fff3cf');S(c,rr(-9,-82,18,11,3),'#fff8ee',3)},c=>{S(c,rr(-22,-58,44,58,6),'#3f8fd8',5);S(c,rr(-25,-66,50,12,5),'#e8eef7',3);F(c,rr(-22,-38,44,20),'#ffd23f');S(c,rr(-4,-80,8,16,3),'#e8eef7',3)},c=>{S(c,P('M-8,-70H8L10,-50Q22,-40 20,-20Q18,0 0,0Q-18,0 -20,-20Q-22,-40 -10,-50Z'),'#d9a24a',5);L(c,P('M-16,-26Q0,-18 16,-26'),'#8a5430',4);S(c,rr(-10,-78,20,10,3),'#8a5430',3)},c=>{S(c,el(0,-24,24,24),'#ff9fb4',5);S(c,el(0,-56,16,15),'#ff9fb4',4);for(const s of[-1,1]){S(c,el(s*12,-70,7,7),'#ff9fb4',3);F(c,el(s*5,-57,2.4),INK)}F(c,el(0,-51,3,2),INK);F(c,el(0,-22,13,13),'#ffe6e8')},c=>{S(c,P('M-16,-62H16L13,-22H-13Z'),'#ffc832',5);for(const s of[-1,1])L(c,P(`M${s*16},-56Q${s*32},-52 ${s*24},-38Q${s*20},-32 ${s*13},-34`),'#e0a01f',5);S(c,rr(-5,-24,10,14,2),'#ffc832',3);S(c,rr(-18,-12,36,12,3),'#8a5430',4);F(c,bintang5(8,0,-42),'#fff3cf')}];
 const GYG=w=>.088+w*.0085,RGL=w=>.06-Math.min(.018,w*.0018);
 ADEGAN.gelang={w:1000,hty:()=>VW>VH*1.15?.36:.71,fokus:()=>500,
- masuk(){siapkan({x:500,y:860,s:1});const w=sulit('gelang',10);g={on:0,t:0,w,sk:0,sis:10,kb:0,R:[],L:[{p:npc('ucup',{}),n:'Ucup',s:0,k:.62+w*.03},{p:npc('kumis',{}),n:'Pak Kumis',s:0,k:.52+w*.032}],an:0,ay:{on:0,x:-3,v:0,t:0,h:0,d:1},aj:[ac(7,8),ac(3,5)],B:SGL.map(([b,u,n,i])=>({b,u,n,i,g:0,gy:0})),ti:null};hitung()},
+ masuk(){siapkan({x:500,y:860,s:1});const w=sulit('gelang',10);g={on:0,t:0,w,sk:0,sis:10,kb:0,R:[],L:[{p:npc('ucup',{}),n:'Ucup',s:0,k:.62+w*.03},{p:npc('kumis',{}),n:'Wak Kosim',s:0,k:.52+w*.032}],an:0,ay:{on:0,x:-3,v:0,t:0,h:0,d:1},aj:[ac(7,8),ac(3,5)],B:SGL.map(([b,u,n,i])=>({b,u,n,i,g:0,gy:0})),ti:null};hitung()},
  keluar(){g=null;mode=null;me.s=1},
  uk(){const L_=LYR(620),lb=L_.lb,y0=L_.y0+VH*(lb?.3:.27),y1=L_.y0+VH*(lb?.62:.6),w=Math.min(L_.w,lb?620:560);return{L_,y0,y1,w,bx:L_.cx,by:L_.y0+VH*(lb?.86:.82)}},
  // d kedalaman 0 (dekat) sampai 1 (jauh), u geser kiri kanan

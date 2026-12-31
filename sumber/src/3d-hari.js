@@ -24,7 +24,7 @@ const catatH=(i,t)=>{const E=S_.hri.ev;if(E.length<8&&!E.some(e=>e[1]===t))E.pus
 // ---------- jam buka ----------
 const TMP={toko:['Toko Mang Udin',()=>[6,21]],koperasi:['Koperasi',d=>d===6?null:[8,16]],sekolah:['Sekolah',d=>d===6?null:[7,13]],
  lapangan:['Lapangan',(d,h)=>d>4||acaraDi(h).some(a=>a.a.id==='merdeka')?[8,21]:[15,21]],empang:['Empang',()=>[5,23]],lapak:['Lapak Babeh',()=>[6,20]],joran:['Toko Pancing',()=>[5,21]],
- kumis:['Rumah Pak Kumis',()=>[8,20]],sri:['Rumah Mbak Sri',()=>[8,20]],ucup:['Rumah Dek Ucup',d=>d<6?[13,20]:[8,20]]};
+ kumis:['Rumah Wak Kosim',()=>[8,20]],sri:['Rumah Mbak Sri',()=>[8,20]],ucup:['Rumah Dek Ucup',d=>d<6?[13,20]:[8,20]]};
 const jamBuka=(n,h=lokalHari())=>TMP[n][1](tgl(h).hr,h);
 const lagiBuka=n=>{if(!TMP[n])return true;const j=jamBuka(n);return!!j&&S_.tod>=j[0]&&S_.tod<j[1]};
 function tutupT(n){const j=jamBuka(n),N=TMP[n][0];if(j&&S_.tod<j[0])return n==='ucup'&&S_.tod>6.9?'Dek Ucup lagi sekolah. Pulangnya jam 13.00.':`${N} belum buka. Bukanya jam ${jamS(j[0])}.`;for(let i=1;i<8;i++){const b=jamBuka(n,lokalHari()+i);if(b)return`${N} ${j?'sudah tutup':'libur hari ini'}. Buka lagi ${i===1?'besok':HRL[tgl(lokalHari()+i).hr]} jam ${jamS(b[0])}.`}}
@@ -61,7 +61,7 @@ function hitungHari(q,tb=0){const h=S_.hri,r=h.n>.5?h.sm/h.n:(S_.st.perut+S_.st.
  R_.e=e;R_.skt=sakit();gantiMisi();simpan();return R_}
 const hatiB=b=>`<div class="hti" role="img" aria-label="${b} dari 5">${[1,2,3,4,5].map(i=>ic(i<=b?'ui:hati':'ui:hati0')).join('')}</div>`;
 function rangkuman(r){const t=tgl(),c=cuacaHari(),ac=acaraDi(S_.hg).filter(a=>a.tepat),U=typeof ultahDi==='function'?ultahDi(S_.hg):null;
- const E=[...(r.tb===2?[['np:kumis',`Ketiduran di luar. Pak Kumis yang gendong pulang.${r.hl?` ${r.hl} koin jatuh di jalan.`:''}`]]:r.tb===1?[['ui:tidur','Ketiduran di lantai, badannya pegal.']]:[]),...kabarSht(r),...(r.skt?[['em:nangis',S_.sht.sk?'Dia masih sakit. Belum minum obat dari puskesmas.':'Badannya anget. Tenaganya terbatas dulu sampai minum jamu atau istirahat.']]:[]),...r.ev];
+ const E=[...(r.tb===2?[['np:kumis',`Ketiduran di luar. Wak Kosim yang gendong pulang.${r.hl?` ${r.hl} koin jatuh di jalan.`:''}`]]:r.tb===1?[['ui:tidur','Ketiduran di lantai, badannya pegal.']]:[]),...kabarSht(r),...(r.skt?[['em:nangis',S_.sht.sk?'Dia masih sakit. Belum minum obat dari puskesmas.':'Badannya anget. Tenaganya terbatas dulu sampai minum jamu atau istirahat.']]:[]),...r.ev];
  const B=[...ac.map(a=>[a.a.ic,a.a.n+(a.a.k?'. '+a.a.k:'')]),...(U&&!ac.some(a=>a.a.id==='ultah'+U)?[['ui:kue',nW(U)+' ulang tahun.']]:[]),...KBM,...(musimSisa()<=3?[[MUSIM[musimK()].ic,`Musimnya tinggal ${musimSisa()} hari. Tanaman musim ini layu kalau belum dipetik.`]]:t.d===1?[[MUSIM[musimK()].ic,`${MUSIM[musimK()].n} mulai hari ini.`]]:[])];
  lembar(r.tb>3?`Hari ke-${r.hg} sampai ${S_.hg-1}`:`Hari ke-${r.hg} selesai`,null,()=>`<div class="rkh">${r.tb>2?ic(r.tb>3?'ui:pusk':'ui:pingsan'):hatiB(r.b)}<strong>${r.tb>3?'Dirawat tiga hari':r.tb>2?'Pingsan':BTG[r.b][0]}</strong><p>${r.tb>3?'Kampungnya jalan terus tanpa kamu.':r.tb>2?'Besok jangan dipaksa sampai habis, ya.':BTG[r.b][1]}</p></div>
  <ul class="rinci"><li><span>${ic('ui:koin')}Uang masuk</span><b class="${r.m?'ij':''}">${r.m?'+':''}${rb(r.m)}</b></li><li><span>${ic('ui:toko')}Uang keluar</span><b>${r.k?'−':''}${rb(r.k)}</b></li><li><span>${ic('ui:energi')}Tenaga pagi ini</span><b>${r.e} dari 100</b></li></ul>

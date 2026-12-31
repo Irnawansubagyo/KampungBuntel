@@ -10,7 +10,7 @@ const TAHAP=[
  {n:'Atap',b:{kayu:20,bata:12,koin:200},t:'Begitu atapnya jadi, rumahnya bisa ditempati.'},
  {n:'Teras',b:{kayu:24,bata:24,koin:500},t:'Muat lebih banyak perabot, celengan harian naik.'},
  {n:'Lantai dua',b:{kayu:45,bata:45,koin:1200},t:'Paling tinggi se-Gang Teman.'},
- {n:'Rumah gedong',b:{kayu:80,bata:80,koin:3000},t:'Pak Kumis bakal iri.'}];
+ {n:'Rumah gedong',b:{kayu:80,bata:80,koin:3000},t:'Wak Kosim bakal iri.'}];
 const MUAT=[0,0,0,20,35,55,80],CELENG=[0,0,0,4,6,9,14],SATUAN={kayu:9,bata:9};
 const tksC=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g,'').trim().slice(0,n);
 const objC=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},adaC=(D,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(D,k);

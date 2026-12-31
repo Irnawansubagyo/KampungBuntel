@@ -88,7 +88,7 @@ const KMJ=[
  ['udin','Kasbon Mang Udin lewat sebulan. Dia bawa semangka sebagai gantinya.','Terima semangka',[-9,11,9,-4],'Tagih baik-baik',[11,-10,0,4]],
  ['babeh','Lampu parkiran mati. Dua motor saling salah ambil.','Pasang lampu',[-10,12,3,7],'Tempel stiker nama',[-3,-3,0,-6]],
  ['guru','Pegawai baru pintar, tapi datangnya selalu siang.','Kasih jam siang',[-3,2,13,3],'Potong gaji',[8,0,-13,3]],
- ['rt','Wartawan kampung mau wawancara. Kumismu belum disisir.','Sisir dulu',[-2,3,0,13],'Langsung aja',[2,6,3,-8]],
+ ['rt','Wartawan kampung mau wawancara. Rambutmu belum disisir.','Sisir dulu',[-2,3,0,13],'Langsung aja',[2,6,3,-8]],
  ['kumis','Mesin hitung uang macet. Isinya kerupuk.','Servis',[-12,0,6,3],'Hitung pakai tangan',[4,-5,-12,2]],
  ['sri','Ada yang bayar cicilan pakai klepon. Enak, sih.','Terima',[-8,13,11,-5],'Koin, ya, Bu',[9,-9,-5,4]],
  ['jamin','Pegawai kompak minta kenaikan gaji. Bawa spanduk. Tulisannya rapi.','Naikin',[-17,3,18,4],'Bulan depan',[6,-2,-17,-4]],
