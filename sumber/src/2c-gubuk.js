@@ -38,8 +38,6 @@ function gubukLuar(c,x,y){
 // ---------- harga & level kebuka: makin bagus makin mahal, supaya ada yang dikejar ----------
 {const LVB={1:1,2:3,3:6,4:9,5:13},KL={1:3,2:5,3:9,4:14,5:20},KB={1:3,2:5,3:8,4:11,5:15},bl=x=>Math.round(x/5)*5;
 for(const k in ITEM){const I=ITEM[k];if(I.ms)continue;I.p=bl(I.p*KL[I.lv]);I.lv=LVB[I.lv]}
-// barang istimewa buat level belasan ke atas: harganya tetap, cuma kebukanya belakangan
-for(const[k,l]of Object.entries({orgen:16,ac:17,akuarium:19,gerobak:22,motor:25}))ITEM[k].lv=l;
 for(const k in BAJU){const I=BAJU[k];if(!I.p)continue;I.p=bl(I.p*KB[I.lv]);I.lv=LVB[I.lv]}
 for(const D of[DINDING,LANTAI])for(const k in D)if(D[k].p)D[k].p=bl(D[k].p*5.4);DINDING.anyam.p=120;LANTAI.tegel.p=150;
 }

@@ -5907,6 +5907,9 @@
 "Sampai level 25, tiap naik level pasti ada yang baru kebuka. Barang yang sudah kamu punya tetap punyamu.": "Up to level 25, each level unlocks something new. Things you already own stay yours.",
 "Baru kebuka: {0}{1}": "Just unlocked: {0}{1}",
 ", dan {0} lainnya": ", and {0} more",
+"Bonus {0} koin nunggu di buku catatan.": "Your {0}-coin bonus is waiting in the notebook.",
+"Bonus naik level lebih besar.": "Bigger level-up bonus.",
+"Level yang nggak membuka barang baru dapat koin lebih banyak, sampai 300.": "Levels that unlock nothing new give more coins, up to 300.",
 "__sama": [
 "!denah",
 "!siap",
