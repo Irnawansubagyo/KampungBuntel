@@ -117,6 +117,10 @@ const rumahJ=(c,x,y,s,k,a,j)=>{if(!lht(x,150*s))return;c.save();c.translate(x,y)
   else{F(c,P('M-96,-90L-66,-142H62L96,-90Z'),a);for(let i=0;i<4;i++)L(c,P(`M${-92+i*8},${-98-i*12}H${90-i*8}`),dk(a,.16),2.4)}
   if(j===0){L(c,P('M-20,-142V-178M-36,-172L-4,-178M-32,-164L-8,-168'),'#7a7288',3)}if(j===1){c.save();c.translate(-46,-124);c.rotate(-.5);F(c,el(0,0,20,18),'#c9c4cc');F(c,el(3,2,15,13),'#a8a2b0');L(c,P('M2,2L16,-8'),'#7a7288',2);c.restore()}c.restore()};
 
+// warung yang sudah tutup: papan kayu dipasang rapat, digembok, dan ada tulisannya. Cuma dipakai di cerita malam-malam
+const warungTutup=(c,x=760,y=640)=>{S(c,rr(x-155,y-160,310,152,3),'#8f6a48',6,c=>{for(let i=0;i<10;i++){F(c,rr(x-155+i*31,y-160,31,152),i%2?'#a47c55':'#98714c');for(const v of[18,58,104])L(c,P(`M${x-150+i*31+(i*7+v)%19},${y-156+v}v${18+(i*5+v)%16}`),'rgba(70,40,26,.22)',1.6);L(c,P(`M${x-155+i*31},${y-160}v152`),'rgba(58,32,22,.5)',2.4)}F(c,rr(x-155,y-160,310,24),'rgba(30,14,24,.34)')});
+  for(const v of[-116,-44]){S(c,rr(x-160,y+v,320,13,3),'#7d5a42',4);for(const u of[-140,-50,50,140])F(c,el(x+u,y+v+6,2.6),'#d9c9a8')}
+  L(c,el(x+118,y-48,8,9),'#9aa3b4',4);S(c,rr(x+106,y-46,24,20,4),'#e0b13e',4);F(c,el(x+118,y-37,3,4),'#6b4a1c');papan(c,x,y-104,'Tutup','#ecdcc0',22)};
 // ---------- warung kelontong ----------
 // tiap barang di tempatnya: saset digantung supaya kelihatan, gas dan galon di lantai, gorengan di etalase, bangku buat yang nongkrong
 function toko(c,x,y){if(!lht(x,280))return;jatuhB(c,x,y,340,250);tapak(c,x,y+2,350,.24);S(c,rr(x-176,y-10,352,14),'#aaa199',3);
@@ -264,7 +268,7 @@ const kardusB=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);
   lembarK(c,P('M-98,-90L-62,-122Q-90,-122 -117,-115Q-136,-98 -148,-75Q-122,-86 -98,-90Z'),'#e6c18b',c=>{seratLd(c,[[-98,-90],[-62,-122],[-122,-86],[-90,-122],[-148,-75],[-136,-98],[-117,-115]],8,'rgba(120,74,36,.17)');F(c,P('M-98,-90L-62,-122H-74L-112,-86Z'),'rgba(110,66,34,.2)');F(c,P('M-117,-115Q-136,-98 -148,-75L-138,-79Q-128,-98 -110,-114Z'),'rgba(255,244,214,.55)')});
   tepiK(c,P('M-148,-75Q-122,-86 -98,-90'),1,4.6);c.restore()};
 // depan: muka, sisi kanan, lidah kanan, lidah depan. kn = 1: ada kain perca nyampir di bibirnya
-const kardusD=(c,x,y,s,kn)=>{c.save();c.translate(x,y);c.scale(s,s);
+const kardusD=(c,x,y,s,kn,tt)=>{c.save();c.translate(x,y);c.scale(s,s);
   // sisi kanan, kena bayangan
   lembarK(c,P('M72,-90L104,-122L98,-24L69,3Z'),'#a97a48',c=>{for(let i=0;i<7;i++)L(c,pathG(74+i*5,-92-i*5,71+i*4.6,2-i*4.4),'rgba(74,40,22,.13)',1.4);F(c,P('M66,-96L110,-126V-74L70,-40Z'),'rgba(64,32,26,.3)');F(c,P('M64,-14L102,-40V-10L66,12Z'),'rgba(64,40,34,.24)')});
   // muka depan
@@ -277,6 +281,8 @@ const kardusD=(c,x,y,s,kn)=>{c.save();c.translate(x,y);c.scale(s,s);
   F(c,P('M-92,2l13,-1l-6,-9l-8,3Z'),'#e2c28f');L(c,pathG(72,-90,69,3),'rgba(255,236,196,.6)',1.8);
   // cap pabrik: gelas, payung, panah. Tintanya tipis dan pudar
   c.save();c.globalAlpha*=.72;const T_='#a8412f';F(c,P('M-80,-38h17l-2.4,12q-.8,4 -4.4,4.6v7h5v3h-14v-3h5.4v-7q-3.6,-.6 -4.4,-4.6Z'),T_);F(c,P('M-52,-24q1,-13 12,-14q10,1 11,14q-3,-3 -5.4,0q-2.8,-3 -5.6,0q-3,-3 -6,0q-3,-3 -6,0Z'),T_);L(c,P('M-40.5,-24v11q0,3.4 -3.6,3.4'),T_,2.2);L(c,P('M26,-10V-34M18,-26L26,-35L34,-26M48,-10V-34M40,-26L48,-35L56,-26M16,-5H58'),T_,3.4);c.restore();for(let i=1;i<26;i++)F(c,rr(-96+i*6.4,-40,1.2,36),'rgba(205,161,104,.3)');
+  // tt: masih tertutup. Dua lidahnya ketemu di tengah, dilakban seadanya, dan sedikit menganga
+  if(tt){const n=(tt-1)*7;lembarK(c,P(`M-62,-122H104L88,${-106-n|0}H-80Z`),'#d9b27a',c=>seratKd(c,-84,106,-124,-104,4));lembarK(c,P(`M-98,-90H72L89,${-107-n|0}H-81Z`),'#e6c18b',c=>{seratKd(c,-100,92,-112,-88,-4,.07);F(c,P(`M-98,-90H72L75,-94H-94Z`),'rgba(255,246,220,.5)')});L(c,P(`M-80,${-106-n|0}H88`),'#7a4c28',2.6);F(c,P(`M-28,-88L-6,${-124}H26L4,-88Z`),'rgba(246,230,190,.66)');L(c,P('M-28,-88L-6,-124M4,-88L26,-124'),'rgba(150,104,56,.3)',1.2);L(c,pathG(-98,-90,72,-90),'#f6e2b8',2.2);c.restore();return}
   // lidah kanan, terkulai menutupi sisi samping
   lembarK(c,P('M72,-90L104,-122Q122,-110 137,-90Q121,-74 102,-55Q90,-76 72,-90Z'),'#d3a66c',c=>{seratLd(c,[[72,-90],[104,-122],[90,-76],[122,-110],[102,-55],[121,-74],[137,-90]],8,'rgba(104,60,30,.18)');F(c,P('M72,-90L104,-122L113,-117L80,-83Z'),'rgba(110,66,34,.18)');F(c,P('M137,-90Q121,-74 102,-55L99,-61Q117,-78 131,-95Z'),'rgba(255,240,206,.45)')});tepiK(c,P('M72,-90Q90,-76 102,-55'),-2.4,3.2);tebalK(c,102,-55,137,-90,1.6,4.6);
   // lidah depan, terlipat ke bawah

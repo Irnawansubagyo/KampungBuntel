@@ -7,6 +7,8 @@ const hatiK=(c,x,y,s,k='#f2486b')=>{c.save();c.translate(x,y);c.scale(s,s);F(c,P
 const awanK=(c,x,y,r,k)=>{for(const[a,b,s]of[[-.7,.1,.7],[0,-.3,.9],[.7,.1,.75],[0,.3,.8]])F(c,el(x+a*r,y+b*r,r*s),k)};
 const sekali=(e,t,k,f)=>{if(e.t>=t&&!e['s'+k]){e['s'+k]=1;f()}};
 const EMOT={
+ // cuma dipakai di cerita, tidak ada di baki emot
+ hormat:{n:'Hormat',is:1,d:2.2,i:1,f(p,t,dt,e){p.hrm=1;p.mo=0;p.mouth='smile';p.lx=0;p.eye=t<1.7?'open':'happy';p.sq=-.05*clamp(t/.2,0,1);sekali(e,.05,0,()=>{X.lompat();p.sv-=3})},g(c,p,t){const u=1-Math.pow(1-clamp(t/.22,0,1),3),v=1-clamp((t-1.9)/.3,0,1),k=u*v;c.save();c.translate(57+p.fx*4+3*k,-76-6*k);c.rotate(-.35-3.22*k);S(c,P(`M-12,-6C-12,-16 12,-16 12,-6C14,16 12,${34+30*k} 0,${34+30*k}C-12,${34+30*k} -14,16 -12,-6Z`),(WARNA[p.d.w]||WARNA.lapis)[0],5);c.restore()}},
  dadah:{n:'Dadah',d:2,i:.3,f(p,t,dt,e){p.eye='happy';p.arm=1;p.rot=sin(t*7)*.07;sekali(e,.05,0,()=>suara(p.pitch,3))}},
  ketawa:{n:'Ngakak',d:2.3,i:.36,f(p,t,dt,e){p.eye='kencang';p.mo=.45+.55*abs(sin(t*13));p.sq=abs(sin(t*13))*.14;p.rot=sin(t*5)*.05;if((e.n||0)<t/.17){e.n=(e.n||0)+1;nada(rnd(520,740)*p.pitch,.08,'triangle',.15,-120)}},g(c,p,t){for(const s of[-1,1])F(c,el(s*(52+(t*90)%30),-118+(t*90)%30*.4,5,7,s*.6),AIR)}},
  joget:{n:'Joget',d:2.8,i:.2,f(p,t,dt,e){p.eye='happy';p.ex=sin(t*4.4)*26;p.rot=sin(t*8.8)*.2;p.arm=.5+.5*sin(t*8.8);p.sq=abs(sin(t*8.8))*.1;if((e.n||0)<t/.22){const i=e.n=(e.n||0)+1;nada([523,659,784,659,587,698][i%6],.12,'square',.05);par({x:p.x+rnd(-60,60),y:p.y-200,vy:-90,vx:rnd(-40,40),l:.9,k:'bintang',c:pick(['#ffd23f','#ff8fa8','#8fe4ff']),r:11})}}},
@@ -35,7 +37,7 @@ const EMOT={
  megap:{n:'Jadi ikan',d:2.4,i:.4,set:'ikan',f(p,t,dt,e){p.eye='wow';p.mo=.25+.75*abs(sin(t*7));p.rot=sin(t*3)*.12;p.arm=.4+.3*sin(t*14);if((e.n||0)<t/.45){e.n=(e.n||0)+1;nada(500,.1,'sine',.2,500)}},g(c,p,t){for(let i=0;i<6;i++){const u=(t*.8+i*.17)%1;c.globalAlpha=1-u;L(c,el(p.dir*30+sin(u*9+i)*22,-110-u*120,5+i%3*4),'#bfeaff',3.5)}c.globalAlpha=1}},
  kupu:{n:'Jadi kupu-kupu',d:3,i:.3,set:'srg',f(p,t){p.eye='happy';p.z=p.bz+sin(Math.min(1,t/3)*PI)*120;p.vz=0;p.arm=.3;p.ex=sin(t*2.4)*40},g(c,p,t){const w=.55+.45*abs(sin(t*13));for(const s of[-1,1]){c.save();c.translate(s*54,-86);c.scale(s*w,1);S(c,P('M0,0C24,-66 96,-70 90,-24C88,2 34,10 0,4Z'),'#ff9cb2',6);S(c,P('M0,4C26,8 72,20 60,50C46,70 10,40 0,10Z'),'#ffc84a',5);F(c,el(58,-34,13),'#fff3ea');F(c,el(40,34,8),'#fff3ea');c.restore()}}},
  keren:{n:'Keren',d:2.6,i:1.2,set:'tmu',f(p,t,dt,e){p.eye='open';p.mouth='flat';p.rot=t>.7?-.06:0;p.arm=t>.7?.25:0;sekali(e,.7,0,()=>{X.tepuk();p.sv+=2})},g(c,p,t){c.save();c.translate(p.fx*15,-150*(1-Math.min(1,t/.7)));BAJU.hitam.g(c,0);c.restore();if(t>.9){const u=(t-.9)*2%1.6;if(u<1)L(c,P(`M${-40+u*80},-130l14,24`),'rgba(255,255,255,.9)',5)}}}};
-const akhirEmot=p=>{p.em=null;p.rot=0;p.ex=0;p.sx=1;p.zm=1;p.ey=0;p.wk=0;p.ly=0;p.eye='open';p.mouth='smile';p.mo=0;p.arm=0;p.eb=0;p.lx=0};
+const akhirEmot=p=>{p.em=null;p.hrm=0;p.rot=0;p.ex=0;p.sx=1;p.zm=1;p.ey=0;p.wk=0;p.ly=0;p.eye='open';p.mouth='smile';p.mo=0;p.arm=0;p.eb=0;p.lx=0};
 function emStep(p,dt){const e=p.em,E=EMOT[e.k];e.t+=dt;if(!E||e.t>=E.d){akhirEmot(p);return}E.f(p,e.t,dt,e)}
 const emotBuka=k=>{const E=EMOT[k];return E.p?S_.emt.includes(k):E.set?persenSet(E.set)>=.25:true};
 // emot yang dulu gratis atau kebuka lewat level, dengan level lamanya

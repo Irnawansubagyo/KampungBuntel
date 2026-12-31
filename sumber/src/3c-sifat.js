@@ -64,7 +64,7 @@ const MIMPI0=[['Mimpi: hujan. Terus ada payung.','ui:hujan'],['Mimpi: klepon.','
 function alasTidur(){const a=alasT();if(S_.rm==='kolong')a.q*=.7;return a}
 function alasT(){const k=sifat(),L_=S_.items,kd=L_.find(i=>i.k==='petik'),ks=L_.find(i=>ITEM[i.k].use==='tidur'),sf=L_.find(i=>/sofa|balebale/.test(i.k)),tk=L_.find(i=>i.k==='tikar'||i.k==='karpet');
  if(kd&&(k<2||!ks&&!sf&&!tk))return{it:kd,q:1.5,n:'di kardusnya'};if(kd&&ks&&R()<.34)return{it:kd,q:2.3,n:'di kardus',lucu:1};
- if(ks)return{it:ks,q:2.7,n:'di kasur'};if(sf)return{it:sf,q:2.1,n:'di '+ITEM[sf.k].n.toLowerCase()};return{it:tk,q:1.8,n:'di '+ITEM[tk.k].n.toLowerCase()}}
+ if(!ks&&!sf&&!tk)return{q:1.5,n:'di lantai'};if(ks)return{it:ks,q:2.7,n:'di kasur'};if(sf)return{it:sf,q:2.1,n:'di '+ITEM[sf.k].n.toLowerCase()};return{it:tk,q:1.8,n:'di '+ITEM[tk.k].n.toLowerCase()}}
 function trayTidur(){tray(TDR&&TDR.mlm?`<div class="jdl"><b>Selamat tidur</b><span id="tdre">Sampai besok pagi.</span></div>`:`<div class="jdl"><b>Tidur siang</b><span id="tdre"></span></div><div class="baris" style="justify-content:safe center"><button class="kue utama" id="bgn" style="min-width:150px">Bangunin</button></div>`);const e=$('#bgn');if(e)e.onclick=()=>{audio();bangun()};$('#tray .tutup').hidden=true}
 // mau tidur siang sebentar, atau langsung sampai besok?
 const NAPT=5; // detik nyata untuk tidur siang

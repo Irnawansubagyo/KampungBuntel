@@ -3,10 +3,10 @@
 // 1 Malam itu (pembuka, di 5j-temu.js), 2 Kenapa aku di kardus, 3 Kenapa aku nakal, 4 Jadi warga, 5 Klepon terakhir.
 // Tidak pernah muncul tiba-tiba: Buntel duduk di kardusnya dengan tanda "Mau cerita", dan baru mulai kalau diketuk.
 // Paling banyak satu per hari di game. Selalu bisa dilewati, dan bisa ditonton lagi dari buku catatan.
-// S_.kis: s = yang sudah ditonton {2:1}, h = hari terakhir nonton, j = hari yang pasti hujan, b = bungkus klepon sudah dilihat
+// S_.kis: s = yang sudah ditonton {2:1}, h = hari terakhir nonton, j = hari yang pasti hujan, b = bungkus klepon sudah dilihat, x = kardusnya sudah dibuang
 // ===================================================================
-const kisBaru=()=>({s:{},h:0,j:0,b:0});
-const bersihKis=(k,bl)=>{const a=k&&typeof k==='object'?k:{},s=a.s&&typeof a.s==='object'?a.s:{};return{s:Object.fromEntries([2,3,4,5].filter(i=>s[i]).map(i=>[i,1])),h:bl(a.h,0),j:bl(a.j,0),b:a.b?1:0}};
+const kisBaru=()=>({s:{},h:0,j:0,b:0,x:0});
+const bersihKis=(k,bl)=>{const a=k&&typeof k==='object'?k:{},s=a.s&&typeof a.s==='object'?a.s:{};return{s:Object.fromEntries([2,3,4,5].filter(i=>s[i]).map(i=>[i,1])),h:bl(a.h,0),j:bl(a.j,0),b:a.b?1:0,x:a.x&&s[5]?1:0}};
 const KIS={
  1:{n:'Malam itu',ic:'fd:klepon',sy:''},
  2:{n:'Kenapa aku di kardus',ic:'ui:truk',sy:'Sesudah 1 warga maafin',bila:()=>kunciPeti()>0},
@@ -17,7 +17,7 @@ const KIS={
 const kisahB=()=>{if(!S_||!S_.jadi||!S_.kis)return 0;const i=[2,3,4,5].find(i=>!S_.kis.s[i]);return i&&KIS[i].bila()?i:0};
 // boleh mulai sekarang? Cerita masa lalu nunggu malam, yang keempat boleh kapan saja
 const kisahSiap=()=>{const i=kisahB();return i&&S_.kis.h!==S_.hg&&(i===4||S_.tod>=17.5)?i:0};
-const KSN={t:1.2,r:null,th:0,rt:0,to:0};
+const KSN={t:1.2,r:null,th:0,rt:0,to:0,kd:0};
 function mulaiKisah(i,ul){if(tirai)return;KSD=null;if(i===1)return pergi('temu','ulang');pergi('kisah',{i,ul:ul?1:0})}
 AKSI.kisah=i=>{i=+i;if(!KIS[i]||i>1&&!S_.kis.s[i])return;tutup.f=null;tutup();if(mode==='rt'||mode==='tidur')return void toast('Selesaikan dulu yang ini.');if(mode&&scene.batal)scene.batal();X.klik();mulaiKisah(i,1)};
 // daftar cerita di buku catatan
@@ -29,7 +29,9 @@ function tandaK(c,x,y,t,k){c.save();c.font='400 27px "Cherry Bomb One",sans-seri
   const u=.5+.5*sin(T*2.6);c.globalCompositeOperation='screen';c.globalAlpha=.55+.35*u;c.drawImage(cahaya('#d09a40'),x-w*.85,y-h/2-17-h*1.7,w*1.7,h*3.4);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.translate(x,y);c.scale(1+u*.02,1+u*.02);S(c,bentukB(w,h,0),'#ffc53a',7);c.save();c.translate(-w/2+36,-h/2-17);ikon(c,k,46);c.restore();c.fillStyle='#4b2136';c.textAlign='center';c.fillText(t,24,-h/2-7);c.restore()}
 const kardusnya=()=>S_.items.find(i=>i.k==='petik');
 function kisahRumah(dt){KSN.r=null;
-  if(KSN.rt&&!mode&&!DLG&&!tirai&&!tamu&&(KSN.rt+=dt)>3.4){KSN.rt=0;return void dialog({ic:'np:rt',nm:'Bu RT',t:perKal(['Mulai sekarang kalian bayar pajak, kayak warga lain.','Kalau butuh uang, koperasi juga sudah mau minjemin.','Terus, warga kecil wajib sekolah. Yang repot kamu, bukan dia.']),b:[['ok','Sekolah?!']]})}
+  if(KSN.rt&&!mode&&!DLG&&!tirai&&!tamu&&(KSN.rt+=dt)>3.4){KSN.rt=0;return void dialog({ic:'np:rt',nm:'Bu RT',t:perKal(['Mulai sekarang kalian bayar pajak ya, kayak warga lain.','Kalau butuh uang, koperasi juga sudah mau minjemin.','Terus, silakan bangun rumah impianmu, perbaiki karaktermu, hingga bangun kampungmu.']),b:[['ok','Bhap!!']]}).then(()=>{if(sceneName==='home'&&!mode){me.stop();aiT=Math.max(aiT,5);emot(me,'hormat')}})}
+  // sesudah tamat: isi kardusnya, lalu kardusnya boleh dibuang
+  if(KSN.kd&&!mode&&!DLG&&!tirai&&!tamu&&(KSN.kd+=dt)>3.2){KSN.kd=0;const it=kardusnya();if(it)return void isiKardus(it)}
   const i=kisahSiap();if(!i||mode||tamu||ayam||TUT||DLG||tirai||KSN.rt){if(KSD&&!i){KSD=null;if(me.bz&&!mode){me.bz=0;me.z=12}}KSN.t=1.2;return}
   if(i===5){const x=Hm.pt[1][0]-128;aiT=3;if(me.path||me.makan)return;if(abs(me.x-x)>60||me.y>740){if((KSN.t-=dt)<0){KSN.t=4;me.walk(x,692,320).then(ok=>{if(ok){me.dir=1;KSN.t=4}})}}else if(!me.hold){me.hold='fd:klepon';me.dir=1}return}
   const it=kardusnya();if(!it)return;if(KSD&&me.bz>0&&me.x===KSD.x&&me.y===KSD.y){aiT=3;return}KSD=null;if(me.path||me.makan||me.say||me.bz)return void(aiT=Math.max(aiT,1));aiT=3;if((KSN.t-=dt)>0)return;KSN.t=5;const my=tok;
@@ -104,13 +106,17 @@ function bgDulu(c,W){rumputBatu(c,W,560,660,'#86bd64');rumputBatu(c,W,836,888,'#
   [1046,1790,2560,3260].forEach((x,i)=>tiangL(c,x,650,i));kabel(c,[-300,300,1046,1790,2560,3260,3900],310,{b:1,l:1});
   for(let i=0,x=60;x<W;i++){const z=acakT(27,i),y=880+acakT(28,i)*8|0,s=.62+acakT(29,i)*.26;if(lht(x,100)){if(z<.4)serai(c,x,y,s);else if(z<.72)talasT(c,x,y,s);else{S(c,el(x,y-6,20*s,11*s),'#a89d95',4);liar(c,x-16,y,1)}}x+=90+acakT(30,i)*170}}
 // depan warung malam-malam, tempat dia pertama kali ditemukan
-function depanWarung(c,f,cy=330){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);depanG(c,'desa');malam(c,WD,1,[...(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,w<40?230:140,'#ffb84a']),[KRD-10,600,cy,'#ffcf86']]);f()}
+function depanWarung(c,f,cy=330){gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);warungTutup(c);depanG(c,'desa');malam(c,WD,1,[...(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,w<40?230:140,'#ffb84a']),[KRD-10,600,cy,'#ffcf86']]);f()}
 
 // ---------- pemutar ----------
 let KA=null;const BTL={},jepitK=A=>A.w-A.x0<=VW?(A.w+A.x0-VW)/2:clamp(A.cx-VW/2,A.x0,A.w-VW);
 const petK=(o,d,w)=>new Pet(d||S_.d,{wear:w||{},s:.6,polos:1,...o});
 // kenangan: pinggirnya memutih seperti foto lama
 let KNG_=null;function kenangan(c){if(!KNG_){KNG_=document.createElement('canvas');KNG_.width=KNG_.height=128;const q=KNG_.getContext('2d'),g=q.createRadialGradient(64,64,34,64,64,82);g.addColorStop(0,'rgba(255,246,226,0)');g.addColorStop(.62,'rgba(255,246,226,.34)');g.addColorStop(1,'rgba(255,246,226,.96)');q.fillStyle=g;q.fillRect(0,0,128,128)}const x=cam.x-6,y=H-VH-6;c.save();c.globalCompositeOperation='multiply';c.fillStyle='#fbe6c6';c.fillRect(x,y,VW+12,VH+12);c.restore();c.drawImage(KNG_,x,y,VW+12,VH+12)}
+// muka di kotak teksnya ikut perasaannya: akus = sedih, akuh = berharap
+UI.akus=c=>{c.translate(0,48);c.scale(.5,.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,mouth:'sad',eb:-.3}))};
+UI.akuh=c=>{c.translate(0,48);c.scale(.5,.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))};
+const SDH={ic:'ui:akus'};
 const SPK={aku:()=>({ic:'ui:aku',nm:S_.nama}),kumis:()=>({ic:'np:kumis',nm:nW('kumis')}),rt:()=>({ic:'np:rt',nm:nW('rt')})};
 // satu kalimat: jalan sendiri sesudah cukup waktu dibaca, atau diketuk supaya lebih cepat
 function kataK(w,t,o={}){const my=tok,d={...SPK[w](),t:[t],jln:1,...o},p=dialog(d);if(!o.b)jeda(o.lama||1.7+t.length*.068).then(()=>{if(tok===my&&DLG&&DLG.o===d)DLG.tutup('ok')});return p}
@@ -131,10 +137,10 @@ async function putarK(A){const my=tok;await null;const tg=async p=>{const v=awai
   pindah:(o)=>{Object.assign(A,{ik:null,io:0,...o});A.cx=A.fx;ukurBawah();kamera(1);cam.x=cam.tx=jepitK(A)}};
   try{await h.jd(.3);A.jd=.01;nada(523,.5,'sine',.06);await h.jd(1.35);A.gt=0;A.gv=1.7;await h.jd(.25);await KSH[A.i].main(A,h);await h.gelap(1,.6)}catch(e){if(e!==BTL)throw e;return}usaiK()}
 function usaiK(){const A=KA;if(!A||A.sls||tirai)return;A.sls=1;DLG&&DLG.tutup('');A.P.forEach(p=>p.stop());$('#tip').hidden=true;const k=S_.kis,i=A.i;
-  if(!A.ul){if(i===4&&!S_.peti)return void jadiWarga(A);k.s[i]=1;k.h=S_.hg;if(i===4)k.j=S_.hg+2;naik('senang',12);betah(i===5?40:12);if(i===5)catatH('ui:payung','Hujan. Ada yang nungguin di rumah.');simpan()}
+  if(!A.ul){if(i===4&&!S_.peti)return void jadiWarga(A);k.s[i]=1;k.h=S_.hg;if(i===4)k.j=S_.hg+2;naik('senang',12);betah(i===5?40:12);if(i===5){catatH('ui:payung','Saatnya kembali menjalani hidup ini.');KSN.kd=1}simpan()}
   pergi('home')}
 // hadiah jadi warga resmi. Dicatat selesai barengan sama hadiahnya, jadi tidak ada yang hilang kalau gamenya ditutup di tengah
-async function jadiWarga(A){const my=tok,N=S_.nama;tombolLewati().hidden=true;A.gt=.45;await dialog({ic:'np:rt',nm:'Bu RT',t:[`Kartu warganya ${N} sudah jadi. Sah, dia warga sini.`],jd:'Semua sudah maafin',dapat:1,h:{koin:300,wr:'mahkota'},gl:'Warga Resmi',b:[['ok','Terima hadiah']]});if(tok!==my||S_.peti)return;
+async function jadiWarga(A){const my=tok,N=S_.nama;tombolLewati().hidden=true;A.gt=.45;await dialog({ic:'np:rt',nm:'Bu RT',t:[`Nih, kartu kampungnya ${N} sudah jadi. Sah, dia warga kampung sini.`],jd:'Selamat!!',sj:'Resmi menjadi bagian Kampung Buntel',dapat:1,h:{koin:300,wr:'mahkota'},gl:'Warga Resmi',b:[['ok','Terima hadiah']]});if(tok!==my||S_.peti)return;
   const k=S_.kis;S_.peti=1;k.s[4]=1;k.h=S_.hg;k.j=S_.hg+2;beriK({koin:300,wr:'mahkota'});if(!S_.gelar.includes('Warga Resmi'))S_.gelar.push('Warga Resmi');if(!S_.wear.head){S_.wear.head='mahkota';me.wear=S_.wear;potret()}xp(120);betah(60);X.naik();simpan();KSN.rt=1;await jeda(1.5);if(tok===my)pergi('home')}
 
 // ---------- isi tiap cerita ----------
@@ -148,10 +154,10 @@ KSH[2]={siap(A){const d=S_.d,kl=(w,bd)=>({w,t:d.t,e:d.e,c:'polos',m:'bulat',h:d.
   klakson();b.stop();b.dir=1;b.muka('wow',1.5);b.jump(320);A.sr=T+1;await h.jd(.75);
   A.ik=null;A.cl=.002;A.fx=2050;tr.vt=170;await h.jd(1.15);A.ds={x:tr.x-170,z:190,vz:120,r:0,vx:-80,k:0};X.lompat();tr.vt=330;await h.jd(.62);
   const bx=A.ds.x-190;b.x=bx-560;b.y=786;A.cl=.004;A.ik=b;A.io=120;b.muka('open',3,{arm:1,mo:.7});await h.tg(b.walk(bx,786,520));A.io=70;tr.vt=560;b.muka('open',30,{m:'sad'});debu(b.x-30,b.y,8);A.tt=18.1;await h.jd(.5);
-  await h.kata('aku','Mereka pindah rumah. Aku ketinggalan.');await h.gelap(1,.5);
+  await h.kata('aku','Mereka pindah rumah. Karena kelalaianku, aku tertinggal.',SDH);await h.gelap(1,.5);
   Object.assign(b,{x:KRD,y:706,s:.74,gd:.84,dir:-1,noSh:1,dirt:.3,eye:'open',et:0,z:0});h.pindah({lk:'warung',w:WD,x0:X0D,z:1.12,fx:KRD,tod:21.5,tt:undefined,hj:.95,md:1,P:[b]});b.muka('open',30,{m:'sad'});await h.gelap(0,.6);A.pt=1;
-  await h.kata('aku','Mereka kira aku sudah di truk.',{lama:4.4});A.pt=0;b.muka('closed',9);await h.jd(.7)},
- step(A,dt){const a=A.ay,t=A.tr,b=A.b;if(A.lk==='warung'){b.ex=sin(T*44)*1.1;b.lx=lerp(b.lx||0,A.pt?.5:0,1-Math.pow(.02,dt));return}
+  await h.kata('aku','Mereka kira aku sudah di truk.',{...SDH,lama:4.2});A.pt=0;A.nt=T;await h.kata('aku','Kutunggu mereka, mereka tak kunjung kembali.',SDH);A.nt=0;b.muka('open',30);await h.kata('aku','Tapi aku yakin mereka akan kembali.',{ic:'ui:akuh'});b.muka('closed',9);await h.jd(.7)},
+ step(A,dt){const a=A.ay,t=A.tr,b=A.b;if(A.lk==='warung'){b.ex=sin(T*44)*1.1;b.lx=lerp(b.lx||0,A.pt?.5:A.nt?sin((T-A.nt)*1.5)*1.1:0,1-Math.pow(.02,dt));return}
   if(a.k){a.x-=365*dt;a.t+=dt;a.z=Math.max(0,sin(a.t*7))*16}else a.t+=dt*.35;t.v=lerp(t.v,t.vt,1-Math.pow(.35,dt));t.x+=t.v*dt;t.r+=t.v*dt/26;if(t.np>0)t.np=Math.max(0,t.np-dt*3.4);
   if(t.on){if((A.as-=dt)<0){A.as=.16;par({x:t.x-196,y:t.y-26,vx:rnd(-90,-30),vy:rnd(-50,-10),l:1,k:'debu',c:'#b9b1bd',r:rnd(9,17)});if(t.x-cam.x-VW/2<900)nada(64+t.v*.05,.15,'sawtooth',.05*clamp(1-(t.x-A.cx-300)/900,0,1),10)}}
   const d=A.ds;if(d&&!d.ok){d.vz-=900*dt;d.z+=d.vz*dt;d.x+=d.vx*dt;d.k=Math.min(1,d.k+dt*1.5);d.r+=dt*(d.vz>0?-2.4:-1.2);if(d.z<=0){d.z=0;if(d.vz<-130){d.vz*=-.36;d.vx*=.5;X.jatuh();debu(d.x,786,9)}else{d.ok=1;d.r=0}}}},
@@ -164,11 +170,11 @@ const PNK=[{k:'kumis',x:1262,wx:1300,wy:716,m:'closed'},{k:'sri',x:2262,wx:2316,
 const latarP=q=>lapis_('kisp'+q.k+musimK(),460,460,c=>{const u=UB_,x0=q.x-230;c.translate(-x0,-440);UB_=[x0,x0+460];try{F(c,rr(x0,400,460,240),G(c,0,440,0,640,'#7cc6ea','#e3f5ff'));for(const[a,b,r]of[[70,520,46],[130,506,60],[330,530,52]])F(c,el(x0+a,b,r,r*.5),'rgba(255,255,255,.8)');bgDesa(c,WD)}finally{UB_=u;JENDELA.length=0}});
 KSH[3]={siap(A){Object.assign(A,{w:WD,z:1.02,fx:KRD,tod:9,ing:1,lk:'petak',md:0});A.pn=PNK.map((q,i)=>{const n=NPCD[q.k];return{...q,u:-i*.95,b:petK({x:q.wx-250,y:790,s:.6,dirt:.45,dir:1}),w:new Pet(n.d,{wear:n.wear,s:.86*n.s,x:q.wx+34,y:q.wy+20,dir:1,fx:.9})}});A.b=petK({x:KRD,y:706,s:.74,gd:.84,dir:-1,noSh:1,dirt:.45})},
  async main(A,h){A.jl=1;await h.jd(5.1);await h.gelap(1,.4);const b=A.b;h.pindah({lk:'warung',z:1.12,fx:KRD,tod:19.4});A.P=[b];b.muka('happy',4);A.tm=0;await h.gelap(0,.5);X.pop();b.jump(200);
-  await h.kata('aku','Aku ambil barang mereka biar ada teman.');b.muka('happy',.6,{arm:1});await h.jd(.5);
+  await h.kata('aku','Aku ambil barang mereka, supaya aku tidak kesepian.');b.muka('happy',.6,{arm:1});await h.jd(.5);
   A.z=.9;ukurBawah();A.W=[['kumis',-194,744],['sri',-104,714],['rt',104,714],['ucup',194,744]].map(([k,x,y])=>{const n=NPCD[k];return new Pet(n.d,{wear:n.wear,s:.8*n.s,x:KRD+x*2.1,y,dir:x<0?1:-1,k,tx:KRD+x})});A.P=[b,...A.W];A.W.forEach((p,i)=>p.walk(p.tx,p.y,520).then(ok=>{if(!ok)return;p.dir=p.tx<KRD?1:-1;p.muka('marah',30,{arm:.9,m:'flat'});p.sv-=3;X.jatuh()}));await h.jd(.55);b.muka('wow',30);A.nd=1;A.sed=1;X.kalah();
-  await h.kata('aku','Tapi mereka malah marah.');await h.gelap(1,.45);
+  await h.kata('aku','Tapi mengapa mereka malah marah, ya?',SDH);await h.gelap(1,.45);
   const it=kardusnya()||{x:Hm.W/2,y:664};A.r=petK({x:clamp(it.x-150,150,Hm.W-150),y:772,s:1,polos:0,dir:1},S_.d,S_.wear);h.pindah({lk:'rumah',w:Hm.W,x0:0,z:1.1,fx:A.r.x+20,tod:S_.tod,ing:0,P:[A.r]});A.r.muka('open',60,{m:'sad'});await h.gelap(0,.5);await h.jd(.5);
-  await h.kata('aku','Aku salah, ya?',{b:[['ok','Iya. Yuk, minta maaf.']]});const r=A.r;r.muka('happy',5,{arm:1});r.jump(420);hati(r.x,r.y-190,8);X.menang();await h.jd(1.7)},
+  await h.kata('aku','Aku salah, ya?',{...SDH,b:[['ok','Iya. Yuk, minta maaf.']]});const r=A.r;r.muka('happy',5,{arm:1});r.jump(420);hati(r.x,r.y-190,8);X.menang();await h.jd(1.7)},
  step(A,dt){if(A.lk==='petak'&&A.jl)for(const q of A.pn){const a=q.u;q.u+=dt;if(a<0&&q.u>=0)X.pop();if(q.u<0)continue;const b=q.b,u=q.u;b.step(dt);q.w.step(dt);if(u<.75)b.x=lerp(q.wx-250,q.wx-82,u/.75),b.wk=.8,b.wl+=dt*9;else if(!b.hold&&u<1){b.wk=0;b.hold=BRGK.find(z=>z[0]===q.k)[1];b.muka('happy',9);b.sv-=3;X.klik();if(q.k==='ucup')desis(.7,.14,3000)}else if(u>1){b.dir=-1;b.wk=.9;b.wl+=dt*17;b.x-=330*dt}
    q.w.eye=u<1.35?q.m:'wow';if(u>1.35&&!q.kg){q.kg=1;q.w.dir=-1;q.w.jump(260)}}
   if(A.lk==='warung'){A.tm=(A.tm||0)+dt;const b=A.b;b.y=lerp(b.y,A.nd?742:706,1-Math.pow(.01,dt));b.lx=A.nd?0:sin(T*1.7)*.7}
@@ -192,11 +198,11 @@ KSH[3]={siap(A){Object.assign(A,{w:WD,z:1.02,fx:KRD,tod:9,ing:1,lk:'petak',md:0}
   drawPet(c,b);if(u>1.45){c.save();c.translate(w.x-92*w.s,w.y-168*w.s-abs(sin(T*7))*6);c.rotate(-.2);tgn(c,'?',0,0,54,'#ffd23f');c.restore()}}};
 // 4: barangnya dikembalikan, dan mahkota kardusnya dipasang
 KSH[4]={siap(A){const x=470;Object.assign(A,{w:WD,z:.86,fx:x,tod:9.2,X:x,f:[]});A.b=petK({x:x+4,y:818,s:.76,polos:0,dir:-1},S_.d,{...S_.wear,head:null});A.W=[['kumis',-226,734],['sri',-112,708],['rt',112,708],['ucup',222,734]].map(([k,dx,y])=>{const n=NPCD[k];return new Pet(n.d,{wear:n.wear,s:.76*n.s,x:x+dx,y,dir:dx<0?1:-1,k,pitch:n.pitch})});A.P=[A.b,...A.W]},
- async main(A,h){const{b,X:x}=A;b.muka('open',4,{m:'sad'});h.kata('aku','Maaf, ya. Ini aku balikin.',{lama:4.6}).catch(()=>{});await h.jd(.9);
+ async main(A,h){const{b,X:x}=A;b.muka('open',4,{m:'sad'});h.kata('aku','Maaf ya. Ini aku balikin.',{...SDH,lama:4.6}).catch(()=>{});await h.jd(.9);
   for(const[k,ic_]of BRGK){A.gy=.25;b.sv-=2;b.arm=1;b.et=.5;X.lompat();A.f.push({ic:ic_,u:0,p:A.W.find(p=>p.k===k)});await h.jd(.78)}await h.jd(.5);while(DLG)await h.jd(.15);b.muka('happy',3);
-  const km=A.W[0];km.muka('wow',2,{arm:1});await h.kata('kumis','Pantesan sandal saya tinggal sebelah!',{p:km});A.W.forEach(p=>{p.hold=null;emot(p,'ketawa')});emot(b,'ketawa');await h.jd(1.9);
+  const km=A.W[0];km.muka('wow',2,{arm:1});await h.kata('kumis','Tuh kan, ternyata kamu yaa..',{p:km});A.W.forEach(p=>{p.hold=null;emot(p,'ketawa')});emot(b,'ketawa');await h.jd(1.9);
   const rt=A.W[2];A.W.forEach(p=>p.em&&akhirEmot(p));b.em&&akhirEmot(b);A.kh=1;rt.hold='ui:mahk';rt.muka('happy',9);await h.tg(rt.walk(b.x+112,806,230));rt.dir=-1;b.dir=1;b.muka('wow',9);rt.arm=1;await h.jd(.35);rt.hold=null;A.mk={u:0,x:rt.x,y:rt.y-236*rt.s};X.ting();await h.jd(.72);A.mk=null;b.wear={...b.wear,head:'mahkota'};b.sv+=4;b.muka('happy',20,{arm:1});X.naik();bintang(b.x,b.y-190,30);ledak(b.x,b.y-230,34);
-  await h.kata('rt','Mulai hari ini, kamu warga sini!',{p:rt,lama:4});A.W.forEach((p,i)=>{p.muka('happy',9,{arm:1});jeda(i*.12).then(()=>p.jump(420))});b.jump(520);hati(b.x,b.y-170,10);ledak(x,440,40);X.menang();await h.jd(.9);b.jump(480);A.W.forEach((p,i)=>jeda(i*.1).then(()=>p.jump(380)));await h.jd(1.2)},
+  await h.kata('rt','Tapi, karena kamu sudah jujur, kamu boleh jadi bagian dari kampung ini.',{p:rt});A.W.forEach((p,i)=>{p.muka('happy',9,{arm:1});jeda(i*.12).then(()=>p.jump(420))});b.jump(520);hati(b.x,b.y-170,10);ledak(x,440,40);X.menang();await h.jd(.9);b.jump(480);A.W.forEach((p,i)=>jeda(i*.1).then(()=>p.jump(380)));await h.jd(1.2)},
  step(A,dt){if(A.gy>0)A.gy-=dt;for(const f of A.f)if(f.u<1){f.u=Math.min(1,f.u+dt/.62);if(f.u>=1){f.p.hold=f.ic;f.p.muka('happy',9,{arm:.8});f.p.jump(260);X.ting()}}if(A.mk)A.mk.u=Math.min(1,A.mk.u+dt/.7)},
  draw(A,c,dt){const b=A.b,kx=A.X-122,ky=832;gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);depanG(c,'desa');const D=[...A.P.map(p=>[p.y,()=>drawPet(c,p)]),[ky,()=>{c.save();c.translate(kx,ky);const a=A.gy>0?sin(A.gy*40)*A.gy*.2:0;c.scale(1+a,1-a);bayangG(c,0,2,190);kardusB(c,0,0,.72);kardusD(c,0,0,.72);c.restore()}]];D.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
   for(const f of A.f)if(f.u<1){const u=f.u,x=lerp(kx,f.p.x,u),y=lerp(ky-90,f.p.y-236*f.p.s,u)-sin(u*PI)*120;c.save();c.translate(x,y);c.rotate(u*TAU);ikon(c,f.ic,64);c.restore()}
@@ -208,13 +214,13 @@ KSH[5]={siap(A){const x=S_.rm==='kolong'?330:318;Object.assign(A,{w:WD,z:.84,zt:
   for(let i=0;i<5;i++){A.zt=.84+(i+1)*.085;A.lk_=T;desis(.05,.24,900);desis(.12,.1,1500,.05);if(i===2){b.muka('wow',.9);b.jump(260);A.sr=T+.9}if(i===3){b.muka('happy',30,{arm:.8});hati(b.x,b.y-190,3)}await h.jd(.5)}
   await h.kata('aku','Kamu lapar, kan? Nih.');A.kl={u:0,b:0};X.lompat();b.muka('happy',30);await h.jd(.6);const w=$('#tip');w.innerHTML=`${ic('fd:klepon')}<span>Ketuk kleponnya.</span>`;w.style.top='calc(76px + var(--sat))';w.hidden=false;lukis(w);A.tg=1;
   for(let t=0;t<5&&A.tg;t+=.1)await h.jd(.1);w.hidden=true;A.tg=0;for(let i=0;i<4;i++){A.kl.b=i+1;X.makan();for(let j=0;j<7;j++)par({x:cam.x+VW/2+rnd(-20,20),y:A.kl.y||H-300,vx:rnd(-150,150),vy:rnd(-220,-40),g:700,l:.7,k:'remah',c:pick(['#7cc46a','#fff8ee','#a5633a']),r:rnd(5,10)});await h.jd(.38)}A.kl=null;b.jump(320);hati(b.x,b.y-190,6);await h.jd(.4);
-  A.zt=1;A.pt=1;await h.kata('aku','Dulu kamu yang jagain aku.',{lama:4});A.pt=0;await h.jd(.25);A.py=1;X.lompat();b.muka('happy',30,{arm:1});await h.kata('aku','Sekarang gantian.',{lama:3.4});
+  A.zt=1;A.pt=1;await h.kata('aku','Terima kasih yaa..',{lama:4});A.pt=0;await h.jd(.25);A.py=1;X.lompat();b.muka('happy',30,{arm:1});await h.kata('aku','Terima kasih sudah mau ngurus aku seperti keluarga aku sendiri.');
   await h.gelap(1,.8);A.lk='tutup';A.gt=0;A.gv=1.4;A.tl=.01;X.menang();await h.jd(1);A.sls_=1;for(let t=0;t<5.5&&A.sls_;t+=.1)await h.jd(.1)},
  down(A){if(A.tg){A.tg=0;return 1}if(A.lk==='tutup'){A.sls_=0;return 1}},
  step(A,dt){if(abs(A.z-A.zt)>.001){A.z=lerp(A.z,A.zt,1-Math.pow(.03,dt));ukurBawah();Z=Zt;skala();H=Ht;cam.x=cam.tx=jepitK(A)}A.pu=clamp(A.pu+(A.py?dt*.9:0),0,1);if(A.py)A.hj=lerp(A.hj,.25,1-Math.pow(.2,dt));if(A.kl)A.kl.u=Math.min(1,A.kl.u+dt*1.7);if(A.tl)A.tl+=dt},
  draw(A,c,dt){const b=A.b;
   if(A.lk==='tutup'){const x=cam.x+VW/2,yb=H-VH*.13;F(c,rr(cam.x-10,H-VH-10,VW+20,VH+20),G(c,0,H-VH,0,H,'#2f2350','#6a3f63','#c9736a'));c.save();c.globalCompositeOperation='screen';c.globalAlpha=.6;c.drawImage(cahaya('#ff9a60'),x-VH*.42,yb-VH*.55,VH*.84,VH*.84);c.restore();const s=clamp(VH/900,.7,1.15);c.save();c.translate(x,yb);c.globalAlpha=.3;F(c,el(0,4,170*s,26*s),'#2a1730');c.restore();const q=[b.x,b.y,b.s];b.x=x;b.y=yb;b.s=s;payungG(c,x+58*s,yb-268*s,1.25*s,.06,190);drawPet(c,b);[b.x,b.y,b.s]=q;gambarCuaca(c);partikel(c,dt);
-   c.save();const T_=t=>c.measureText(t).width,t='Keluarga itu yang nungguin kamu pulang.',mx=Math.min(VW*.86,900),a=clamp((A.tl-.5)/.9,0,1),z=innerWidth>innerHeight?44:42;c.font=`400 ${z}px "Cherry Bomb One",sans-serif`;const bagi=mx=>{const B=[''];for(const w of t.split(' ')){if(B[B.length-1]&&T_(B[B.length-1]+' '+w)>mx)B.push('');B[B.length-1]+=(B[B.length-1]?' ':'')+w}return B};let B=bagi(mx);for(let m=mx;m>120;m-=12){const q=bagi(m);if(q.length>B.length||Math.max(...q.map(T_))>mx)break;B=q}c.globalAlpha=a;const y0=H-VH+VH*(innerWidth>innerHeight?.19:.17);B.forEach((l,i)=>tgn(c,l,x,y0+i*z*1.22+(1-a)*16,z,'#fff3d6',{tb:9,ks:'#4b2136'}));c.globalAlpha=1;c.restore();return}
+   c.save();const T_=t=>c.measureText(t).width,t='Selalu ada kebaikan setelah kebaikan',mx=Math.min(VW*.86,900),a=clamp((A.tl-.5)/.9,0,1),z=innerWidth>innerHeight?44:42;c.font=`400 ${z}px "Cherry Bomb One",sans-serif`;const bagi=mx=>{const B=[''];for(const w of t.split(' ')){if(B[B.length-1]&&T_(B[B.length-1]+' '+w)>mx)B.push('');B[B.length-1]+=(B[B.length-1]?' ':'')+w}return B};let B=bagi(mx);for(let m=mx;m>120;m-=12){const q=bagi(m);if(q.length>B.length||Math.max(...q.map(T_))>mx)break;B=q}c.globalAlpha=a;const y0=H-VH+VH*(innerWidth>innerHeight?.19:.17);B.forEach((l,i)=>tgn(c,l,x,y0+i*z*1.22+(1-a)*16,z,'#fff3d6',{tb:9,ks:'#4b2136'}));c.globalAlpha=1;c.restore();return}
   gambarJauh(c,WD);gambarBg(c,'desa',WD,bgDesa);depanG(c,'desa');malam(c,WD,1,[...(lampuJ.desa||[]).map(([x,y,w,h])=>[x+w/2,y+h/2,w<40?230:150,'#ffb84a']),[b.x,610,400,'#ffcf86'],[b.x,700,230,'#a8684a']]);const g=A.pu,e=g*g*(3-2*g);
   if(!A.py){const y=b.y-272*b.s+sin(T*2)*2;payungG(c,b.x+58*b.s,y,1.06*b.s,.05,218)}drawPet(c,b);gambarCuaca(c);
   partikel(c,dt);if(A.sr>T)seru_(c,b);

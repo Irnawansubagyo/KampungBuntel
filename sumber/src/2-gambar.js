@@ -179,7 +179,7 @@ function drawPet(c,p){
   if(!wg&&(CIRI[d.t]||{}).d){c.save();c.translate(fx*14,5);CIRI[d.t].d(c,k,b,p);c.restore()}
   if(!wg&&!wr.body&&!p.karung&&!p.polos&&d.w!=='lumpur'&&S_&&(S_.jadi||sceneName==='judul'))kalungK(c,fx,d.t);
   if(p.karung){karungG(c,p);hurufB(c,-2,-36,[{t:'BERAS',sz:22,y:9,f:'800 22px Fredoka,sans-serif'}],104,38,'sablon','#8a3b32','#d9b27c',{gy:.04,id:'kr',al:g=>{for(let i=0;i<15;i++)F(g,rr(i*8+2,0,1.4,40),'rgba(217,178,124,.45)')}})}
-  for(const s of p.tanpaTgn?[]:[-1,1]){const a=p.arm;c.save();c.translate(s*57+fx*4,-76);c.rotate(s*(-.35-nf*.075-a*2.1+(p.wk?sin(p.wl)*.45*s*p.dir:0)+(a?sin(p.t*16)*.2*a:0)));S(c,P('M-12,-6C-12,-16 12,-16 12,-6C14,12 12,34 0,34C-12,34 -14,12 -12,-6Z'),k,5);if(!wg)L(c,P('M-4,25v6M4,25v6'),dk(k,.36),2.2);c.restore()}
+  for(const s of p.tanpaTgn?[]:p.hrm?[-1]:[-1,1]){const a=p.arm;c.save();c.translate(s*57+fx*4,-76);c.rotate(s*(-.35-nf*.075-a*2.1+(p.wk?sin(p.wl)*.45*s*p.dir:0)+(a?sin(p.t*16)*.2*a:0)));S(c,P('M-12,-6C-12,-16 12,-16 12,-6C14,12 12,34 0,34C-12,34 -14,12 -12,-6Z'),k,5);if(!wg)L(c,P('M-4,25v6M4,25v6'),dk(k,.36),2.2);c.restore()}
   c.save();c.translate(fx*15,(p.ly||0)*3);wajah(c,p,k,b);if(!wg||d.t==='gajah'||d.t==='kambing')(CIRI[d.t]||CIRI.kucing).m(c,k,b,p);if(wr.face&&BAJU[wr.face]){c.save();BAJU[wr.face].g(c,p.t);c.restore()}c.restore();
   {const x=AKSES[d.a];if(x&&x[1]==='k'&&!wr.head){c.save();c.translate(fx*(d.a==='perban'?9:7),0);x[2](c,k,b,p);c.restore()}}
   if(wr.head&&BAJU[wr.head]){c.save();c.translate(fx*6,0);BAJU[wr.head].g(c,p.t);c.restore()}

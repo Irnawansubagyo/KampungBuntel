@@ -8,6 +8,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #dlg h3{font-size:23px;color:var(--talas);align-self:end}#dlg section>p{margin:0;font-weight:800;font-size:17px;line-height:1.4;min-height:72px;grid-column:2}
 #dlg .bw{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}#dlg .bw:empty{display:none}
 #dlg .hdh{padding:10px 12px}#dlg .jdc{font:400 22px/1.2 "Cherry Bomb One",sans-serif;margin:0}
+#dlg .sjc{margin:-6px 0 0;font-weight:800;line-height:1.3}
 #dlg .tb{display:flex;gap:12px;flex-wrap:wrap}#dlg .tb button{flex:1 1 auto;min-height:48px;padding:6px 16px}
 #dlg .lj{justify-self:end;font-size:14px;font-weight:800;color:var(--soft)}
 #lewati{position:fixed;right:calc(14px + var(--sar));top:calc(14px + var(--sat));z-index:9;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(75,33,54,.82);color:var(--santan);font-weight:800}
@@ -34,7 +35,7 @@ function dialog(o){if(!$('#lapis').hidden)return antreD().then(ok=>ok?dialog(o):
    step(dt){if(i<0||n>=T_[i].length)return;t0+=dt;const k=Math.min(T_[i].length,Math.floor(t0*46));if(k>n){if((k>>2)!==(n>>2)&&T_[i][k-1]!==' ')nada((330+R()*120)*(o.p?o.p.pitch:1),.05,'triangle',.11,(R()-.4)*120);n=k;q.textContent=T_[i].slice(0,n);if(o.p)o.p.mo=abs(sin(T*15))*.55;if(n>=T_[i].length)akhir_()}}};
   const akhir_=()=>{if(o.p)o.p.mo=0;if(i<T_.length-1||!o.b){bw.innerHTML='<span class="lj">Ketuk buat lanjut</span>';return}
    const h=o.h?teksHadiah(o.h):'',e=(o.kc?`<li>${ic('ui:kcp')}Cap maaf</li>`:'')+(o.gl?`<li>${ic('ui:bintang')}Gelar ${esc(o.gl)}</li>`:'');
-   bw.innerHTML=(o.jd?`<p class="jdc">${esc(o.jd)}</p>`:'')+(o.kp?kotakKunci():'')+(h||e?`<ul class="hdh">${h+e}</ul>`:'')+`<div class="tb">${o.b.map(([v,x],j)=>`<button class="kue${j?'':' utama'}" data-v="${v}">${x}</button>`).join('')}</div>`;lukis(bw)};
+   bw.innerHTML=(o.jd?`<p class="jdc">${esc(o.jd)}</p>`:'')+(o.sj?`<p class="sjc">${esc(o.sj)}</p>`:'')+(o.kp?kotakKunci():'')+(h||e?`<ul class="hdh">${h+e}</ul>`:'')+`<div class="tb">${o.b.map(([v,x],j)=>`<button class="kue${j?'':' utama'}" data-v="${v}">${x}</button>`).join('')}</div>`;lukis(bw)};
   const baris=()=>{i++;n=0;t0=0;q.textContent='';bw.innerHTML='';X.klik()};
   o.jln||me&&me.stop();tray();w.classList.remove('pg');w.hidden=false;document.body.classList.add('dlg');baris();ukurBawah()})}
 new ResizeObserver(ukurBawah).observe($('#dlg section'));

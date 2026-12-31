@@ -17,7 +17,7 @@ const KSL={rt:'Stempelnya hilang.',kumis:'Ikan asinnya dicuri.',sri:'Kleponnya d
 const CRT={
  rt:[
   {id:'lapor',u:1,n:'Lapor satu kali 24 jam',t:()=>['Lho, ini kan yang suka ngorek tong sampah pos ronda!','Ya sudah. Rumahmu dibersihin dulu, terus dia dimandiin.'],
-   g:[['sampah',()=>Math.min(5,S_.smp.length),'Bersihin sampah di rumah satu-satu.',{bila:()=>S_.smp.length>0}],['mandi',1,()=>`Habis bersih-bersih, mandiin ${S_.nama}. Siap-siap kecipratan.`]],h:{koin:15,fd:'nasi'},z:'Nah, lantainya kelihatan. Dia juga.'},
+   g:[['sampah',()=>Math.min(5,S_.smp.length),'Bersihin sampah di rumah satu-satu.',{bila:()=>S_.smp.length>0}],['mandi',1,()=>`Habis bersih-bersih, mandiin ${S_.nama}. Siap-siap kecipratan.`]],h:{koin:15,fd:'nasi'},z:'Nah, gitu dong. Kan jadi cakep sekarang.'},
   {id:'stempel',u:1,kc:1,n:'Stempel yang hilang',t:()=>['Stempel saya dulu hilang. Kayaknya dia yang ambil.','Saya maafin, asal dia nggak tidur kebocoran lagi.','Cari rumah yang nggak bocor, ya.'],
    g:[['renov',1,'Pindah ke rumah yang nggak bocor. Tekan Hias, lalu Rumah.',{sdh:()=>S_.rl>0}]],h:{koin:50},z:'Nggak bocor lagi! Ya sudah, soal stempel saya maafin.'},
   {id:'tidur',lv:1,jd:1,n:'Dia tidur di mana?',t:()=>['Dia tidurnya di mana? Di kardus? Aduh, kasihan.','Beliin satu perabot, pajang, terus suruh dia nyobain. Yang murah aja, nanti juga digaruk.'],
@@ -122,14 +122,20 @@ ITEM.petik={n:'Kardus',p:0,lv:1,ms:1,t:[],w:226,h:118,use:'petik',g:c=>{kardusB(
 UI.surat=c=>{c.rotate(-.08);S(c,rr(-34,-26,68,52,5),'#fff3d6',5);L(c,P('M-32,-22L0,6L32,-22'),'#d8a866',5);S(c,el(0,8,9),'#e5324b',3)};
 UI.kcp=c=>{c.rotate(-.14);S(c,el(0,0,38),'#fff3ea',5);L(c,el(0,0,31),'#e5324b',5);F(c,P('M0,20C-24,4 -26,-16 -12,-18C-5,-19 0,-13 0,-10C0,-13 5,-19 12,-18C26,-16 24,4 0,20Z'),'#e5324b')};
 UI.bantu=c=>{S(c,P('M0,-38C-24,-38 -32,-14 -20,2C-13,10 -13,14 -12,20H12C13,14 13,10 20,2C32,-14 24,-38 0,-38Z'),'#ffd84d',6);S(c,rr(-11,22,22,12,4),'#b7a9b5',4);c.fillStyle='#4b2136';c.font='800 34px Fredoka,sans-serif';c.textAlign='center';c.fillText('?',0,2)};
-const petiAda=s=>{if(!s.items.some(i=>i.k==='petik'))s.items.push({k:'petik',x:petikX(s.rl,s.rm),y:664})};
+const petiAda=s=>{if(!(s.kis&&s.kis.x)&&!s.items.some(i=>i.k==='petik'))s.items.push({k:'petik',x:petikX(s.rl,s.rm),y:664})};
 async function petikKakek(it){const n=kunciPeti(),N=S_.nama,i=kisahSiap();it.gy=.5;X.klik();
  if(i&&i<5)return mulaiKisah(i);
- if(S_.peti){if(S_.kis.b||!S_.kis.s[4])return void me.talk(pick(['Itu punyaku. Semuanya.','Jangan dihitung. Lengkap kok.','Boleh lihat. Nggak boleh pegang.']),2.4);S_.kis.b=1;simpan();
-  // sesudah barang warga dikembalikan, tinggal satu yang tidak dia kasih ke siapa-siapa
-  const my=tok;await dialog({ic:'it:petik',nm:'Isi kardus',t:perKal('Paling bawah, dibungkus rapi pakai koran: bungkus klepon. Yang kamu kasih malam itu. Masih disimpan.'),b:[['','…']]});if(tok!==my)return;me.muka('open',3,{m:'flat'});await dialog({ic:'ui:aku',nm:N,p:me,t:perKal(['Jangan mikir macam-macam. Itu cuma lupa dibuang.','…Makasih, ya. Yang waktu itu.']),b:[['ok','Sini, elus dulu']]});if(tok===my){me.muka('happy',2);hati(me.x,me.y-160,8)}return}
+ if(S_.peti){if(S_.kis.b&&S_.kis.s[5])return isiKardus(it);if(S_.kis.b||!S_.kis.s[4])return void me.talk(pick(['Itu punyaku. Semuanya.','Jangan dihitung. Lengkap kok.','Boleh lihat. Nggak boleh pegang.']),2.4);
+  return isiKardus(it)}
  if(kisahB()){me.muka('happy',1.4);return void me.talk(S_.kis.h===S_.hg?'Besok aku ceritain lagi.':'Nanti malam aku ceritain.',2.4)}
  me.muka(sifat()>2?'marah':'wow',2);me.talk(sifat()<2?'Itu… jangan dibuka, ya. Malu.':pick(['HEH. Jangan dibuka.','Rahasia negara.','Tangannya!']),2.4);dialog({ic:'it:petik',nm:'Kardus',kp:1,t:[n?`${N} masih nggak mau dibuka. Baru ${n} dari 4 warga yang maafin ulahnya dulu. Tinggal ${WARGA.filter(k=>!S_.kunci[k]).map(nW).join(', ')}.`:`Kardus tempat kamu nemuin ${N}. Ada isinya, tapi tiap mau dibuka dia dudukin. Kayaknya ada hubungannya sama kelakuannya dulu di kampung ini.`],b:[['ok','Oke, oke']]})}
+// Sesudah barang warga dikembalikan, tinggal satu yang tidak dia kasih ke siapa-siapa. Kalau ceritanya sudah tamat, kardusnya boleh dibuang
+async function isiKardus(it){const my=tok,N=S_.nama;if(!S_.kis.b){S_.kis.b=1;simpan();
+  await dialog({ic:'it:petik',nm:'Isi kardus',t:perKal('Paling bawah, dibungkus rapi pakai koran: bungkus klepon. Yang kamu kasih malam itu. Masih disimpan.'),b:[['','…']]});if(tok!==my)return;me.muka('open',3,{m:'flat'});await dialog({ic:'ui:aku',nm:N,p:me,t:perKal(['Jangan mikir macam-macam. Itu cuma lupa dibuang.','…Makasih, ya. Yang waktu itu.']),b:[['ok','Sini, elus dulu']]});if(tok!==my)return;me.muka('happy',2);hati(me.x,me.y-160,8);if(!S_.kis.s[5])return;await jeda(1.8);if(tok!==my||mode||DLG)return}
+ if(!S_.kis.s[5])return;const j=await dialog({ic:'it:petik',nm:'Kardus',t:['Kardusnya sudah nggak kepakai. Mau dibuang?'],b:[['ya','Buang aja'],['','Simpan dulu']]});if(tok!==my)return;
+ if(j)buangKardus(it);else toast('Bisa dibuang kapan saja. Ketuk aja kardusnya.')}
+// hilang selamanya dari rumah: dicatat di S_.kis.x supaya tidak dipasang lagi waktu simpanan dibuka
+function buangKardus(it){if(!S_.items.includes(it))return;if(me.bz&&me.x===it.x){me.bz=0;me.y=it.y+40}KSD=null;S_.items=S_.items.filter(i=>i!==it);S_.kis.x=1;turunin(S_.items);debu(it.x-40,it.y,9);debu(it.x+40,it.y,9);X.pop();simpan();if(!mode){me.muka('happy',2,{arm:1});me.talk('Dadah, kardus. Bungkus kleponnya tetap aku simpan.',3.4)}}
 
 // ---------- tanda di atas kepala ----------
 function tandaWarga(c,p){if(!S_.crt||!S_.crt[p.id]||p.say||DLG)return;const t=crtTanda(p.id);if(!t)return;const y=p.y-p.z-(p.d.t==='kelinci'?270:p.wear.head?252:232)*p.s-abs(sin(T*3.4))*10;c.save();c.translate(p.x,y);
