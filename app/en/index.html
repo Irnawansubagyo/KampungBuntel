@@ -3711,7 +3711,7 @@ const kenaTitah=(x,y)=>{if(!TH||me.say||mode&&mode!=='makan')return false;const[
 // Suasana  = seberapa enak rumahnya. Makin bagus rumah dan perabotnya, makin hilang stresnya.
 // Buang air = turun pelan-pelan, lebih cepat sesudah makan. Punya kloset lebih cepat dan nggak malu.
 // ===================================================================
-NB_.push('air','suasana');
+NB_.splice(3,0,'air');NB_.push('suasana');// buang air tepat di sebelah mandi
 Object.assign(NBI,{air:["Toilet",'#18a999','ui:wc'],suasana:["Mood",'#7bbf3f','ui:suasana']});
 UI.wc=c=>{S(c,rr(-21,-40,42,27,6),'#fffdf8',5);S(c,rr(-6,-35,12,6,3),'#ffbf2e',2.5);S(c,P('M-26,-2Q-21,20 -11,25L-14,38H14L11,25Q21,20 26,-2Z'),'#fffdf8',5);S(c,el(0,-5,29,11),'#fffdf8',5);F(c,el(0,-5,19,5.5),'#7fd0e8')};
 UI.suasana=c=>{S(c,P('M0,-37L38,-4H27V33H-27V-4H-38Z'),'#ffd98a',6);F(c,el(-10,5,4,5.5),INK);F(c,el(10,5,4,5.5),INK);L(c,P('M-10,16Q0,26 10,16'),INK,4);for(const[x,y,r]of[[-32,-26,9],[33,-27,11]])F(c,P(`M${x},${y-r}Q${x},${y} ${x+r},${y}Q${x},${y} ${x},${y+r}Q${x},${y} ${x-r},${y}Q${x},${y} ${x},${y-r}Z`),'#7bbf3f')};
@@ -8531,7 +8531,7 @@ body #toast{top:calc(186px + var(--sat))}#tip{top:calc(194px + var(--sat))}#jamk
 $('#kanan').insertAdjacentHTML('beforeend',`<button id="lain" class="kue" aria-label="Menu" aria-expanded="false">${ic('ui:menu')}</button>`);
 $('#hud').insertAdjacentHTML('afterend','<div id="menuhp" class="kue" role="menu" hidden></div>');
 // [tombol aslinya, ikon, nama, keterangan]
-const MNH=()=>[['tobrol','ui:emot',BR&&BR.status==='nyala'&&BR.teman.size?"Emotes and chat":"Emotes",''],...(BR?[['tbareng','ui:bareng',"Play together",$('#jml').textContent?`${$('#jml').textContent} people`:'']]:[]),['set','ui:setel',"Settings",''],['!denah','ui:denah',"Dream house",S_.imp?(m=>m.c+'/'+m.n)(majuBP(S_.imp)):''],...(window.APK&&!window.BELI_ASLI?[]:[['!siap','ui:kunci',"Move-in ready",window.BELI_ASLI?'':"Locked"]])];
+const MNH=()=>[['tobrol','ui:emot',BR&&BR.status==='nyala'&&BR.teman.size?"Emotes and chat":"Emotes",''],...(BR?[['tbareng','ui:bareng',"Play together",$('#jml').textContent?`${$('#jml').textContent} people`:'']]:[]),['!denah','ui:denah',"Dream house",S_.imp?(m=>m.c+'/'+m.n)(majuBP(S_.imp)):''],...(window.APK&&!window.BELI_ASLI?[]:[['!siap','ui:kunci',"Move-in ready",window.BELI_ASLI?'':"Locked"]]),['set','ui:setel',"Settings",'']];
 function menuHp(b){const m=$('#menuhp');m.hidden=!b;$('#lain').classList.toggle('on',!!b);$('#lain').setAttribute('aria-expanded',!!b);if(b){m.innerHTML=MNH().map(([k,i,n,s])=>`<button role="menuitem" data-k="${k}">${ic(i)}<span>${n}</span><small>${s}</small></button>`).join('');lukis(m)}}
 $('#lain').onclick=()=>{audio();X.klik();if(mode!=='rt')menuHp($('#menuhp').hidden)};
 $('#menuhp').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;menuHp();const k=b.dataset.k;if(k[0]==='!'){audio();X.klik();AKSI[k.slice(1)]()}else $('#'+k).click()};
@@ -8761,6 +8761,11 @@ async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.ge
   kotor=S_.jadi?true:false;simpanDi="your account";if(di())siapJudul()}
 function tawar(r){lembar("There's another save",null,()=>`<p>Your account has <b>${esc(r.s.nama)}</b>, level ${+r.s.lv||1}, saved ${new Date(+r.s.t||0).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Which one do you want to continue?</p><div class="aksi"><button class="kue" data-a="tawar|0">${esc(S_.nama)} here</button><button class="kue utama" data-a="tawar|1">${esc(r.s.nama)} from account</button></div>`);AKSI.tawar=k=>{tutup();db=r.ref;simpanDi="your account";if(k==='1'){pakaiSimpanan(r.s);masukRumah()}else kotor=true}}
 {const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S_&&S_.jadi?JSON.parse(JSON.stringify(S_)):{});if(h&&h.ready)h.ready(boot);else boot(h&&h.data)}
+
+// HP DIKUNCI TEGAK: supaya layarnya tidak ikut miring waktu main sambil tiduran. Tablet dan komputer tetap bebas.
+// Browser yang tidak mengizinkan akan menolak diam-diam, jadi dicoba lagi waktu layarnya disentuh atau baru masuk layar penuh.
+{let ok=0,n=0;const kunciT=()=>{if(ok||n>12||Math.min(screen.width,screen.height)>=600||!SENTUH)return;const o=screen.orientation;if(!o||!o.lock)return;n++;try{const p=o.lock('portrait');p&&p.then&&p.then(()=>{ok=1},()=>{})}catch(e){}};
+ kunciT();addEventListener('pointerup',kunciT);document.addEventListener('fullscreenchange',()=>{ok=0;n=0;kunciT()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){ok=0;n=0;kunciT()}})}
 
 </script>
 </body></html>

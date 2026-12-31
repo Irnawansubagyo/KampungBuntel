@@ -3,7 +3,7 @@
 // Suasana  = seberapa enak rumahnya. Makin bagus rumah dan perabotnya, makin hilang stresnya.
 // Buang air = turun pelan-pelan, lebih cepat sesudah makan. Punya kloset lebih cepat dan nggak malu.
 // ===================================================================
-NB_.push('air','suasana');
+NB_.splice(3,0,'air');NB_.push('suasana');// buang air tepat di sebelah mandi
 Object.assign(NBI,{air:['Buang air','#18a999','ui:wc'],suasana:['Suasana','#7bbf3f','ui:suasana']});
 UI.wc=c=>{S(c,rr(-21,-40,42,27,6),'#fffdf8',5);S(c,rr(-6,-35,12,6,3),'#ffbf2e',2.5);S(c,P('M-26,-2Q-21,20 -11,25L-14,38H14L11,25Q21,20 26,-2Z'),'#fffdf8',5);S(c,el(0,-5,29,11),'#fffdf8',5);F(c,el(0,-5,19,5.5),'#7fd0e8')};
 UI.suasana=c=>{S(c,P('M0,-37L38,-4H27V33H-27V-4H-38Z'),'#ffd98a',6);F(c,el(-10,5,4,5.5),INK);F(c,el(10,5,4,5.5),INK);L(c,P('M-10,16Q0,26 10,16'),INK,4);for(const[x,y,r]of[[-32,-26,9],[33,-27,11]])F(c,P(`M${x},${y-r}Q${x},${y} ${x+r},${y}Q${x},${y} ${x},${y+r}Q${x},${y} ${x-r},${y}Q${x},${y} ${x},${y-r}Z`),'#7bbf3f')};
