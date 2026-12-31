@@ -162,31 +162,6 @@ async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.ge
 function tawar(r){lembar('Ada simpanan lain',null,()=>`<p>Di akun kamu ada <b>${esc(r.s.nama)}</b>, level ${+r.s.lv||1}, disimpan ${new Date(+r.s.t||0).toLocaleString('id-ID',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Mau lanjut sama yang mana?</p><div class="aksi"><button class="kue" data-a="tawar|0">${esc(S_.nama)} yang ini</button><button class="kue utama" data-a="tawar|1">${esc(r.s.nama)} dari akun</button></div>`);AKSI.tawar=k=>{tutup();db=r.ref;simpanDi='akun kamu';if(k==='1'){pakaiSimpanan(r.s);masukRumah()}else kotor=true}}
 {const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S_&&S_.jadi?JSON.parse(JSON.stringify(S_)):{});if(h&&h.ready)h.ready(boot);else boot(h&&h.data)}
 
-// ARAH LAYAR: pilihan di Pengaturan. Auto = ikut miringnya HP, selain itu dikunci.
-// Langkahnya sengaja satu-satu dan dibatasi waktunya: HP bisa macet kalau disuruh masuk layar penuh sambil memutar layar,
-// dan ada HP yang tidak pernah menjawab permintaan kunci. Di aplikasi biasanya langsung bisa dikunci tanpa minta layar penuh.
-const ARAHL={auto:0,tegak:'portrait',datar:'landscape'},bisaArah=()=>SENTUH&&!!(screen.orientation&&screen.orientation.lock);
-const arahI=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},jedaMs=ms=>new Promise(r=>setTimeout(r,ms)),batasi=(p,ms)=>Promise.race([p,jedaMs(ms).then(()=>{throw 0})]);
-let ARHP='auto',arhP=0,arhC=0,arhS=0,arhU=0;
-{const k=arahI('buntel-arah2');arahI('buntel-arah',null);
- // PENGAMAN: tandanya baru dihapus kalau game masih jalan sesudah layarnya dikunci. Kalau tandanya masih ada waktu dibuka, berarti tadi macet: balik ke auto.
- if(arahI('buntel-arah-coba')){arahI('buntel-arah-coba',null);arahI('buntel-arah2','auto');setTimeout(()=>toast('Arah layarnya balik ke auto putar, soalnya tadi macet.'),2500)}else if(ARAHL[k])ARHP=k}
-const pasSudah=()=>innerWidth===innerHeight||(innerWidth>innerHeight)===(ARHP==='datar');
-// dianggap berhasil kalau layarnya memang sudah menghadap ke sana, walau HP-nya tidak menjawab
-const kunciA=async()=>{try{await batasi(screen.orientation.lock(ARAHL[ARHP]),1800);return 1}catch(e){return e===0&&pasSudah()?1:0}};
-async function pasangArah(sentuh){if(!bisaArah())return 0;const u=++arhU,beda=()=>u!==arhU;
- if(!ARAHL[ARHP]){try{screen.orientation.unlock()}catch(e){}if(arhP&&document.fullscreenElement){arhP=0;await jedaMs(450);if(!beda())document.exitFullscreen().catch(()=>{})}return 1}
- arahI('buntel-arah-coba','1');clearTimeout(arhS);
- try{if(await kunciA())return 1;
-  if(beda()||!sentuh||document.fullscreenElement||!document.fullscreenEnabled)return 0;
-  try{await batasi(document.documentElement.requestFullscreen({navigationUI:'hide'}),1500);arhP=1}catch(e){return 0}
-  await jedaMs(450);return beda()?1:await kunciA()}
- finally{if(!beda()){const f=FR;arhS=setTimeout(()=>{if(FR>f)arahI('buntel-arah-coba',null)},2500)}}}
-AKSI.arah=async k=>{if(k===ARHP||!(k in ARAHL)||AKSI.arah.t)return;AKSI.arah.t=1;ARHP=k;arhC=9;arahI('buntel-arah2',k);lembar.segar();
- let ok=0;try{ok=await pasangArah(1)}finally{AKSI.arah.t=0}if(ok)return;
- ARHP='auto';arahI('buntel-arah2','auto');if($('#isi [data-a^="arah|"]'))lembar.segar();pasangArah(0);toast('Nggak bisa dikunci dari sini. Pakai kunci putar di HP-mu, ya.')};
-if(ARAHL[ARHP]&&bisaArah()){pasangArah(0).then(ok=>{if(!ok)arhC=1})}
-// pilihan yang tersimpan dipasang lagi di sentuhan pertama
-addEventListener('click',()=>{if(arhC===1){arhC=9;if(ARAHL[ARHP])pasangArah(1)}});
-// kalau pemain keluar sendiri, itu bukan macet
-addEventListener('pagehide',()=>arahI('buntel-arah-coba',null));
+// Jangan mengunci arah layar dari dalam game (screen.orientation.lock): di HP Xiaomi pemain, aplikasinya jadi macet total.
+// Kalau mau dikunci tegak, pasang di bungkus aplikasinya (.aab), bukan di sini. Ini cuma membersihkan sisa pilihan yang pernah ada.
+for(const k of['buntel-arah','buntel-arah2','buntel-arah-coba'])try{localStorage.removeItem(k)}catch(e){}
