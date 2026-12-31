@@ -10,7 +10,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #badge::before{content:attr(data-l);position:absolute;right:-6px;bottom:-5px;min-width:21px;height:21px;padding:0 4px;box-sizing:border-box;border-radius:11px;background:var(--talas);color:#fff;font:800 13px/21px Fredoka,sans-serif;text-align:center}
 #hud #jamku{grid-column:2;grid-row:1;order:0;justify-self:stretch;width:auto;max-width:210px;min-width:0;height:46px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:0 6px;padding:6px 11px 9px 5px;border-radius:16px}
 #jamku canvas{grid-row:1/3;width:30px;height:30px;align-self:center}#jamku b{font-size:14px;align-self:center}#jamku .t{overflow:hidden;text-align:left}#jamku .j{text-align:right}#jamku i{grid-column:2/4;grid-row:2;height:6px}#jamku u{top:-4px;width:14px;height:14px;margin-left:-7px;border-width:3px}
-#hud #kanan{grid-column:3;grid-row:1;gap:8px}#koin{height:46px;padding:0 11px 0 5px;gap:5px;border-radius:16px;font-size:17px}#koin canvas{width:28px;height:28px}
+#hud #kanan{grid-column:3;grid-row:1;gap:8px}#koin{height:46px;padding:0 11px 0 5px;gap:5px;border-radius:16px;font-size:17px}#koin canvas{width:28px;height:28px}#koin.pjg{font-size:14px;gap:3px;padding:0 8px 0 4px}#koin.pjg canvas{width:23px;height:23px}#hud:has(#koin.pjg) #jamku{gap:0 4px;padding:6px 8px 9px 4px}#hud:has(#koin.pjg) #jamku canvas{width:24px;height:24px}#hud:has(#koin.pjg) #jamku b{font-size:12.5px}
 #set{display:none!important}#lain{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;flex:none}#lain canvas{width:28px;height:28px}#lain.on{background:var(--kunyit)}
 #hud #stats{grid-column:1/-1;grid-row:2;order:0;justify-self:start;justify-content:flex-start;flex-wrap:nowrap;gap:7px;width:auto;max-width:none}
 #hud #stats .st{flex:none;width:36px;height:36px;border-radius:50%;justify-content:center;background:conic-gradient(var(--w) var(--p,0%),rgba(75,33,54,.45) 0);box-shadow:0 2px 0 rgba(75,33,54,.25);position:relative}
@@ -26,6 +26,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 body #toast{top:calc(186px + var(--sat))}#tip{top:calc(194px + var(--sat))}#jamku::after{top:calc(100% + 42px)}
 }
 @keyframes mhp{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:384px){#hud #jamku{gap:0 4px;padding:6px 8px 9px 4px}#jamku canvas{width:24px;height:24px}#jamku b{font-size:12.5px}#koin{font-size:15px;gap:4px;padding:0 9px 0 4px}#koin canvas{width:25px;height:25px}}
 @media(max-width:359px){#jamku .t{display:none}#hud #jamku{gap:0 4px;padding-right:9px}#jamku i{grid-column:2/4}#jamku .j{grid-column:2/4!important}#koin{padding-right:9px}#dock{padding-inline:2px}#dock button{font-size:12px}}
 @media(max-height:480px) and (orientation:landscape){
 #hud{grid-template-columns:auto 168px auto minmax(0,1fr) auto}#hud #stats{grid-column:3;grid-row:1;align-self:center;margin-left:6px}#hud #misi{grid-column:4;grid-row:1;justify-self:end;align-self:center;max-width:100%}#hud.gtg #misi{grid-column:1/-1;grid-row:2;justify-self:start;max-width:min(70%,420px)}#hud #kanan{grid-column:5}#hud.tm #brg{grid-row:2}

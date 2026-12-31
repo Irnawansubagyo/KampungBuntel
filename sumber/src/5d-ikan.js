@@ -36,7 +36,7 @@ const IKAN={
  // ---------- SUNGAI ----------
  lais:['Lais',1,12,26,5,null,gI({b:'pisau',w:39,h:13,k:'#c9d0d8',pt:'#f4f6f8',d:'',a:0,km:1,e:['cagak',9,11],ox:-4}),'Tipis, hampir tembus pandang.','s','h'],
  tambakan:['Tambakan',1,10,24,5,null,gI({b:'tinggi',w:34,h:21,k:'#a8b98f',ml:'o',lx:0,ly:.1,m:'malas'}),'Kerjanya cium-ciuman.','s','t'],
- bilih:['Bilih',1,5,10,4,{jam:pg_},gI({b:'torpedo',w:31,h:10,k:'#dbe4ea',pt:'#fff',c:[['punggung','rgba(90,120,150,.5)']],mr:4.8,e:['cagak',12,10]}),'Kebanggaan danau di Sumatera Barat.','s','t'],
+ bilih:['Bilih',1,5,10,4,{jam:pg_},gI({b:'torpedo',w:31,h:10,k:'#dbe4ea',pt:'#fff',c:[['punggung','rgba(90,120,150,.5)']],mr:4.8,e:['cagak',12,10]}),'Kebanggaan danau di Sumatra Barat.','s','t'],
  depik:['Depik',1,6,11,4,{jam:ml_},gI({b:'torpedo',w:32,h:11,k:'#b9c9d6',pt:'#f2f7fa',c:[['lajur','#6a88a8',{tb:3.4}]],mr:5}),'Jauh-jauh dari dataran tinggi Gayo.','s','t'],
  sumatra:['Ikan sumatra',1,4,7,5,{jam:sg_},gI({b:'gembul',w:31,h:19,k:'#f7b84a',k2:'#e2603a',c:[['pita','#3d3548',{x:[-.4,.2,.62],b:.13}]],m:'galak'}),'Kecil-kecil jahil. Suka gigit sirip teman.','s','h',{p:'n'}],
  udanggalah:['Udang galah',1,12,28,7,{jam:ml_},gUdang({k:'#6f8fc0',k2:'#4a6aa0',capit:1}),'Capitnya sepanjang alasannya.','s','a'],
