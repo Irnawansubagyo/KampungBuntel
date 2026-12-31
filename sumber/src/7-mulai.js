@@ -159,7 +159,22 @@ async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.ge
 function tawar(r){lembar('Ada simpanan lain',null,()=>`<p>Di akun kamu ada <b>${esc(r.s.nama)}</b>, level ${+r.s.lv||1}, disimpan ${new Date(+r.s.t||0).toLocaleString('id-ID',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Mau lanjut sama yang mana?</p><div class="aksi"><button class="kue" data-a="tawar|0">${esc(S_.nama)} yang ini</button><button class="kue utama" data-a="tawar|1">${esc(r.s.nama)} dari akun</button></div>`);AKSI.tawar=k=>{tutup();db=r.ref;simpanDi='akun kamu';if(k==='1'){pakaiSimpanan(r.s);masukRumah()}else kotor=true}}
 {const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S_&&S_.jadi?JSON.parse(JSON.stringify(S_)):{});if(h&&h.ready)h.ready(boot);else boot(h&&h.data)}
 
-// HP DIKUNCI TEGAK: supaya layarnya tidak ikut miring waktu main sambil tiduran. Tablet dan komputer tetap bebas.
-// Browser yang tidak mengizinkan akan menolak diam-diam, jadi dicoba lagi waktu layarnya disentuh atau baru masuk layar penuh.
-{let ok=0,n=0;const kunciT=()=>{if(ok||n>12||Math.min(screen.width,screen.height)>=600||!SENTUH)return;const o=screen.orientation;if(!o||!o.lock)return;n++;try{const p=o.lock('portrait');p&&p.then&&p.then(()=>{ok=1},()=>{})}catch(e){}};
- kunciT();addEventListener('pointerup',kunciT);document.addEventListener('fullscreenchange',()=>{ok=0;n=0;kunciT()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){ok=0;n=0;kunciT()}})}
+// ARAH LAYAR: pilihan di Pengaturan. Auto = ikut miringnya HP, selain itu dikunci.
+// Kebanyakan browser baru mau mengunci kalau layarnya penuh, jadi kalau ditolak: layar penuh dulu (harus dari sentuhan), lalu dikunci lagi.
+const ARAHL={auto:0,tegak:'portrait',datar:'landscape'},bisaArah=()=>SENTUH&&!!(screen.orientation&&screen.orientation.lock);
+let ARHP=(()=>{let k='';try{k=localStorage.getItem('buntel-arah')}catch(e){}return ARAHL[k]?k:'auto'})(),arhP=0,arhC=0;
+const kunciA=async()=>{try{await screen.orientation.lock(ARAHL[ARHP]);return 1}catch(e){return 0}};
+async function pasangArah(sentuh){if(!bisaArah())return 0;
+ if(!ARAHL[ARHP]){try{screen.orientation.unlock()}catch(e){}if(arhP&&document.fullscreenElement){arhP=0;document.exitFullscreen().catch(()=>{})}return 1}
+ // layar penuh diminta duluan, sebab izinnya cuma berlaku sesaat sesudah disentuh
+ if(await kunciA())return 1;
+ if(!sentuh||document.fullscreenElement||!document.fullscreenEnabled)return 0;
+ try{await document.documentElement.requestFullscreen({navigationUI:'hide'});arhP=1}catch(e){return 0}
+ return kunciA()}
+AKSI.arah=async k=>{if(k===ARHP||!(k in ARAHL))return;ARHP=k;arhC=9;try{localStorage.setItem('buntel-arah',k)}catch(e){}lembar.segar();
+ const ok=await pasangArah(1);if(ok||ARHP!==k)return;
+ ARHP='auto';try{localStorage.setItem('buntel-arah','auto')}catch(e){}if($('#isi [data-a^="arah|"]'))lembar.segar();pasangArah(0);toast('Nggak bisa dikunci dari sini. Pakai kunci putar di HP-mu, ya.')};
+if(ARAHL[ARHP]&&bisaArah()){pasangArah(0).then(ok=>{if(!ok)arhC=1})}
+// pilihan yang tersimpan dipasang lagi di sentuhan pertama; di aplikasi juga tiap kali balik ke game
+addEventListener('click',()=>{if(arhC===1){arhC=9;if(ARAHL[ARHP])pasangArah(1)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ARAHL[ARHP])pasangArah(0).then(ok=>{if(!ok&&window.APK)arhC=1})});

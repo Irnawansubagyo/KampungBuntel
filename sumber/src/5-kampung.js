@@ -228,9 +228,11 @@ function setelan(){const main_=S_.jadi&&sceneName!=='judul',lm=bacaLokal(KLAMA);
   const sk=(a,t,on)=>`<button data-a="${a}" role="switch" aria-checked="${!!on}">${t}<i class="skl${on?' on':''}"></i></button>`,br=(a,t,v,m='')=>`<button data-a="${a}" class="${m}">${t}<b>${v}</b></button>`,kl=(t,L_,k='')=>{const q=L_.filter(Boolean).join('');return q||k?`<h3 class="sth">${t}</h3>${q?`<div class="set">${q}</div>`:''}${k?`<p class="stk">${k}</p>`:''}`:''};
   // namanya ditulis dalam bahasanya sendiri, supaya ketemu walau belum bisa membaca bahasa yang lagi dipakai
   const bh=(k,n,m='')=>`<button data-a="bhs|${k}" role="radio" aria-checked="${BHS_===k}"><span class="bhsn">${n}${m}</span><i class="bhsp${BHS_===k?' on':''}"></i></button>`;
+  const ar=(k,n)=>`<button data-a="arah|${k}" role="radio" aria-checked="${ARHP===k}">${n}<i class="bhsp${ARHP===k?' on':''}"></i></button>`;
   return kl(BHS_==='en'?'Language / Bahasa':'Bahasa / Language',[bh('id','Indonesia','<em>Recommended</em>'),bh('en','English')])
   +kl('Suara',[sk('set|musik','Musik',A.musik),sk('set|sfx','Efek suara',A.sfx),sk('set|alam','Suara alam',A.alam)])
   +kl('Permainan',[S_.jadi&&tbJam(),!window.APK&&document.fullscreenEnabled&&!matchMedia('(display-mode:standalone)').matches&&sk('penuh','Layar penuh',document.fullscreenElement),main_&&br('tutorial','Ajari lagi caranya','Tutorial')])
+  +(bisaArah()?kl('Arah layar',[ar('auto','Auto putar'),ar('tegak','Tegak'),ar('datar','Mendatar')]):'')
   +kl('Buntelmu',[S_.jadi&&br('nama','Ganti nama',esc(S_.nama)),lm&&br('lama','Balikin Buntel lama',esc(String(lm.nama).slice(0,12))),main_&&S_.rl&&br('gubuk','Ulang dari gubuk','Koleksi tetap ikut')])
   +kl('Simpanan',[br('kode','Pindah ke perangkat lain','Kode simpanan')],S_.jadi?`Tersimpan otomatis di ${simpanDi}${!lokal&&!db?', tapi browser ini menolak menyimpan':''}. Hari ke-${S_.hg} di kampung.`:'')
   +kl('Lainnya',[window.WEB&&window.WEB.tombol(),br('privasi','Kebijakan privasi','Baca'),main_&&br('kemenu','Ke menu utama','Otomatis tersimpan')])})}
