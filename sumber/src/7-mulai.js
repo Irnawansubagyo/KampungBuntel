@@ -136,7 +136,10 @@ function lukisan(dt){layarnya();C.fillStyle='#ff9fb4';C.fillRect(0,0,innerWidth,
   if(mode==='mandi'&&ptr&&ptr.h&&alat){const[x,y]=[ptr.lx||0,ptr.ly||0];if(x){C.save();C.translate(x,y);if(alat==='gayung')C.rotate(-.7);ikon(C,'ui:'+alat,92);C.restore()}}
   if(tirai){const t=tirai.t;layarnya();const w=innerWidth,h=innerHeight,m=Math.hypot(w,h)/2+90,u=t<1?1-t:t-1,r=m*u*u,cx=w/2,cy=h*.52;for(const[a,k]of[[0,'#ff8fa8'],[26,'#fff8ee'],[52,'#ff8fa8'],[78,'#ffc7d2']]){const q=new Path2D();q.rect(0,0,w,h);q.addPath(el(cx,cy,r+a*(u>.02?1:0)));C.fillStyle=k;C.fill(q,'evenodd')}}}
 cv.addEventListener('pointerdown',e=>{if(ptr)[ptr.lx,ptr.ly]=keDunia(e.clientX,e.clientY)});cv.addEventListener('pointermove',e=>{if(ptr)[ptr.lx,ptr.ly]=keDunia(e.clientX,e.clientY)});
-addEventListener('resize',ukur);addEventListener('visibilitychange',()=>{if(document.hidden){simpan();kirim();A.c&&A.c.suspend()}else A.c&&A.c.resume()});addEventListener('pagehide',()=>{simpan();kirim()});
+// waktu layar berputar ukurannya berubah berkali-kali: yang pertama langsung diikuti, sisanya cukup sekali di akhir.
+// Sesudahnya gambar latar dibuat ulang, jadi penilai kecepatan HP diistirahatkan dulu supaya gambarnya tidak ikut diburamkan.
+{let t=0,a=-1e4;const f=()=>{a=performance.now();rata=0;tq=-2.5;ukur()};addEventListener('resize',()=>{clearTimeout(t);if(performance.now()-a>400)f();else t=setTimeout(f,140)})}
+addEventListener('visibilitychange',()=>{if(document.hidden){simpan();kirim();A.c&&A.c.suspend()}else A.c&&A.c.resume()});addEventListener('pagehide',()=>{simpan();kirim()});
 
 // di HP: layar penuh supaya bilah alamat browser tidak makan tempat
 {const b=$('#penuhb'),u=()=>{b.hidden=!!window.APK||!SENTUH||!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};document.addEventListener('fullscreenchange',u);u()}
@@ -160,21 +163,30 @@ function tawar(r){lembar('Ada simpanan lain',null,()=>`<p>Di akun kamu ada <b>${
 {const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S_&&S_.jadi?JSON.parse(JSON.stringify(S_)):{});if(h&&h.ready)h.ready(boot);else boot(h&&h.data)}
 
 // ARAH LAYAR: pilihan di Pengaturan. Auto = ikut miringnya HP, selain itu dikunci.
-// Kebanyakan browser baru mau mengunci kalau layarnya penuh, jadi kalau ditolak: layar penuh dulu (harus dari sentuhan), lalu dikunci lagi.
+// Langkahnya sengaja satu-satu dan dibatasi waktunya: HP bisa macet kalau disuruh masuk layar penuh sambil memutar layar,
+// dan ada HP yang tidak pernah menjawab permintaan kunci. Di aplikasi biasanya langsung bisa dikunci tanpa minta layar penuh.
 const ARAHL={auto:0,tegak:'portrait',datar:'landscape'},bisaArah=()=>SENTUH&&!!(screen.orientation&&screen.orientation.lock);
-let ARHP=(()=>{let k='';try{k=localStorage.getItem('buntel-arah')}catch(e){}return ARAHL[k]?k:'auto'})(),arhP=0,arhC=0;
-const kunciA=async()=>{try{await screen.orientation.lock(ARAHL[ARHP]);return 1}catch(e){return 0}};
-async function pasangArah(sentuh){if(!bisaArah())return 0;
- if(!ARAHL[ARHP]){try{screen.orientation.unlock()}catch(e){}if(arhP&&document.fullscreenElement){arhP=0;document.exitFullscreen().catch(()=>{})}return 1}
- // layar penuh diminta duluan, sebab izinnya cuma berlaku sesaat sesudah disentuh
- if(await kunciA())return 1;
- if(!sentuh||document.fullscreenElement||!document.fullscreenEnabled)return 0;
- try{await document.documentElement.requestFullscreen({navigationUI:'hide'});arhP=1}catch(e){return 0}
- return kunciA()}
-AKSI.arah=async k=>{if(k===ARHP||!(k in ARAHL))return;ARHP=k;arhC=9;try{localStorage.setItem('buntel-arah',k)}catch(e){}lembar.segar();
- const ok=await pasangArah(1);if(ok||ARHP!==k)return;
- ARHP='auto';try{localStorage.setItem('buntel-arah','auto')}catch(e){}if($('#isi [data-a^="arah|"]'))lembar.segar();pasangArah(0);toast('Nggak bisa dikunci dari sini. Pakai kunci putar di HP-mu, ya.')};
+const arahI=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},jedaMs=ms=>new Promise(r=>setTimeout(r,ms)),batasi=(p,ms)=>Promise.race([p,jedaMs(ms).then(()=>{throw 0})]);
+let ARHP='auto',arhP=0,arhC=0,arhS=0,arhU=0;
+{const k=arahI('buntel-arah2');arahI('buntel-arah',null);
+ // PENGAMAN: tandanya baru dihapus kalau game masih jalan sesudah layarnya dikunci. Kalau tandanya masih ada waktu dibuka, berarti tadi macet: balik ke auto.
+ if(arahI('buntel-arah-coba')){arahI('buntel-arah-coba',null);arahI('buntel-arah2','auto');setTimeout(()=>toast('Arah layarnya balik ke auto putar, soalnya tadi macet.'),2500)}else if(ARAHL[k])ARHP=k}
+const pasSudah=()=>innerWidth===innerHeight||(innerWidth>innerHeight)===(ARHP==='datar');
+// dianggap berhasil kalau layarnya memang sudah menghadap ke sana, walau HP-nya tidak menjawab
+const kunciA=async()=>{try{await batasi(screen.orientation.lock(ARAHL[ARHP]),1800);return 1}catch(e){return e===0&&pasSudah()?1:0}};
+async function pasangArah(sentuh){if(!bisaArah())return 0;const u=++arhU,beda=()=>u!==arhU;
+ if(!ARAHL[ARHP]){try{screen.orientation.unlock()}catch(e){}if(arhP&&document.fullscreenElement){arhP=0;await jedaMs(450);if(!beda())document.exitFullscreen().catch(()=>{})}return 1}
+ arahI('buntel-arah-coba','1');clearTimeout(arhS);
+ try{if(await kunciA())return 1;
+  if(beda()||!sentuh||document.fullscreenElement||!document.fullscreenEnabled)return 0;
+  try{await batasi(document.documentElement.requestFullscreen({navigationUI:'hide'}),1500);arhP=1}catch(e){return 0}
+  await jedaMs(450);return beda()?1:await kunciA()}
+ finally{if(!beda()){const f=FR;arhS=setTimeout(()=>{if(FR>f)arahI('buntel-arah-coba',null)},2500)}}}
+AKSI.arah=async k=>{if(k===ARHP||!(k in ARAHL)||AKSI.arah.t)return;AKSI.arah.t=1;ARHP=k;arhC=9;arahI('buntel-arah2',k);lembar.segar();
+ let ok=0;try{ok=await pasangArah(1)}finally{AKSI.arah.t=0}if(ok)return;
+ ARHP='auto';arahI('buntel-arah2','auto');if($('#isi [data-a^="arah|"]'))lembar.segar();pasangArah(0);toast('Nggak bisa dikunci dari sini. Pakai kunci putar di HP-mu, ya.')};
 if(ARAHL[ARHP]&&bisaArah()){pasangArah(0).then(ok=>{if(!ok)arhC=1})}
-// pilihan yang tersimpan dipasang lagi di sentuhan pertama; di aplikasi juga tiap kali balik ke game
+// pilihan yang tersimpan dipasang lagi di sentuhan pertama
 addEventListener('click',()=>{if(arhC===1){arhC=9;if(ARAHL[ARHP])pasangArah(1)}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ARAHL[ARHP])pasangArah(0).then(ok=>{if(!ok&&window.APK)arhC=1})});
+// kalau pemain keluar sendiri, itu bukan macet
+addEventListener('pagehide',()=>arahI('buntel-arah-coba',null));
