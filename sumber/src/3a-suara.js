@@ -122,14 +122,14 @@ function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.ml;let i=A.i,j=0;whil
 // LAGU DISIAPKAN DULUAN. Dua birama dirangkai sedikit-sedikit, dijadikan satu rekaman pendek di jalur terpisah (OfflineAudioContext),
 // baru diputar. Jadi waktu HP sibuk membuka jendela, lagunya tetap jalan karena beberapa detik ke depan sudah jadi.
 // SUP = potongan yang lagi dirangkai, SUG = nomor urut supaya potongan lagu lama tidak ikut terputar, SUM = potongan yang sudah dijadwalkan.
-const OFL=window.OfflineAudioContext||window.webkitOfflineAudioContext,EKOR=2.6;let SUP=null,SUG=0,SUM=[];
+const OFL=window.OfflineAudioContext||window.webkitOfflineAudioContext,EKOR=2.6;let SUP=null,SUG=0,SUM=[],SAK=0;
 function potongan(){if(A.pl){A.pl=0;A.lg=laguCocok()}const c=A.c,q=60/LAGU[A.lg].t/2,n=Math.min(16,PJG-A.i),o=new OFL(2,Math.ceil((n*q+EKOR+.1)*c.sampleRate),c.sampleRate),g=o.createGain(),l=o.createBiquadFilter(),k=o.createGain(),v=o.createConvolver(),w=o.createGain(),z=o.createGain(),ak=n*q+EKOR;
   l.type='lowpass';l.frequency.value=5200;l.Q.value=.3;k.gain.value=.5;w.gain.value=.5;v.buffer=A.r.buffer;g.connect(l);l.connect(z);l.connect(k);k.connect(v);v.connect(w);w.connect(z);z.gain.setValueAtTime(1,ak-.5);z.gain.linearRampToValueAtTime(0,ak);z.connect(o.destination);
   return{o,g,n,q,j:0,at:.02,gn:SUG,ak:A.i+n>=PJG}}
 const hentiLagu=()=>{const t=A.c.currentTime;SUG++;SUP=null;for(const g of SUM){g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.5)}SUM=[];A.next=t+.1};
 // fungsi alat musiknya sama dengan yang langsung; cukup dipinjami panggung lain sebentar
 function rangkaiP(p,ms){const c=A.c,m=A.ml,t=performance.now();A.c=p.o;A.ml=p.g;try{while(p.j<p.n&&(performance.now()-t<ms||!p.j)){p.at+=langkahLagu(p.at);A.i++;p.j++}}finally{A.c=c;A.ml=m}}
-function putarP(p,b){if(p.gn!==SUG||!A.c||A.c!==p.c)return;SUP=null;const c=A.c,s=c.createBufferSource(),g=c.createGain(),now=c.currentTime,t=Math.max(A.next||0,now+.06);s.buffer=b;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{g.disconnect();SUM=SUM.filter(x=>x!==g)};SUM.push(g);A.next=t+p.at-.02;
+function putarP(p,b){if(p.gn!==SUG||!A.c||A.c!==p.c)return;SUP=null;const c=A.c,s=c.createBufferSource(),g=c.createGain(),now=c.currentTime,t=Math.max(A.next||0,now+.06);s.buffer=b;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{g.disconnect();SUM=SUM.filter(x=>x!==g)};SUM.push(g);A.next=SAK=t+p.at-.02;
   if(p.ak){A.i=0;A.pl=1;A.next+=A.lg==='lomba'?1:rnd(10,22)}}
 function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();if(rekamL(mau,now))return;
   const ganti=!A.lg||['lomba','kisah'].some(k=>(mau===k)!==(A.lg===k));

@@ -1890,14 +1890,14 @@ function langkahLagu(at){const l=LAGU[A.lg],q=60/l.t/2,O=A.ml;let i=A.i,j=0;whil
 // LAGU DISIAPKAN DULUAN. Dua birama dirangkai sedikit-sedikit, dijadikan satu rekaman pendek di jalur terpisah (OfflineAudioContext),
 // baru diputar. Jadi waktu HP sibuk membuka jendela, lagunya tetap jalan karena beberapa detik ke depan sudah jadi.
 // SUP = potongan yang lagi dirangkai, SUG = nomor urut supaya potongan lagu lama tidak ikut terputar, SUM = potongan yang sudah dijadwalkan.
-const OFL=window.OfflineAudioContext||window.webkitOfflineAudioContext,EKOR=2.6;let SUP=null,SUG=0,SUM=[];
+const OFL=window.OfflineAudioContext||window.webkitOfflineAudioContext,EKOR=2.6;let SUP=null,SUG=0,SUM=[],SAK=0;
 function potongan(){if(A.pl){A.pl=0;A.lg=laguCocok()}const c=A.c,q=60/LAGU[A.lg].t/2,n=Math.min(16,PJG-A.i),o=new OFL(2,Math.ceil((n*q+EKOR+.1)*c.sampleRate),c.sampleRate),g=o.createGain(),l=o.createBiquadFilter(),k=o.createGain(),v=o.createConvolver(),w=o.createGain(),z=o.createGain(),ak=n*q+EKOR;
   l.type='lowpass';l.frequency.value=5200;l.Q.value=.3;k.gain.value=.5;w.gain.value=.5;v.buffer=A.r.buffer;g.connect(l);l.connect(z);l.connect(k);k.connect(v);v.connect(w);w.connect(z);z.gain.setValueAtTime(1,ak-.5);z.gain.linearRampToValueAtTime(0,ak);z.connect(o.destination);
   return{o,g,n,q,j:0,at:.02,gn:SUG,ak:A.i+n>=PJG}}
 const hentiLagu=()=>{const t=A.c.currentTime;SUG++;SUP=null;for(const g of SUM){g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.5)}SUM=[];A.next=t+.1};
 // fungsi alat musiknya sama dengan yang langsung; cukup dipinjami panggung lain sebentar
 function rangkaiP(p,ms){const c=A.c,m=A.ml,t=performance.now();A.c=p.o;A.ml=p.g;try{while(p.j<p.n&&(performance.now()-t<ms||!p.j)){p.at+=langkahLagu(p.at);A.i++;p.j++}}finally{A.c=c;A.ml=m}}
-function putarP(p,b){if(p.gn!==SUG||!A.c||A.c!==p.c)return;SUP=null;const c=A.c,s=c.createBufferSource(),g=c.createGain(),now=c.currentTime,t=Math.max(A.next||0,now+.06);s.buffer=b;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{g.disconnect();SUM=SUM.filter(x=>x!==g)};SUM.push(g);A.next=t+p.at-.02;
+function putarP(p,b){if(p.gn!==SUG||!A.c||A.c!==p.c)return;SUP=null;const c=A.c,s=c.createBufferSource(),g=c.createGain(),now=c.currentTime,t=Math.max(A.next||0,now+.06);s.buffer=b;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{g.disconnect();SUM=SUM.filter(x=>x!==g)};SUM.push(g);A.next=SAK=t+p.at-.02;
   if(p.ak){A.i=0;A.pl=1;A.next+=A.lg==='lomba'?1:rnd(10,22)}}
 function musik(){if(!A.c||A.c.state!=='running'||!A.musik)return;const now=A.c.currentTime,mau=laguCocok();if(rekamL(mau,now))return;
   const ganti=!A.lg||['lomba','kisah'].some(k=>(mau===k)!==(A.lg===k));
@@ -1938,7 +1938,10 @@ function alam(dt){if(!A.c||A.c.state!=='running'||!A.alam&&!anginS)return;if(!an
 // Disimpan di simpanan sendiri (lagubuntel-1), jadi tidak terunduh ulang tiap kali game diperbarui.
 // Kalau lagunya diganti: naikkan angka di RKV supaya nama berkasnya baru.
 // ===================================================================
-const RKV={pagi:1,siang:1,sore:1,malam:1,kisah:1,lomba:1},RKC='lagubuntel-1',RVOL=1.5,RKB={},RKX={};let RK=null,RKJ=0,RKD=null,RKU=0,RKM=0;
+const RKV={pagi:2,siang:2,sore:2,malam:2,kisah:2,lomba:2},RKC='lagubuntel-1',RVOL=1.5,RKB={},RKX={};let RKC2=null,RK=null,RKJ=0,RKD=null,RKU=0,RKM=0,RKS=0,RKMLM=0;
+// Lagu lomba berputar tanpa jeda. Berkasnya dilebihkan setengah detik di depan dan belakang, jadi titik putarnya aman walau tiap HP mengurai MP3 sedikit beda.
+const PTRL={lomba:[.5,48.5]};
+// RKS = lagu berikutnya paling cepat mulai kapan (menunggu lagu sebelumnya reda), RKMLM = sejak kapan lagunya tidak cocok lagi dengan siang/malam
 const alamatL=k=>[location.pathname.replace(/\/(app\/)?(en\/)?(index\.html)?$/,''),'musik',[k,RKV[k],'.mp3'].join('')].join('/');
 async function ambilL(k){const u=alamatL(k);let s=null;try{s=await caches.open(RKC)}catch(e){}
   let r=s&&await s.match(u).catch(()=>null);if(!r){r=await fetch(u);if(!r.ok)throw 0;if(s)await s.put(u,r.clone()).catch(()=>{})}RKB[k]=await r.arrayBuffer()}
@@ -1947,20 +1950,26 @@ async function unduhL(){if(RKU||!/^http/.test(location.protocol)||typeof fetch!=
   try{for(;;){const m=laguCocok(),k=RKB[m]||RKX[m]?!hemat&&Object.keys(RKV).find(k=>!RKB[k]&&!RKX[k]):m;if(!k)break;await ambilL(k);await new Promise(r=>setTimeout(r,1500))}
    try{const s=await caches.open(RKC),b=Object.keys(RKV).map(k=>new URL(alamatL(k),location.href).href);for(const q of await s.keys())if(!b.includes(q.url))await s.delete(q)}catch(e){}
    RKU=hemat?0:2}catch(e){setTimeout(()=>{RKU=0},6e4)}}
-const henR=(d=.8)=>{if(!RK)return;const{s,g,c}=RK,t=c.currentTime;RK=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(RVOL,t);g.gain.linearRampToValueAtTime(0,t+d);s.stop(t+d+.05)}catch(e){}};
+const beda2=(a,b)=>['lomba','kisah'].some(q=>(a===q)!==(b===q));
+const henR=(d=.8)=>{if(!RK)return;const{s,g,c}=RK,t=c.currentTime;RK=null;RKS=t+d+.1;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(RVOL,t);g.gain.linearRampToValueAtTime(0,t+d);s.stop(t+d+.05)}catch(e){}};
 // true = urusan lagu dipegang rekaman, lagu hitungan tidak perlu jalan
-function rekamL(mau,now){const c=A.c,beda=k=>['lomba','kisah'].some(q=>(mau===q)!==(k===q));if(!RKU&&!RKB[mau]&&!RKX[mau])unduhL();
-  if(RK&&RK.c!==c){RK=null;RKJ=0}
-  if(RK){if(!beda(RK.k)){if(now<RK.ak)return true;RKJ=now+(RK.k==='lomba'?1:rnd(10,22));RK=null}else{henR();RKJ=0}}
-  if(now<RKJ&&!beda(A.lg))return true;
+function rekamL(mau,now){const c=A.c,beda=k=>beda2(mau,k);if(!RKU&&!RKB[mau]&&!RKX[mau])unduhL();
+  if(RKC2!==c){RKC2=c;RK=null;RKJ=RKS=RKMLM=0}
+  if(RK){if(!beda(RK.k)){if(now<RK.ak){
+      // hari sudah berganti malam (atau sebaliknya): lagunya mereda pelan, tidak menunggu habis
+      if((mau==='malam')===(RK.k==='malam')||mau==='lomba'||mau==='kisah'||!RKB[mau])RKMLM=0;else if(!RKMLM)RKMLM=now;else if(now-RKMLM>4){RKMLM=0;henR(3);RKS+=.8;RKJ=0}
+      return true}RKJ=now+(RK.k==='lomba'?1:rnd(8,18));RK=null}else{henR();RKJ=0}}
+  if(now<RKS||now<RKJ&&!beda(A.lg))return true;
   // baru dibuka: tunggu sebentar, siapa tahu lagunya sudah tersimpan, supaya tidak ganti lagu di tengah jalan
   if(!RKB[mau]){RKM=RKM||performance.now();return RKU===1&&!RKX[mau]&&performance.now()-RKM<2500}
   if(RKD)return true;
   const j=RKD={k:mau},gagal=()=>{if(RKD===j)RKD=null;delete RKB[mau];RKX[mau]=1;/* berkasnya rusak: pakai lagu hitungan, buang simpanannya */try{caches.open(RKC).then(s=>s.delete(alamatL(mau))).catch(()=>{})}catch(e){}};
   // diurai di 32 kHz supaya hemat memori; satu lagu saja yang ada di memori
   let D=c;try{D=new OFL(2,1,32000)}catch(e){}
-  try{const p=D.decodeAudioData(RKB[mau].slice(0),b=>{if(RKD!==j)return;RKD=null;const m=laguCocok();if(A.c!==c||['lomba','kisah'].some(q=>(m===q)!==(j.k===q)))return;
-    hentiLagu();const s=c.createBufferSource(),g=c.createGain(),t=c.currentTime+.08;s.buffer=b;g.gain.value=RVOL;s.connect(g);g.connect(A.m);s.start(t);s.onended=()=>{try{g.disconnect()}catch(e){}};A.lg=j.k;A.i=0;A.pl=1;RK={k:j.k,s,g,c,ak:t+b.duration};RKJ=0},gagal);p&&p.catch&&p.catch(()=>{})}catch(e){gagal();return false}
+  try{const p=D.decodeAudioData(RKB[mau].slice(0),b=>{if(RKD!==j)return;RKD=null;const m=laguCocok();if(A.c!==c||beda2(m,j.k))return;
+    // lagu hitungan yang lagi jalan: kalau suasananya sama, tunggu potongan birama terakhirnya selesai; kalau beda, redakan dulu
+    const kini=c.currentTime,ada=SUM.length>0;let t=kini+.08;if(ada&&A.lg&&!beda2(A.lg,j.k)&&SAK>kini&&SAK<kini+16){SUG++;SUP=null;SUM=[];t=SAK+.7}else{hentiLagu();if(ada)t=kini+.6}
+    const s=c.createBufferSource(),g=c.createGain(),q=PTRL[j.k];s.buffer=b;if(q&&b.duration>=q[1]){s.loop=true;s.loopStart=q[0];s.loopEnd=q[1]}g.gain.value=RVOL;s.connect(g);g.connect(A.m);if(s.loop){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(RVOL,t+.02);s.start(t,q[0])}else s.start(t);s.onended=()=>{try{g.disconnect()}catch(e){}};A.lg=j.k;A.i=0;A.pl=1;RK={k:j.k,s,g,c,ak:s.loop?1/0:t+b.duration};RKJ=RKMLM=0},gagal);p&&p.catch&&p.catch(()=>{})}catch(e){gagal();return false}
   return true}
 
 </script>
@@ -2842,7 +2851,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 AKSI.privasi=()=>lembar("Privacy policy",null,()=>`<p><b>Your save stays on your device.</b> We don't collect Buntel's name, home, or coins. No accounts, no third-party ads, no trackers.</p>${window.APK?'':"<p><b>Playing together is optional.</b> If you use it, your name, chat, and voice go to friends in your room through a public relay server. Please don't share private information there.</p>"}<p>The full page needs internet.</p><div class="aksi"><a class="kue utama" style="display:inline-grid;place-items:center;text-decoration:none;color:inherit" href="${AKAR}${window.APK?'../':''}privasi.html${window.BHS==='en'?'#en':''}" target="_blank" rel="noopener">Read the full page</a></div>`);
 AKSI.nama=()=>{lembar("Change name",null,()=>`<div class="hasil">${ic('ui:aku')}</div><input id="ganti-nama" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="New name" value="${esc(S_.nama)}"><div class="aksi"><button class="kue" data-a="tutup">Never mind</button><button class="kue utama" data-a="namaya">Save name</button></div>`);const i=$('#ganti-nama');i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();AKSI.namaya()}};if(!SENTUH){i.focus();i.select()}};
 AKSI.namaya=()=>{const n=$('#ganti-nama').value.replace(/\s+/g,' ').trim().slice(0,12);if(!n){X.kalah();return toast("The name can't be empty.")}const beda=n!==S_.nama;S_.nama=n;simpan();hud();siapJudul();tutup.f=null;tutup();X.menang();if(beda&&sceneName!=='judul'){me.muka('happy',1.6,{arm:1});me.talk(`I'm ${n} now!`,3)}else toast(`The name is ${n}.`)};
-AKSI.set=k=>{A[k]=!A[k];if(A.m)A.m.gain.value=A.musik?VMUS:0;if(A.a)A.a.gain.value=A.alam?VALM:0;if(k==='musik'&&A.c)hentiLagu();try{localStorage.setItem('buntel-suara',JSON.stringify([A.sfx,A.musik,A.alam]))}catch(e){}lembar.segar()};
+AKSI.set=k=>{A[k]=!A[k];if(A.m)A.m.gain.value=A.musik?VMUS:0;if(A.a)A.a.gain.value=A.alam?VALM:0;if(k==='musik'&&A.c){hentiLagu();henR(.05);RKJ=0}try{localStorage.setItem('buntel-suara',JSON.stringify([A.sfx,A.musik,A.alam]))}catch(e){}lembar.segar()};
 AKSI.penuh=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();Promise.resolve(p).then(()=>setTimeout(()=>lembar.segar&&lembar.segar(),200)).catch(()=>toast("This browser can't go full screen."))};
 function bukaKode(){lembar("Save code",null,()=>`${S_.jadi?`<p>Copy this code and paste it into Kampung Buntel on another device. It holds ${esc(S_.nama)}, the house, and all the coins.</p><textarea class="kode" id="kode-ini" readonly aria-label="Your save code">${esc(keKode())}</textarea><div class="aksi"><button class="kue utama" data-a="salin">Copy code</button></div>`:''}<p>${S_.jadi?"Or have":"Have"} a code from another device? Paste it here.</p><textarea class="kode" id="kode-lain" aria-label="Paste your save code" placeholder="BUNTEL1…"></textarea><div class="aksi"><button class="kue ${S_.jadi?'':'utama'}" data-a="pakai">Use this code</button></div>`)}
 AKSI.kode=bukaKode;AKSI.salin=()=>{const t=$('#kode-ini');t.focus();t.select();const f=()=>{try{document.execCommand('copy')?toast("Code copied."):toast("Press and hold the code, then choose Copy.")}catch(e){toast("Press and hold the code, then choose Copy.")}};navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>toast("Code copied."),f):f()};
