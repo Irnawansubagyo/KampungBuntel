@@ -6019,6 +6019,12 @@
 "Stresnya hilang di sini. Senangnya awet, dan tidur siangnya nambah tenaga.": "Stress melts away here. Happiness lasts, and naps give extra energy.",
 "−{0} koin": "−{0} coins",
 "Ketiduran kemalaman nggak terlalu bikin capek besoknya.": "Dozing off too late is less tiring the next day.",
+"Tunaimu banyak. Simpan di koperasi sebelum tutup, nanti malam tuyul bisa bawa kabur lebih dari separuh.": "You're carrying a lot of cash. Save it at the co-op before closing, or a tuyul could run off with over half of it tonight.",
+"Tuyulnya makin rakus.": "The tuyul got greedier.",
+"Sekali kabur bisa bawa lebih dari separuh tunaimu. Ketuk 3 kali sebelum dia sampai pintu, atau simpan uangmu di koperasi.": "One getaway can cost over half your cash. Tap it 3 times before it reaches the door, or save your money at the co-op.",
+"Saldo aman dari tuyul. Kalau tunaimu banyak, dia bisa bawa kabur lebih dari separuh.": "Savings are safe from the tuyul. If you carry a lot of cash, it can run off with over half.",
+"Kamu pergi, tuyulnya bawa kabur {0} koin. Yang di koperasi aman.": "You left, and the tuyul ran off with {0} coins. Co-op savings are safe.",
+"Tuyul bawa kabur {0} koin tunai.": "A tuyul ran off with {0} coins in cash.",
 "__sama": [
 "!denah",
 "!siap",

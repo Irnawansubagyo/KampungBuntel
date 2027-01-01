@@ -37,6 +37,7 @@ function kebutuhanJam(j,td=0){const s=S_.st,h=S_.hri;for(const k in TRN)if(!(td&
 function hariStep(dt){if(berhenti())return;const j=dt/LAJUD[S_.pj];S_.tod=Math.min(ATH.habis,S_.tod+j);kebutuhanJam(j);const h=S_.hri;
   if(S_.tod>=jamNgt()&&h.ng<1){h.ng=1;me.talk('Hoaaam…');X.ting();toast(`Sudah jam ${jamNgt()-12} malam. Lewat tengah malam dia bisa ketiduran di mana saja.`,1)}
   if(S_.tod>=23.2&&h.ng<2){h.ng=2;X.ting();toast(sceneName==='home'?'Bentar lagi tengah malam. Tidurin sekarang, ya.':'Bentar lagi tengah malam. Cepat pulang!',1)}
+  if(S_.tod>=14&&!h.tyl&&rawanTuyul()&&lagiBuka('koperasi')){h.tyl=1;X.ting();toast('Tunaimu banyak. Simpan di koperasi sebelum tutup, nanti malam tuyul bisa bawa kabur lebih dari separuh.',1)}
   if(S_.tod>=ATH.habis)tumbang()}
 // kegiatan memajukan jam sekaligus. Kebutuhannya ikut turun sesuai lamanya
 function lewat(j){if(!(j>0)||!S_.jadi)return;const a=S_.tod;S_.tod=Math.min(ATH.habis,a+j);kebutuhanJam(S_.tod-a);if(j>=.2){const b=$('#jamku');b.classList.remove('lnc');void b.offsetWidth;b.classList.add('lnc');b.dataset.l='+'+lamaJ(j)}hudWaktu();hud()}
