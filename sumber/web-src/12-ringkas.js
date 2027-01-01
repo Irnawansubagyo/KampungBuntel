@@ -37,7 +37,7 @@ body #toast{top:calc(186px + var(--sat))}#tip{top:calc(194px + var(--sat))}#jamk
 $('#kanan').insertAdjacentHTML('beforeend',`<button id="lain" class="kue" aria-label="Menu" aria-expanded="false">${ic('ui:menu')}</button>`);
 $('#hud').insertAdjacentHTML('afterend','<div id="menuhp" class="kue" role="menu" hidden></div>');
 // [tombol aslinya, ikon, nama, keterangan]
-const MNH=()=>[['!katalog','ui:katalog','Katalog',''],...(BR&&!MBB?[['tbareng','ui:bareng','Main bareng',$('#jml').textContent?$('#jml').textContent+' orang':'']]:[]),['set','ui:setel','Pengaturan','']];
+const MNH=()=>[...(BR&&!MBB?[['tbareng','ui:bareng','Main bareng',$('#jml').textContent?$('#jml').textContent+' orang':'']]:[]),['set','ui:setel','Pengaturan',''],...(S_.jadi&&BYR.h.hapus_iklan&&!S_.ni?[['!hpi','ui:hpikl',window.APK?'Hapus siaran warga':'Hapus iklan',esc(BYR.h.hapus_iklan)]]:[])];
 function menuHp(b){const m=$('#menuhp');m.hidden=!b;$('#lain').classList.toggle('on',!!b);$('#lain').setAttribute('aria-expanded',!!b);if(b){m.innerHTML=MNH().map(([k,i,n,s])=>`<button role="menuitem" data-k="${k}">${ic(i)}<span>${n}</span><small>${s}</small></button>`).join('');lukis(m)}}
 $('#lain').onclick=()=>{audio();X.klik();if(mode!=='rt')menuHp($('#menuhp').hidden)};
 $('#menuhp').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;menuHp();const k=b.dataset.k;if(k[0]==='!'){audio();X.klik();AKSI[k.slice(1)]()}else $('#'+k).click()};

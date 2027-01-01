@@ -18,6 +18,8 @@ const rb=n=>Math.round(n).toLocaleString('id-ID');
 const kenaPj=()=>!!S_.peti;
 // tunai:1 = penjualnya cuma nerima tunai, polos:1 = tanpa uang kembali, saldo:1 = saldo dipakai duluan
 // pajak pemerintah untuk semua jual beli
+// bakso Mang Bakso dan gerobak di rumah: 10 + pajak 1 = 11, tunai
+const bayarBakso=()=>{const n=pajak(10);if(S_.koin<n){if(S_.bank>=n)toast('Mang Bakso cuma nerima tunai. Saldomu bisa ditarik di koperasi.');me.talk('Koinku kurang buat bakso.');return false}if(!bayar(n,{tunai:1}))return false;X.ting();tulis(me.x,me.y-210,`−${n} koin`,'#ffd9a0');return true};
 const PPN=.11,pajak=n=>n>0?Math.max(n+1,Math.round(n*(1+PPN))):0;
 function bayar(n,o={}){const ada=o.tunai?S_.koin:uangL();
   if(ada<n){toast(o.tunai&&uangL()>=n?'Di sini cuma nerima tunai. Saldomu bisa ditarik di koperasi.':`Uangnya kurang ${rb(n-ada)}. Coba beresin misi, gali tanah, atau ikut lomba.`);X.kalah();return false}

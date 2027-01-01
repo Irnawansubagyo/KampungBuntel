@@ -76,6 +76,7 @@ const punyaSt=k=>SETEL[k].k.every(b=>S_.baju.includes(b));
 // Semuanya boleh Promise. Selama BAYAR_ASLI belum ada, tombol hapus iklan tidak muncul.
 const SKU=['hapus_iklan'],BYR={h:{},sb:0,sp:0,ik:0};
 async function siapBayar(){const B=window.BAYAR_ASLI;if(!B||BYR.sp)return;BYR.sp=1;try{const h=await B.harga(SKU)||{};for(const s of SKU)if(typeof h[s]==='string'&&h[s])BYR.h[s]=h[s].slice(0,18);if((await B.punya()||[]).includes('hapus_iklan')&&!S_.ni){S_.ni=1;simpan()}}catch(e){BYR.sp=0}}
+UI.hpikl=c=>{UI.putar(c);S(c,el(28,24,17),'#e5324b',4);L(c,P('M21,17L35,31M35,17L21,31'),'#fff8ee',5)};
 const segarG=()=>{if(!$('#lapis').hidden&&lembar.segar)lembar.segar()};
 AKSI.hpi=async()=>{if(BYR.sb||S_.ni||!BYR.h.hapus_iklan)return;BYR.sb=1;let ok=false;try{ok=await window.BAYAR_ASLI.beli('hapus_iklan')}catch(e){}BYR.sb=0;if(ok!==true)return void toast('Belum jadi dibeli. Uangmu nggak kepotong.');S_.ni=1;X.menang();toast('Iklannya sudah hilang. Makasih, ya!',1);simpan();segarG()};
 // tawaran hapus iklan: di Pengaturan, dan kecil di bawah tombol nonton iklan. Bukan di dalam toko

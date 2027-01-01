@@ -49,9 +49,10 @@ const sakit=()=>!!S_.sht.sk||(S_.skt||0)>=S_.hg&&(S_.skt||0)>0;
 const jatuhSakit=n=>{S_.skt=S_.hg+n};
 // ---------- malam ----------
 const mutuT=a=>clamp(Math.round(28+a.q*27),45,100);
-function tenagaBesok(q,tod,tb){const s=S_.st;let e=q+tidurS()-Math.max(0,tod-jamNgt())*8-(s.perut<15?12:0)-(tb>2?22:tb===2?40:tb===1?20:0);return clamp(Math.round(e),25,100)}
+// tidur sampai pagi selalu penuh. Ketiduran lewat tengah malam berkurang (separuhnya kalau ada lampu gang), pingsan paling parah
+function tenagaBesok(q,tb){if(!tb)return 100;if(tb<3)return 100-(tb===2?40:20)*(gr('lampu')?.5:1);return clamp(Math.round(q+tidurS()-22-(S_.st.perut<15?12:0)),25,100)}
 const BTG=[['Hari yang berat',''],['Terlantar','Besok dirawat yang bener, ya.'],['Seadanya','Masih kurang makan, mandi, atau ditemenin.'],['Lumayan','Kebutuhannya cukup.'],['Terawat','Dia tidur sambil senyum.'],['Dimanja','Nggak ada yang kurang hari ini.']];
-function hitungHari(q,tb=0){const h=S_.hri,r=h.n>.5?h.sm/h.n:(S_.st.perut+S_.st.bersih+S_.st.senang+S_.st.sosial)/4,b=r>=75?5:r>=63?4:r>=49?3:r>=33?2:1,hg0=S_.hg,basah=tb===2&&HJ>.3;let e=tenagaBesok(q,S_.tod,tb),hl=0;
+function hitungHari(q,tb=0){const h=S_.hri,r=h.n>.5?h.sm/h.n:(S_.st.perut+S_.st.bersih+S_.st.senang+S_.st.sosial)/4,b=r>=75?5:r>=63?4:r>=49?3:r>=33?2:1,hg0=S_.hg,basah=tb===2&&HJ>.3;let e=tenagaBesok(q,tb),hl=0;
  if(tb===2&&!gr('ronda')){hl=Math.min(40,Math.floor(S_.koin*.1));S_.koin-=hl}
  betah([0,0,1,2,3,4][b],1);if(b>=3)stempelHari();xp([0,0,2,4,7,10][b]);
  const R_={hg:hg0,b,m:h.m,k:h.k,tb,hl,ev:h.ev.slice(),lv:S_.lv};
