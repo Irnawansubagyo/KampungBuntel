@@ -3,7 +3,7 @@
 // s = petunjuk pendek di bawah nama tugas, t = lengkap, arah = yang ditunjuk sekarang
 // ===================================================================
 // di HP beberapa tombol ngumpet di menu, jadi panahnya nunjuk ke menu dulu
-const tunjukHp=e=>{if(e.offsetParent||!layarHp()||!['tobrol','tbareng','set'].includes(e.id))return e;return $('#menuhp').hidden?$('#lain'):$(`#menuhp [data-k="${e.id}"]`)};
+const tunjukHp=e=>{if(e.offsetParent||!layarHp()||!['tbareng','set'].includes(e.id))return e;return $('#menuhp').hidden?$('#lain'):$(`#menuhp [data-k="${e.id}"]`)};
 const layarHp=()=>matchMedia(HPQ).matches;
 const tDock=n=>{if(n==='Toko'&&sceneName==='home')n='Katalog';const b=[...$('#dock').children].find(b=>b.textContent.trim()===n&&!$('#dock').hidden);return b?n==='Katalog'&&!b.offsetParent?tDock('Hias'):b:sceneName==='desa'&&/^(Rumah|Toko|Lomba|Sekolah|Kerja)$/.test(n)?tDock('Peta'):b};
 const diTray=q=>$('#tray').hidden?null:$('#tray '+q),diLembar=q=>$('#lapis').hidden?null:$('#isi '+q);

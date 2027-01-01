@@ -46,8 +46,9 @@ const hargaM=k=>{const f=FOOD[k];return pajak(k==='jamu'?Math.ceil(f.p*(gr('toga
 const ketPj=()=>kenaPj()?'<p class="cil">Semua harga sudah termasuk pajak 11%.</p>':'';
 // dari baki Hias: langsung ke ruangan yang lagi dilihat, tanpa lewat toko
 function bukaRuang(z){ZNP=z??(sceneName==='home'&&S_.ex+S_.rl>0?zonaR(S_.rl,S_.ex).findIndex(([a,b])=>cam.x+VW/2>=a&&cam.x+VW/2<b):-1);lembar('Dinding dan lantai',null,()=>tokoRuang()+ketPj())}
-function bukaToko(tab,kt,wr){if(wr&&!cekBuka('toko'))return;DIWR=wr?1:0;TKF=kt||'';TKB=0;lembar(DIWR?'Toko Mang Udin':'Katalog',[['perabot','Perabot'],...(DIWR?[]:[['ruang','Dinding']]),['makan','Makanan'],['baju','Gaya'],...(DIWR?[['jual','Jual']]:[])],t=>{
+function bukaToko(tab,kt,wr){if(wr&&!cekBuka('toko'))return;DIWR=wr?1:0;TKF=kt||'';TKB=0;if(tab!=='rumah')katRumah();lembar(DIWR?'Toko Mang Udin':'Katalog',[['perabot','Perabot'],...(DIWR?[]:[['rumah','Rumah'],['ruang','Dinding']]),['makan','Makanan'],['baju','Gaya'],...(DIWR?[['jual','Jual']]:[])],t=>{
   if(t==='perabot')return tokoPerabot()+ketPj();
+  if(t==='rumah')return isiKatRumah();
   if(t==='ruang')return tokoRuang()+ketPj();
   if(t==='makan')return pitaTtb()+pilihB()+(siang()?pita('fd:nasi','<b>Jam makan siang.</b> Semua makanan potong 30%.'):'')+kotakK(Object.entries(FOOD).filter(([,f])=>f.p).sort((a,b)=>(b[1].ny>0)-(a[1].ny>0)).map(([k,f])=>kartu({g:'fd:'+k,n:f.n,s:S_.food[k]?'Punya '+S_.food[k]:'',l:(f.ny?lbl(ic('ui:perut')+f.ny,'ik'):lbl('buat masak','ok'))+(f.en?lbl(ic('ui:energi')+f.en,'ik'):'')+(f.sen>0?lbl(ic('ui:senang')+f.sen,'ik'):'')+(f.obat?lbl('obat','ok'):''),b:harga(hargaM(k),1,'mkn|'+k)})));
   if(t==='baju'&&GYA!=='baju')return subGaya()+pilihB()+(GYA==='set'?tokoSetel():tokoEmot())+ketPj();

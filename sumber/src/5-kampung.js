@@ -42,7 +42,7 @@ async function galiDi(x,y){if(S_.gali<1){me.talk('Tanahnya udah aku acak-acak se
   naik('bersih',-3);tenaga(galiE());lewat(JAM.gali);emit('gali');xp(1);ahliX('jelajah',2)}
 function temu(k){const b=!S_.album[k];S_.album[k]=(S_.album[k]||0)+1;me.hold='tm:'+k;me.muka('wow',1.8,{arm:1});X.menang();bintang(me.x,me.y-230,14);me.talk(TEMUAN[k][0]+'!');if(b)koleksiBaru('tmu',TEMUAN[k][0]);else{const n=[0,1,4,10,35][TML[k]||1];toast(`${TEMUAN[k][0]} dobel, ditukar ${n} koin`);koin(n,me.x+60,me.y-160)}emit('album');jeda(2).then(()=>me.hold=null);simpan()}
 ADEGAN.yard={get w(){return lebarY()},
- dock:()=>[['ui:rumah','Rumah',()=>pergi('home','yard')],['ui:perut','Makan',trayMakan],['ui:tugas','Misi',()=>bukaPin()],['ui:kampung','Kampung',()=>pergi('desa')]],
+ dock:()=>[['ui:rumah','Rumah',()=>pergi('home','yard')],['ui:perut','Makan',trayMakan],['ui:tugas','Misi',()=>bukaPin()],['ui:emot','Emot',dokEmot],['ui:kampung','Kampung',()=>pergi('desa')]],
  masuk(){mode=null;Object.assign(me,{x:210,y:660,z:0,bz:0,dir:1,hold:null,foam:[]});me.walk(560,740);tampil(1,1,0);lubang=[];aiT=5;gali=0;jatuhMasuk();jatuhBaru('yard');KNG=[];srgMasuk();this.ay={x:900,y:700,z:0,dir:1,t:0,run:1,hp:9,l:1e9,vz:0,tx:700,ty:700,s:.9,j:9}},
  batal(){mode=null;plotP=-1;tray()},
  step(dt){me.dirt=clamp((45-S_.st.bersih)/60,0,.6);const a=this.ay;if(a.d>0){a.d-=dt;a.run=0;a.t+=dt}else{a.run=1;stepAyam(a,dt*.5,960,0);if(R()<dt*.5)a.d=rnd(1,3)}lubang=lubang.filter(l=>T-l.t<40);stepLahan(dt);jatuhStep(dt);kunangStep(dt);srgStep(dt);
@@ -142,7 +142,7 @@ const GOSIP=['Katanya Bu RT suka rumah yang bersih.','Kemarin ada yang nemu gigi
 const TTP=[['toko',760,574],['koperasi',995,556],['joran',XPC,560],['sekolah',XSK,572],['lapak',XLP+74,560],['kumis',1222,572],['sri',2155,572],['ucup',3117,572]];
 const papanT=(c,x,y,t='Tutup')=>{c.save();c.translate(x,y);c.rotate(-.05);L(c,P('M-22,-13L0,-34L22,-13'),'#6a4a3a',2.4);F(c,el(0,-34,2.6),'#8d8691');plang(c,0,0,t,{k:t==='Tutup'?'#d9503f':'#4f7f8f',h:'#fff3dc',sz:19,w:72,t:31,rg:0,j:'timbul',bt:0});c.restore()};
 ADEGAN.desa={w:WD,x0:X0D,
- dock:()=>[['ui:peta','Peta',()=>bukaPeta()],['ui:perut','Makan',trayMakan],['ui:tugas','Misi',()=>bukaPin()]],
+ dock:()=>[['ui:peta','Peta',()=>bukaPeta()],['ui:perut','Makan',trayMakan],['ui:tugas','Misi',()=>bukaPin()],['ui:emot','Emot',dokEmot]],
  masuk(o){mode=null;const t=TEMPAT.find(t=>t.n===o)||TEMPAT[0];Object.assign(me,{x:t.x,y:672,z:0,bz:0,dir:1,hold:null,foam:[],karung:0,s:1,rot:0,noSh:0});me.walk(t.x+(t.n==='ucup'?-120:120),748);tampil(1,1,0);aiT=6;jatuhMasuk();srgMasuk();
   this.o=['kumis','sri','ucup','rt'].map((k,i)=>npc(k,{x:(posW(k)??RMW[k])+rnd(-200,200),y:rnd(700,800),w8:rnd(0,3),spd:150+i*25})).filter(n=>posW(n.id)!==null);this.gb={x:-300,d:1,p:new Pet({w:'santan',t:'gajah',e:'ikal',c:'totol',m:'bulat'},{wear:{head:'caping',body:'syal'},pitch:.85,nama:'Mang Bakso'}),t:4};this.ay={x:1300,y:720,z:0,dir:1,t:0,run:1,hp:9,l:1e9,vz:0,tx:1100,ty:720,s:.9,j:9}},
  keluar(){SOSP=null},
@@ -193,7 +193,7 @@ const alasanKado=k=>kaliH('kd_'+k)?'Aduh, tadi kan sudah. Besok-besok lagi, ya.'
 function kasihKe(n,id){if(!n||n.makan||!(S_.food[id]>0))return;const k=n.id,my=tok;if(!bisaKado(k)){n.talk(alasanKado(k));return}tambahH('kd_'+k);kadoM(k)[k]=(kadoM(k)[k]||0)+1;S_.food[id]--;n.stop();n.makan={id,b:0,t:.3,f:()=>{n.muka('happy',1.6,{arm:1});n.talk(terimaKado(k,id,n),2.6);hati(n.x,n.y-180,suka(k,id)<0?1:6);xp(4);ahliX('gaul',4);emit('ngobrol');emit('kado');emit('kado_'+k);if(IKAN[id])emit('kadoikan_'+k);if(BIBIT[id])emit('kadopanen_'+k);jeda(1.6).then(()=>{if(tok===my&&SOSP===n&&mode==='sosial')bukaSosial(n)})}};bukaSosial(n,'makan')}
 ADEGAN.tamu={w:1600,
  dekati(f){const n=tamu;me.walk(n.x-132,n.y+2,340).then(o=>{if(o&&tamu===n){me.dir=1;n.dir=-1;f(n)}})},
- dock:()=>[['ui:ngobrol','Ngobrol',()=>ADEGAN.tamu.dekati(ngobrol)],['ui:kado','Kasih',()=>ADEGAN.tamu.dekati(n=>bukaSosial(n,'kasih'))],...(tamuId==='kumis'?[['um:lumutk','Belajar',belajarRacik]]:[]),['ui:kampung','Pulang',()=>pergi('desa',tamuId)]],
+ dock:()=>[['ui:ngobrol','Ngobrol',()=>ADEGAN.tamu.dekati(ngobrol)],['ui:kado','Kasih',()=>ADEGAN.tamu.dekati(n=>bukaSosial(n,'kasih'))],...(tamuId==='kumis'?[['um:lumutk','Belajar',belajarRacik]]:[]),['ui:emot','Emot',dokEmot],['ui:kampung','Pulang',()=>pergi('desa',tamuId)]],
  masuk(k){tamuId=k;mode=null;DRM[k]=Math.max(DRM[k]||0,jamK()+1.5);const r=RT_[k];this.items=r.items.map(([k,x,y])=>({k,x,y}));tamu=npc(k,{x:900,y:742});this.brs=S_.salam['b'+k]===hariG()?[]:[[250,770],[560,752],[1010,790],[1290,756]].map(([x,y])=>({k:pick(SMPK),x:x+rnd(-50,50)|0,y}));tamu.dir=-1;Object.assign(me,{x:1450,y:650,z:0,bz:0,dir:-1,hold:null,foam:[]});me.walk(740,752,330).then(o=>{me.dir=1});tampil(1,1,0);jeda(.8).then(()=>{if(!tamu)return;tamu.talk(pick(['Eh, ada '+S_.nama+'!','Wah, tamu!','Masuk! Maaf, berantakan.',k==='kumis'?'Ikan asin sudah saya umpetin.':k==='sri'?'Kleponnya jangan dilirik terus.':'Jangan kejar aku lagi, ya.']));tamu.muka('happy',1.6,{arm:1})})},
  keluar(){DRM[tamuId]=jamK()+.75;tamu=null;mode=null;SOSP=null},batal(){if(mode==='sosial')return tutupSosial();mode=null;tray()},fokus:()=>820,
  step(dt){tamu.step(dt);me.dirt=clamp((45-S_.st.bersih)/60,0,.6);if(mode!=='sosial'&&!tamu.path&&!tamu.say&&!tamu.makan&&R()<dt*.12)tamu.talk(pick(RT_[tamuId].kt),3)},

@@ -57,7 +57,7 @@ AKSI.bebas=t=>{t=+t;if(!BKB[t-1]||tirai)return;tutup.f=null;tutup();if(mode&&mod
 // rumah bareng dipakai pemain sungguhan, jadi jangan dimasuki pakai koin tanpa batas
 const ruteBebas=n=>!['circle','rumahteman','lari'].includes(n)||(toast('Main bareng nggak ikut di Ruang coba.'),false);
 if(COBA){setInterval(()=>{if(!MBB||!S_||tirai||document.hidden)return;const k=S_.koin,e=S_.st.energi;isiPenuh();if((k!==S_.koin||e<99.5)&&!$('#hud').hidden)hud()},900);
- window.BELI_ASLI={harga:()=>'Gratis',beli:async()=>{toast('Mode coba, uangnya pura-pura.');return true}};
+ 
  $('#misi').insertAdjacentHTML('beforeend',`<button id="qcb" class="kue" aria-label="Alat coba">${ic('ui:setel')}<b>Alat</b></button>`);
  $('#qcb').onclick=()=>{audio();X.klik();if(mode!=='rt'&&!tirai)alatBebas()};
  document.head.insertAdjacentHTML('beforeend','<style>#qcb{display:none;height:42px;align-items:center;gap:4px;padding:0 11px 0 6px;font-size:15px;border-radius:14px;flex:none;background:#c9b6f2}#qcb canvas{width:28px;height:28px}.bbs #qcb{display:flex}.bbs #tbareng{display:none!important}@media(max-height:480px) and (orientation:landscape){#qcb{padding:0 7px}#qcb b{display:none}}</style>')}
