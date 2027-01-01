@@ -18,7 +18,7 @@ const shtBaru=()=>({p:0,pd:0,k:0,kd:0,sk:'',ks:0,mu:0,on:0,th:0,td:0,rw:0,bau:0}
 function bersihSht(s,bl){const o=shtBaru();if(!s||typeof s!=='object')return o;for(const k of['pd','kd','ks','mu','td'])o[k]=bl(s[k],0,0,1e6);o.p=bl(s.p,0,0,2);o.k=bl(s.k,0,0,2);o.rw=bl(s.rw,0,0,1e5);o.th=bl(s.th,0,0,1e7);o.on=s.on?1:0;o.bau=s.bau?1:0;o.sk=s.sk==='perut'||s.sk==='bersih'?s.sk:'';return o}
 const SHT={kartu:30,wc:2,bangun:11,rawat:3,tempo:3,bunga:.02,naik:20};
 const kartuOn=()=>S_.sht.ks>=S_.hg&&S_.sht.mu<=S_.hg;
-const biayaRw=berat=>Math.round((berat?160+S_.lv*62:80+S_.lv*30)/5)*5,hargaOb=()=>kartuOn()?0:18+S_.lv*2;
+const biayaRw=berat=>Math.round((berat?160+S_.lv*62:80+S_.lv*30)/5)*5,hargaOb=()=>kartuOn()?0:(18+S_.lv*2)*3;
 const NSK={perut:['Sakit perut','Kelamaan nggak makan.'],bersih:['Gatal-gatal','Kelamaan nggak mandi.']};
 // uangnya kurang: seluruhnya masuk tagihan, tidak ada yang diambil dulu
 function tagih(n){const q=S_.sht;if(kartuOn())return'gratis';if(uangL()>=n){const a=Math.min(S_.koin,n);S_.koin-=a;S_.bank-=n-a;return'bayar'}q.th+=n;q.td=S_.hg+SHT.tempo-1;return'utang'}

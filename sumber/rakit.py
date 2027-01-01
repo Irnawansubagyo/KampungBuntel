@@ -15,7 +15,7 @@ URUTAN = ['2-gambar.js', '2a-rupa.js', '2k-pohon.js', '2e-plang.js', '2b-musim.j
 lama = (UTAMA / 'index.html').read_text(encoding='utf-8')
 hal = (SUMBER / 'src/1-page.html').read_text(encoding='utf-8')
 # bagian <head> khusus versi web (judul, ikon, font lokal) diambil dari index.html yang sudah ada
-kepala = re.sub(r"<script>try\{if\(localStorage.*?</script>\n", '', lama[:lama.index('</style>') + len('</style>\n')])
+kepala = re.sub(r"<script>try\{if\(localStorage.*?</script>\n", '', re.sub(r'<script>\n\(function\(\)\{\n  if\(window\.top.*?</script>\n', '', lama[:lama.index('<style>')], flags=re.S) + lama[lama.index('<style>'):lama.index('</style>') + len('</style>\n')])
 hal = hal[hal.index('<style>', hal.index('<meta name="viewport"')):]
 for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'right')):
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
@@ -25,8 +25,11 @@ def rakit_skrip(apk):
     s = [['', 'window.APK=1' if apk else 'window.WEB_BARENG=1']] + [baca('src', f) for f in URUTAN] + [baca('web-src', f) for f in web]
     return s + [baca('src/7a-coba.js'), baca('src/7-mulai.js')]  # 7-mulai terakhir, karena langsung membaca simpanan
 
+LAYAR = '<script>\n' + '\n'.join(b for b in (SUMBER / 'web-src/0-layar.js').read_text(encoding='utf-8').split('\n') if not b.strip().startswith('//')) + '</script>\n'
+
 def gabung(kepala, badan, skrip):
-    return kepala + badan + ''.join(f'<script>\n{k}\n</script>\n' for _, k in skrip) + '</body></html>\n'
+    i = kepala.index('<style>')  # sesudah judul dan manifest, sebelum gaya dan isi game
+    return kepala[:i] + LAYAR + kepala[i:] + badan + ''.join(f'<script>\n{k}\n</script>\n' for _, k in skrip) + '</body></html>\n'
 
 # gelar tersimpan sebagai tulisan, jadi waktu ganti bahasa ikut diganti
 GELAR = sorted(set(re.findall(r"gl:'([^']+)'", ''.join(k for _, k in rakit_skrip(False)))) | {'Warga Resmi', 'Sarjana Kardus'})

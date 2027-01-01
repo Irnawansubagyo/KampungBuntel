@@ -94,7 +94,9 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return
   if((e.key===' '||e.key==='Enter')&&mode==='lomba'&&!e.repeat){e.preventDefault();if(sceneName==='pancing'&&g&&g.st==='siap')return;scene.down(500,600)}
   if(/^Arrow/.test(e.key)&&mode===null&&me.y){e.preventDefault();const d={ArrowLeft:[-170,0],ArrowRight:[170,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];me.walk(clamp(me.x+d[0],(scene.x0||0)+90,scene.w-90),clamp(me.y+d[1],655,812),330)}});
 addEventListener('keyup',e=>{if(e.key===' '&&sceneName==='pancing'&&g)g.tahan=0});
-$('#mulai').onclick=()=>{audio();X.menang();bukaMenu()};
+$('#mulai').onclick=()=>{audio();X.menang();bukaMenu();
+ // baru ganti arah layar: langsung balik ke permainannya, tidak perlu lewat menu lagi
+ try{if(sessionStorage.getItem('buntel-lanjut')&&S_.jadi&&!COBA){sessionStorage.removeItem('buntel-lanjut');$('#lanjut').click()}}catch(e){}};
 function bukaMenu(){if(COBA)return bukaCoba();$('#mulai').hidden=true;$('#menu').hidden=false;$('#title').classList.add('mn');siapJudul();gambarLogo();ukurBawah()}
 $('#lanjut').onclick=()=>{audio();if(tirai)return;if(!S_.jadi){X.klik();return bukaKode()}X.menang();masukRumah()};
 $('#baru_').onclick=()=>{audio();X.klik();if(tirai)return;if(!S_.jadi)return bukaMaker();
@@ -107,7 +109,7 @@ $('#pilihan').onclick=()=>{audio();X.klik();setelan()};
 // tombol ini cuma muncul di perangkat yang bahasanya bukan Indonesia atau serumpunnya
 {const b=$('#inggrisb');b.hidden=BHS_==='en'||(navigator.languages||[navigator.language||'id']).some(l=>/^(id|ms|jv|su|in)\b/i.test(l));b.onclick=()=>{audio();AKSI.bhs('en')}}
 // browser cuma mau menutup tab yang dibuka oleh skrip, jadi selalu ada layar pamit yang jelas
-$('#keluarg').onclick=()=>{audio();X.kalah();simpan();kirim();if(BR&&BR.status!=='mati')BR.keluar(1);const w=$('#dadah'),c=w.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,440,440);c.translate(220,410);c.scale(1.5,1.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy',arm:1}));w.querySelector('p').textContent=S_.jadi?`${S_.nama} sudah kesimpan. ${window.APK?'Aplikasinya':'Tab ini'} aman ditutup.`:window.APK?'Sampai ketemu lagi.':'Sampai ketemu lagi. Tab ini aman ditutup.';w.hidden=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});A.c&&setTimeout(()=>$('#dadah').hidden||A.c.suspend(),900);setTimeout(()=>{try{window.close()}catch(e){}},700)};
+$('#keluarg').onclick=()=>{audio();X.kalah();simpan();kirim();if(BR&&BR.status!=='mati')BR.keluar(1);const w=$('#dadah'),c=w.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,440,440);c.translate(220,410);c.scale(1.5,1.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy',arm:1}));w.querySelector('p').textContent=S_.jadi?`${S_.nama} sudah kesimpan. ${window.APK?'Aplikasinya':'Tab ini'} aman ditutup.`:window.APK?'Sampai ketemu lagi.':'Sampai ketemu lagi. Tab ini aman ditutup.';w.hidden=false;{const D=DLP();if(D.fullscreenElement)D.exitFullscreen().catch(()=>{})}A.c&&setTimeout(()=>$('#dadah').hidden||A.c.suspend(),900);setTimeout(()=>{try{window.close()}catch(e){}},700)};
 $('#dadah button').onclick=()=>{$('#dadah').hidden=true;A.c&&A.c.resume();audio();X.klik()};
 
 // ---------- PUTARAN ----------
@@ -142,7 +144,7 @@ cv.addEventListener('pointerdown',e=>{if(ptr)[ptr.lx,ptr.ly]=keDunia(e.clientX,e
 addEventListener('visibilitychange',()=>{if(document.hidden){simpan();kirim();A.c&&A.c.suspend()}else A.c&&A.c.resume()});addEventListener('pagehide',()=>{simpan();kirim()});
 
 // di HP: layar penuh supaya bilah alamat browser tidak makan tempat
-{const b=$('#penuhb'),u=()=>{b.hidden=!!window.APK||!SENTUH||!document.fullscreenEnabled||!!document.fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};document.addEventListener('fullscreenchange',u);u()}
+{const b=$('#penuhb'),u=()=>{b.hidden=!!window.APK||!SENTUH||!DLP().fullscreenEnabled||!!DLP().fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();DLP().documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};DLP().addEventListener('fullscreenchange',u);u()}
 function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML=`<span>${COBA?'Pilih mini game':'Ketuk untuk mulai'}</span>`;const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;$('#inggrisb').style.order=4;
   if(S_.jadi){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,116,116);c.translate(58,146);c.scale(.76,.76);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))}}
 function pakaiSimpanan(s){S_=rapikan(s);
@@ -163,5 +165,6 @@ function tawar(r){lembar('Ada simpanan lain',null,()=>`<p>Di akun kamu ada <b>${
 {const h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S_&&S_.jadi?JSON.parse(JSON.stringify(S_)):{});if(h&&h.ready)h.ready(boot);else boot(h&&h.data)}
 
 // Jangan mengunci arah layar dari dalam game (screen.orientation.lock): di HP Xiaomi pemain, aplikasinya jadi macet total.
-// Kalau mau dikunci tegak, pasang di bungkus aplikasinya (.aab), bukan di sini. Ini cuma membersihkan sisa pilihan yang pernah ada.
+// Arah layar sekarang diatur web-src/0-layar.js dengan memutar bingkai game. Ini cuma membersihkan sisa pilihan yang pernah ada.
+if(KBL())KBL().siap();
 for(const k of['buntel-arah','buntel-arah2','buntel-arah-coba'])try{localStorage.removeItem(k)}catch(e){}

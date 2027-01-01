@@ -5,7 +5,7 @@
 // di HP beberapa tombol ngumpet di menu, jadi panahnya nunjuk ke menu dulu
 const tunjukHp=e=>{if(e.offsetParent||!layarHp()||!['tbareng','set'].includes(e.id))return e;return $('#menuhp').hidden?$('#lain'):$(`#menuhp [data-k="${e.id}"]`)};
 const layarHp=()=>matchMedia(HPQ).matches;
-const tDock=n=>{if(n==='Toko'&&sceneName==='home')n='Katalog';const b=[...$('#dock').children].find(b=>b.textContent.trim()===n&&!$('#dock').hidden);return b?n==='Katalog'&&!b.offsetParent?tDock('Hias'):b:sceneName==='desa'&&/^(Rumah|Toko|Lomba|Sekolah|Kerja)$/.test(n)?tDock('Peta'):b};
+const tDock=n=>{if(n==='Katalog'||n==='Toko'&&sceneName==='home')n='Hias';const b=[...$('#dock').children].find(b=>b.textContent.trim()===n&&!$('#dock').hidden);return b?b:sceneName==='desa'&&/^(Rumah|Toko|Lomba|Sekolah|Kerja)$/.test(n)?tDock('Peta'):b};
 const diTray=q=>$('#tray').hidden?null:$('#tray '+q),diLembar=q=>$('#lapis').hidden?null:$('#isi '+q);
 // antar cuma sekali, dan hanya kalau pemain menekan Tunjukkan. Sesudah itu pemain bebas ke mana saja.
 const ke=(n,a)=>{if(sceneName===n)return false;if(PD&&PD.antar&&!tirai){PD.antar=0;pergi(n,a)}return true};
