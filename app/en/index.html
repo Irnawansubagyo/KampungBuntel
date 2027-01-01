@@ -8693,7 +8693,7 @@ const JMQ=[["Morning",7],["Midday",12],["Afternoon",16.5],["Night",19.5]];
 function alatBebas(){lembar('Alat coba',null,()=>{const sk=(a,t,on)=>`<button data-a="${a}" role="switch" aria-checked="${!!on}">${t}<i class="skl${on?' on':''}"></i></button>`,br=(a,t,v)=>`<button data-a="${a}">${t}<b>${v}</b></button>`,kl=(t,L_)=>`<h3 class="sth">${t}</h3><div class="set">${L_.join('')}</div>`;
  return kl('Bekal',[sk('bbkoin','Koin dan bahan tanpa batas',QCK),sk('bbstat','Stat selalu penuh',QCS),...(QCK?[]:[br('bbtambah|1000','Tambah 1.000 koin','Sekarang '+rb(S_.koin)),br('bbtambah|10000','Tambah 10.000 koin',''),br('bbbahan','Tambah 50 kayu dan bata',S_.bahan.kayu+' dan '+S_.bahan.bata)])])+
  `<h3 class="sth">Jam sekarang ${jamT()}</h3><div class="sub">${JMQ.map(([n,j])=>`<button data-a="bbjam|${j}">${n}</button>`).join('')}</div>`+
- kl('Lompat',[br('bbhari|1','Tidur sampai besok','Hari ke-'+(S_.hg+1)),br('bbhari|7','Lompat seminggu','Hari ke-'+(S_.hg+7)),br('bblv','Naik satu level','Sekarang '+S_.lv),br('bbmaks','Keahlian dan pertemanan','Maksimal')])+
+ kl('Lompat',[br('bbhari|1','Tidur sampai besok','Hari ke-'+(S_.hg+1)),br('bbhari|7','Lompat seminggu','Hari ke-'+(S_.hg+7)),br('bblv','Naik satu level','Sekarang '+S_.lv),br('bblvm','Langsung level maksimal',S_.lv<LVMB?`Level ${LVMB}`:"Done"),br('bbmaks','Keahlian dan pertemanan','Maksimal')])+
  kl('Mulai lagi dari',BKB.map((b,i)=>br('bebas|'+(i+1),b.n,`Level ${b.lv}`)))+
  '<div class="aksi"><button class="kue" data-a="bbkeluar">Balik ke Ruang coba</button></div>'})}
 const beresB=()=>{tutup.f=null;tutup();if(mode&&scene.batal)scene.batal()};
@@ -8702,6 +8702,8 @@ AKSI.bbtambah=n=>{S_.koin+=+n;X.koin();hud();lembar.segar()};
 AKSI.bbbahan=()=>{S_.bahan.kayu+=50;S_.bahan.bata+=50;X.pop();lembar.segar()};
 AKSI.bbstat=()=>{QCS^=1;if(!QCS)for(const k in S_.st)S_.st[k]=Math.min(S_.st[k],60);isiPenuh();hud();lembar.segar()};
 AKSI.bbjam=j=>{S_.tod=+j;hudWaktu();hud();beresB()};
+// semua barang, rumah, dan proyek sudah kebuka sebelum level ini, dan bonus koinnya juga sudah mentok. Langsung loncat, tanpa panel naik level satu-satu
+const LVMB=30;AKSI.bblvm=()=>{if(S_.lv<LVMB){S_.lv=LVMB;S_.xp=0;X.naik();toast(`Level ${LVMB}. Semua sudah kebuka.`)}hud();lembar.segar()};
 AKSI.bblv=()=>{beresB();xp(butuh(S_.lv)-S_.xp)};
 AKSI.bbmaks=()=>{for(const k in AHLI)S_.ah[k]=Math.max(ahliP(k),AHB[10]);for(const k of WARGA){S_.dk[k]=100;S_.fr[k]=10}hud();toast('Keahlian dan pertemanan sudah maksimal.');beresB()};
 // malamnya dihitung betulan satu-satu, jadi pajak, kebun, dan kabar paginya ikut jalan
