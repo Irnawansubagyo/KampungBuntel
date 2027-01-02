@@ -42,7 +42,6 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 - **Zoom:** cubit dua jari di HP atau roda mouse di komputer. Dikecilkan kelihatan atap, isi tanah, dan sawah; dibesarkan gambarnya dibuat ulang supaya tetap tajam (`tajamStep` di `3-mesin.js`, isinya di `6p-luas.js`).
 - **Koleksi:** ikan, serangga, dan barang temuan; yang langka muncul di jam, cuaca, atau musim tertentu.
 - **Petunjuk misi:** satu iklan 5 detik di tombol lampu membuka semua petunjuk selama satu jam. Iklannya bohongan; kalau punya akun iklan sungguhan, isi `window.IKLAN_ASLI` (lihat `sumber/src/5e-iklan.js`).
-- **Voice chat:** nyalakan mik waktu lagi main bareng.
 
 - **Rasa main:** gerakan jendela, perayaan naik level, kartu misi, reaksi waktu menata rumah, cahaya pagi, dan suara langkah ada di `sumber/src/6u-rasa.js`. Semuanya diam kalau perangkatnya minta gerakan dikurangi.
 
@@ -56,7 +55,7 @@ Game piara dan hias rumah berlatar kampung, dimainkan langsung di browser:
 |---|---|
 | `index.html`, `sw.js` | Hasil rakitan. Jangan diedit langsung. |
 | `sumber/src/` | Isi game: gambar, waktu dan kalender (`3b`), aturan hari (`3d`), kebun (`4d`), buka lahan (`4f`), ikan (`2j`, `5d-ikan`), joran dan umpan (`5w-joran`), mancing (`6a`), keahlian (`5s`), masak (`5t`), gotong royong (`5u`), rapor (`5v`), rumah, emot, kampung, koleksi, iklan, misi, cerita (`5g`), dialog dan tutorial (`5f`), sifat dan tidur (`3c`), suasana rumah dan buang air (`3e`), gerakan iseng (`4c`), bergaul (`5h`), kalender (`5i`), uang dan koperasi (`5n`), pilihan rumah (`2d`, `5o`), denah rumah impian dan etalase paket siap huni (`5w-impian`), sekolah (`5p`, `6c`), kerja dan jenjang karir (`5q`, `6d`, `6e`, `6f`), peta (`5r`), prolog (`5j`), ambil hadiah (`5k`), teman (`5l`), toko dan kartu barang (`5m`), lomba, bola. |
-| `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng, circle, voice chat. |
+| `sumber/web-src/` | Khusus versi web: pasang di HP, main bareng dan circle. Tanpa chat ketik dan suara. |
 | `sumber/rakit.py` | Merakit ulang `index.html` dan `en/index.html`: `python sumber/rakit.py`. Butuh Node untuk versi Inggris. |
 | `sumber/bahasa/` | Terjemahan Inggris. Lihat bagian Dua bahasa. |
 | `en/` | Versi Inggris, hasil rakitan. Jangan diedit langsung. |
@@ -187,7 +186,7 @@ Susunan barangnya ada di `TPL` dalam `sumber/src/5o-properti.js`.
 
 ## Versi aplikasi Android
 
-Folder `app/` berisi versi untuk Play Store: tanpa main bareng, mikrofon, dan paket yang belum dijual. Aplikasinya membungkus alamat
+Folder `app/` berisi versi untuk Play Store: tanpa main bareng dan paket yang belum dijual. Aplikasinya membungkus alamat
 `https://irnawansubagyo.github.io/KampungBuntel/app/`, jadi isi game bisa diperbarui dari sini tanpa mengunggah ulang aplikasinya.
 
 - `app/index.html` dan `app/sw.js` dibuat oleh `sumber/rakit.py`. Yang ditulis tangan cuma `app/manifest.webmanifest`.

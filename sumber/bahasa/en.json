@@ -6034,6 +6034,8 @@
 "{1} koin sudah ditabung": "{1} coins saved",
 "Saldomu sekarang {2}. Aman dari tuyul.": "Your savings: {2}. Safe from the tuyul.",
 "Tunaimu {1}, saldomu {2}.": "Cash {1}, savings {2}.",
+"Kalau dipakai, nama Buntel, isi rumah, dan emotnya dikirim ke teman sekamar lewat server perantara umum. Nggak ada chat atau suara.": "If you use it, your pet's name, house, and emotes are sent to the players in your room through public relay servers. There is no text or voice chat.",
+"{2}Emot lain": "{2}More emotes",
 "__sama": [
 "!denah",
 "!siap",

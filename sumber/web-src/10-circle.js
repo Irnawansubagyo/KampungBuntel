@@ -14,7 +14,7 @@ const TAHAP=[
 const MUAT=[0,0,0,20,35,55,80],CELENG=[0,0,0,4,6,9,14],SATUAN={kayu:9,bata:9};
 const tksC=(v,n)=>String(v??'').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e]/g,'').trim().slice(0,n);
 const objC=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},adaC=(D,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(D,k);
-const circleKosong=kode=>({kode,nama:['',0,''],dn:['anyam',0,''],lt:['tegel',0,''],agt:{},smb:{},brg:{},pap:{}});
+const circleKosong=kode=>({kode,nama:['',0,''],dn:['anyam',0,''],lt:['tegel',0,''],agt:{},smb:{},brg:{}});
 // semua yang datang dari luar lewat sini dulu
 function bersihCircle(r){r=objC(r);const kode=String(r.kode||'');if(!/^[A-Z2-9]{10}$/.test(kode))return null;const o=circleKosong(kode),maks=Date.now()+864e5,n=(v,a,z)=>{v=Math.floor(+v);return Number.isFinite(v)?clamp(v,a,z):a},cap=t=>{t=Math.floor(+t);return t>0&&t<maks?t:0},by=v=>String(v||'').replace(/[^a-z0-9-]/g,'').slice(0,30);
   const lww=(v,f)=>{if(!Array.isArray(v))return null;const t=cap(v[1]),x=f(v[0]);return t&&x!==null?[x,t,by(v[2])]:null};
@@ -22,16 +22,14 @@ function bersihCircle(r){r=objC(r);const kode=String(r.kode||'');if(!/^[A-Z2-9]{
   for(const[k,a]of Object.entries(objC(r.agt)).slice(0,40)){const t=cap(objC(a).t);if(!/^[a-z0-9]{4,24}$/.test(k)||!t)continue;const d={},w={};for(const[q,D]of[['w',WARNA],['t',EAR],['e',TAIL],['c',CORAK],['m',MATA],['h',HDG],['a',AKSES]])d[q]=adaC(D,objC(a.d)[q])?a.d[q]:Object.keys(D)[0];for(const q of['head','face','body','back']){const b=objC(a.w)[q];if(adaC(BAJU,b)&&BAJU[b].s===q)w[q]=b}o.agt[k]={n:tksC(a.n,12)||'Buntel',d,w,lv:n(a.lv,1,999),t,...(a.x?{x:1}:{})}}
   for(const[k,a]of Object.entries(objC(r.smb)).slice(0,60))if(/^[a-z0-9]{4,24}-[a-z0-9]{4}$/.test(k))o.smb[k]={kayu:n(objC(a).kayu,0,99999),bata:n(objC(a).bata,0,99999),koin:n(objC(a).koin,0,999999)};
   for(const[k,a]of Object.entries(objC(r.brg)).slice(0,400)){if(!/^[a-z0-9-]{6,30}$/.test(k)||!Array.isArray(a)||!adaC(ITEM,a[0]))continue;const t=cap(a[5]),f=n(a[3],0,7);if(!t||f&4&&t<Date.now()-60*864e5)continue;o.brg[k]=[a[0],n(a[1],0,1600),n(a[2],0,900),f,by(a[4]).slice(0,24),t,by(a[6])]}
-  const P_=Object.entries(objC(r.pap)).slice(0,80).filter(([k,a])=>/^[a-z0-9-]{6,30}$/.test(k)&&Array.isArray(a)&&cap(a[3])&&tksC(a[2],90)).map(([k,a])=>[k,[by(a[0]).slice(0,24),tksC(a[1],12)||'Buntel',tksC(a[2],90),cap(a[3])]]);
-  o.pap=Object.fromEntries(P_.sort((a,b)=>b[1][3]-a[1][3]||(a[0]<b[0]?-1:1)).slice(0,30));if(cap(r.cl))o.cl=n(r.cl,0,1e6);return o}
+  if(cap(r.cl))o.cl=n(r.cl,0,1e6);return o}
 // gabungkan b ke a, kembalikan apa saja yang berubah
-function gabungCircle(a,b){const u={n:0,pap:[],brg:0,smb:0},baruan=(x,y)=>!x||y[0]>x[0]||y[0]===x[0]&&y[1]>x[1];
+function gabungCircle(a,b){const u={n:0,brg:0,smb:0},baruan=(x,y)=>!x||y[0]>x[0]||y[0]===x[0]&&y[1]>x[1];
   for(const k of['nama','dn','lt'])if(baruan([a[k][1],a[k][2]],[b[k][1],b[k][2]])&&b[k][1]){a[k]=b[k];u.n++}
   for(const k in b.agt)if(!a.agt[k]||b.agt[k].t>a.agt[k].t){a.agt[k]=b.agt[k];u.n++}
   for(const k in b.smb){const x=a.smb[k]||(a.smb[k]={kayu:0,bata:0,koin:0});for(const m in x)if(b.smb[k][m]>x[m]){x[m]=b.smb[k][m];u.n++;u.smb++}}
   for(const k in b.brg){const x=a.brg[k],y=b.brg[k];if(baruan(x&&[x[5],x[6]],[y[5],y[6]])){a.brg[k]=y;u.n++;u.brg++}}
-  for(const k in b.pap)if(!a.pap[k]){a.pap[k]=b.pap[k];u.n++;u.pap.push(b.pap[k])}
-  const L_=Object.keys(a.pap);if(L_.length>30)L_.sort((x,y)=>a.pap[y][3]-a.pap[x][3]||(x<y?-1:1)).slice(30).forEach(k=>delete a.pap[k]);return u}
+  return u}
 
 // ---------- gambar rumahnya, tumbuh per tahap ----------
 function rumahC(c,x,y,st){const W=380,dinding=(w,y0,h,k)=>S(c,rr(x-w/2,y0-h,w,h,4),k,9);
@@ -50,7 +48,7 @@ for(let i=0;i<7;i++)UI['ch'+i]=c=>{const s=[.23,.22,.2,.205,.205,.18,.165][i];c.
 
 {
 const HURUF='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',alat=(()=>{let a=null;try{a=localStorage.getItem('buntel-alat')}catch(e){}if(!/^[a-z0-9]{4}$/.test(a||'')){a=(Math.random().toString(36)+'0000').slice(2,6);try{localStorage.setItem('buntel-alat',a)}catch(e){}}return a})();
-let jam=0,kotorT=0,cobaT=0,cegahT=0,r=null,mulaiT=0,susunan=new Map(),pilihC=null,geserC=null,tahapLama=null,papBaru=[],kabarT=0,agtLama='';
+let jam=0,kotorT=0,cobaT=0,cegahT=0,r=null,mulaiT=0,susunan=new Map(),pilihC=null,geserC=null,tahapLama=null,agtLama='';
 const D=()=>S_.circle,saya=()=>S_.id+'-'+alat,cap=()=>jam=Math.max(Date.now(),jam+1);
 const jumlah=(d=D())=>{const o={kayu:0,bata:0,koin:0};for(const k in d.smb)for(const m in o)o[m]+=d.smb[k][m];return o};
 // tahap yang sudah jadi, plus isi tahap yang sedang dikerjakan
@@ -61,12 +59,12 @@ const online=pid=>[...BR.teman.values()].find(t=>t.pid===pid);
 
 // ---------- ubah & kirim ----------
 function ubah(d){simpan();if(BR.cr)BR.siar('circle',{kode:D().kode,...d});kotorT=T+1.2;susun();segarC()}
-const segarC=()=>{if($('#lapis').hidden)return;if(BR.shBuka==='circle'){const e=document.activeElement;if(!(e&&e.closest&&e.closest('#fpap')&&e.value))lembar.segar()}else BR.bukaSegar()};
+const segarC=()=>{if($('#lapis').hidden)return;if(BR.shBuka==='circle'){lembar.segar()}else BR.bukaSegar()};
 function catatAku(){const d=D();if(!d)return;const j=JSON.stringify([S_.nama,S_.d,S_.wear,S_.lv,Math.floor(Date.now()/864e5)]);if(j===agtLama&&d.agt[S_.id]&&!d.agt[S_.id].x)return;agtLama=j;d.agt[S_.id]={n:S_.nama,d:{...S_.d},w:{...S_.wear},lv:S_.lv,t:cap()};ubah({agt:{[S_.id]:d.agt[S_.id]}})}
 function terima(raw,titipan){const d=D();raw=objC(raw);if(!d||raw.kode!==d.kode)return;const b=bersihCircle({...raw});if(!b)return;const st0=keadaan().st,asing=!d.nama[1],u=gabungCircle(d,b);if(asing&&d.nama[1]&&BR.shBuka==='circle'&&!$('#lapis').hidden)setTimeout(()=>{bukaC();toast('Selamat datang di circle '+d.nama[0]+'!',1)},0);for(const x of Object.values(b.brg))jam=Math.max(jam,x[5]);if(!u.n)return;
   if(d.agt[S_.id]&&d.agt[S_.id].x){d.agt[S_.id].x=0;agtLama=''}
-  simpan();susun();segarC();if(!titipan||u.smb||u.brg||u.pap.length)kotorT=Math.max(kotorT,T+(titipan?4:1.5)+R()*2);
-  const p=u.pap.filter(a=>a[0]!==S_.id);if(p.length){papBaru.push(...p);kabarT=T+1}const st=keadaan().st;if(st>st0){if(asing)tahapLama=st;else naikTahap(st)}}
+  simpan();susun();segarC();if(!titipan||u.smb||u.brg)kotorT=Math.max(kotorT,T+(titipan?4:1.5)+R()*2);
+  const st=keadaan().st;if(st>st0){if(asing)tahapLama=st;else naikTahap(st)}}
 function naikTahap(st){if(tahapLama===st)return;tahapLama=st;X.naik();toast(`Rumah bareng naik tahap: ${TAHAP[st-1].n} jadi!`,1);if(sceneName==='desa'){bintang(5060,400,36);debu(5060,640,14)}if(st===3)jeda(1.6).then(()=>toast('Rumahnya sudah bisa ditempati. Ketuk pintunya!',1))}
 
 // ---------- isi rumah ----------
@@ -81,7 +79,7 @@ $('#tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 function ruangC(){lembar('Dinding & lantai',null,()=>`<p>Pakai koleksi yang sudah kamu beli di toko. Semua anggota ikut lihat.</p><div class="grid">${[['dn',DINDING],['lt',LANTAI]].map(([g_,D_])=>S_[g_].map(k=>kartu({g:g_+':'+k,n:D_[k].n,s:D()[g_][0]===k?'Dipakai':'',b:D()[g_][0]===k?'<button disabled>Lagi dipakai</button>':`<button class="pk" data-a="cr|cat|${g_}|${k}">Pasang</button>`})).join('')).join('')}</div>`);BR.shBuka='circle'}
 function celengan(){const h=lokalHari(),n=CELENG[keadaan().st];if(D().cl===h)return;D().cl=h;jeda(1.4).then(()=>{koin(n,me.x,me.y-150);toast(`Celengan rumah bareng: +${n} koin hari ini.`)});simpan()}
 ADEGAN.circle={w:1600,
- dock:()=>[['ui:hias','Hias',()=>{mode='hiasC';pilihC=null;me.stop();trayC()}],['ui:perut','Makan',trayMakan],['ui:ngobrol','Ngobrol',()=>trayEmot()],['ui:tugas','Papan',()=>bukaC('papan')],['ui:tukang','Bangun',()=>bukaC('rumah')],['ui:keluar','Keluar',()=>pergi('desa','circle')]],
+ dock:()=>[['ui:hias','Hias',()=>{mode='hiasC';pilihC=null;me.stop();trayC()}],['ui:perut','Makan',trayMakan],['ui:emot','Emot',()=>trayEmot()],['ui:tukang','Bangun',()=>bukaC('rumah')],['ui:keluar','Keluar',()=>pergi('desa','circle')]],
  masuk(){mode=null;susun();Object.assign(me,{x:1450,y:650,z:0,bz:0,dir:-1,hold:null,foam:[],karung:0,s:1,rot:0,eye:'open'});me.walk(980,756,330);tampil(1,1,0);aiT=9;if(!D()||keadaan().st<3){jeda(.1).then(()=>pergi('desa','circle'));return}celengan()},
  keluar(){me.bz=0;mode=null;geserC=null},batal(){mode=null;pilihC=null;me.lx=me.ly=0;tray();simpan()},
  step(){me.dirt=clamp((45-S_.st.bersih)/60,0,.6)},
@@ -108,18 +106,16 @@ const lalu=t=>{const m=(Date.now()-t)/6e4;return m<2?'barusan':m<60?Math.round(m
 const tautan=()=>/^https?:$/.test(location.protocol)?location.origin+ALMT()+'#circle-'+D().kode:'';
 function isiC(t){const d=D(),{st,isi,b}=keadaan();
   if(!d.nama[1])return`<p><b>Lagi nyari circle ini…</b></p><p>Kalau lama, cek kodenya, atau minta satu anggota buka gamenya sebentar.</p><p>Kode: <b>${d.kode}</b></p><div class="aksi"><button class="kue" data-a="cr|keluar">Batal</button></div>`;
-  if(t==='papan'){const L_=Object.values(d.pap).sort((x,y)=>y[3]-x[3]);return`<form class="fbs" id="fpap"><input id="pap" maxlength="90" autocomplete="off" aria-label="Pesan buat circle" placeholder="Titip pesan buat semua"><button class="kue utama">Tempel</button></form>${L_.map(a=>`<div class="psn"><b>${esc(a[1])}</b><small>${lalu(a[3])}</small><span>${esc(a[2])}</span></div>`).join('')||'<p>Papannya masih kosong. Yang lagi offline bakal baca pas mereka main lagi.</p>'}`}
   if(t==='anggota'){const p={};for(const k in d.smb){const q=k.split('-')[0],x=p[q]||(p[q]={kayu:0,bata:0,koin:0});for(const m in x)x[m]+=d.smb[k][m]}return`<div class="kdk" style="font-size:clamp(24px,7.4vw,40px);letter-spacing:3px">${d.kode}</div><div class="aksi"><button class="kue utama" data-a="cr|bagi">${navigator.share?'Ajak anggota':'Salin ajakan'}</button></div>${anggota().sort((a,b)=>!!online(b[0])-!!online(a[0])||b[1].t-a[1].t).map(([k,a])=>{const s=k===S_.id,o=online(k),q=p[k]||{kayu:0,bata:0,koin:0};return`<div class="tmn ${s||o?'':'off'}"><canvas class="ic" data-ic="ag:${k}"></canvas><span><b>${esc(a.n)}${s?' (kamu)':''}</b>${s||o?'Online':'Terakhir main '+lalu(a.t)}. Urunan ${q.kayu} kayu, ${q.bata} bata, ${q.koin} koin.</span></div>`}).join('')}<p style="margin-top:14px">Yang online bareng bisa sampai 6 orang. Anggotanya boleh lebih.</p><div class="aksi"><button class="kue" data-a="cr|keluar">Keluar dari circle</button></div>`}
   const c=S_.bahan,punya={...c,koin:uangL()};
   return`<div class="rmh">${ic('ui:ch'+st)}<span><b>${st?TAHAP[st-1].n+(st<TAHAP.length?' sudah jadi':''):'Masih tanah kosong'}</b>${b?`Berikutnya: ${TAHAP[st].n}. ${TAHAP[st].t}`:'Sudah tahap paling tinggi. Satu kampung bangga.'}</span></div>
   ${b?Object.keys(b).filter(m=>b[m]).map(m=>{const n=Math.min(isi[m],b[m]),ks=b[m]-n,ada=punya[m],sek=m==='koin'?Math.min(ks,50):Math.min(ks,1),smw=Math.min(ks,ada);return`<div class="bhn">${ic('ui:'+m)}<b>${m==='kayu'?'Kayu':m==='bata'?'Bata':'Koin'} ${n}/${b[m]}</b><i><u style="width:${n/b[m]*100}%"></u></i><div class="tb">${!ks?ic('ui:cek','width:32px;height:32px'):ada>=sek&&sek?`<button data-a="cr|taruh|${m}|${smw}">Taruh ${smw}</button>`:m==='koin'?'<button disabled>Koin kurang</button>':`<button class="bl" data-a="cr|beli|${m}">Beli 5, ${SATUAN[m]*5} koin</button>`}</div></div>`}).join('')+`<p>Kamu punya ${c.kayu} kayu dan ${c.bata} bata. Bahan didapat dari gali tanah dan misi, atau beli di sini.</p>`:''}
   ${st>=3?`<p>Celengan harian: ${CELENG[st]} koin per anggota. Muat ${MUAT[st]} perabot.</p>`:''}<div class="aksi">${st>=3&&sceneName!=='circle'?'<button class="kue utama" data-a="cr|masuk">Masuk rumah</button>':''}${BR.cr?'':'<button class="kue" data-a="cr|sambung">Sambungkan</button>'}</div>`}
-function bukaC(t){if(!D())return baruC();lembar(D().nama[0]?'Circle '+D().nama[0]:'Circle',D().nama[1]?[['rumah','Rumah bareng'],['anggota','Anggota'],['papan','Papan']]:null,isiC,t||'rumah');BR.shBuka='circle'}
+function bukaC(t){if(!D())return baruC();lembar(D().nama[0]?'Circle '+D().nama[0]:'Circle',D().nama[1]?[['rumah','Rumah bareng'],['anggota','Anggota']]:null,isiC,t||'rumah');BR.shBuka='circle'}
 function baruC(){lembar('Circle',null,()=>`<div class="rmh">${ic('ui:ch5')}<span><b>Rumah bareng</b>Dibangun rame-rame, dihias rame-rame, dan nggak hilang walau kamarnya ditutup.</span></div><p>Kasih nama circle kamu:</p><form class="fbs" id="fcr"><input id="ncr" maxlength="18" autocomplete="off" aria-label="Nama circle" placeholder="Misalnya: Geng Klepon"><button class="kue utama">Bikin</button></form><p>Atau masuk ke circle teman pakai kode 10 huruf:</p><form class="fbs" id="fkc"><input id="kcr" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kode circle" placeholder="Kode circle"><button class="kue">Masuk</button></form>`);BR.shBuka='circle'}
-$('#isi').addEventListener('submit',e=>{const f=e.target.id;if(!['fcr','fkc','fpap'].includes(f))return;e.preventDefault();audio();X.klik();
+$('#isi').addEventListener('submit',e=>{const f=e.target.id;if(!['fcr','fkc'].includes(f))return;e.preventDefault();audio();X.klik();
   if(f==='fcr'){const n=tksC($('#ncr').value,18);if(!n)return toast('Namanya diisi dulu.');let k='';for(const v of crypto.getRandomValues(new Uint8Array(10)))k+=HURUF[v%HURUF.length];$('#ncr').blur();S_.circle=circleKosong(k);D().nama=[n,cap(),saya()];agtLama='';catatAku();tahapLama=0;X.menang();sambung();bukaC('anggota');toast('Circle jadi! Ajak teman pakai tombol di atas.',1)}
-  if(f==='fkc'){const k=$('#kcr').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==10){X.kalah();return toast('Kode circle isinya 10 huruf dan angka.')}$('#kcr').blur();masuk(k)}
-  if(f==='fpap'){const t=tksC($('#pap').value,90);if(!t)return;$('#pap').value='';const k=alat+'-'+Date.now().toString(36);D().pap[k]=[S_.id,S_.nama,t,cap()];const L_=Object.keys(D().pap);if(L_.length>30)delete D().pap[L_.sort((a,b)=>D().pap[a][3]-D().pap[b][3])[0]];ubah({pap:{[k]:D().pap[k]}});lembar.segar()}});
+  if(f==='fkc'){const k=$('#kcr').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(k.length!==10){X.kalah();return toast('Kode circle isinya 10 huruf dan angka.')}$('#kcr').blur();masuk(k)}});
 function masuk(k){k=String(k).toUpperCase();if(!/^[A-Z2-9]{10}$/.test(k)){toast('Kode circle-nya nggak cocok.');return}if(D()&&D().kode===k){sambung();return bukaC()}
   if(D()){lembar('Pindah circle?',null,()=>`<p>Kamu masih di circle <b>${esc(D().nama[0])}</b>. Satu Buntel cuma bisa ikut satu circle. Perabot kamu di sana bakal balik ke gudang.</p><div class="aksi"><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="cr|pindah|${k}">Pindah</button></div>`);return}
   S_.circle=circleKosong(k);agtLama='';tahapLama=null;simpan();sambung();bukaC()}
@@ -146,6 +142,6 @@ CR={terima,masuk,cegah(){cegahT=1},
  step(){const d=D();if(!d)return;if(!agtLama)susun();
   if(BR.status==='mati'&&!cegahT&&T>cobaT&&S_.jadi&&mode!=='judul'&&navigator.onLine!==false){cobaT=T+(BR.tolakT&&T-BR.tolakT<90?90:25);gabungC()}
   if(BR.cr){if(T-mulaiT>2)catatAku();if(kotorT&&T>kotorT&&d.nama[1]){kotorT=0;r&&r.titipkan(saya(),d).catch(()=>{})}}
-  if(kabarT&&T>kabarT){kabarT=0;const p=papBaru.splice(0);p.length===1?toast(`Papan circle, ${p[0][1]}: ${p[0][2]}`):p.length&&toast(p.length+' pesan baru di papan circle.')}
+
   if(tahapLama===null&&T-mulaiT>3)tahapLama=keadaan().st}};
 }

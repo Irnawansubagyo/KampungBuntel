@@ -21,7 +21,7 @@ for sisi, env in (('sat', 'top'), ('sab', 'bottom'), ('sal', 'left'), ('sar', 'r
     hal = hal.replace(f'--{sisi}:0px;', f'--{sisi}:env(safe-area-inset-{env},0px);', 1)
 def rakit_skrip(apk):
     baca = lambda *a: [a[-1].split('/')[-1], (SUMBER.joinpath(*a)).read_text(encoding='utf-8')]
-    web = ('8-web.js', '12-ringkas.js', '13-apk.js') if apk else ('8-web.js', '9-bareng.js', '10-circle.js', '11-suara.js', '12-ringkas.js')
+    web = ('8-web.js', '12-ringkas.js', '13-apk.js') if apk else ('8-web.js', '9-bareng.js', '10-circle.js', '12-ringkas.js')
     s = [['', 'window.APK=1' if apk else 'window.WEB_BARENG=1']] + [baca('src', f) for f in URUTAN] + [baca('web-src', f) for f in web]
     return s + [baca('src/7a-coba.js'), baca('src/7-mulai.js')]  # 7-mulai terakhir, karena langsung membaca simpanan
 

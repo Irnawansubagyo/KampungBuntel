@@ -143,7 +143,7 @@ export function joinRoom({ password = '', maxUsers = 4, servers, titip = false }
   })().catch(e => { console.error(e); panggil('error', { code: 'relay-failed' }); });
 
   return {
-    makeAction: n => ({ send: (d, o) => kirim(n, d, o && o.target, n !== 'gerak' && !(n === 'suara' && d.j === 'd')), onMessage(f) { aksi[n] = f; } }),
+    makeAction: n => ({ send: (d, o) => kirim(n, d, o && o.target, n !== 'gerak'), onMessage(f) { aksi[n] = f; } }),
     onPeerJoin(f) { dengar.join.push(f); }, onPeerLeave(f) { dengar.leave.push(f); }, onError(f) { dengar.error.push(f); }, onStatus(f) { dengar.status.push(f); },
     onTitip(f) { dengar.titip.push(f); },
     async titipkan(k, d) { const p = await bungkus({ i: id, n: '_t', d }); titipan = { k, p }; titipkan(); },
