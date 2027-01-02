@@ -3,7 +3,7 @@
 // Tidak memakai pustaka Firebase, cukup alamat REST-nya. Kalau AWK kosong, semua tombolnya tidak tampil.
 // AWK bukan rahasia: kunci web Firebase memang terbaca di browser. Yang menjaga datanya adalah aturan di sumber/awan/aturan.rules.
 // ===================================================================
-const AWK={k:'',p:'',c:''}; // k = kunci web, p = nama proyek, c = client ID Google
+const AWK={k:'AIzaSyB-rVjBBpOehkjjSXKyaIQrBgBZC4WCx5A',p:'kampung-buntel',c:'854635999406-istcqvr8hofc3eavqmghaprvaqq8la9j.apps.googleusercontent.com'}; // k = kunci web, p = nama proyek, c = client ID Google
 const AWN=(()=>{
 const KA='buntel-akun',KM='buntel-masuk',JEDA=180000,siap=()=>!COBA&&!!(AWK.k&&AWK.p&&AWK.c);
 const baca=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},catat=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k);return true}catch(e){return false}};
