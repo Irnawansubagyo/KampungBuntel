@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kampung Buntel</title>
+<style>html,body{margin:0;height:100%;background:#ff9fb4;color:#4b2136;font:600 18px/1.4 system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}a{color:inherit}</style></head>
+<body><p>Kembali ke Kampung Buntel…<br><a id="a" href="./">Tekan di sini kalau lama</a></p>
+<script>
+// Halaman singgah sesudah memilih akun Google. Jawabannya dititipkan ke game lewat simpanan browser, lalu balik ke game.
+(function(){var K='buntel-masuk',m=null,p='./',h=location.hash;
+try{history.replaceState(null,'',location.pathname);m=JSON.parse(localStorage.getItem(K));
+ if(m&&typeof m.p==='string'&&new URL(m.p,location.href).origin===location.origin)p=new URL(m.p,location.href).href;
+ if(m&&h.length>1){m.h=h;localStorage.setItem(K,JSON.stringify(m))}}catch(e){}
+document.getElementById('a').href=p;
+// Di aplikasi Android mundur ke halaman game yang tadi, supaya tombol kembali tidak balik ke halaman Google
+var n=m&&/\/app\//.test(p)&&m.n>0&&history.length<48?history.length-m.n:0;
+if(n>0)history.go(-n);setTimeout(function(){location.replace(p)},n>0?1500:0)})();
+</script></body></html>

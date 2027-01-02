@@ -98,9 +98,9 @@ $('#mulai').onclick=()=>{audio();X.menang();bukaMenu();
  // baru ganti arah layar: langsung balik ke permainannya, tidak perlu lewat menu lagi
  try{if(sessionStorage.getItem('buntel-lanjut')&&S_.jadi&&!COBA){sessionStorage.removeItem('buntel-lanjut');$('#lanjut').click()}}catch(e){}};
 function bukaMenu(){if(COBA)return bukaCoba();$('#mulai').hidden=true;$('#menu').hidden=false;$('#title').classList.add('mn');siapJudul();gambarLogo();ukurBawah()}
-$('#lanjut').onclick=()=>{audio();if(tirai)return;if(!S_.jadi){X.klik();return bukaKode()}X.menang();masukRumah()};
+$('#lanjut').onclick=()=>{audio();if(tirai)return;if(AWN.tunggu(()=>$('#lanjut').click()))return;if(!S_.jadi){X.klik();return bukaKode()}X.menang();masukRumah()};
 $('#baru_').onclick=()=>{audio();X.klik();if(tirai)return;if(!S_.jadi)return bukaMaker();
-  lembar('Game baru?',null,()=>`<div class="crt">${ic('ui:aku')}<p><b>${esc(S_.nama)}, level ${S_.lv}</b>Kalau mulai baru, dia digantikan Buntel yang baru.</p></div><p>${esc(S_.nama)} disimpan dulu di perangkat ini dan bisa dibalikin lewat Pengaturan. Cuma muat satu, jadi kalau mau aman, salin juga kodenya.</p><div class="aksi"><button class="kue" data-a="kode">Salin kode simpanan</button><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="barulagi">Mulai baru</button></div>`)};
+  lembar('Game baru?',null,()=>`<div class="crt">${ic('ui:aku')}<p><b>${esc(S_.nama)}, level ${S_.lv}</b>Kalau mulai baru, dia digantikan Buntel yang baru.</p></div><p>${esc(S_.nama)} disimpan dulu di perangkat ini dan bisa dibalikin lewat Pengaturan. Cuma muat satu, jadi kalau mau aman, salin juga kodenya.</p>${AWN.akun()?'<p>Simpanan di akun Google juga ganti ke yang baru. Yang lama disisihkan di sana.</p>':''}<div class="aksi"><button class="kue" data-a="kode">Salin kode simpanan</button><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="barulagi">Mulai baru</button></div>`)};
 AKSI.barulagi=()=>{tutup.f=null;tutup();simpan();if(BR&&BR.status!=='mati')BR.keluar(1);S_=baru();$('#nama').value='';bukaMaker()};
 AKSI.lama=()=>{const s=bacaLokal(KLAMA);if(!s)return;lembar('Balikin '+String(s.nama).slice(0,12)+'?',null,()=>`<p><b>${esc(String(s.nama).slice(0,12))}</b>, level ${+s.lv||1}, bakal dimainkan lagi.${S_.jadi?` ${esc(S_.nama)} gantian yang disimpan, jadi nggak ada yang hilang.`:''}</p><div class="aksi"><button class="kue" data-a="tutup">Nggak jadi</button><button class="kue utama" data-a="lamaya">Balikin</button></div>`)};
 AKSI.lamaya=()=>{const s=bacaLokal(KLAMA);if(!s)return;tutup.f=null;tutup();if(S_.jadi)simpan();const kini=bacaLokal(KUNCI);if(BR&&BR.status!=='mati')BR.keluar(1);pakaiSimpanan(s);try{kini?localStorage.setItem(KLAMA,JSON.stringify(kini)):localStorage.removeItem(KLAMA)}catch(e){}X.menang();masukRumah()};
@@ -109,7 +109,7 @@ $('#pilihan').onclick=()=>{audio();X.klik();setelan()};
 // tombol ini cuma muncul di perangkat yang bahasanya bukan Indonesia atau serumpunnya
 {const b=$('#inggrisb');b.hidden=BHS_==='en'||(navigator.languages||[navigator.language||'id']).some(l=>/^(id|ms|jv|su|in)\b/i.test(l));b.onclick=()=>{audio();AKSI.bhs('en')}}
 // browser cuma mau menutup tab yang dibuka oleh skrip, jadi selalu ada layar pamit yang jelas
-$('#keluarg').onclick=()=>{audio();X.kalah();simpan();kirim();if(BR&&BR.status!=='mati')BR.keluar(1);const w=$('#dadah'),c=w.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,440,440);c.translate(220,410);c.scale(1.5,1.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy',arm:1}));w.querySelector('p').textContent=S_.jadi?`${S_.nama} sudah kesimpan. ${window.APK?'Aplikasinya':'Tab ini'} aman ditutup.`:window.APK?'Sampai ketemu lagi.':'Sampai ketemu lagi. Tab ini aman ditutup.';w.hidden=false;{const D=DLP();if(D.fullscreenElement)D.exitFullscreen().catch(()=>{})}A.c&&setTimeout(()=>$('#dadah').hidden||A.c.suspend(),900);setTimeout(()=>{try{window.close()}catch(e){}},700)};
+$('#keluarg').onclick=()=>{audio();X.kalah();simpan();kirim(1);if(BR&&BR.status!=='mati')BR.keluar(1);const w=$('#dadah'),c=w.querySelector('canvas').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,440,440);c.translate(220,410);c.scale(1.5,1.5);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1,eye:'happy',arm:1}));w.querySelector('p').textContent=S_.jadi?`${S_.nama} sudah kesimpan. ${window.APK?'Aplikasinya':'Tab ini'} aman ditutup.`:window.APK?'Sampai ketemu lagi.':'Sampai ketemu lagi. Tab ini aman ditutup.';w.hidden=false;{const D=DLP();if(D.fullscreenElement)D.exitFullscreen().catch(()=>{})}A.c&&setTimeout(()=>$('#dadah').hidden||A.c.suspend(),900);setTimeout(()=>{try{window.close()}catch(e){}},700)};
 $('#dadah button').onclick=()=>{$('#dadah').hidden=true;A.c&&A.c.resume();audio();X.klik()};
 
 // ---------- PUTARAN ----------
@@ -141,11 +141,11 @@ cv.addEventListener('pointerdown',e=>{if(ptr)[ptr.lx,ptr.ly]=keDunia(e.clientX,e
 // waktu layar berputar ukurannya berubah berkali-kali: yang pertama langsung diikuti, sisanya cukup sekali di akhir.
 // Sesudahnya gambar latar dibuat ulang, jadi penilai kecepatan HP diistirahatkan dulu supaya gambarnya tidak ikut diburamkan.
 {let t=0,a=-1e4;const f=()=>{a=performance.now();rata=0;tq=-2.5;ukur()};addEventListener('resize',()=>{clearTimeout(t);if(performance.now()-a>400)f();else t=setTimeout(f,140)})}
-addEventListener('visibilitychange',()=>{if(document.hidden){simpan();kirim();A.c&&A.c.suspend()}else A.c&&A.c.resume()});addEventListener('pagehide',()=>{simpan();kirim()});
+addEventListener('visibilitychange',()=>{if(document.hidden){simpan();kirim(1);A.c&&A.c.suspend()}else A.c&&A.c.resume()});addEventListener('pagehide',()=>{simpan();kirim(1)});
 
 // di HP: layar penuh supaya bilah alamat browser tidak makan tempat
 {const b=$('#penuhb'),u=()=>{b.hidden=!!window.APK||!SENTUH||!DLP().fullscreenEnabled||!!DLP().fullscreenElement||matchMedia('(display-mode:standalone)').matches};b.onclick=()=>{audio();X.klik();DLP().documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>setTimeout(u,200),()=>toast('Browser ini nggak bisa layar penuh.'))};DLP().addEventListener('fullscreenchange',u);u()}
-function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML=`<span>${COBA?'Pilih mini game':'Ketuk untuk mulai'}</span>`;const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;$('#inggrisb').style.order=4;
+function siapJudul(){const b=$('#mulai');b.disabled=false;b.innerHTML=`<span>${COBA?'Pilih mini game':'Ketuk untuk mulai'}</span>`;const l=$('#lanjut'),c=l.querySelector('canvas').getContext('2d');l.querySelector('canvas').hidden=!S_.jadi;l.querySelector('small').textContent=S_.jadi?`${S_.nama}, level ${S_.lv}`:AWN.siap()&&!AWN.akun()?'Masuk Google atau pakai kode':'Punya kode simpanan? Tempel di sini';l.style.order=S_.jadi?0:1;$('#baru_').style.background=S_.jadi?'':'var(--kunyit)';l.style.background=S_.jadi?'':'var(--santan)';$('#keluarg').parentNode.style.order=2;$('#penuhb').style.order=3;$('#inggrisb').style.order=4;
   if(S_.jadi){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,116,116);c.translate(58,146);c.scale(.76,.76);drawPet(c,mini({d:S_.d,wear:S_.wear},{noSh:1}))}}
 function pakaiSimpanan(s){S_=rapikan(s);
   // pemain lama yang sudah punya baju dapat lemari plastik gratis, karena sekarang ganti baju lewat lemari
@@ -157,7 +157,7 @@ async function boot(d){d=d&&d.jadi?d:null;try{const q=JSON.parse(localStorage.ge
   // huruf papan nama yang telat datang di jaringan pelan: gambar ulang sekali lagi begitu siap
   document.fonts.ready.then(()=>{PLC.clear();lap.clear();spr.clear();UBN.clear();gambarLogo()}).catch(()=>{});
   if(S_.jadi)siapJudul();else setTimeout(siapJudul,4500);
-  const t0=S_.t,r=await awan();const di=()=>sceneName==='judul';
+  AWN.mulai();const t0=S_.t,r=await awan();const di=()=>sceneName==='judul';
   if(!r){if(!S_.jadi)siapJudul();return}
   if(r.s&&r.s.jadi&&(!S_.jadi||r.s.id!==S_.id||r.s.t>t0+3000)){if(!di())return tawar(r);if(!S_.jadi||r.s.t>t0)pakaiSimpanan(r.s)}db=r.ref;
   kotor=S_.jadi?true:false;simpanDi='akun kamu';if(di())siapJudul()}
